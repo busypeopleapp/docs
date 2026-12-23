@@ -1,0 +1,83 @@
+---
+title: How can we help?
+description: Help for the people who use BusyPeople, the open source workspace for teams, and guides to host and extend it.
+template: splash
+hero:
+    tagline: Everything about BusyPeople, from your first sign-in to the last detail. No technical knowledge needed.
+    actions:
+        - text: New here? Start with this
+          link: ./start/what-is-busypeople/
+          icon: right-arrow
+        - text: I can't sign in
+          link: ./start/sign-in/#you-cant-sign-in
+          variant: secondary
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## First steps
+
+<CardGrid>
+    <LinkCard
+        title="I received an invitation"
+        description="Choose your password and enter your workspace."
+        href="./start/activate-your-account/"
+    />
+    <LinkCard
+        title="Sign in"
+        description="Password, Google or company account, second step."
+        href="./start/sign-in/"
+    />
+    <LinkCard
+        title="I lost my password"
+        description="Get a link by email, and choose a new one."
+        href="./start/recover-your-password/"
+    />
+    <LinkCard
+        title="Find your way on the screen"
+        description="The icons, the menus and Home, on a computer and a phone."
+        href="./start/tour/"
+    />
+    <LinkCard
+        title="Complete the Get set up list"
+        description="The eight steps that wait for you the first time."
+        href="./start/get-set-up/"
+    />
+    <LinkCard
+        title="Find anything"
+        description="One field for your tasks, pages, people and messages."
+        href="./start/find-anything/"
+    />
+    <LinkCard
+        title="Workspaces and addresses"
+        description="Find your address, and who does what."
+        href="./start/workspaces/"
+    />
+    <LinkCard
+        title="What does this word mean?"
+        description="Task, kanban, sprint, channel: the glossary."
+        href="./start/glossary/"
+    />
+</CardGrid>
+
+## Host and extend BusyPeople
+
+For the people who install BusyPeople, look after it, or write programs for it.
+
+<CardGrid>
+    <LinkCard
+        title="Apps"
+        description="Web, desktop, iPhone, Android and command line."
+        href="./apps/overview/"
+    />
+    <LinkCard
+        title="Server"
+        description="Deploy an instance, its web app and its calls."
+        href="./server/overview/"
+    />
+    <LinkCard
+        title="Developers"
+        description="Write a bot, connect an AI app, use the API."
+        href="./developers/overview/"
+    />
+</CardGrid>

@@ -1,0 +1,112 @@
+---
+title: 'Glossaire : les mots de BusyPeople'
+description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
+sidebar: { order: 9 }
+translationOf: '6afd2d62878d'
+---
+
+Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
+
+## Votre espace
+
+**Espace de travail** : le lieu propre à votre équipe, avec ses membres et tout ce qu’ils y font. _Exemple : « Acme », à l’adresse `acme.example.com`._ Voyez [Espaces de travail et adresses](../workspaces/).
+
+**Instance** : une installation de BusyPeople, sur un domaine. Elle contient un ou plusieurs espaces de travail, comme un immeuble contient des étages.
+
+**Membre** : une personne qui a un compte et appartient à l’espace de travail.
+
+**Administrateur** : un membre qui gère aussi quelque chose. Un administrateur de l’espace de travail gère l’espace de travail, un administrateur de projet gère un projet.
+
+**Personne externe**, ou **invité** : une personne sans compte, invitée par e-mail à une page, un appel ou un événement. _Exemple : le traiteur, invité à un appel._
+
+**Groupe** : des membres réunis sous un nom, pour leur donner à tous accès à des documents d’un coup, ou les mentionner ensemble. _Exemple : « Bénévoles »._ À ne pas confondre avec un groupe de discussion, ni avec un groupe de projets.
+
+**Accueil** : votre journée sur une page. **Pulse** : ce qui a changé récemment dans l’équipe.
+
+## Projets et tâches
+
+**Projet** : un travail qui a un but, avec ses tâches et ses membres. _Exemple : « Portes ouvertes »._
+
+**Groupe de projets** : des projets rangés ensemble, par équipe, client ou thème. Ils peuvent partager des membres, des étiquettes et des statuts.
+
+**Tâche** : une chose à faire, que quelqu’un peut finir et cocher. Elle a un nom, et si vous voulez un responsable, une échéance et une description. _Exemple : « Imprimer les affiches », pour Karim, à faire pour vendredi._ Si vous ne pouvez pas dire quand elle est finie, c’est sans doute un projet.
+
+**Sous-tâche** : une étape plus petite dans une tâche. _Exemple : « Choisir le papier », dans « Imprimer les affiches »._
+
+**Responsable** : la personne chargée de la tâche.
+
+**Statut** : où en est une tâche entre le début et la fin. Une nouvelle tâche est **À faire**, une tâche finie est **Terminée**. Chaque projet peut ajouter ses propres étapes entre les deux. _Exemple : À faire, En cours, À vérifier, Terminée._
+
+**Terminée**, **fermée**, **archivée** : une tâche terminée a été faite. Une tâche fermée est close sans avoir été faite, par exemple parce qu’elle n’est plus utile. Une tâche archivée est rangée, et n’apparaît plus sur le tableau ni dans la liste.
+
+**Kanban** : une façon de voir les tâches comme des cartes en colonnes, une colonne par statut. Vous déplacez une carte vers la droite à mesure que le travail avance, comme des notes collées sur un mur. D’un coup d’œil, on voit ce qui attend, ce qui est en cours et ce qui est fait.
+
+**Tableau** : un kanban avec ses propres colonnes et ses propres filtres. _Exemple : un tableau avec seulement les tâches de Zoé._
+
+**Étiquette** : une marque sur une tâche ou une page, pour la trier et la retrouver. Dans BusyPeople, elle a une catégorie et une valeur, écrites `catégorie::valeur`. _Exemple : `priorite::haute`._
+
+**Jalon** : une étape importante d’un projet, avec les tâches qu’il faut pour l’atteindre, et une date si vous voulez. _Exemple : « Programme publié », le 15 mai._
+
+**Sprint** : une courte période de durée fixe, deux semaines par exemple, pour laquelle une équipe choisit ce qu’elle va faire. Quand l’équipe le clôt, les tâches encore ouvertes passent au suivant. Les équipes s’en servent pour prévoir peu à la fois. Vous n’en avez pas besoin pour utiliser les projets.
+
+## Documents
+
+**Page** : un texte que vous écrivez dans BusyPeople, seul ou à plusieurs, avec des titres, des listes, des images et des tableaux. _Exemple : « Programme de la journée »._
+
+**Dossier** : un endroit où ranger des pages ensemble, comme sur un ordinateur.
+
+**Modèle** : une page à partir de laquelle on peut en créer d’autres. _Exemple : « Compte rendu de réunion », avec ses titres déjà prêts._
+
+**Version** : la page telle qu’elle était à chaque enregistrement. Vous pouvez en lire une ancienne, et la restaurer.
+
+**Relecture** et **approbation** : un relecteur lit une page, puis l’approuve ou demande des changements. _Exemple : Alice approuve le programme avant l’impression._
+
+**Corbeille** : là où les pages supprimées attendent avant de l’être pour de bon. D’ici là, vous pouvez les restaurer.
+
+## Discussions et appels
+
+**Message direct** : une conversation entre deux personnes.
+
+**Groupe** de discussion : une conversation entre quelques personnes choisies.
+
+**Canal** : une conversation autour d’un sujet, que créent les administrateurs de l’espace de travail. Tout membre peut trouver et rejoindre un canal **public** ; on entre dans un canal **fermé** sur invitation ; un canal **privé** est sur invitation, et chiffré.
+
+**Sujet** : la discussion attachée à une tâche.
+
+**Fil** : les réponses à un message, gardées ensemble à côté de la conversation.
+
+**Mention** : écrire `@` et un nom dans un message ou une page, pour que la personne reçoive une notification. _Exemple : « @Karim, les affiches sont prêtes ? »_
+
+**Réaction** : un emoji posé sur un message, pour répondre sans écrire.
+
+**Chiffrement de bout en bout** : les messages sont verrouillés sur votre appareil, et seuls les appareils des personnes de la conversation peuvent les ouvrir. Le serveur les transporte sans pouvoir les lire, comme la poste transporte une lettre cachetée.
+
+**Vérifier l’identité de quelqu’un** : comparer avec cette personne une série de chiffres, pour être sûr que c’est bien à elle que vous écrivez.
+
+## Agenda
+
+**Événement** : quelque chose à une date et une heure, avec des invités si vous voulez. _Exemple : « Réunion de la semaine », le jeudi à 10 h._
+
+**Agenda partagé** : un agenda auquel l’équipe peut s’abonner. _Exemple : la salle de réunion, ou les congés._
+
+**S’abonner** : ajouter un agenda partagé à votre propre liste, pour voir ses événements à côté des vôtres.
+
+**Occupé** : ce que les autres voient d’un événement privé : son horaire, sans son titre.
+
+## Votre compte
+
+**Notification** : un message de BusyPeople qui vous dit que quelque chose vous concerne. Vous les trouvez dans votre **Boîte de réception**.
+
+**Rappel** : une notification que vous demandez, au moment que vous choisissez.
+
+**Second facteur** : une deuxième preuve que c’est bien vous quand vous vous connectez, comme un code sur votre téléphone. Voyez [Se connecter](../sign-in/#la-deuxième-étape).
+
+**Codes de récupération** : des codes à garder en lieu sûr, pour vous connecter si vous perdez votre second facteur.
+
+**Passkey** : une façon de prouver que c’est vous avec votre empreinte, votre visage ou le code de votre appareil.
+
+**Session** : un endroit où vous êtes connecté, comme le navigateur de votre ordinateur.
+
+**Intégration** et **bot** : un service extérieur qui travaille dans l’espace de travail, et le compte par lequel il écrit.
+
+**Emoji personnalisé** : une image que votre équipe a ajoutée aux emoji, et que vous tapez entre deux-points. _Exemple : `:party_parrot:`._
