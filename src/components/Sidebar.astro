@@ -1,0 +1,24 @@
+---
+// Starlight's menu, with one chapter open at a time: the one of the page, until
+// the reader opens another.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+{
+    /* Starlight has this element in each group, to open again the groups that
+       were open on the page before. Defined here first, it links the chapters
+       instead, before they show: the browser then closes one when another opens. */
+}
+<script is:inline aria-hidden="true">
+    customElements.define(
+        'sl-sidebar-restore',
+        class extends HTMLElement {
+            connectedCallback() {
+                const group = this.parentElement;
+                if (group?.matches('.top-level > li > details')) group.name = 'chapter';
+            }
+        },
+    );
+</script>
+
+<Default />

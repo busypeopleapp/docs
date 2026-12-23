@@ -22,7 +22,7 @@ description: How to write a page of the documentation site and where it goes. Co
 
 Look for a README first: if one covers the topic, synchronize it (see the `sync-readmes` skill) rather than copy it.
 
-A new folder needs an entry in `sidebar` in `astro.config.mjs`, with its `translations`.
+A new folder needs an entry in `sidebar` in `astro.config.mjs`, with its `translations` and `collapsed: true`: only the chapter of the page is open.
 
 ## How
 

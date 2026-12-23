@@ -24,6 +24,7 @@ export default defineConfig({
             components: {
                 MarkdownContent: './src/components/MarkdownContent.astro',
                 Search: './src/components/Search.astro',
+                Sidebar: './src/components/Sidebar.astro',
             },
             // Shiki has no grammar for Caddyfiles; nginx's is close.
             expressiveCode: { shiki: { langAlias: { caddyfile: 'nginx' } } },
@@ -36,41 +37,49 @@ export default defineConfig({
             editLink: { baseUrl: `${organization}/docs/edit/main/` },
             plugins: [githubAlerts()],
             // A new page of a folder shows up by itself; its place is the
-            // `sidebar.order` of its frontmatter.
+            // `sidebar.order` of its frontmatter. Each chapter is `collapsed`: only
+            // the one of the page is open (src/components/Sidebar.astro).
             sidebar: [
                 {
                     label: 'Get started',
                     translations: { fr: 'Premiers pas' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'start' } }],
                 },
                 {
                     label: 'Projects and tasks',
                     translations: { fr: 'Projets et tâches' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'projects' } }],
                 },
                 {
                     label: 'Documents',
                     translations: { fr: 'Documents' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'documents' } }],
                 },
                 {
                     label: 'Chats',
                     translations: { fr: 'Discussions' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'chats' } }],
                 },
                 {
                     label: 'Calls',
                     translations: { fr: 'Appels' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'calls' } }],
                 },
                 {
                     label: 'Calendar',
                     translations: { fr: 'Agenda' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'calendar' } }],
                 },
                 {
                     label: 'Home and notifications',
                     translations: { fr: 'Accueil et notifications' },
+                    collapsed: true,
                     items: [{ autogenerate: { directory: 'overview' } }],
                 },
                 {
