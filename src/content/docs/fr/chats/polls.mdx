@@ -1,0 +1,84 @@
+---
+title: Poser une question avec un sondage
+description: Faire voter les membres d’un canal, choisir ensemble une date ou un menu, et lire le résultat.
+sidebar: { order: 10 }
+translationOf: '25ef297d7087'
+---
+
+import ChartBar from '@lucide/astro/icons/chart-bar';
+import Lock from '@lucide/astro/icons/lock';
+import Plus from '@lucide/astro/icons/plus';
+
+Choisissez ensemble en un seul message, au lieu de compter vingt réponses.
+
+## Qu’est-ce qu’un sondage ?
+
+Un **sondage** est une question avec des réponses à cliquer. Chacun vote, et le résultat s’affiche aussitôt, en barres. C’est un vote à main levée, qui attend aussi les absents.
+
+## Avant de commencer
+
+Les sondages fonctionnent dans les canaux publics et fermés, et dans les sujets des tâches. Ils ne fonctionnent pas dans les messages directs, les groupes et les canaux privés : ceux-ci sont chiffrés, et le serveur ne peut pas compter ce qu’il ne peut pas lire.
+
+## Créer un sondage
+
+1. Dans le canal, cliquez sur **Ajouter au message** <Plus />, puis sur **Sondage** <ChartBar />.
+2. Tapez votre **Question**.
+3. Tapez au moins deux options. **Ajouter une option** <Plus /> donne une ligne de plus.
+4. Activez ce dont vous avez besoin :
+    - **Plusieurs choix possibles :** chacun peut cocher plus d’une réponse. Utile pour « Quels jours êtes-vous libres ? ».
+    - **Anonyme : les votants sont masqués :** personne ne voit qui a voté quoi, pas même vous.
+    - **Les participants peuvent ajouter des options :** utile pour « Où déjeunons-nous ? ».
+5. Sous **Clôture**, choisissez quand le vote se termine : **Jamais**, dans une heure, un jour, trois jours, une semaine, ou à la date et l’heure de votre choix.
+6. Cliquez sur **Créer le sondage**.
+
+![La fenêtre « Nouveau sondage » : la question « Que servons-nous ? », deux options, trois réglages, et la clôture.](../../../../assets/screenshots/fr/chats/new-poll-light.webp)
+![La fenêtre « Nouveau sondage » : la question « Que servons-nous ? », deux options, trois réglages, et la clôture.](../../../../assets/screenshots/fr/chats/new-poll-dark.webp)
+
+> [!NOTE]
+> Un sondage ne peut plus être modifié une fois envoyé. Relisez-le avant de cliquer. En cas d’erreur, supprimez-le et refaites-en un.
+
+## Voter
+
+- **Un seul choix :** cliquez sur votre réponse. C’est fait.
+- **Plusieurs choix :** cochez vos réponses, puis cliquez sur **Voter**.
+
+Une coche marque votre réponse. Tant que le sondage est ouvert, vous pouvez cliquer sur une autre, ou sur **Retirer mon vote**. Sauf si le sondage est anonyme, les noms des votants s’affichent sous chaque réponse.
+
+## Clore le sondage
+
+Il se termine tout seul au moment choisi. Pour le faire plus tôt, cliquez sur **Clore le sondage** <Lock />, sous les réponses. Le résultat reste, et plus personne ne peut voter.
+
+## Un exemple
+
+Alice doit fixer la dernière réunion. Elle écrit « Quel jour pour la dernière réunion ? », avec mardi, mercredi et jeudi, et choisit **Dans 1 jour**. Le lendemain matin, mercredi a deux votes, et jeudi un. Elle crée la réunion pour mercredi, sans avoir écrit à personne.
+
+## Essayez vous-même
+
+1. Dans un canal, cliquez sur **Ajouter au message** <Plus />, puis sur **Sondage** <ChartBar />.
+2. Écrivez une question et deux options, et regardez les réglages.
+3. Cliquez sur **Annuler**. Rien n’a été envoyé.
+
+Si vous êtes administrateur de l’espace de travail, essayez-en un vrai dans un canal fermé où vous êtes seul : voyez [Créer et gérer un canal](../manage-a-channel/#essayez-vous-même).
+
+## Aller plus loin
+
+- **Limites :** de 2 à 20 options, de 200 caractères au plus, toutes différentes.
+- **Qui peut voter :** les membres du canal. Une personne qui ne fait que consulter un canal public voit le résultat, sans voter.
+- **Qui peut clore :** la personne qui a créé le sondage, les administrateurs du canal, et ceux de l’espace de travail.
+- **Ajouter une option** ne vote pas pour elle : cliquez dessus ensuite.
+- **Un sondage anonyme** cache les votants à tout le monde, administrateurs compris. Vous voyez toujours votre propre vote.
+- **Dans un [fil](../reply-and-react/)**, un sondage fonctionne aussi, pour les personnes qui le suivent.
+- **Par une commande :** tapez `/poll`.
+
+## Ça ne marche pas
+
+| Vous voyez                                 | Pourquoi, et que faire                                                    |
+| ------------------------------------------ | ------------------------------------------------------------------------- |
+| Pas de **Sondage** dans le menu            | Vous êtes dans une discussion privée. Posez votre question dans un canal. |
+| « Chaque option doit être différente. »    | Deux réponses sont identiques.                                            |
+| Vous ne pouvez pas cliquer sur une réponse | Le sondage est clos, ou vous n’avez pas rejoint le canal.                 |
+
+## Et ensuite ?
+
+- [Mentionner tout le monde](../mention-someone/#mentionner-tout-le-monde), pour rappeler de voter
+- [Répondre, réagir et épingler](../reply-and-react/)

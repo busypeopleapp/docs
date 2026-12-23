@@ -1,0 +1,85 @@
+---
+title: Créer un rappel depuis une discussion
+description: Vous faire rappeler un message plus tard, ou rappeler quelque chose à un collègue, sans quitter la conversation.
+sidebar: { order: 11 }
+translationOf: '843a3a33bb65'
+---
+
+import BellOff from '@lucide/astro/icons/bell-off';
+import BellPlus from '@lucide/astro/icons/bell-plus';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+« Je répondrai demain » : laissez BusyPeople s’en souvenir pour vous.
+
+## Qu’est-ce qu’un rappel ?
+
+Un **rappel** est une notification que vous demandez, au moment que vous choisissez. C’est un mot collé sur le réfrigérateur, qui sonne au bon moment. Ce n’est pas une tâche : personne ne le suit, et il n’a pas de statut. Si quelqu’un doit faire un travail, créez une [tâche](../../projects/create-a-task/).
+
+## Vous faire rappeler un message
+
+1. Passez la souris sur le message, et cliquez sur **Me le rappeler** <BellPlus />.
+2. Choisissez **Dans 20 minutes**, **Dans 1 heure**, **Dans 3 heures**, **Demain à 9 h 00**, ou **Choisir un jour et une heure…**.
+
+À ce moment-là, vous recevez une notification, qui vous ramène au message. Les autres personnes de la discussion n’en savent rien.
+
+Pour y renoncer, passez de nouveau la souris sur le message, et cliquez sur **Supprimer le rappel** <BellOff />.
+
+## Vous faire rappeler n’importe quoi
+
+Dans la zone de n’importe quelle discussion, tapez `/remindme`, quoi, et quand :
+
+```text
+/remindme appeler le traiteur demain à 10h
+```
+
+Appuyez sur <kbd>Entrée</kbd>. Au-dessus de la zone, BusyPeople dit ce qu’il a compris : le jour, l’heure et le texte. Cliquez sur **Créer le rappel**, ou sur **Modifier** pour corriger. **Rien n’est jamais envoyé dans la discussion.**
+
+Vous pouvez écrire le moment de bien des façons, en français ou en anglais : `dans 20 minutes`, `demain`, `lundi à 14h`, `le 12 juin`. Sans heure, le rappel arrive à 9 h.
+
+## Rappeler quelque chose à quelqu’un
+
+```text
+/remind @Karim apporter les clés vendredi à 8h
+```
+
+Tapez `@` et au moins trois lettres, choisissez la personne dans la liste, et finissez la phrase. La personne reçoit le rappel avec votre nom. Elle doit être dans la discussion.
+
+## Retrouver vos rappels
+
+Dans la barre d’icônes, cliquez sur **Vue d’ensemble** <LayoutDashboard />, puis sur **Mes rappels**. Ils sont rangés dans **En retard**, **À venir**, **Faits** et **Pour les autres**.
+
+## Un exemple
+
+À 11 h, la question du traiteur arrive pendant qu’Alice est en réunion. Elle clique sur **Me le rappeler**, **Dans 1 heure**. À midi, la notification la ramène à la question, et elle répond. Elle tape aussi `/remind @Zoé imprimer les badges demain à 9h` : Zoé le reçoit le lendemain matin, quand elle peut le faire.
+
+## Essayez vous-même
+
+1. Dans n’importe quelle discussion, tapez `/remindme boire un verre d’eau dans 1 minute`, et appuyez sur <kbd>Entrée</kbd>.
+2. Lisez ce que BusyPeople a compris, et cliquez sur **Créer le rappel**.
+3. Attendez un peu : il peut arriver jusqu’à une minute plus tard.
+
+Une notification arrive dans votre **Boîte de réception**. Personne d’autre n’a rien vu.
+
+## Aller plus loin
+
+- **Dans les messages directs, les groupes et les canaux privés**, un rappel ne porte pas de texte : ces discussions sont chiffrées, et le serveur qui envoie le rappel ne doit pas les lire. Vous le recevez quand même au bon moment, avec un lien vers la discussion.
+- **Fuseaux horaires :** une heure donnée pour quelqu’un d’autre est dans **son** fuseau horaire. « Dans 20 minutes », c’est dans 20 minutes pour tout le monde.
+- **Limites :** 100 rappels en attente pour vous, et 50 que vous créez pour d’autres.
+- **La personne à qui vous rappelez quelque chose** peut désactiver le rappel. Vous pouvez l’annuler, dans **Pour les autres**, tant qu’il n’est pas parti.
+- **Si vous quittez la discussion**, ses rappels ne vous parviennent plus.
+- **Groupes :** un rappel est pour une personne. `@channel` et `@here` ne fonctionnent pas ici.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                         | Pourquoi, et que faire                                                                                       |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| « Je n’ai pas trouvé quand. »                                                                      | Finissez par un moment : « demain à 9h », « dans 2 heures ».                                                 |
+| « Ce moment est déjà passé. »                                                                      | Choisissez-en un plus tard.                                                                                  |
+| « Indiquez qui rappeler… »                                                                         | Après `/remind`, choisissez un nom dans la liste qui s’ouvre avec `@`. Pour vous-même, utilisez `/remindme`. |
+| « Impossible de rappeler … ici : pas de membre actif à ce nom, ou sans accès à cette discussion. » | Ajoutez la personne à la discussion, ou créez le rappel dans une discussion où elle est.                     |
+| « Vous avez trop de rappels en attente… »                                                          | Marquez-en comme faits, ou annulez-en, dans **Mes rappels**.                                                 |
+
+## Et ensuite ?
+
+- [Répondre, réagir et épingler](../reply-and-react/)
+- [Créer une tâche](../../projects/create-a-task/)

@@ -1,0 +1,98 @@
+---
+title: Messages directs et groupes
+description: Écrire à une personne, ou à quelques personnes que vous choisissez, dans une conversation que vous seuls pouvez lire.
+sidebar: { order: 7 }
+translationOf: 'c63ff2f754b8'
+---
+
+import Info from '@lucide/astro/icons/info';
+import Plus from '@lucide/astro/icons/plus';
+import SquarePen from '@lucide/astro/icons/square-pen';
+
+Parlez à deux, ou à quelques-uns, à l’écart des canaux.
+
+## Qu’est-ce qu’un message direct ? Et un groupe ?
+
+Un **message direct** est une conversation entre deux personnes. Un **groupe** est la même chose avec quelques personnes choisies, dix au plus dans la plupart des espaces de travail. Pensez à une conversation dans un bureau, porte fermée : les autres ne l’entendent pas, et ne savent même pas qu’elle a lieu.
+
+Les deux sont **chiffrés de bout en bout** : vos messages sont verrouillés sur votre appareil, et seuls les appareils des personnes de la conversation peuvent les ouvrir. Même le serveur ne peut pas les lire.
+
+| Prenez…                                    | Quand                                                                   |
+| ------------------------------------------ | ----------------------------------------------------------------------- |
+| Un **message direct**                      | Cela concerne une personne                                              |
+| Un **groupe**                              | Cela concerne quelques personnes, pour un moment : un cadeau, un voyage |
+| Un [**canal**](../find-and-join-channels/) | C’est un thème qui dure, ou que d’autres peuvent rejoindre              |
+
+## Avant de commencer
+
+Tout membre peut commencer un message direct ou un groupe. La première fois, [configurez le chiffrement](../encryption/) sur votre navigateur : cela prend une minute.
+
+## Écrire à une personne
+
+1. Dans le menu de **Discussions**, sous **Messages directs**, cliquez sur **Nouveau message** <SquarePen />.
+2. Tapez au moins trois lettres du nom, et cliquez sur la personne.
+3. La conversation s’ouvre. Écrivez, et appuyez sur <kbd>Entrée</kbd>.
+
+Si vous avez déjà une conversation avec cette personne, elle s’ouvre de nouveau : il n’y en a qu’une pour deux personnes.
+
+![Un message direct avec Karim : son nom et son statut en haut, les messages, et la zone pour écrire.](../../../../assets/screenshots/fr/chats/direct-light.webp)
+![Un message direct avec Karim : son nom et son statut en haut, les messages, et la zone pour écrire.](../../../../assets/screenshots/fr/chats/direct-dark.webp)
+
+Sous le nom, vous voyez si la personne est en ligne, et **Non vérifié** ou **Vérifié**. Ce dernier mot parle de [son identité](../verify-someone/), pas de son compte : vous pouvez lui écrire dans les deux cas.
+
+## Créer un groupe
+
+1. Dans le menu de **Discussions**, sous **Groupes**, cliquez sur **Nouveau groupe** <Plus />.
+2. Dans **Personnes**, ajoutez au moins deux personnes. Avec vous, cela fait trois.
+3. Donnez-lui un **Nom** si vous voulez. Sans nom, il affiche son nombre de personnes.
+4. Cliquez sur **Créer**.
+
+![La fenêtre « Nouveau groupe », avec deux personnes ajoutées, Karim et Zoé, et le nom « Organisation ».](../../../../assets/screenshots/fr/chats/new-group-light.webp)
+![La fenêtre « Nouveau groupe », avec deux personnes ajoutées, Karim et Zoé, et le nom « Organisation ».](../../../../assets/screenshots/fr/chats/new-group-dark.webp)
+
+## Changer un groupe
+
+Cliquez sur **Détails** <Info /> en haut du groupe.
+
+- **Ajouter quelqu’un :** onglet **Membres**, **Ajouter quelqu’un…**. La nouvelle personne ne peut pas lire ce qui a été écrit avant.
+- **Le renommer :** onglet **Paramètres**, puis **Enregistrer**. Tout membre peut le faire.
+- **Le quitter :** onglet **Paramètres**, **Quitter**.
+
+Il n’y a pas d’administrateur dans un groupe : ses membres sont égaux. Seul un administrateur de l’espace de travail peut retirer quelqu’un.
+
+## Un exemple
+
+Alice veut remercier les bénévoles par une surprise. Elle crée le groupe « Organisation » avec Karim et Zoé. Personne d’autre ne voit qu’il existe. Une fois le gâteau commandé, ils n’en ont plus besoin : chacun le masque de sa liste.
+
+## Essayez vous-même
+
+1. Cliquez sur **Nouveau message** <SquarePen />, tapez votre propre nom, et cliquez dessus. Vous obtenez une conversation avec vous-même : **Notes personnelles**.
+2. Écrivez « Test », et appuyez sur <kbd>Entrée</kbd>.
+3. Supprimez le message.
+
+Vous n’avez dérangé personne.
+
+## Aller plus loin
+
+- **Taille d’un groupe :** de 3 personnes à un maximum choisi par votre administrateur, en général 10, vous compris. Au-delà, prenez un canal.
+- **Ce que le chiffrement ne couvre pas :** les appels lancés depuis ces conversations ne sont pas chiffrés de bout en bout.
+- **Ce que vous n’avez pas ici :** les [sondages](../polls/), la [recherche dans les messages](../search-messages/), et les e-mails sur les messages non lus. Les trois demanderaient au serveur de lire la conversation.
+- **Un message direct ne peut pas être supprimé,** ni quitté. Vous pouvez supprimer vos messages, et [masquer la conversation](../notifications/#masquer-une-discussion) jusqu’à ce que quelqu’un y écrive de nouveau.
+- **Quand une personne quitte l’espace de travail,** votre conversation avec elle reste, en lecture seule. Elle rouvre si la personne revient.
+- **Un administrateur de l’espace de travail** peut voir qu’un groupe existe, et l’archiver. Il ne peut pas le lire, sauf s’il en fait partie.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                | Pourquoi, et que faire                                                                                                                                                      |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « Configurez d’abord le chiffrement sur cet appareil. »                                   | Cliquez sur **Paramètres de chiffrement**, et suivez [Configurer le chiffrement](../encryption/).                                                                           |
+| « …en attente qu’un appareil d’un autre membre ajoute le vôtre »                          | Votre appareil n’est pas encore dans la conversation. Il est ajouté quand une autre personne de la conversation est en ligne.                                               |
+| **En attente du chiffrement**, à côté d’un nom                                            | Cette personne n’a pas configuré le chiffrement. Elle ne peut encore rien lire. Dites-le-lui, dans un canal ou de vive voix.                                                |
+| « Envoyé avant que cet appareil ne rejoigne la discussion : il ne peut pas être lu ici. » | Ce message est arrivé avant l’ajout de votre appareil. Lisez-le sur votre autre appareil, ou voyez [Configurer le chiffrement](../encryption/#garder-vos-anciens-messages). |
+| « Ce groupe est complet… »                                                                | Inutile de retirer quelqu’un : créez plutôt un canal, ou demandez à un administrateur d’augmenter la limite.                                                                |
+| « Choisissez au moins deux personnes. »                                                   | Un groupe commence à trois. Pour une seule personne, utilisez **Nouveau message**.                                                                                          |
+
+## Et ensuite ?
+
+- [Configurer le chiffrement, et ne pas perdre vos messages](../encryption/)
+- [Vérifier l’identité de quelqu’un](../verify-someone/)

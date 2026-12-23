@@ -1,0 +1,133 @@
+---
+title: Écrire un message, envoyer un fichier ou votre voix
+description: Mettre en forme un message, ajouter des emoji, des fichiers et des messages vocaux, corriger ou supprimer un envoi, et utiliser les commandes.
+sidebar: { order: 2 }
+translationOf: '9bc652d1a34e'
+---
+
+import Mic from '@lucide/astro/icons/mic';
+import Paperclip from '@lucide/astro/icons/paperclip';
+import Pencil from '@lucide/astro/icons/pencil';
+import Plus from '@lucide/astro/icons/plus';
+import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import Smile from '@lucide/astro/icons/face-slightly-smiling';
+import Trash from '@lucide/astro/icons/trash';
+
+Dites-le avec des mots, une photo ou votre voix, et corrigez si vous vous êtes trompé.
+
+## Qu’est-ce qu’un message ?
+
+Un **message** est ce que vous envoyez en une fois dans une [discussion](../start-a-chat/) : un mot, un paragraphe, un fichier, un enregistrement. Toutes les personnes de la discussion le reçoivent en même temps. Vous pouvez le modifier ou le supprimer ensuite.
+
+## Écrire
+
+Tapez dans la zone en bas de la discussion, puis appuyez sur <kbd>Entrée</kbd>. Pour aller à la ligne sans envoyer, appuyez sur <kbd>Maj</kbd> et <kbd>Entrée</kbd> en même temps.
+
+**Vous pouvez partir sans envoyer.** Votre texte reste dans la zone, sur cet appareil, pendant 30 jours. Dans le menu, un petit point gris marque la discussion.
+
+### Gras, listes et liens
+
+Il n’y a pas de boutons pour cela : quelques signes autour des mots suffisent.
+
+| Tapez                     | Vous obtenez                    |
+| ------------------------- | ------------------------------- |
+| `**important**`           | **important**                   |
+| `*doucement*`             | _doucement_                     |
+| `~~Lundi~~ Mardi`         | ~~Lundi~~ Mardi                 |
+| `- ` au début de la ligne | Une liste à puces               |
+| `1. ` au début            | Une liste numérotée             |
+| `> ` au début             | Une citation                    |
+| `` `mot` ``               | Un mot affiché tel quel : `mot` |
+
+Une adresse web devient un lien toute seule.
+
+### Emoji
+
+Cliquez sur **Ajouter un emoji** <Smile />, ou tapez `:` et au moins deux lettres, comme `:par`, et choisissez dans la liste. Les [emoji ajoutés par votre équipe](../custom-emoji/) y sont aussi.
+
+## Envoyer un fichier ou une photo
+
+1. Cliquez sur **Ajouter au message** <Plus />, puis sur **Fichiers** <Paperclip />. Vous pouvez aussi déposer le fichier sur la zone, ou coller une capture d’écran.
+2. Le fichier apparaît au-dessus de la zone. Attendez la fin du chargement.
+3. Ajoutez quelques mots si vous voulez, puis cliquez sur **Envoyer** <SendHorizontal />.
+
+Les autres voient les photos dans la discussion, et cliquent dessus pour les agrandir. Ils peuvent télécharger tous les fichiers.
+
+## Envoyer un message vocal
+
+Un **message vocal** est un enregistrement de 15 minutes au plus, pour quand vos mains sont prises ou que le ton compte.
+
+1. Laissez la zone vide, et cliquez sur **Enregistrer un message vocal** <Mic />. La première fois, votre navigateur demande si BusyPeople peut utiliser le micro : acceptez.
+2. Parlez, puis cliquez sur **Arrêter l’enregistrement**.
+3. Cliquez sur **Écouter** pour vérifier. Vous pouvez aussi **Réenregistrer**, ou **Supprimer l’enregistrement**.
+4. Cliquez sur **Envoyer le message vocal**.
+
+Pour écouter plus vite le message de quelqu’un, cliquez sur la vitesse à côté : 1, 1,5 ou 2 fois.
+
+## Corriger un message
+
+1. Passez la souris sur votre message, et cliquez sur **Modifier** <Pencil />.
+2. Changez le texte, et appuyez sur <kbd>Entrée</kbd>. <kbd>Échap</kbd> abandonne.
+
+**(modifié)** apparaît sous le message. Pour corriger la dernière chose que vous avez écrite, appuyez sur la flèche du haut dans la zone vide.
+
+## Supprimer un message
+
+Passez la souris dessus, cliquez sur **Supprimer** <Trash />, et confirmez. **Message supprimé** prend sa place, pour tout le monde. Vous ne pouvez pas le faire revenir.
+
+## Un exemple
+
+Zoé envoie une photo de la salle, avec « L’accueil se met **ici**. » Elle voit qu’elle a oublié l’heure, appuie sur la flèche du haut, ajoute « à 9 h 30 », et appuie sur <kbd>Entrée</kbd>. Karim, sur la route, répond par un message vocal.
+
+## Essayez vous-même
+
+Dans une discussion avec vous-même (voyez [Discuter avec votre équipe](../start-a-chat/#essayez-vous-même)) :
+
+1. Écrivez `Acheter du thé **vert**`, et appuyez sur <kbd>Entrée</kbd>. Le mot est en gras.
+2. Appuyez sur la flèche du haut, remplacez « vert » par « noir », et appuyez sur <kbd>Entrée</kbd>. **(modifié)** apparaît.
+3. Passez la souris sur le message, et supprimez-le.
+
+Vous voyez **Message supprimé**.
+
+## Aller plus loin
+
+### Les commandes
+
+Tapez `/` au début de la zone : une liste d’actions rapides s’ouvre. Elle change selon la discussion.
+
+| Commande               | Ce qu’elle fait                                                                  |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `/call`, `/video`      | Lancer un appel, ou un appel vidéo                                               |
+| `/join-call`           | Rejoindre l’appel en cours                                                       |
+| `/details`             | Ouvrir les détails de la discussion : membres, paramètres, notifications         |
+| `/pinned`              | Montrer les [messages épinglés](../reply-and-react/#épingler-un-message)         |
+| `/poll`                | Créer un [sondage](../polls/)                                                    |
+| `/remind`, `/remindme` | Créer un [rappel](../reminders/), pour quelqu’un ou pour vous                    |
+| `/task`                | Dans un sujet, ouvrir sa tâche                                                   |
+| `/verify`              | Dans un message direct, [vérifier l’identité de la personne](../verify-someone/) |
+
+### Limites et droits
+
+- **Longueur :** en général, 4 000 caractères par message. Près de la limite, un compteur apparaît. Votre administrateur peut la changer.
+- **Fichiers :** en général, 10 par message. La taille maximale dépend de votre instance : si un fichier est trop gros, le texte affiché dessous dit combien est permis.
+- **Qui peut supprimer :** vous, vos messages ; les administrateurs du canal et de l’espace de travail, ceux de tout le monde.
+- **Versions précédentes :** cliquez sur **(modifié)** pour lire ce que disait un message avant sa correction. Vous pouvez le faire pour vos propres messages, et les administrateurs pour tous.
+- **Messages supprimés :** les administrateurs de l’espace de travail peuvent encore les lire, sauf dans les discussions chiffrées, dont seuls les membres ont les clés.
+- **Les titres et les images** écrits avec des signes ne s’affichent pas comme tels : un titre devient une ligne de texte, une image un lien.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                           | Pourquoi, et que faire                                                                                           |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| « Non envoyé : la connexion a échoué. »                                              | Votre message est toujours là. Cliquez sur **Réessayer** quand la connexion est revenue, ou sur **Abandonner**.  |
+| « Non envoyé : cette discussion est désormais en lecture seule. »                    | La discussion a été fermée ou archivée entre-temps. Copiez votre texte, et écrivez ailleurs.                     |
+| « Non envoyé : l’espace de travail a atteint la limite de messages de son forfait. » | Votre espace de travail a une limite de messages. Prévenez un administrateur.                                    |
+| « Ce type de fichier n’est pas autorisé. »                                           | Votre instance refuse ce genre de fichier. Mettez-le dans un fichier compressé, ou demandez à un administrateur. |
+| « Votre micro est bloqué. »                                                          | Autorisez le micro pour ce site dans votre navigateur, et dans les réglages de confidentialité de votre système. |
+| Le micro n’est pas là                                                                | Il ne s’affiche que si la zone est vide.                                                                         |
+| **Envoyer** ne réagit pas                                                            | Un fichier se charge encore, ou le texte est trop long.                                                          |
+
+## Et ensuite ?
+
+- [Répondre, réagir et épingler](../reply-and-react/)
+- [Mentionner quelqu’un](../mention-someone/)

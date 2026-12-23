@@ -1,0 +1,84 @@
+---
+title: Set a reminder from a chat
+description: Be reminded of a message later, or remind a colleague of something, without leaving the conversation.
+sidebar: { order: 11 }
+---
+
+import BellOff from '@lucide/astro/icons/bell-off';
+import BellPlus from '@lucide/astro/icons/bell-plus';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+"I'll answer tomorrow": let BusyPeople remember it for you.
+
+## What is a reminder?
+
+A **reminder** is a notification that you ask for, at a time you choose. It's a note stuck on the fridge, that rings at the right moment. It isn't a task: nobody follows it, and it has no status. If someone must do some work, create a [task](../../projects/create-a-task/).
+
+## Be reminded of a message
+
+1. Move the mouse over the message, and click **Remind me about this** <BellPlus />.
+2. Choose **In 20 minutes**, **In 1 hour**, **In 3 hours**, **Tomorrow at 9:00**, or **Pick a day and time…**.
+
+At that time, you get a notification, which takes you back to the message. The others in the chat know nothing about it.
+
+To give up, move the mouse over the message again, and click **Remove the reminder** <BellOff />.
+
+## Be reminded of anything
+
+In the box of any chat, type `/remindme`, what, and when:
+
+```text
+/remindme call the caterer tomorrow at 10:00
+```
+
+Press <kbd>Enter</kbd>. Above the box, BusyPeople says what it understood: the day, the time and the text. Click **Set the reminder**, or **Edit** to correct it. **This is never sent in the chat.**
+
+You can write the time in many ways, in English or in French: `in 20 minutes`, `tomorrow`, `on Monday at 14:00`, `on June 12`. Without a time, the reminder comes at 9:00.
+
+## Remind someone else
+
+```text
+/remind @Karim bring the keys on Friday at 8:00
+```
+
+Type `@` and at least three letters, choose the person in the list, and finish the sentence. The person receives the reminder with your name. They must be in the chat.
+
+## Find your reminders
+
+In the icon bar, click **Overview** <LayoutDashboard />, then **My reminders**. They are sorted into **Overdue**, **Upcoming**, **Done**, and **Set for others**.
+
+## An example
+
+At 11:00, the caterer's question arrives while Alice is in a meeting. She clicks **Remind me about this**, **In 1 hour**. At noon, the notification takes her back to the question, and she answers. She also types `/remind @Zoé print the badges tomorrow at 9:00`: Zoé gets it the next morning, when she can do it.
+
+## Try it yourself
+
+1. In any chat, type `/remindme drink some water in 1 minute`, and press <kbd>Enter</kbd>.
+2. Read what BusyPeople understood, and click **Set the reminder**.
+3. Wait a little: it can take up to a minute more.
+
+A notification arrives in your **Inbox**. Nobody else saw anything.
+
+## Go further
+
+- **In direct messages, groups and private channels**, a reminder carries no text: these chats are encrypted, and the server that sends the reminder mustn't read them. You still get it at the right time, with a link to the chat.
+- **Time zones:** a time of day set for someone else is in **their** time zone. "In 20 minutes" is in 20 minutes for everyone.
+- **Limits:** 100 reminders waiting for you, and 50 that you set for others.
+- **Someone you remind** can turn the reminder off. You can cancel it, in **Set for others**, until it's sent.
+- **If you leave the chat**, its reminders no longer reach you.
+- **Groups:** a reminder is for one person. `@channel` and `@here` don't work here.
+
+## It doesn't work
+
+| You see                                                                | Why, and what to do                                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| "I couldn't find when."                                                | Finish with a time: "tomorrow at 9:00", "in 2 hours".                                          |
+| "This time is already past."                                           | Choose a later one.                                                                            |
+| "Name who to remind…"                                                  | After `/remind`, choose a name in the list that opens with `@`. For yourself, use `/remindme`. |
+| "… can't be reminded here: not an active member, or not in this chat." | Add the person to the chat, or set the reminder in a chat where they are.                      |
+| "You have too many reminders waiting…"                                 | Mark some as done, or cancel some, in **My reminders**.                                        |
+
+## Where to go next
+
+- [Reply, react and pin](../reply-and-react/)
+- [Create a task](../../projects/create-a-task/)

@@ -1,0 +1,132 @@
+---
+title: Write a message, send a file or your voice
+description: Format a message, add emoji, files and voice messages, correct or delete what you sent, and use commands.
+sidebar: { order: 2 }
+---
+
+import Mic from '@lucide/astro/icons/mic';
+import Paperclip from '@lucide/astro/icons/paperclip';
+import Pencil from '@lucide/astro/icons/pencil';
+import Plus from '@lucide/astro/icons/plus';
+import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import Smile from '@lucide/astro/icons/face-slightly-smiling';
+import Trash from '@lucide/astro/icons/trash';
+
+Say it in words, with a photo or out loud, and correct it if you made a mistake.
+
+## What is a message?
+
+A **message** is what you send in one go in a [chat](../start-a-chat/): a word, a paragraph, a file, a recording. Everyone in the chat receives it at the same time. You can change it or delete it afterwards.
+
+## Write
+
+Type in the box at the bottom of the chat, then press <kbd>Enter</kbd>. To start a new line without sending, press <kbd>Shift</kbd> and <kbd>Enter</kbd> together.
+
+**You can leave without sending.** Your text stays in the box, on this device, for 30 days. In the menu, a small gray dot marks the chat.
+
+### Bold, lists and links
+
+There are no buttons for this: a few signs around the words are enough.
+
+| Type                          | You get                       |
+| ----------------------------- | ----------------------------- |
+| `**important**`               | **important**                 |
+| `*softly*`                    | _softly_                      |
+| `~~Monday~~ Tuesday`          | ~~Monday~~ Tuesday            |
+| `- ` at the start of the line | A list with bullets           |
+| `1. ` at the start            | A numbered list               |
+| `> ` at the start             | A quote                       |
+| `` `word` ``                  | A word shown as typed: `word` |
+
+A web address becomes a link by itself.
+
+### Emoji
+
+Click **Add an emoji** <Smile />, or type `:` and at least two letters, such as `:par`, and choose in the list. The [emoji your team added](../custom-emoji/) are there too.
+
+## Send a file or a photo
+
+1. Click **Add to the message** <Plus />, then **Files** <Paperclip />. You can also drop the file on the box, or paste a screenshot.
+2. The file appears above the box. Wait for it to finish loading.
+3. Add a few words if you like, then click **Send** <SendHorizontal />.
+
+The others see photos in the chat, and click one to enlarge it. They can download any file.
+
+## Send a voice message
+
+A **voice message** is a recording of up to 15 minutes, for when your hands are busy or your tone matters.
+
+1. Leave the box empty, and click **Record a voice message** <Mic />. The first time, your browser asks whether BusyPeople may use the microphone: accept.
+2. Speak, then click **Stop recording**.
+3. Click **Listen** to check it. You can also **Record again**, or **Throw away the recording**.
+4. Click **Send the voice message**.
+
+To listen to someone's message faster, click the speed next to it: 1, 1.5 or 2 times.
+
+## Correct a message
+
+1. Move the mouse over your message, and click **Edit** <Pencil />.
+2. Change the text, and press <kbd>Enter</kbd>. <kbd>Esc</kbd> gives up.
+
+**(edited)** appears under the message. To correct the last thing you wrote, press the up arrow key in the empty box.
+
+## Delete a message
+
+Move the mouse over it, click **Delete** <Trash />, and confirm. **Message deleted** takes its place, for everyone. You can't bring it back.
+
+## An example
+
+Zoé sends a photo of the hall with "The welcome desk goes **here**." She sees that she forgot the hour, presses the up arrow, adds "at 9:30", and presses <kbd>Enter</kbd>. Karim, on the road, answers with a voice message.
+
+## Try it yourself
+
+In a chat with yourself (see [Talk with your team](../start-a-chat/#try-it-yourself)):
+
+1. Write `Buy **green** tea`, and press <kbd>Enter</kbd>. The word is in bold.
+2. Press the up arrow, replace "green" with "black", and press <kbd>Enter</kbd>. **(edited)** appears.
+3. Move the mouse over the message, and delete it.
+
+You see **Message deleted**.
+
+## Go further
+
+### Commands
+
+Type `/` at the start of the box: a list of quick actions opens. It changes with the chat.
+
+| Command                | What it does                                                            |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `/call`, `/video`      | Start a call, or a video call                                           |
+| `/join-call`           | Join the call in progress                                               |
+| `/details`             | Open the details of the chat: members, settings, notifications          |
+| `/pinned`              | Show the [pinned messages](../reply-and-react/#pin-a-message)           |
+| `/poll`                | Create a [poll](../polls/)                                              |
+| `/remind`, `/remindme` | Set a [reminder](../reminders/), for someone or for you                 |
+| `/task`                | In a topic, open its task                                               |
+| `/verify`              | In a direct message, [verify the person's identity](../verify-someone/) |
+
+### Limits and rights
+
+- **Length:** usually 4,000 characters a message. Close to the limit, a counter appears. Your administrator can change it.
+- **Files:** usually 10 a message. The largest size depends on your instance: if a file is too large, the message under it says how much is allowed.
+- **Who can delete:** you, your messages; the admins of the channel and of the workspace, everyone's.
+- **Earlier versions:** click **(edited)** to read what a corrected message said before. You can do it for your own messages, and the admins for all of them.
+- **Deleted messages:** workspace administrators can still read them, except in encrypted chats, where only the members hold the keys.
+- **Titles and images** written with signs aren't shown as such: a title becomes a line of text, an image a link.
+
+## It doesn't work
+
+| You see                                                     | Why, and what to do                                                                             |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| "Not sent: the connection failed."                          | Your message is still there. Click **Retry** when the connection is back, or **Discard**.       |
+| "Not sent: this chat is read-only now."                     | The chat was closed or archived in the meantime. Copy your text, and write elsewhere.           |
+| "Not sent: the workspace reached its plan's message limit." | Your workspace has a limit on messages. Tell an administrator.                                  |
+| "This type of file isn't allowed."                          | Your instance refuses this kind of file. Put it in a compressed file, or ask an administrator.  |
+| "Your microphone is blocked."                               | Allow the microphone for this site in your browser, and in the privacy settings of your system. |
+| The microphone isn't there                                  | It shows only when the box is empty.                                                            |
+| **Send** doesn't react                                      | A file is still loading, or the text is too long.                                               |
+
+## Where to go next
+
+- [Reply, react and pin](../reply-and-react/)
+- [Mention someone](../mention-someone/)

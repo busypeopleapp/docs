@@ -1,0 +1,131 @@
+---
+title: Discuter avec votre équipe
+description: Ce qu’est une discussion, laquelle choisir, comment écrire votre premier message, et ce que veulent dire les chiffres et les points du menu.
+sidebar: { order: 1 }
+translationOf: '255bd8fa340a'
+---
+
+import Hash from '@lucide/astro/icons/hash';
+import Lock from '@lucide/astro/icons/lock';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+import Megaphone from '@lucide/astro/icons/megaphone';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import MessageSquareText from '@lucide/astro/icons/message-square-text';
+import SendHorizontal from '@lucide/astro/icons/send-horizontal';
+import SquarePen from '@lucide/astro/icons/square-pen';
+import Users from '@lucide/astro/icons/users';
+
+Posez une question, donnez des nouvelles, et recevez une réponse dans l’instant.
+
+## Qu’est-ce qu’une discussion ?
+
+Une **discussion** est une conversation écrite. Ce que vous écrivez apparaît aussitôt sur l’écran des autres, et y reste : une personne absente le lit à son retour. C’est comme parler autour d’une table, sauf que personne ne manque ce qui s’est dit.
+
+![Le canal « Journée portes ouvertes » : la liste des discussions à gauche, les messages au milieu, avec des réactions, un sondage et un message épinglé, et la zone pour écrire en bas.](../../../../assets/screenshots/fr/chats/chat-light.webp)
+![Le canal « Journée portes ouvertes » : la liste des discussions à gauche, les messages au milieu, avec des réactions, un sondage et un message épinglé, et la zone pour écrire en bas.](../../../../assets/screenshots/fr/chats/chat-dark.webp)
+
+## Quelle discussion choisir
+
+| Vous voulez…                            | Utilisez                                                | Qui peut la lire                               |
+| --------------------------------------- | ------------------------------------------------------- | ---------------------------------------------- |
+| Écrire à une personne                   | Un [**message direct**](../direct-messages-and-groups/) | Vous deux                                      |
+| Parler avec quelques personnes choisies | Un [**groupe**](../direct-messages-and-groups/)         | Les personnes du groupe                        |
+| Parler d’un sujet avec l’équipe         | Un [**canal**](../find-and-join-channels/)              | Tout le monde, ou ses membres : voyez plus bas |
+| Parler d’une tâche                      | Son **sujet** : le bouton **Discuter** de la tâche      | Les personnes concernées par la tâche          |
+
+**Il y a trois sortes de canaux.** Un canal **public** est ouvert : tout membre de l’espace de travail peut le lire et le rejoindre. Un canal **fermé** est sur invitation. Un canal **privé** est sur invitation aussi, et chiffré.
+
+Chaque sorte a son icône :
+
+| Icône                 | C’est                                                                           |
+| --------------------- | ------------------------------------------------------------------------------- |
+| <Megaphone />         | Le canal où se trouve tout le monde, appelé **General** sauf s’il a été renommé |
+| <Hash />              | Un canal public                                                                 |
+| <Lock />              | Un canal fermé                                                                  |
+| <LockKeyhole />       | Un canal privé                                                                  |
+| <Users />             | Un groupe                                                                       |
+| <MessageSquareText /> | Le sujet d’une tâche                                                            |
+
+Un message direct montre la photo de l’autre personne, avec un point pour son statut : en ligne, absent, ne pas déranger ou hors ligne.
+
+> [!TIP]
+> Dans le doute, écrivez dans un canal. La réponse servira aussi à d’autres, et on peut la retrouver avec la recherche. Un message direct n’aide qu’une personne.
+
+## Avant de commencer
+
+Si **Discussions** <MessageCircle /> n’est pas dans la [barre d’icônes](../../start/tour/), les discussions sont désactivées dans votre espace de travail. Demandez à un administrateur.
+
+Les messages directs et les groupes sont chiffrés : la première fois, votre navigateur a besoin d’une courte préparation. Voyez [Configurer le chiffrement](../encryption/). Les canaux publics et fermés ne demandent rien.
+
+## Écrire votre premier message
+
+1. Cliquez sur **Discussions** <MessageCircle /> dans la barre d’icônes.
+2. Sous **Canaux**, cliquez sur **General**, par exemple.
+3. Cliquez dans la zone **Écrire un message…**, en bas, et tapez.
+4. Appuyez sur <kbd>Entrée</kbd>, ou cliquez sur **Envoyer** <SendHorizontal />.
+
+Votre message apparaît avec votre nom et l’heure. Toutes les personnes du canal peuvent le lire.
+
+Pour écrire à une seule personne, cliquez sur **Nouveau message** <SquarePen /> sous **Messages directs**, tapez au moins trois lettres de son nom, et cliquez dessus.
+
+## Lire ce qui est nouveau
+
+Quand vous ouvrez une discussion, une ligne rouge, **Nouveaux messages**, montre où vous vous étiez arrêté. Dans le menu, un signe à côté d’une discussion dit ce qui vous attend :
+
+| À côté de la discussion    | Cela veut dire                                                           |
+| -------------------------- | ------------------------------------------------------------------------ |
+| Un nombre, comme **3**     | Trois messages que vous n’avez pas lus. Au-delà de 99, c’est **99+**     |
+| **@1**                     | L’un d’eux [vous mentionne](../mention-someone/)                         |
+| Un point                   | De nouvelles réponses dans un [fil](../reply-and-react/) que vous suivez |
+| Un petit point gris        | Vous y avez commencé un message, sans l’envoyer                          |
+| Un emoji entre crochets    | Quelqu’un y a réagi à un message                                         |
+| Un téléphone ou une caméra | Un appel est en cours                                                    |
+
+Un point sur **Discussions** <MessageCircle /> même veut dire que quelque chose vous attend dans l’une d’elles.
+
+Si vous êtes remonté dans une longue conversation, **Aller aux derniers messages** vous ramène à la fin.
+
+## Un exemple
+
+Alice veut savoir si les affiches sont prêtes.
+
+- Elle écrit dans le canal « Journée portes ouvertes », car toute l’équipe attend les affiches.
+- Karim répond dans le canal. Zoé, qui revient de déjeuner, lit les deux messages et n’a rien à demander.
+- Pour la surprise aux bénévoles, Alice crée un groupe avec Karim et Zoé seulement.
+- Pour parler du format du papier, Karim utilise **Discuter** sur la tâche « Imprimer les affiches » : l’échange reste avec la tâche.
+
+## Essayez vous-même
+
+Vous pouvez vous écrire à vous-même : personne d’autre ne le voit.
+
+1. [Configurez le chiffrement](../encryption/) sur ce navigateur, si ce n’est pas fait.
+2. Cliquez sur **Nouveau message** <SquarePen />, tapez votre propre nom et cliquez dessus.
+3. Écrivez « Acheter du thé », et appuyez sur <kbd>Entrée</kbd>.
+
+Sous le titre, vous lisez **Notes personnelles**. C’est un bon endroit pour une petite liste, ou pour essayer ce qu’expliquent les pages suivantes.
+
+## Aller plus loin
+
+- **Sur un téléphone**, **Discussions** ouvre une liste avec vos trois dernières discussions de chaque sorte. La liste complète est dans le menu.
+- **L’application rouvre votre dernière discussion** quand vous cliquez sur **Discussions**.
+- **Les sujets :** la première personne qui clique sur **Discuter** crée le sujet. La personne qui a créé la tâche et celle qui s’en occupe y sont ajoutées, comme toute personne qui clique sur **Discuter**. Quand la tâche est terminée ou archivée, on ne peut plus que lire son sujet. Il rouvre avec la tâche.
+- **Le canal où se trouve tout le monde** ne peut être ni quitté, ni fermé, ni supprimé. Les nouveaux membres de l’espace de travail y entrent tout seuls.
+- **Un bot** peut aussi recevoir des messages directs. Ils ne sont pas chiffrés, et le haut de la discussion le dit.
+- **Heures de travail :** un administrateur peut empêcher d’écrire dans les discussions en dehors des heures de travail. Vous pouvez toujours les lire.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                         | Pourquoi, et que faire                                                                                                                                            |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                                                 | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché).              |
+| « Configurez d’abord le chiffrement sur cet appareil. »                            | Les messages directs et les groupes en ont besoin. Voyez [Configurer le chiffrement](../encryption/).                                                             |
+| **Désactivé dans cet espace de travail**, sous **Groupes** et **Messages directs** | Un administrateur a désactivé les discussions privées. Utilisez les canaux.                                                                                       |
+| **Lecture seule** à la place de la zone pour écrire                                | La discussion a été archivée ou fermée, la tâche de ce sujet est finie, ou l’autre personne a quitté l’espace de travail. Le message dit laquelle de ces raisons. |
+| « En dehors des heures de travail »                                                | À cette heure, votre espace de travail ne permet pas d’écrire dans les discussions. Le message dit jusqu’à quand.                                                 |
+| « Discussion introuvable »                                                         | Elle a été supprimée, ou vous n’en êtes pas membre. Demandez à la personne qui vous a donné le lien.                                                              |
+
+## Et ensuite ?
+
+- [Écrire, corriger et envoyer des fichiers](../write-a-message/)
+- [Trouver un canal et le rejoindre](../find-and-join-channels/)
+- [Choisir ce qui vous prévient](../notifications/)

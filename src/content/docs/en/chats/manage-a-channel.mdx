@@ -1,0 +1,115 @@
+---
+title: Create and manage a channel
+description: Choose between public, closed and private, add people, name admins, and archive a channel when it's over.
+sidebar: { order: 6 }
+---
+
+import Archive from '@lucide/astro/icons/archive';
+import Ban from '@lucide/astro/icons/ban';
+import Info from '@lucide/astro/icons/info';
+import Plus from '@lucide/astro/icons/plus';
+import Shield from '@lucide/astro/icons/shield';
+import UserMinus from '@lucide/astro/icons/user-minus';
+
+Open a place for a subject, and look after it.
+
+## What is a channel admin?
+
+A **channel** is a chat around one subject. A **channel admin** looks after it: they change its name, add and remove people, and close it when it's over. The person who creates the channel is its first admin.
+
+It isn't the same as a **workspace administrator**, who looks after the whole workspace, and can manage its channels too.
+
+## Before you start
+
+- To **create** a channel, you must be an administrator of the workspace. If you aren't, **New channel** isn't in your menu: ask one of them, or create a [group](../direct-messages-and-groups/).
+- To **manage** one, you must be its admin, or an administrator of the workspace.
+
+## Choose who can enter
+
+| Choose                                                | For                                      | Good to know                                                                                                                 |
+| ----------------------------------------------------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Public: anyone can find and join it**               | Most subjects                            | Any member can read it, even without joining                                                                                 |
+| **Closed: by invitation only**                        | What concerns one team: prices, planning | Members don't see it in the list. The server can read it, so the [search](../search-messages/) works                         |
+| **Private: end-to-end encrypted, by invitation only** | What must stay between its members       | Nobody else can read it, not even the server. No search, no polls, no emails. Each member needs [encryption](../encryption/) |
+
+> [!IMPORTANT]
+> You can go from public to closed and back at any time. A private channel stays private, and another channel can't become private: choose well at the start.
+
+## Create a channel
+
+1. In the menu of **Chats**, click **New channel** <Plus />.
+2. Type its **Name**, short and clear: "Open day", "Suppliers".
+3. In **Description**, say in one sentence what people talk about there.
+4. Choose its **Visibility**.
+5. Turn on **Members can invite people** if members may add others without asking you.
+6. Under **Members**, add the first people. You can also do it later.
+7. Click **Create**.
+
+The channel opens, and appears in the menu of the people you added.
+
+![The window "New channel": a name, a description, the visibility, a switch to let members invite people, and the members.](../../../../assets/screenshots/en/chats/new-channel-light.webp)
+![The window "New channel": a name, a description, the visibility, a switch to let members invite people, and the members.](../../../../assets/screenshots/en/chats/new-channel-dark.webp)
+
+## Add and remove people
+
+Click **Details** <Info /> at the top of the channel. The tab **Members** lists everyone, admins first.
+
+- **To add someone,** type their name in **Add someone…**, and click it.
+- **To name an admin,** click **Make admin** <Shield /> on their line. **Make member** takes the role back.
+- **To remove someone,** click **Remove from the chat** <UserMinus />. They can come back to a public channel.
+- **To remove someone for good,** click **Ban from the chat** <Ban />. They can no longer read, join or be added. The list **Banned**, under the members, lets you **Unban** them.
+
+Name at least two admins, so that the channel isn't left alone when one is on holiday.
+
+## Change the channel
+
+In **Details** <Info />, open the tab **Settings**. Change the name, the description, the visibility or the invitations, then click **Save**.
+
+![The details of a channel, tab Settings: name, description, visibility, invitations, and the buttons Archive, Leave and Delete.](../../../../assets/screenshots/en/chats/channel-settings-light.webp)
+![The details of a channel, tab Settings: name, description, visibility, invitations, and the buttons Archive, Leave and Delete.](../../../../assets/screenshots/en/chats/channel-settings-dark.webp)
+
+## Archive or delete a channel
+
+| Button                  | What happens                                                                                                           | Can you go back?        |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| **Archive** <Archive /> | Nobody can write any more. Its members find it under **Archived**, at the bottom of their menu, and can still read it. | Yes, with **Unarchive** |
+| **Delete**              | The channel, its messages and its files disappear for everyone.                                                        | No                      |
+
+When a subject is over, **archive**: the answers it holds may be useful next year.
+
+## An example
+
+Alice creates "Open day", public: any member may have an idea. She also creates "Suppliers", closed, with Karim only, because they talk about prices there. She makes Karim an admin of both. After the open day, she archives "Open day". The next year, she reads it again to prepare the new one.
+
+## Try it yourself
+
+This needs an administrator of the workspace.
+
+1. Create the channel "Test", **Closed**, without adding anyone. You are alone in it.
+2. In **Details**, **Settings**, change its description, and click **Save**.
+3. Click **Archive**. The channel moves under **Archived**, and the box to write is gone.
+4. In **Details**, **Settings**, click **Delete**, and confirm.
+
+## Go further
+
+- **Names:** up to 80 characters. Two channels can't have the same name, whatever the capitals. The description takes up to 1,024 characters.
+- **Who can invite:** admins always; any member in a public channel, or when **Members can invite people** is on.
+- **A new member of a public or closed channel** can read everything written before they came. In a private channel, they can't read what was sent before their device was added.
+- **The last admin** can't leave, nor become a member, while others are in the channel.
+- **The channel where everyone is** can be renamed. It can't be closed, archived, deleted or left, and nobody can be removed from it.
+- **A workspace administrator** who manages a channel without being its admin leaves a trace in the workspace's admin log.
+- **Bots** can be added to public and closed channels, never to private ones.
+
+## It doesn't work
+
+| You see                                           | Why, and what to do                                                                                     |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| No **New channel**                                | You aren't an administrator of the workspace.                                                           |
+| "A channel with this name already exists."        | It may be closed, private or archived, so that you don't see it. Choose another name.                   |
+| **Private** isn't in the list                     | [Set up encryption](../encryption/) on this browser. Or private chats are turned off in your workspace. |
+| **Waiting for encryption setup**, next to someone | They must set up encryption before entering a private channel. Tell them.                               |
+
+## Where to go next
+
+- [Mention someone](../mention-someone/)
+- [Ask a question with a poll](../polls/)

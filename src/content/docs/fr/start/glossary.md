@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: '24b3116ab6fe'
+translationOf: 'f3166bd92926'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -69,23 +69,23 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 ## Discussions et appels
 
-**Message direct** : une conversation entre deux personnes.
+**Message direct** : une conversation entre deux personnes. Voyez [Messages directs et groupes](../../chats/direct-messages-and-groups/).
 
-**Groupe** de discussion : une conversation entre quelques personnes choisies.
+**Groupe** de discussion : une conversation entre quelques personnes choisies. Voyez [Messages directs et groupes](../../chats/direct-messages-and-groups/).
 
-**Canal** : une conversation autour d’un sujet, que créent les administrateurs de l’espace de travail. Tout membre peut trouver et rejoindre un canal **public** ; on entre dans un canal **fermé** sur invitation ; un canal **privé** est sur invitation, et chiffré.
+**Canal** : une conversation autour d’un sujet, que créent les administrateurs de l’espace de travail. Tout membre peut trouver et rejoindre un canal **public** ; on entre dans un canal **fermé** sur invitation ; un canal **privé** est sur invitation, et chiffré. Voyez [Trouver un canal, le rejoindre et le quitter](../../chats/find-and-join-channels/).
 
-**Sujet** : la discussion attachée à une tâche.
+**Sujet** : la discussion attachée à une tâche. Voyez [Discuter avec votre équipe](../../chats/start-a-chat/).
 
-**Fil** : les réponses à un message, gardées ensemble à côté de la conversation.
+**Fil** : les réponses à un message, gardées ensemble à côté de la conversation. Voyez [Répondre dans un fil](../../chats/reply-and-react/#répondre-dans-un-fil).
 
-**Mention** : écrire `@` et un nom dans un message de discussion, pour que la personne reçoive une notification. _Exemple : « @Karim, les affiches sont prêtes ? »_
+**Mention** : écrire `@` et un nom dans un message de discussion, pour que la personne reçoive une notification. _Exemple : « @Karim, les affiches sont prêtes ? »_ Voyez [Mentionner quelqu’un](../../chats/mention-someone/).
 
-**Réaction** : un emoji posé sur un message, pour répondre sans écrire.
+**Réaction** : un emoji posé sur un message, pour répondre sans écrire. Voyez [Réagir avec un emoji](../../chats/reply-and-react/#réagir-avec-un-emoji).
 
-**Chiffrement de bout en bout** : les messages sont verrouillés sur votre appareil, et seuls les appareils des personnes de la conversation peuvent les ouvrir. Le serveur les transporte sans pouvoir les lire, comme la poste transporte une lettre cachetée.
+**Chiffrement de bout en bout** : les messages sont verrouillés sur votre appareil, et seuls les appareils des personnes de la conversation peuvent les ouvrir. Le serveur les transporte sans pouvoir les lire, comme la poste transporte une lettre cachetée. Voyez [Configurer le chiffrement](../../chats/encryption/).
 
-**Vérifier l’identité de quelqu’un** : comparer avec cette personne une série de chiffres, pour être sûr que c’est bien à elle que vous écrivez.
+**Vérifier l’identité de quelqu’un** : comparer avec cette personne une série de chiffres, pour être sûr que c’est bien à elle que vous écrivez. Voyez [Vérifier l’identité de quelqu’un](../../chats/verify-someone/).
 
 ## Agenda
 
@@ -101,7 +101,7 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Notification** : un message de BusyPeople qui vous dit que quelque chose vous concerne. Vous les trouvez dans votre **Boîte de réception**.
 
-**Rappel** : une notification que vous demandez, au moment que vous choisissez.
+**Rappel** : une notification que vous demandez, au moment que vous choisissez. Voyez [Créer un rappel depuis une discussion](../../chats/reminders/).
 
 **Second facteur** : une deuxième preuve que c’est bien vous quand vous vous connectez, comme un code sur votre téléphone. Voyez [Se connecter](../sign-in/#la-deuxième-étape).
 
@@ -113,4 +113,4 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Intégration** et **bot** : un service extérieur qui travaille dans l’espace de travail, et le compte par lequel il écrit.
 
-**Emoji personnalisé** : une image que votre équipe a ajoutée aux emoji, et que vous tapez entre deux-points. _Exemple : `:party_parrot:`._
+**Emoji personnalisé** : une image que votre équipe a ajoutée aux emoji, et que vous tapez entre deux-points. _Exemple : `:party_parrot:`._ Voyez [Ajouter les emoji de votre équipe](../../chats/custom-emoji/).

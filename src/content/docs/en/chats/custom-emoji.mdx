@@ -1,0 +1,111 @@
+---
+title: Add your team's own emoji
+description: Turn your logo or a private joke into an emoji, use it in messages, reactions and pages, and choose who can add some.
+sidebar: { order: 12 }
+---
+
+import Plus from '@lucide/astro/icons/plus';
+import Settings from '@lucide/astro/icons/settings';
+import Smile from '@lucide/astro/icons/face-slightly-smiling';
+import SmilePlus from '@lucide/astro/icons/face-slightly-smiling-plus';
+import Trash from '@lucide/astro/icons/trash';
+import Wrench from '@lucide/astro/icons/wrench';
+
+Say "well done" with an image that only your team has.
+
+## What is a custom emoji?
+
+An **emoji** is a small image that you put in a text, such as 🎉. A **custom emoji** is one that your team made: your logo, a mascot, a "Well done" badge. Everyone in the workspace can use it.
+
+Each one has a **shortcode**, its name between two colons: `:well_done:`. When you type it, BusyPeople shows the image instead.
+
+## Use one
+
+**In a message**, do one of these:
+
+- Click **Add an emoji** <Smile />, and scroll down to **Custom**, at the very end. You can also type its name in **Search emoji**.
+- Type `:` and the first letters, such as `:wel`, and choose it in the list.
+
+**As a reaction**, move the mouse over a message, and click **Add a reaction** <SmilePlus />. **Custom** is at the end too.
+
+![The list of emoji open above the message box: after the flags, the part "Custom" shows the three emoji of the team, and the button "Manage".](../../../../assets/screenshots/en/chats/emoji-picker-light.webp)
+![The list of emoji open above the message box: after the flags, the part "Custom" shows the three emoji of the team, and the button "Manage".](../../../../assets/screenshots/en/chats/emoji-picker-dark.webp)
+
+They also work in [pages](../../documents/write-a-page/), in the descriptions of tasks and in comments.
+
+## See them all
+
+Open **Settings** <Settings /> in the icon bar, then **Custom emoji** <SmilePlus />. Every member sees the list, with who added each one, and when. The button **Manage**, in the list of emoji, leads there too.
+
+![The page "Custom emoji": three emoji with their shortcodes, acme, open_day and well_done, and the button "Add an emoji".](../../../../assets/screenshots/en/chats/custom-emoji-light.webp)
+![The page "Custom emoji": three emoji with their shortcodes, acme, open_day and well_done, and the button "Add an emoji".](../../../../assets/screenshots/en/chats/custom-emoji-dark.webp)
+
+## Add one
+
+You must be an administrator of the workspace, unless your administrator [lets every member do it](#let-the-members-add-some). If you can't, the button isn't there: send your image to an administrator.
+
+1. Prepare a **square** image, simple enough to be read when very small.
+2. Open **Settings** <Settings />, **Custom emoji**, and click **Add an emoji** <Plus />.
+3. Click **Pick an image**, and choose your file. You see how it looks.
+4. Check the **Shortcode**. BusyPeople suggests the name of the file: "Thank you.png" gives `thank_you`.
+5. Click **Add**.
+
+Everyone can use it at once.
+
+![The window "Add an emoji": the image chosen, a star, and its shortcode, thank_you.](../../../../assets/screenshots/en/chats/add-emoji-light.webp)
+![The window "Add an emoji": the image chosen, a star, and its shortcode, thank_you.](../../../../assets/screenshots/en/chats/add-emoji-dark.webp)
+
+> [!IMPORTANT]
+> The shortcode and the image can't be changed later. Choose a short name that everyone will guess.
+
+## Delete one
+
+In **Settings** <Settings />, **Custom emoji**, click **Delete** <Trash /> next to it, and confirm.
+
+- The reactions made with it disappear.
+- In the messages and pages where it was, its shortcode shows as text: `:well_done:`.
+- **Its shortcode can never be used again**, even for the same image. So an old message never changes its meaning.
+
+## Let the members add some
+
+At first, only administrators add emoji. To let everyone do it, an administrator opens **Workspace** <Wrench /> in the icon bar, then **Settings**, and turns on **Members add custom emoji**, in the part **Workspace**.
+
+Each member can then add emoji, and delete their own. Administrators can delete them all. When they delete yours, you get a notification.
+
+## An example
+
+For the open day, Alice adds an orange door: `:open_day:`. Zoé puts it at the start of her messages about the day, and they are easy to spot. When Karim says that the last poster is up, five people react with `:well_done:`. Nobody had to write "Bravo!".
+
+## Try it yourself
+
+1. In a channel, click **Add an emoji** <Smile />, and scroll to the end. Does your team have some?
+2. Click one. Its shortcode appears in your message.
+3. Delete it from the box, without sending.
+
+If you can add emoji, start with your logo. It's the one that everybody looks for.
+
+## Go further
+
+- **The image:** PNG, JPEG, WebP or GIF, but not animated. From 32 to 512 pixels on each side, and 256 KB at most.
+- **The shortcode:** 2 to 32 lowercase letters without accents, digits, `_` or `-`. Neither the name of an ordinary emoji, such as `tada`, nor one already used.
+- **In direct messages, groups and private channels**, you can put custom emoji in your messages, but not in reactions: these are encrypted, and the server can't check them.
+- **Each workspace has its own.** If you belong to two workspaces, you don't find the emoji of one in the other.
+- **They count in the storage** of the workspace, like files. They are very small.
+- **When the person who added one leaves**, the emoji stays.
+
+## It doesn't work
+
+| You see                                                               | Why, and what to do                                                                                         |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| No **Add an emoji** in **Custom emoji**                               | Only administrators can add some in your workspace. Or, on a small screen, the button is in the menu **⋯**. |
+| "The image must be square."                                           | Crop it with the tool that shows your photos, then pick it again.                                           |
+| "The image must weigh 256 KB at most." or "…512 pixels wide at most." | Make it smaller: 128 pixels on each side is enough.                                                         |
+| "Animated GIFs aren't taken."                                         | Use an image that doesn't move.                                                                             |
+| "This is the shortcode of 🎉: pick another one."                      | An ordinary emoji has this name. Add a word: `tada_acme`.                                                   |
+| "This shortcode belonged to a deleted emoji…"                         | It can't come back. Choose another one, such as `well_done2`.                                               |
+| `:something:` stays as text                                           | The name has a mistake, or this emoji was deleted.                                                          |
+
+## Where to go next
+
+- [React with an emoji](../reply-and-react/#react-with-an-emoji)
+- [Write a message, send a file or your voice](../write-a-message/)

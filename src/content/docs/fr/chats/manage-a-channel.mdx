@@ -1,0 +1,116 @@
+---
+title: Créer et gérer un canal
+description: Choisir entre public, fermé et privé, ajouter des personnes, nommer des administrateurs, et archiver un canal quand c’est fini.
+sidebar: { order: 6 }
+translationOf: 'b35f2ee9d78e'
+---
+
+import Archive from '@lucide/astro/icons/archive';
+import Ban from '@lucide/astro/icons/ban';
+import Info from '@lucide/astro/icons/info';
+import Plus from '@lucide/astro/icons/plus';
+import Shield from '@lucide/astro/icons/shield';
+import UserMinus from '@lucide/astro/icons/user-minus';
+
+Ouvrez un lieu pour un thème, et prenez-en soin.
+
+## Qu’est-ce qu’un administrateur de canal ?
+
+Un **canal** est une discussion autour d’un thème. Un **administrateur de canal** s’en occupe : il change son nom, ajoute et retire des personnes, et l’archive quand c’est fini. La personne qui crée le canal en est le premier administrateur.
+
+Ce n’est pas la même chose qu’un **administrateur de l’espace de travail**, qui s’occupe de tout l’espace de travail, et peut aussi gérer ses canaux.
+
+## Avant de commencer
+
+- Pour **créer** un canal, il faut être administrateur de l’espace de travail. Si vous ne l’êtes pas, **Nouveau canal** n’est pas dans votre menu : demandez à l’un d’eux, ou créez un [groupe](../direct-messages-and-groups/).
+- Pour en **gérer** un, il faut être son administrateur, ou un administrateur de l’espace de travail.
+
+## Choisir qui peut entrer
+
+| Choisissez                                                     | Pour                                                     | Bon à savoir                                                                                                                                          |
+| -------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Public : tout le monde peut le trouver et le rejoindre**     | La plupart des thèmes                                    | Tout membre peut le lire, même sans le rejoindre                                                                                                      |
+| **Fermé : sur invitation uniquement**                          | Ce qui concerne une seule équipe : les prix, le planning | Les autres ne le voient pas dans la liste. Le serveur peut le lire, donc la [recherche](../search-messages/) fonctionne                               |
+| **Privé : chiffré de bout en bout, sur invitation uniquement** | Ce qui doit rester entre ses membres                     | Personne d’autre ne peut le lire, pas même le serveur. Ni recherche, ni sondages, ni e-mails. Chaque membre a besoin du [chiffrement](../encryption/) |
+
+> [!IMPORTANT]
+> Vous pouvez passer de public à fermé, et revenir, quand vous voulez. Un canal privé reste privé, et un autre canal ne peut pas le devenir : choisissez bien au départ.
+
+## Créer un canal
+
+1. Dans le menu de **Discussions**, cliquez sur **Nouveau canal** <Plus />.
+2. Tapez son **Nom**, court et clair : « Journée portes ouvertes », « Fournisseurs ».
+3. Dans **Description**, dites en une phrase de quoi on y parle.
+4. Choisissez sa **Visibilité**.
+5. Activez **Les membres peuvent inviter des personnes** si les membres peuvent en ajouter d’autres sans vous demander.
+6. Sous **Membres**, ajoutez les premières personnes. Vous pouvez aussi le faire plus tard.
+7. Cliquez sur **Créer**.
+
+Le canal s’ouvre, et apparaît dans le menu des personnes que vous avez ajoutées.
+
+![La fenêtre « Nouveau canal » : un nom, une description, la visibilité, un réglage pour laisser les membres inviter, et les membres.](../../../../assets/screenshots/fr/chats/new-channel-light.webp)
+![La fenêtre « Nouveau canal » : un nom, une description, la visibilité, un réglage pour laisser les membres inviter, et les membres.](../../../../assets/screenshots/fr/chats/new-channel-dark.webp)
+
+## Ajouter et retirer des personnes
+
+Cliquez sur **Détails** <Info /> en haut du canal. L’onglet **Membres** liste tout le monde, les administrateurs d’abord.
+
+- **Pour ajouter quelqu’un,** tapez son nom dans **Ajouter quelqu’un…**, et cliquez dessus.
+- **Pour nommer un administrateur,** cliquez sur **Nommer admin** <Shield /> sur sa ligne. **Rendre membre** retire ce rôle.
+- **Pour retirer quelqu’un,** cliquez sur **Retirer de la discussion** <UserMinus />. La personne peut revenir dans un canal public.
+- **Pour retirer quelqu’un pour de bon,** cliquez sur **Bannir de la discussion** <Ban />. La personne ne peut plus lire, rejoindre ni être ajoutée. La liste **Bannis**, sous les membres, permet de la **Débannir**.
+
+Nommez au moins deux administrateurs, pour que le canal ne reste pas seul quand l’un d’eux est en vacances.
+
+## Changer le canal
+
+Dans **Détails** <Info />, ouvrez l’onglet **Paramètres**. Changez le nom, la description, la visibilité ou les invitations, puis cliquez sur **Enregistrer**.
+
+![Les détails d’un canal, onglet Paramètres : nom, description, visibilité, invitations, et les boutons Archiver, Quitter et Supprimer.](../../../../assets/screenshots/fr/chats/channel-settings-light.webp)
+![Les détails d’un canal, onglet Paramètres : nom, description, visibilité, invitations, et les boutons Archiver, Quitter et Supprimer.](../../../../assets/screenshots/fr/chats/channel-settings-dark.webp)
+
+## Archiver ou supprimer un canal
+
+| Bouton                   | Ce qui se passe                                                                                                               | Peut-on revenir en arrière ? |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| **Archiver** <Archive /> | Personne ne peut plus y écrire. Ses membres le trouvent sous **Archivées**, en bas de leur menu, et peuvent toujours le lire. | Oui, avec **Désarchiver**    |
+| **Supprimer**            | Le canal, ses messages et ses fichiers disparaissent pour tout le monde.                                                      | Non                          |
+
+Quand un thème est terminé, **archivez** : les réponses qu’il contient serviront peut-être l’an prochain.
+
+## Un exemple
+
+Alice crée « Journée portes ouvertes », public : tout membre peut avoir une idée. Elle crée aussi « Fournisseurs », fermé, avec Karim seulement, car on y parle de prix. Elle nomme Karim administrateur des deux. Après la journée, elle archive « Journée portes ouvertes ». L’année suivante, elle le relit pour préparer la nouvelle.
+
+## Essayez vous-même
+
+Il faut être administrateur de l’espace de travail.
+
+1. Créez le canal « Test », **Fermé**, sans ajouter personne. Vous y êtes seul.
+2. Dans **Détails**, **Paramètres**, changez sa description, et cliquez sur **Enregistrer**.
+3. Cliquez sur **Archiver**. Le canal passe sous **Archivées**, et la zone pour écrire a disparu.
+4. Dans **Détails**, **Paramètres**, cliquez sur **Supprimer**, et confirmez.
+
+## Aller plus loin
+
+- **Noms :** 80 caractères au plus. Deux canaux ne peuvent pas porter le même nom, quelles que soient les majuscules. La description accepte 1 024 caractères.
+- **Qui peut inviter :** les administrateurs, toujours ; tout membre dans un canal public, ou quand **Les membres peuvent inviter des personnes** est activé.
+- **Un nouveau membre d’un canal public ou fermé** peut lire tout ce qui a été écrit avant son arrivée. Dans un canal privé, il ne peut pas lire ce qui a été envoyé avant l’ajout de son appareil.
+- **Le dernier administrateur** ne peut ni partir, ni redevenir membre, tant qu’il reste d’autres personnes dans le canal.
+- **Le canal où se trouve tout le monde** peut être renommé. Il ne peut être ni fermé, ni archivé, ni supprimé, ni quitté, et personne ne peut en être retiré.
+- **Un administrateur de l’espace de travail** qui gère un canal sans en être l’administrateur laisse une trace dans le journal d’administration de l’espace de travail.
+- **Les bots** peuvent être ajoutés aux canaux publics et fermés, jamais aux canaux privés.
+
+## Ça ne marche pas
+
+| Vous voyez                                         | Pourquoi, et que faire                                                                                                                   |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas de **Nouveau canal**                           | Vous n’êtes pas administrateur de l’espace de travail.                                                                                   |
+| « Un canal porte déjà ce nom. »                    | Il est peut-être fermé, privé ou archivé, et vous ne le voyez pas. Choisissez un autre nom.                                              |
+| **Privé** n’est pas dans la liste                  | [Configurez le chiffrement](../encryption/) sur ce navigateur. Ou les discussions privées sont désactivées dans votre espace de travail. |
+| **En attente du chiffrement**, à côté de quelqu’un | Cette personne doit configurer le chiffrement avant d’entrer dans un canal privé. Prévenez-la.                                           |
+
+## Et ensuite ?
+
+- [Mentionner quelqu’un](../mention-someone/)
+- [Poser une question avec un sondage](../polls/)

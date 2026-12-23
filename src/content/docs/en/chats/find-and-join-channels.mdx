@@ -1,0 +1,82 @@
+---
+title: Find a channel, join it and leave it
+description: See the channels of your workspace, read one before joining, and leave the ones you no longer need.
+sidebar: { order: 5 }
+---
+
+import Info from '@lucide/astro/icons/info';
+import Search from '@lucide/astro/icons/search';
+
+Find where people talk about what interests you.
+
+## What is a channel?
+
+A **channel** is a chat around one subject: a project, a team, the canteen. It has a name, and people come and go. It's like the rooms of a building, each with a sign on the door: you enter the ones that concern you.
+
+| Channel     | Find it     | Read it                                           | Join it                    |
+| ----------- | ----------- | ------------------------------------------------- | -------------------------- |
+| **Public**  | Any member  | Any member, even without joining                  | Any member, alone          |
+| **Closed**  | Its members | Its members                                       | Someone in it must add you |
+| **Private** | Its members | Its members, and it's [encrypted](../encryption/) | Someone in it must add you |
+
+## Find and join a public channel
+
+1. In the menu of **Chats**, click **Browse channels** <Search />.
+2. The public channels show, with their description and their number of members. Type a few letters in **Search by name** to go faster.
+3. Click a name to **look before you enter**: you read everything, and nobody is told.
+4. Click **Join**, or **Join the channel** if you are in it.
+
+![The page "Browse channels": General and Open day are marked Joined, and Ideas has a button Join.](../../../../assets/screenshots/en/chats/directory-light.webp)
+![The page "Browse channels": General and Open day are marked Joined, and Ideas has a button Join.](../../../../assets/screenshots/en/chats/directory-dark.webp)
+
+The channel is now in your menu, and you can write in it. The others see "… joined."
+
+## Enter a closed or a private channel
+
+You don't see it in the list. Ask one of its admins to add you: the channel then appears in your menu by itself.
+
+In a **private** channel, you may have to wait a little. A line says that the chat is waiting for another member's device to add yours: it happens when one of them is online. You must also have [set up encryption](../encryption/).
+
+## Leave a channel
+
+1. Open the channel, and click **Details** <Info />.
+2. Open the tab **Settings**, or **Notifications** if there is no **Settings**.
+3. Click **Leave**, and confirm.
+
+You no longer receive its messages. What you wrote stays. You can come back to a public channel whenever you want; for the others, someone must add you again.
+
+**Do you only want some peace?** You can [mute the channel or hide it](../notifications/) instead of leaving.
+
+## An example
+
+Zoé hears about a channel "Ideas". She clicks **Browse channels**, opens it, and reads the last messages. Someone suggests music in the garden: she knows a band. She clicks **Join the channel** and writes.
+
+## Try it yourself
+
+1. Click **Browse channels**.
+2. Open a channel you haven't joined. At the bottom, you read "You are viewing #… Join it to write and react."
+3. Go back to another chat.
+
+You visited the channel without joining it, and nobody knows.
+
+## Go further
+
+- **Who creates channels:** the administrators of the workspace. See [Create and manage a channel](../manage-a-channel/).
+- **Archived channels** aren't in the list. If you were in one, it's under **Archived**, at the bottom of your menu, and can still be read.
+- **The channel where everyone is** comes first, and can't be left.
+- **The last admin** of a channel must name another one before leaving.
+- **Workspace administrators** can join a closed channel without being invited. It's recorded in the workspace's admin log. They can't enter a private channel this way.
+
+## It doesn't work
+
+| You see                                        | Why, and what to do                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------- |
+| "No channel matches your search."              | The channel is closed or private, or has another name. Ask a colleague. |
+| "Failed to join the chat.", or another refusal | An admin may have banned you from this channel. Ask them.               |
+| "You are its last admin…"                      | Make someone else an admin first, in **Details**, **Members**.          |
+| No **Leave** button                            | It's the channel where everyone is.                                     |
+
+## Where to go next
+
+- [Create and manage a channel](../manage-a-channel/)
+- [Search in messages](../search-messages/)

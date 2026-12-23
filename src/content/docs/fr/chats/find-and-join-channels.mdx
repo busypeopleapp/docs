@@ -1,0 +1,83 @@
+---
+title: Trouver un canal, le rejoindre et le quitter
+description: Voir les canaux de votre espace de travail, en lire un avant d’y entrer, et quitter ceux dont vous n’avez plus besoin.
+sidebar: { order: 5 }
+translationOf: 'deca0f1aa1af'
+---
+
+import Info from '@lucide/astro/icons/info';
+import Search from '@lucide/astro/icons/search';
+
+Trouvez où l’on parle de ce qui vous intéresse.
+
+## Qu’est-ce qu’un canal ?
+
+Un **canal** est une discussion autour d’un thème : un projet, une équipe, la cantine. Il a un nom, et on y entre et on en sort. C’est comme les pièces d’un bâtiment, avec un écriteau sur chaque porte : vous entrez dans celles qui vous concernent.
+
+| Canal      | Le trouver  | Le lire                                          | Le rejoindre                            |
+| ---------- | ----------- | ------------------------------------------------ | --------------------------------------- |
+| **Public** | Tout membre | Tout membre, même sans le rejoindre              | Tout membre, sans rien demander         |
+| **Fermé**  | Ses membres | Ses membres                                      | Une personne du canal doit vous ajouter |
+| **Privé**  | Ses membres | Ses membres, et il est [chiffré](../encryption/) | Une personne du canal doit vous ajouter |
+
+## Trouver et rejoindre un canal public
+
+1. Dans le menu de **Discussions**, cliquez sur **Parcourir les canaux** <Search />.
+2. Les canaux publics s’affichent, avec leur description et leur nombre de membres. Tapez quelques lettres dans **Rechercher par nom** pour aller plus vite.
+3. Cliquez sur un nom pour **regarder avant d’entrer** : vous lisez tout, et personne n’en est informé.
+4. Cliquez sur **Rejoindre**, ou sur **Rejoindre le canal** si vous l’avez ouvert.
+
+![La page « Parcourir les canaux » : General et Journée portes ouvertes portent la mention Rejoint, et Idées a un bouton Rejoindre.](../../../../assets/screenshots/fr/chats/directory-light.webp)
+![La page « Parcourir les canaux » : General et Journée portes ouvertes portent la mention Rejoint, et Idées a un bouton Rejoindre.](../../../../assets/screenshots/fr/chats/directory-dark.webp)
+
+Le canal est maintenant dans votre menu, et vous pouvez y écrire. Les autres voient « … a rejoint la discussion. »
+
+## Entrer dans un canal fermé ou privé
+
+Vous ne le voyez pas dans la liste. Demandez à l’un de ses administrateurs de vous ajouter : le canal apparaît alors tout seul dans votre menu.
+
+Dans un canal **privé**, il faut parfois attendre un peu. Une ligne dit que la discussion attend qu’un appareil d’un autre membre ajoute le vôtre : cela se fait dès que l’un d’eux est en ligne. Vous devez aussi avoir [configuré le chiffrement](../encryption/).
+
+## Quitter un canal
+
+1. Ouvrez le canal, et cliquez sur **Détails** <Info />.
+2. Ouvrez l’onglet **Paramètres**, ou **Notifications** s’il n’y a pas de **Paramètres**.
+3. Cliquez sur **Quitter**, et confirmez.
+
+Vous ne recevez plus ses messages. Ce que vous avez écrit reste. Vous pouvez revenir quand vous voulez dans un canal public ; pour les autres, quelqu’un doit vous ajouter de nouveau.
+
+**Vous voulez juste un peu de calme ?** Vous pouvez [mettre le canal en sourdine ou le masquer](../notifications/) au lieu de le quitter.
+
+## Un exemple
+
+Zoé entend parler d’un canal « Idées ». Elle clique sur **Parcourir les canaux**, l’ouvre, et lit les derniers messages. Quelqu’un propose de la musique dans le jardin : elle connaît un groupe. Elle clique sur **Rejoindre le canal** et écrit.
+
+## Essayez vous-même
+
+1. Cliquez sur **Parcourir les canaux**.
+2. Ouvrez un canal que vous n’avez pas rejoint. En bas, vous lisez « Vous consultez #… Rejoignez-le pour écrire et réagir. »
+3. Revenez à une autre discussion.
+
+Vous avez visité le canal sans le rejoindre, et personne ne le sait.
+
+## Aller plus loin
+
+- **Qui crée les canaux :** les administrateurs de l’espace de travail. Voyez [Créer et gérer un canal](../manage-a-channel/).
+- **Les canaux archivés** ne sont pas dans la liste. Si vous étiez dans l’un d’eux, il est sous **Archivées**, en bas de votre menu, et on peut encore le lire.
+- **Le canal où se trouve tout le monde** vient en premier, et on ne peut pas le quitter.
+- **Le dernier administrateur** d’un canal doit en nommer un autre avant de partir.
+- **Les administrateurs de l’espace de travail** peuvent rejoindre un canal fermé sans invitation. C’est noté dans le journal d’administration de l’espace de travail. Ils ne peuvent pas entrer ainsi dans un canal privé.
+
+## Ça ne marche pas
+
+| Vous voyez                                                    | Pourquoi, et que faire                                                          |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| « Aucun canal ne correspond à votre recherche. »              | Le canal est fermé ou privé, ou porte un autre nom. Demandez à un collègue.     |
+| « Impossible de rejoindre la discussion. », ou un autre refus | Un administrateur vous a peut-être banni de ce canal. Demandez-lui.             |
+| « Vous en êtes le dernier administrateur… »                   | Nommez d’abord quelqu’un d’autre administrateur, dans **Détails**, **Membres**. |
+| Pas de bouton **Quitter**                                     | C’est le canal où se trouve tout le monde.                                      |
+
+## Et ensuite ?
+
+- [Créer et gérer un canal](../manage-a-channel/)
+- [Rechercher dans les messages](../search-messages/)

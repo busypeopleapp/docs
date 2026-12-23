@@ -1,0 +1,83 @@
+---
+title: Ask a question with a poll
+description: Let the members of a channel vote, choose a date or a menu together, and read the result.
+sidebar: { order: 10 }
+---
+
+import ChartBar from '@lucide/astro/icons/chart-bar';
+import Lock from '@lucide/astro/icons/lock';
+import Plus from '@lucide/astro/icons/plus';
+
+Choose together in one message, instead of counting twenty answers.
+
+## What is a poll?
+
+A **poll** is a question with answers to click. Everyone votes, and the result shows at once, in bars. It's a show of hands, which also waits for those who aren't there.
+
+## Before you start
+
+Polls work in public and closed channels, and in the topics of tasks. They don't work in direct messages, groups and private channels: these are encrypted, and the server can't count what it can't read.
+
+## Create a poll
+
+1. In the channel, click **Add to the message** <Plus />, then **Poll** <ChartBar />.
+2. Type your **Question**.
+3. Type at least two options. **Add an option** <Plus /> gives one more line.
+4. Turn on what you need:
+    - **Several choices allowed:** each person can tick more than one answer. Good for "Which days are you free?".
+    - **Anonymous: voters are hidden:** nobody sees who voted for what, not even you.
+    - **Those who answer can add options:** good for "Where shall we eat?".
+5. Under **Closes**, choose when the vote ends: **Never**, in an hour, a day, three days, a week, or at a date and time you choose.
+6. Click **Create the poll**.
+
+![The window "New poll": the question "What do we serve?", two options, three switches, and when it closes.](../../../../assets/screenshots/en/chats/new-poll-light.webp)
+![The window "New poll": the question "What do we serve?", two options, three switches, and when it closes.](../../../../assets/screenshots/en/chats/new-poll-dark.webp)
+
+> [!NOTE]
+> A poll can't be changed once sent. Read it again before you click. If you made a mistake, delete it and make another.
+
+## Vote
+
+- **One choice:** click your answer. That's done.
+- **Several choices:** tick your answers, then click **Vote**.
+
+A tick marks your answer. As long as the poll is open, you can click another one, or click **Take back my vote**. Unless the poll is anonymous, the names of the voters show under each answer.
+
+## Close the poll
+
+It closes by itself at the time chosen. To do it earlier, click **Close the poll** <Lock />, under the answers. The result stays, and nobody can vote any more.
+
+## An example
+
+Alice must set the last meeting. She writes "Which day for the last meeting?", with Tuesday, Wednesday and Thursday, and chooses **In 1 day**. The next morning, Wednesday has two votes, and Thursday one. She creates the meeting for Wednesday, without having written to anyone.
+
+## Try it yourself
+
+1. In a channel, click **Add to the message** <Plus />, then **Poll** <ChartBar />.
+2. Write a question and two options, and look at the switches.
+3. Click **Cancel**. Nothing was sent.
+
+If you administer the workspace, try a real one in a closed channel where you are alone: see [Create and manage a channel](../manage-a-channel/#try-it-yourself).
+
+## Go further
+
+- **Limits:** 2 to 20 options, of 200 characters at most, all different.
+- **Who can vote:** the members of the channel. Someone who only views a public channel sees the result, without voting.
+- **Who can close:** the person who created the poll, the admins of the channel, and those of the workspace.
+- **Adding an option** doesn't vote for it: click it afterwards.
+- **An anonymous poll** hides the voters from everyone, admins included. You still see your own vote.
+- **In a [thread](../reply-and-react/)**, a poll works too, for those who follow it.
+- **By command:** type `/poll`.
+
+## It doesn't work
+
+| You see                          | Why, and what to do                                        |
+| -------------------------------- | ---------------------------------------------------------- |
+| No **Poll** in the menu          | You are in a private chat. Ask your question in a channel. |
+| "Each option must be different." | Two answers are the same.                                  |
+| You can't click an answer        | The poll is closed, or you haven't joined the channel.     |
+
+## Where to go next
+
+- [Mention everyone](../mention-someone/#mention-everyone), to remind people to vote
+- [Reply, react and pin](../reply-and-react/)

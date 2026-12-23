@@ -1,0 +1,72 @@
+---
+title: Vérifier l’identité de quelqu’un
+description: Comparer une série de chiffres avec un collègue, pour être sûr que personne ne s’est glissé entre vous.
+sidebar: { order: 9 }
+translationOf: '3831ef79ae57'
+---
+
+import Info from '@lucide/astro/icons/info';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+
+Soyez certain d’écrire à la bonne personne, et à personne d’autre.
+
+## Que veut dire « vérifier » ?
+
+Les discussions privées sont [chiffrées](../encryption/) : seuls les appareils des personnes qui y sont peuvent les lire. Mais comment savoir que l’appareil à l’autre bout est bien celui de Karim ? **Vérifier** quelqu’un, c’est comparer un **code de sécurité**, 60 chiffres que vos deux appareils calculent à partir de vos clés à tous les deux. Si vous voyez le même, personne n’est entre vous. C’est comme rapprocher les deux moitiés d’un billet déchiré.
+
+**C’est facultatif.** La plupart des équipes n’en ont jamais besoin : vos messages sont chiffrés dans tous les cas. Faites-le pour les sujets sensibles, comme les salaires, la santé ou un contrat.
+
+## Avant de commencer
+
+Vous devez tous les deux avoir [configuré le chiffrement](../encryption/). Choisissez une façon de comparer qui ne soit pas cette discussion : face à face, ou lors d’un appel où vous reconnaissez la personne.
+
+## Comparer les codes
+
+1. Ouvrez le message direct avec la personne, et cliquez sur **Vérifier son identité** <ShieldCheck /> en haut. Elle fait de même avec vous.
+2. Comparez les chiffres, d’une de ces façons :
+    - **Lisez-les à voix haute**, groupe par groupe.
+    - **Face à face, avec une caméra :** cliquez sur **Scanner son code**, et visez le carré sur son écran.
+    - **Par un autre moyen**, comme un e-mail : elle clique sur **Copier le code** et vous l’envoie. Vous cliquez sur **Coller son code**, le collez, et cliquez sur **Comparer**.
+3. S’ils sont identiques, cliquez sur **Marquer comme vérifié**. Sinon, ne cliquez sur rien, et parlez à la personne : voyez [Ça ne marche pas](#ça-ne-marche-pas).
+
+Chacun marque l’autre : la marque de Karim ne fait pas la vôtre.
+
+![La fenêtre « Vérifier son identité » : douze groupes de cinq chiffres, un code carré à scanner, et les boutons pour copier, coller, scanner et marquer comme vérifié.](../../../../assets/screenshots/fr/chats/verify-light.webp)
+![La fenêtre « Vérifier son identité » : douze groupes de cinq chiffres, un code carré à scanner, et les boutons pour copier, coller, scanner et marquer comme vérifié.](../../../../assets/screenshots/fr/chats/verify-dark.webp)
+
+**Vérifié** s’affiche maintenant sous le nom de la personne, dans votre message direct, et à côté d’elle dans les membres de vos discussions privées.
+
+## Un exemple
+
+Alice doit envoyer à Karim les salaires des intérimaires. Ils sont dans le même bureau : elle clique sur **Scanner son code** et tourne son portable vers l’écran de Karim. « Les codes correspondent. » Elle clique sur **Marquer comme vérifié**, et envoie le fichier.
+
+## Essayez vous-même
+
+Avec un collègue à côté de vous :
+
+1. Chacun ouvre le message direct avec l’autre, et clique sur **Vérifier son identité**.
+2. Lisez à voix haute le premier groupe de cinq chiffres. C’est le même sur les deux écrans.
+3. Fermez la fenêtre si vous ne voulez pas aller au bout. Rien n’a changé.
+
+## Aller plus loin
+
+- **Une fois suffit** pour chaque personne, quel que soit le nombre de ses appareils et de vos conversations.
+- **Quand une personne crée une nouvelle identité**, après la perte d’un appareil par exemple, la marque tombe : **Son identité a changé**. Comparez de nouveau. Une ligne dans vos discussions dit aussi que sa clé de sécurité a changé.
+- **Dans un groupe ou un canal privé**, ouvrez **Détails** <Info />, **Membres** : le même bouton est sur la ligne de chaque personne.
+- **Pour retirer la marque**, rouvrez la fenêtre et cliquez sur **Retirer la vérification**.
+- **Au clavier**, tapez `/verify` dans le message direct.
+- **Pour les curieux :** un code est fait de 30 chiffres par personne, calculés à partir de sa clé publique.
+
+## Ça ne marche pas
+
+| Vous voyez                                                              | Pourquoi, et que faire                                                                                                                                                                  |
+| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « Il n’y a encore rien à comparer… »                                    | L’un de vous n’a pas configuré le chiffrement.                                                                                                                                          |
+| « Les codes diffèrent : ne marquez pas cette personne comme vérifiée. » | Vérifiez d’abord que chacun a ouvert la fenêtre à propos de l’autre. Si les codes diffèrent encore, n’envoyez rien de sensible dans cette discussion, et prévenez votre administrateur. |
+| **Son identité a changé**                                               | La personne a créé une nouvelle identité. Demandez-lui, de vive voix, si c’est vrai. Puis comparez de nouveau.                                                                          |
+| **Vérifier son identité** n’est pas là                                  | Le chiffrement n’est pas configuré sur ce navigateur. Ou c’est une discussion avec un bot, ou avec vous-même.                                                                           |
+
+## Et ensuite ?
+
+- [Configurer le chiffrement, et ne pas perdre vos messages](../encryption/)
+- [Messages directs et groupes](../direct-messages-and-groups/)

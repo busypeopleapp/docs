@@ -41,4 +41,4 @@ Your new password works in all your workspaces of the same instance.
 
 ## Your private chats
 
-This password isn't the one that protects your encrypted messages. Changing it doesn't erase them, and doesn't open them on a new device either: that takes another of your devices, or your encryption **master password** or **recovery key**.
+This password isn't the one that protects your encrypted messages. Changing it doesn't erase them, and doesn't open them on a new device either: that takes the **master password** or the **recovery key** of your encryption. See [Set up encryption, and don't lose your messages](../../chats/encryption/).

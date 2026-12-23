@@ -1,0 +1,71 @@
+---
+title: Verify someone's identity
+description: Compare a series of numbers with a colleague, to be sure that nobody has slipped in between you.
+sidebar: { order: 9 }
+---
+
+import Info from '@lucide/astro/icons/info';
+import ShieldCheck from '@lucide/astro/icons/shield-check';
+
+Be certain that you are writing to the right person, and to nobody else.
+
+## What does "verify" mean?
+
+Private chats are [encrypted](../encryption/): only the devices of the people in them can read them. But how do you know that the device at the other end is really Karim's? **To verify** someone is to compare a **safety code**, 60 digits that your two devices work out from both your keys. If you both see the same, nobody is between you. It's like checking that two halves of a torn banknote fit.
+
+**It's optional.** Most teams never need it: your messages are encrypted either way. Do it for sensitive subjects, such as salaries, health or a contract.
+
+## Before you start
+
+You must both have [set up encryption](../encryption/). Choose a way to compare that isn't this chat: face to face, or on a call where you recognize the person.
+
+## Compare the codes
+
+1. Open the direct message with the person, and click **Verify their identity** <ShieldCheck /> at the top. They do the same with you.
+2. Compare the numbers, in one of these ways:
+    - **Read them aloud**, group by group.
+    - **Face to face with a camera:** click **Scan their code**, and point it at the square on their screen.
+    - **By another channel**, such as an email: they click **Copy the code** and send it to you. You click **Paste their code**, paste it, and click **Compare**.
+3. If they are the same, click **Mark as verified**. If not, click nothing, and talk to the person: see [It doesn't work](#it-doesnt-work).
+
+Each one marks the other: Karim's mark doesn't make yours.
+
+![The window "Verify their identity": twelve groups of five digits, a square code to scan, and the buttons to copy, paste, scan and mark as verified.](../../../../assets/screenshots/en/chats/verify-light.webp)
+![The window "Verify their identity": twelve groups of five digits, a square code to scan, and the buttons to copy, paste, scan and mark as verified.](../../../../assets/screenshots/en/chats/verify-dark.webp)
+
+**Verified** now shows under the person's name, in your direct message, and next to it in the members of your private chats.
+
+## An example
+
+Alice must send Karim the salaries of the temporary staff. They are in the same office: she clicks **Scan their code** and points her laptop at Karim's screen. "The codes match." She clicks **Mark as verified**, and sends the file.
+
+## Try it yourself
+
+With a colleague next to you:
+
+1. Each of you opens the direct message with the other, and clicks **Verify their identity**.
+2. Read the first group of five digits aloud. It's the same on both screens.
+3. Close the window if you don't want to go to the end. Nothing changed.
+
+## Go further
+
+- **Once is enough** for each person, whatever the number of their devices and of your conversations.
+- **When someone makes a new identity**, after losing a device for example, the mark falls: **Their identity changed**. Compare again. A line in your chats also says that their security key changed.
+- **In a group or a private channel**, open **Details** <Info />, **Members**: the same button is on each person's line.
+- **To remove the mark**, open the window again and click **Remove the verification**.
+- **With the keyboard**, type `/verify` in the direct message.
+- **For the curious:** a code is made of 30 digits for each person, worked out from their public key.
+
+## It doesn't work
+
+| You see                                        | Why, and what to do                                                                                                                                          |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "There is nothing to compare yet…"             | One of you hasn't set up encryption.                                                                                                                         |
+| "The codes differ: do not mark them verified." | First check that each of you opened the window about the other. If the codes still differ, send nothing sensitive in this chat, and tell your administrator. |
+| **Their identity changed**                     | The person made a new identity. Ask them, by voice, if it's true. Then compare again.                                                                        |
+| **Verify their identity** isn't there          | This browser isn't set up for encryption. Or it's a chat with a bot, or with yourself.                                                                       |
+
+## Where to go next
+
+- [Set up encryption, and don't lose your messages](../encryption/)
+- [Direct messages and groups](../direct-messages-and-groups/)

@@ -2,7 +2,7 @@
 title: Récupérer un mot de passe perdu
 description: Choisir un nouveau mot de passe quand vous avez oublié le vôtre.
 sidebar: { order: 5 }
-translationOf: 'f7c5eb5adfd6'
+translationOf: 'dc0abcd00b34'
 ---
 
 Vous avez oublié votre mot de passe ? Vous recevez un lien par e-mail, et vous en choisissez un nouveau.
@@ -42,4 +42,4 @@ Votre nouveau mot de passe fonctionne dans tous vos espaces de travail de la mê
 
 ## Vos discussions privées
 
-Ce mot de passe n’est pas celui qui protège vos messages chiffrés. Le changer ne les efface pas, et ne les ouvre pas non plus sur un nouvel appareil : il faut pour cela un autre de vos appareils, ou bien le **mot de passe maître** ou la **clé de récupération** de votre chiffrement.
+Ce mot de passe n’est pas celui qui protège vos messages chiffrés. Le changer ne les efface pas, et ne les ouvre pas non plus sur un nouvel appareil : il faut pour cela le **mot de passe maître** ou la **clé de récupération** de votre chiffrement. Voyez [Configurer le chiffrement, et ne pas perdre vos messages](../../chats/encryption/).

@@ -1,0 +1,112 @@
+---
+title: Ajouter les emoji de votre équipe
+description: Faire de votre logo ou d’une blague maison un emoji, s’en servir dans les messages, les réactions et les pages, et choisir qui peut en ajouter.
+sidebar: { order: 12 }
+translationOf: '96d505488c9a'
+---
+
+import Plus from '@lucide/astro/icons/plus';
+import Settings from '@lucide/astro/icons/settings';
+import Smile from '@lucide/astro/icons/face-slightly-smiling';
+import SmilePlus from '@lucide/astro/icons/face-slightly-smiling-plus';
+import Trash from '@lucide/astro/icons/trash';
+import Wrench from '@lucide/astro/icons/wrench';
+
+Dites « bien joué » avec une image que seule votre équipe possède.
+
+## Qu’est-ce qu’un emoji personnalisé ?
+
+Un **emoji** est une petite image que l’on met dans un texte, comme 🎉. Un **emoji personnalisé** est fait par votre équipe : votre logo, une mascotte, un badge « Bien joué ». Tout l’espace de travail peut s’en servir.
+
+Chacun a un **code**, son nom entre deux-points : `:bien_joue:`. Quand vous le tapez, BusyPeople affiche l’image à la place.
+
+## S’en servir
+
+**Dans un message**, au choix :
+
+- Cliquez sur **Ajouter un emoji** <Smile />, et descendez jusqu’à **Personnalisés**, tout à la fin. Vous pouvez aussi taper son nom dans **Rechercher un emoji**.
+- Tapez `:` et les premières lettres, comme `:bie`, et choisissez-le dans la liste.
+
+**En réaction**, passez la souris sur un message, et cliquez sur **Ajouter une réaction** <SmilePlus />. **Personnalisés** est aussi à la fin.
+
+![La liste des emoji, ouverte au-dessus de la zone pour écrire : après les drapeaux, la partie « Personnalisés » montre les trois emoji de l’équipe, et le bouton « Gérer ».](../../../../assets/screenshots/fr/chats/emoji-picker-light.webp)
+![La liste des emoji, ouverte au-dessus de la zone pour écrire : après les drapeaux, la partie « Personnalisés » montre les trois emoji de l’équipe, et le bouton « Gérer ».](../../../../assets/screenshots/fr/chats/emoji-picker-dark.webp)
+
+Ils fonctionnent aussi dans les [pages](../../documents/write-a-page/), dans les descriptions des tâches et dans les commentaires.
+
+## Tous les voir
+
+Ouvrez **Paramètres** <Settings /> dans la barre d’icônes, puis **Emoji personnalisés** <SmilePlus />. Tous les membres voient la liste, avec la personne qui a ajouté chacun, et la date. Le bouton **Gérer**, dans la liste des emoji, y mène aussi.
+
+![La page « Emoji personnalisés » : trois emoji avec leurs codes, acme, bien_joue et portes_ouvertes, et le bouton « Ajouter un emoji ».](../../../../assets/screenshots/fr/chats/custom-emoji-light.webp)
+![La page « Emoji personnalisés » : trois emoji avec leurs codes, acme, bien_joue et portes_ouvertes, et le bouton « Ajouter un emoji ».](../../../../assets/screenshots/fr/chats/custom-emoji-dark.webp)
+
+## En ajouter un
+
+Il faut être administrateur de l’espace de travail, sauf si votre administrateur [laisse tous les membres le faire](#laisser-les-membres-en-ajouter). Si vous ne pouvez pas, le bouton n’est pas là : envoyez votre image à un administrateur.
+
+1. Préparez une image **carrée**, assez simple pour rester lisible en tout petit.
+2. Ouvrez **Paramètres** <Settings />, **Emoji personnalisés**, et cliquez sur **Ajouter un emoji** <Plus />.
+3. Cliquez sur **Choisir une image**, et prenez votre fichier. Vous voyez ce que cela donne.
+4. Vérifiez le **Code**. BusyPeople propose le nom du fichier : « Merci beaucoup.png » donne `merci_beaucoup`.
+5. Cliquez sur **Ajouter**.
+
+Tout le monde peut s’en servir aussitôt.
+
+![La fenêtre « Ajouter un emoji » : l’image choisie, une étoile, et son code, merci_beaucoup.](../../../../assets/screenshots/fr/chats/add-emoji-light.webp)
+![La fenêtre « Ajouter un emoji » : l’image choisie, une étoile, et son code, merci_beaucoup.](../../../../assets/screenshots/fr/chats/add-emoji-dark.webp)
+
+> [!IMPORTANT]
+> Le code et l’image ne peuvent plus être changés ensuite. Choisissez un nom court, que tout le monde devinera.
+
+## En supprimer un
+
+Dans **Paramètres** <Settings />, **Emoji personnalisés**, cliquez sur **Supprimer** <Trash /> à côté de lui, et confirmez.
+
+- Les réactions faites avec lui disparaissent.
+- Dans les messages et les pages où il était, son code s’affiche en texte : `:bien_joue:`.
+- **Son code ne peut plus jamais servir**, même pour la même image. Ainsi, un ancien message ne change jamais de sens.
+
+## Laisser les membres en ajouter
+
+Au départ, seuls les administrateurs ajoutent des emoji. Pour que tout le monde puisse le faire, un administrateur ouvre **Espace de travail** <Wrench /> dans la barre d’icônes, puis **Réglages**, et active **Les membres ajoutent des emoji personnalisés**, dans la partie **Espace de travail**.
+
+Chaque membre peut alors ajouter des emoji, et supprimer les siens. Les administrateurs peuvent tous les supprimer. S’ils suppriment le vôtre, vous recevez une notification.
+
+## Un exemple
+
+Pour la journée portes ouvertes, Alice ajoute une porte orange : `:portes_ouvertes:`. Zoé la met au début de ses messages sur la journée, et on les repère tout de suite. Quand Karim annonce que la dernière affiche est posée, cinq personnes réagissent avec `:bien_joue:`. Personne n’a eu besoin d’écrire « Bravo ! ».
+
+## Essayez vous-même
+
+1. Dans un canal, cliquez sur **Ajouter un emoji** <Smile />, et descendez jusqu’à la fin. Votre équipe en a-t-elle ?
+2. Cliquez sur l’un d’eux. Son code apparaît dans votre message.
+3. Effacez-le de la zone, sans envoyer.
+
+Si vous pouvez en ajouter, commencez par votre logo. C’est celui que tout le monde cherche.
+
+## Aller plus loin
+
+- **L’image :** PNG, JPEG, WebP ou GIF, mais pas animée. De 32 à 512 pixels de côté, et 256 Ko au plus.
+- **Le code :** de 2 à 32 lettres minuscules sans accent, chiffres, `_` ou `-`. Ni le nom d’un emoji ordinaire, comme `tada`, ni un code déjà utilisé.
+- **Dans les messages directs, les groupes et les canaux privés**, vous pouvez mettre des emoji personnalisés dans vos messages, mais pas en réaction : celles-ci sont chiffrées, et le serveur ne peut pas les vérifier.
+- **Chaque espace de travail a les siens.** Si vous appartenez à deux espaces de travail, vous ne retrouvez pas les emoji de l’un dans l’autre.
+- **Ils comptent dans le stockage** de l’espace de travail, comme les fichiers. Ils sont très petits.
+- **Quand la personne qui en a ajouté un s’en va**, l’emoji reste.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                   | Pourquoi, et que faire                                                                                                               |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Pas d’**Ajouter un emoji** dans **Emoji personnalisés**                                      | Seuls les administrateurs peuvent en ajouter dans votre espace de travail. Ou, sur un petit écran, le bouton est dans le menu **⋯**. |
+| « L’image doit être carrée. »                                                                | Recadrez-la avec l’outil qui affiche vos photos, puis choisissez-la de nouveau.                                                      |
+| « L’image doit peser 256 Ko au plus. » ou « L’image doit faire 512 pixels de côté au plus. » | Réduisez-la : 128 pixels de côté suffisent.                                                                                          |
+| « Les GIF animés ne sont pas acceptés. »                                                     | Prenez une image qui ne bouge pas.                                                                                                   |
+| « C’est le code de 🎉 : choisissez-en un autre. »                                            | Un emoji ordinaire porte ce nom. Ajoutez un mot : `tada_acme`.                                                                       |
+| « Ce code était celui d’un emoji supprimé… »                                                 | Il ne peut pas revenir. Choisissez-en un autre, comme `bien_joue2`.                                                                  |
+| `:quelque_chose:` reste en texte                                                             | Le nom contient une erreur, ou cet emoji a été supprimé.                                                                             |
+
+## Et ensuite ?
+
+- [Réagir avec un emoji](../reply-and-react/#réagir-avec-un-emoji)
+- [Écrire un message, envoyer un fichier ou votre voix](../write-a-message/)

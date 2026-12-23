@@ -52,6 +52,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'documents' } }],
                 },
                 {
+                    label: 'Chats',
+                    translations: { fr: 'Discussions' },
+                    items: [{ autogenerate: { directory: 'chats' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

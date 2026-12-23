@@ -68,23 +68,23 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 ## Chats and calls
 
-**Direct message**: a conversation between two people.
+**Direct message**: a conversation between two people. See [Direct messages and groups](../../chats/direct-messages-and-groups/).
 
-**Group** chat: a conversation between a few people who were chosen.
+**Group** chat: a conversation between a few people who were chosen. See [Direct messages and groups](../../chats/direct-messages-and-groups/).
 
-**Channel**: a conversation around a topic, that workspace admins create. A **public** channel can be found and joined by any member; a **closed** one is by invitation; a **private** one is by invitation and encrypted.
+**Channel**: a conversation around a topic, that workspace admins create. A **public** channel can be found and joined by any member; a **closed** one is by invitation; a **private** one is by invitation and encrypted. See [Find a channel, join it and leave it](../../chats/find-and-join-channels/).
 
-**Topic**: the discussion attached to a task.
+**Topic**: the discussion attached to a task. See [Talk with your team](../../chats/start-a-chat/).
 
-**Thread**: the replies to one message, kept together beside the conversation.
+**Thread**: the replies to one message, kept together beside the conversation. See [Reply in a thread](../../chats/reply-and-react/#reply-in-a-thread).
 
-**Mention**: writing `@` and a name in a chat message, so that the person is notified. _Example: "@Karim, are the posters ready?"_
+**Mention**: writing `@` and a name in a chat message, so that the person is notified. _Example: "@Karim, are the posters ready?"_ See [Mention someone](../../chats/mention-someone/).
 
-**Reaction**: an emoji put on a message, to answer without writing.
+**Reaction**: an emoji put on a message, to answer without writing. See [React with an emoji](../../chats/reply-and-react/#react-with-an-emoji).
 
-**End-to-end encryption**: messages are locked on your device, and only the devices of the people in the conversation can open them. The server carries them without being able to read them, as the post carries a sealed letter.
+**End-to-end encryption**: messages are locked on your device, and only the devices of the people in the conversation can open them. The server carries them without being able to read them, as the post carries a sealed letter. See [Set up encryption](../../chats/encryption/).
 
-**Verify someone's identity**: compare a series of numbers with them, to be sure that you are really writing to that person.
+**Verify someone's identity**: compare a series of numbers with them, to be sure that you are really writing to that person. See [Verify someone's identity](../../chats/verify-someone/).
 
 ## Calendar
 
@@ -100,7 +100,7 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Notification**: a message from BusyPeople saying that something concerns you. You find them in your **Inbox**.
 
-**Reminder**: a notification you ask for, at a time you choose.
+**Reminder**: a notification you ask for, at a time you choose. See [Set a reminder from a chat](../../chats/reminders/).
 
 **Second factor**: a second proof that it's you when you sign in, such as a code on your phone. See [Sign in](../sign-in/#the-second-step).
 
@@ -112,4 +112,4 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Integration** and **bot**: an outside service that works in the workspace, and the account through which it writes.
 
-**Custom emoji**: an image your team added to the emoji, that you type between colons. _Example: `:party_parrot:`._
+**Custom emoji**: an image your team added to the emoji, that you type between colons. _Example: `:party_parrot:`._ See [Add your team's own emoji](../../chats/custom-emoji/).
