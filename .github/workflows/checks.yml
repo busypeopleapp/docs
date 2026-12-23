@@ -1,0 +1,37 @@
+# Pull request checks: format, types, tests, then the whole site with the
+# released READMEs of the other repositories, and its links.
+name: Checks
+
+on:
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: checks-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+env:
+    HUSKY: '0'
+    ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+    checks:
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: ./.github/actions/pnpm
+            - run: pnpm lint
+            - run: pnpm test
+            - run: pnpm sync
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+            - run: pnpm type-check
+            - run: pnpm build
+            # For information: neither fails the pull request.
+            - run: pnpm explore
+              continue-on-error: true
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+            - run: pnpm translations

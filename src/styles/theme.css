@@ -1,0 +1,21 @@
+/* The fonts and the blue of the web app (packages/ui/src/styles). */
+:root {
+    --sl-font: 'Inter Variable';
+    --sl-color-accent-low: oklch(0.27 0.09 264);
+    --sl-color-accent: oklch(0.55 0.22 264);
+    --sl-color-accent-high: oklch(0.83 0.09 264);
+}
+
+:root[data-theme='light'] {
+    --sl-color-accent-low: oklch(0.93 0.04 264);
+    --sl-color-accent: oklch(0.488 0.243 264);
+    --sl-color-accent-high: oklch(0.33 0.15 264);
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title {
+    font-family: 'Rubik Variable', var(--sl-font), sans-serif;
+}

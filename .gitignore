@@ -1,0 +1,14 @@
+node_modules
+.astro
+dist
+
+# Pages and images written by `pnpm sync` from the other repositories' READMEs
+*.synced.md
+public/synced/
+
+.env*
+.DS_Store
+
+# Claude Code: track only the skills symlink
+.claude/*
+!.claude/skills

@@ -1,0 +1,18 @@
+## What and why
+
+<!-- What this pull request changes, and why. Link the issue it fixes: Fixes #123. -->
+
+## How it was tested
+
+<!-- What you checked, in which languages. -->
+
+## AI assistance
+
+- [ ] No AI tool wrote any part of this change.
+- [ ] AI tools helped. Tool and model: <!-- e.g. Claude Code, Claude Opus -->
+
+## Checklist
+
+- [ ] The title is a conventional commit (`docs(content): …`): it becomes the commit on `main`.
+- [ ] `pnpm lint`, `pnpm test`, `pnpm type-check` and `pnpm build` pass locally.
+- [ ] I read and understand every line of this change, AI-written or not, and can contribute it under the MIT license.

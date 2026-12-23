@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.astro
+dist
+public
+src/assets
+*.synced.md
+LICENSE.md
+CODE_OF_CONDUCT.md
