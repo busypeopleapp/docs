@@ -60,7 +60,7 @@ Home also helps you meet your team:
 - To hide it, click **Hide setup** at the top of Home. **Finish setting up** brings it back.
 - To start it over, open **Settings**, then **Restart setup**.
 
-When every step is done or skipped, BusyPeople shows you **Pulse**, the page of what's new in your team. From then on, Home is your day.
+When every step is done or skipped, BusyPeople shows you [Pulse](../../overview/pulse/), the page of what's new in your team. From then on, [Home](../../overview/home/) is your day.
 
 ## Go further
 

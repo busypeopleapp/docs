@@ -15,6 +15,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | `chats/`      | Messages, channels, encryption, notifications        |
 | `calls/`      | Calls, screen sharing, devices, external people      |
 | `calendar/`   | Events, invitations, shared calendars, calendar apps |
+| `overview/`   | Home, Inbox, notifications, reminders, Pulse         |
 | `apps/`       | Installing and using each app                        |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |

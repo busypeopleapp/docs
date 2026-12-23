@@ -92,6 +92,7 @@ Karim is in eight chats.
 - **An email holds** at most the 10 latest messages, with the total.
 - **Your own messages**, and the announcements such as "Karim joined", never notify.
 - **Reminders** come in all cases, in your **Inbox**. See [Set a reminder](../reminders/).
+- **Everything else**, such as a comment on your task, has its own settings. See [Choose how you are told](../../overview/choose-how-you-are-told/).
 
 ## It doesn't work
 

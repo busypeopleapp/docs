@@ -1,0 +1,88 @@
+---
+title: Commencer la journée avec l’accueil
+description: Voir sur une seule page ce qui vous attend, vos événements, vos tâches et vos discussions non lues.
+sidebar: { order: 1 }
+translationOf: '81005b193a25'
+---
+
+import House from '@lucide/astro/icons/house';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+Par quoi commencer ce matin ? Ouvrez l’**Accueil** : il rassemble ce qui vous concerne partout ailleurs.
+
+## Qu’est-ce que l’accueil ?
+
+L’**accueil** est votre journée sur une page, comme une note qu’on aurait laissée le matin sur votre bureau. Personne d’autre ne voit le vôtre. Rien n’y est rangé : chaque ligne mène à l’endroit où la chose se trouve vraiment.
+
+Pour l’ouvrir, cliquez sur **Vue d’ensemble** <LayoutDashboard />, puis sur **Accueil** <House />.
+
+![L’accueil d’Alice : ce qui l’attend, puis Aujourd’hui, Mes tâches, Non lus, Vos pages récentes et Rappels.](../../../../assets/screenshots/fr/overview/home-light.webp)
+![L’accueil d’Alice : ce qui l’attend, puis Aujourd’hui, Mes tâches, Non lus, Vos pages récentes et Rappels.](../../../../assets/screenshots/fr/overview/home-dark.webp)
+
+> [!NOTE]
+> Votre accueil montre une liste **Pour bien démarrer** à la place ? Vous venez d’arriver : voyez [Terminer la liste « Pour bien démarrer »](../../start/get-set-up/). Votre journée apparaît quand elle est finie, ou quand vous la masquez.
+
+## Ce qui vous attend
+
+En haut, des étiquettes de couleur disent ce qui attend une réponse. Cliquez sur l’une d’elles pour y aller.
+
+| Étiquette                                           | Elle mène à                                                                                                      |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **1 invitation à laquelle répondre**                | Votre [agenda](../../calendar/answer-an-invitation/)                                                             |
+| **1 page à relire**                                 | Les pages que vous devez [relire](../../documents/review-and-approve/), et dont la date de relecture est arrivée |
+| **1 tâche en retard**, **1 tâche pour aujourd’hui** | Le bloc **Mes tâches**, plus bas                                                                                 |
+| **1 mention**                                       | Vos discussions, où quelqu’un a écrit votre nom                                                                  |
+| **1 rappel échu**                                   | [Vos rappels](../reminders/)                                                                                     |
+
+Rien du tout ? L’accueil dit **Rien ne vous attend. Bonne journée !**
+
+## Les blocs
+
+| Bloc                   | Ce qu’il montre                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Aujourd’hui**        | Les événements de vos propres agendas, heure par heure, et les tâches à finir aujourd’hui. Le trait rouge marque l’heure qu’il est               |
+| **Mes tâches**         | Jusqu’à sept tâches ouvertes qui vous sont attribuées, dans tous vos projets : celles en retard d’abord, puis celles du jour, puis les suivantes |
+| **Non lus**            | Les discussions avec de nouveaux messages. Un **@** indique que quelqu’un vous mentionne                                                         |
+| **Vos pages récentes** | Les cinq dernières pages que vous avez ouvertes                                                                                                  |
+| **Rappels**            | Les cinq prochains, ceux déjà échus d’abord                                                                                                      |
+
+Cliquez sur une ligne pour l’ouvrir. Dans **Aujourd’hui**, vous pouvez aussi répondre tout de suite à une invitation, avec **Accepter**, **Peut-être** ou **Refuser**.
+
+## Commencer quelque chose
+
+Les boutons **Nouvelle page**, **Nouvel événement** et **Nouvelle tâche**, en haut, vous évitent un détour. **Nouvelle tâche** ouvre vos projets : une tâche appartient toujours à l’un d’eux.
+
+## Un exemple
+
+Il est 9 h. Alice ouvre l’accueil et voit **1 tâche en retard** en rouge. C’est « Prévoir le parking » : elle l’ouvre, et lui donne une nouvelle date. Puis elle regarde **Aujourd’hui** : « Visite de la salle » est à 14 h, elle a donc la matinée pour les badges, à finir ce jour-là. Dans **Non lus**, un **@** à côté de « Journée portes ouvertes » lui dit que Karim attend une réponse. Elle l’écrit, et commence sa journée.
+
+## Essayez vous-même
+
+1. Ouvrez l’accueil, et regardez les étiquettes en haut.
+2. Cliquez sur une tâche dans **Mes tâches**. Elle s’ouvre.
+3. Revenez avec **Vue d’ensemble** <LayoutDashboard />, puis **Accueil** <House />.
+
+Faites-le chaque matin pendant une semaine : cela prend une minute.
+
+## Aller plus loin
+
+- **L’ordre de Mes tâches :** en retard, les plus anciennes d’abord ; à finir aujourd’hui ; plus tard ; puis celles sans date. Être membre du projet ne suffit pas : la tâche doit vous être attribuée.
+- **Aujourd’hui** laisse de côté les agendas partagés et ceux des autres personnes.
+- **Les discussions en sourdine ou archivées** ne sont pas dans **Non lus**, et leurs mentions ne sont pas comptées.
+- **Il vous suit :** l’heure et la date sont celles de votre fuseau horaire.
+- **Recommencer la configuration** reprend la liste du premier jour.
+
+## Ça ne marche pas
+
+| Vous voyez                                        | Pourquoi, et que faire                                                                                                                               |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Un événement n’est pas dans **Aujourd’hui**       | Il est dans un agenda partagé, ou les agendas sont désactivés dans votre espace de travail.                                                          |
+| Une tâche n’est pas dans **Mes tâches**           | Elle ne vous est pas attribuée, elle est finie, ou il y en a plus de sept. Ouvrez le projet pour les voir toutes.                                    |
+| Pas de **Nouvelle page** ni de **Nouvelle tâche** | Votre espace de travail est en lecture seule pour le moment. Demandez à un administrateur.                                                           |
+
+## Et ensuite ?
+
+- [Lire vos notifications](../inbox/)
+- [Créer et gérer vos rappels](../reminders/)
+- [Voir ce qui a changé avec Pulse](../pulse/)

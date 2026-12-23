@@ -1,0 +1,94 @@
+---
+title: Choisir comment vous êtes prévenu
+description: Recevoir vos notifications sur votre écran ou par e-mail, à l’heure de votre choix, ou pas du tout.
+sidebar: { order: 3 }
+translationOf: '58edcbe30126'
+---
+
+import Bell from '@lucide/astro/icons/bell';
+import Settings from '@lucide/astro/icons/settings';
+
+BusyPeople peut vous joindre quand vous faites autre chose, ou vous laisser tranquille. C’est vous qui décidez.
+
+## Les trois façons
+
+| Façon                  | Ce que c’est                                                                       | Au départ                                 |
+| ---------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------- |
+| **La cloche** <Bell /> | Un nombre et une liste, dans BusyPeople. Voyez [Lire vos notifications](../inbox/) | Toujours là                               |
+| **Sur votre écran**    | Une petite fenêtre de votre ordinateur, quand vous faites autre chose              | Désactivé, jusqu’à ce que vous l’activiez |
+| **Par e-mail**         | Un message qui résume ce que vous n’avez pas lu                                    | Une fois par jour, à 8 h                  |
+
+## Avant de commencer
+
+Tout est au même endroit : cliquez sur **Paramètres** <Settings />, puis sur **Préférences**. Ce que vous changez s’enregistre tout seul.
+
+## Sur votre écran
+
+1. Sous **Notifications**, activez **Afficher les notifications sur cet appareil**.
+2. Votre navigateur demande l’autorisation : acceptez.
+
+Vous êtes maintenant prévenu(e) des nouvelles notifications et des messages, même pendant que vous travaillez dans un autre programme. Cliquez sur la petite fenêtre pour aller au bon endroit. Rien ne s’affiche pendant que vous regardez BusyPeople : la cloche suffit.
+
+Ce choix ne vaut que pour **cet appareil**. Recommencez sur un autre ordinateur.
+
+## Par e-mail
+
+Sous **E-mails de notification**, choisissez le rythme :
+
+![Les réglages des e-mails : une fois par jour, quelques fois par jour ou jamais, et l’heure de l’e-mail quotidien.](../../../../assets/screenshots/fr/overview/notification-emails-light.webp)
+![Les réglages des e-mails : une fois par jour, quelques fois par jour ou jamais, et l’heure de l’e-mail quotidien.](../../../../assets/screenshots/fr/overview/notification-emails-dark.webp)
+
+| Choix                      | Ce que vous recevez                                                                                                             |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Une fois par jour**      | Un e-mail avec ce qui n’est toujours pas lu, à l’heure écrite dans **E-mail quotidien à**                                       |
+| **Quelques fois par jour** | Un e-mail peu après un événement, si vous ne l’avez pas lu dans les 15 minutes. **E-mails par jour, au maximum** fixe la limite |
+| **Jamais**                 | Rien. La cloche continue de fonctionner                                                                                         |
+
+Ce que vous avez déjà lu n’est jamais envoyé, et chaque notification n’est envoyée qu’une fois. Un jour où tout est lu, aucun e-mail n’arrive.
+
+**Messages des discussions** est un choix à part, juste en dessous : voyez [Les e-mails des discussions](../../chats/notifications/#les-e-mails-des-discussions).
+
+## Que choisir ?
+
+| Vous…                                   | Choisissez                                                               |
+| --------------------------------------- | ------------------------------------------------------------------------ |
+| avez BusyPeople ouvert toute la journée | **Sur votre écran**, et **Jamais** par e-mail                            |
+| l’ouvrez de temps en temps              | **Quelques fois par jour**                                               |
+| aidez l’équipe une fois par semaine     | **Une fois par jour**                                                    |
+| avez besoin de vous concentrer          | Rien sur votre écran, et un coup d’œil à la cloche quand vous le décidez |
+
+## Un exemple
+
+Zoé travaille pour Acme le mardi et le vendredi. Elle garde **Une fois par jour**, et change l’heure pour 18 h : chaque soir où il s’est passé quelque chose, un e-mail le lui dit. Karim travaille toute la journée dans BusyPeople. Il active **Afficher les notifications sur cet appareil**, et choisit **Jamais** par e-mail.
+
+## Essayez vous-même
+
+1. Dans **Préférences**, activez **Afficher les notifications sur cet appareil**.
+2. [Créez un rappel](../reminders/) pour dans deux minutes.
+3. Allez dans un autre programme, et attendez.
+
+Une petite fenêtre montre votre rappel. Si vous préférez vous en passer, désactivez à nouveau le réglage.
+
+## Aller plus loin
+
+- **Chaque espace de travail a ses propres e-mails.** Vous pouvez choisir **Jamais** dans l’un, et **Une fois par jour** dans un autre.
+- **Ce que contient un e-mail :** les 10 dernières notifications non lues, avec leur total, sur les 48 dernières heures.
+- **Quelques fois par jour :** 4 e-mails au plus si vous n’y touchez pas, de 1 à 24, répartis dans la journée. Aucun ne part pendant que vous êtes en ligne.
+- **L’heure quotidienne** est dans votre fuseau horaire, écrit sous le champ.
+- **Sur l’icône :** si vous avez installé BusyPeople comme une application, son icône peut montrer le nombre de notifications et de messages non lus.
+- **Les événements** ne vous préviennent pas avant de commencer. [Connectez une application d’agenda](../../calendar/connect-a-calendar-app/) pour cela.
+
+## Ça ne marche pas
+
+| Vous voyez                                                   | Pourquoi, et que faire                                                                                                        |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| **Votre navigateur bloque les notifications de BusyPeople…** | Vous ou votre navigateur avez refusé. Autorisez-les dans les réglages du site, dans votre navigateur, puis rechargez la page. |
+| Le réglage est activé, et rien ne s’affiche                  | BusyPeople doit être ouvert, même dans un autre onglet. Vérifiez aussi que votre ordinateur ne fait pas taire le navigateur.  |
+| Pas d’**E-mails de notification**                            | Votre instance n’envoie pas d’e-mails.                                                                                        |
+| Aucun e-mail                                                 | Vous aviez tout lu. Sinon, regardez dans vos courriers indésirables.                                                          |
+| **Saisissez une heure comme 08:00.**                         | Écrivez deux chiffres, deux-points, deux chiffres.                                                                            |
+
+## Et ensuite ?
+
+- [Lire vos notifications](../inbox/)
+- [Choisir ce qui vous prévient dans les discussions](../../chats/notifications/)

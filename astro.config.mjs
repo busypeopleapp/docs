@@ -68,6 +68,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'calendar' } }],
                 },
                 {
+                    label: 'Home and notifications',
+                    translations: { fr: 'Accueil et notifications' },
+                    items: [{ autogenerate: { directory: 'overview' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

@@ -2,7 +2,7 @@
 title: Choisir ce qui vous prévient
 description: Garder ce qui compte, et faire taire le reste. Régler chaque discussion, la mettre en sourdine un moment, la masquer, et choisir vos e-mails.
 sidebar: { order: 14 }
-translationOf: 'b33152277c9a'
+translationOf: 'fb44f65472db'
 ---
 
 Entendez ce qui vous concerne, et travaillez au calme le reste du temps.
@@ -93,6 +93,7 @@ Karim est dans huit discussions.
 - **Un e-mail contient** au plus les 10 derniers messages, avec le total.
 - **Vos propres messages**, et les annonces comme « Karim a rejoint la discussion », ne préviennent jamais.
 - **Les rappels** arrivent dans tous les cas, dans votre **Boîte de réception**. Voyez [Créer un rappel](../reminders/).
+- **Tout le reste**, comme un commentaire sur votre tâche, a ses propres réglages. Voyez [Choisir comment vous êtes prévenu](../../overview/choose-how-you-are-told/).
 
 ## Ça ne marche pas
 

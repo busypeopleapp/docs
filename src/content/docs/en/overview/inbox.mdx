@@ -1,0 +1,81 @@
+---
+title: Read your notifications
+description: Find what your colleagues did that concerns you, and clear it once you have seen it.
+sidebar: { order: 2 }
+---
+
+import Bell from '@lucide/astro/icons/bell';
+import CheckCheck from '@lucide/astro/icons/check-check';
+import Inbox from '@lucide/astro/icons/inbox';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+Someone comments on your task or invites you to a meeting while you are elsewhere. BusyPeople keeps it for you.
+
+## What is a notification?
+
+A **notification** is a short message that says "this happened, and it concerns you". It's like a slip left in your letterbox: it doesn't hold the parcel, it tells you where to pick it up. Your **Inbox** keeps them all, the newest first.
+
+## See them
+
+Click the bell <Bell /> in the icon bar. The number on it says how many you haven't read.
+
+![The bell's list: a reminder, a mention, comments and invitations. A dot marks the unread ones.](../../../../assets/screenshots/en/overview/bell-light.webp)
+![The bell's list: a reminder, a mention, comments and invitations. A dot marks the unread ones.](../../../../assets/screenshots/en/overview/bell-dark.webp)
+
+- **A dot** before a line means that you haven't read it.
+- **Click a line** to go to what it's about. It's then marked as read.
+- **Mark all as read** clears the number at once.
+
+The bell shows the last ten. For the older ones, click **See all notifications**, or **Overview** <LayoutDashboard />, then **Inbox** <Inbox />.
+
+![The Inbox, with the button Mark all as read and the switch Unread only.](../../../../assets/screenshots/en/overview/inbox-light.webp)
+![The Inbox, with the button Mark all as read and the switch Unread only.](../../../../assets/screenshots/en/overview/inbox-dark.webp)
+
+There, **Unread only** hides those you have read.
+
+## What sends you one
+
+| Where         | You are notified when…                                                                                                                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tasks**     | someone assigns you a task; someone comments on a task that is yours, that you created, or on which you wrote                                                                                                  |
+| **Pages**     | someone writes your name with `@`; comments on a page you own, or answers in a comment thread you wrote in; approves your page or asks for changes; changes a page you [follow](../../documents/write-a-page/) |
+| **Reviews**   | a page that you review, or your page if nobody reviews it, reaches its review date                                                                                                                             |
+| **Calendar**  | someone invites you, or answers your invitation; an external person waits in the call of your event                                                                                                            |
+| **Reminders** | a [reminder](../reminders/) is due                                                                                                                                                                             |
+| **Account**   | an administrator changes your picture or deletes your emoji; the export of your data is ready                                                                                                                  |
+
+**Chat messages aren't here.** They have their own numbers, beside each chat: see [Choose what notifies you](../../chats/notifications/). What you do yourself never notifies you.
+
+## An example
+
+Back from the visit of the hall, Alice sees a 6 on the bell. She clicks it. Karim commented on "Order the badges", assigned to her: she clicks, reads that the printer can deliver on Friday, and answers. Zoé mentioned her in "Text for the poster": she opens it at the right paragraph. The rest is only answers to her invitations. She clicks **Mark all as read**.
+
+## Try it yourself
+
+1. [Set a reminder](../reminders/) for two minutes from now.
+2. Wait for the number on the bell <Bell /> to go up.
+3. Click the bell, then the line. The number goes down.
+
+## Go further
+
+- **Nothing to delete:** a notification that you have read stays in the Inbox, without its dot.
+- **Followed pages** notify you once an hour at most, even after ten changes.
+- **A group's name** in a page notifies its members, unless the group is too big: usually more than 100 people.
+- **What you can't open any more** stays unnamed: "a page you can't see", "a deleted task".
+- **Several workspaces:** each has its own Inbox.
+- **Administrators** also get those about the apps installed in the workspace.
+
+## It doesn't work
+
+| You see                         | Why, and what to do                                                                                      |
+| ------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Nothing new.**                | Nobody did anything that concerns you. That's normal at the beginning.                                   |
+| A number that doesn't go down   | It may be the one of **Chats** or **Calendar**. For the bell, click **Mark all as read** <CheckCheck />. |
+| No notification for a comment   | The page or the task isn't yours, and you haven't written there. To hear of a page, follow it.           |
+| You miss them, or have too many | Choose [how you are told](../choose-how-you-are-told/).                                                  |
+
+## Where to go next
+
+- [Choose how you are told](../choose-how-you-are-told/)
+- [Set and manage your reminders](../reminders/)
+- [Choose what notifies you in chats](../../chats/notifications/)

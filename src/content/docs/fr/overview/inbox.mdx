@@ -1,0 +1,82 @@
+---
+title: Lire vos notifications
+description: Retrouver ce que les autres ont fait et qui vous concerne, et le classer une fois vu.
+sidebar: { order: 2 }
+translationOf: 'c101f780d563'
+---
+
+import Bell from '@lucide/astro/icons/bell';
+import CheckCheck from '@lucide/astro/icons/check-check';
+import Inbox from '@lucide/astro/icons/inbox';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+Quelqu’un commente votre tâche ou vous invite à une réunion pendant que vous êtes ailleurs. BusyPeople le garde pour vous.
+
+## Qu’est-ce qu’une notification ?
+
+Une **notification** est un court message qui dit « voici ce qui s’est passé, et cela vous concerne ». C’est comme un avis de passage dans votre boîte aux lettres : il ne contient pas le colis, il vous dit où aller le chercher. Votre **Boîte de réception** les garde toutes, les plus récentes d’abord.
+
+## Les voir
+
+Cliquez sur la cloche <Bell /> dans la barre d’icônes. Le nombre dessus dit combien vous n’en avez pas lu.
+
+![La liste de la cloche : un rappel, une mention, des commentaires et des invitations. Un point marque celles qui ne sont pas lues.](../../../../assets/screenshots/fr/overview/bell-light.webp)
+![La liste de la cloche : un rappel, une mention, des commentaires et des invitations. Un point marque celles qui ne sont pas lues.](../../../../assets/screenshots/fr/overview/bell-dark.webp)
+
+- **Un point** devant une ligne indique que vous ne l’avez pas lue.
+- **Cliquez sur une ligne** pour aller à ce dont elle parle. Elle est alors marquée comme lue.
+- **Tout marquer comme lu** efface le nombre d’un coup.
+
+La cloche montre les dix dernières. Pour les plus anciennes, cliquez sur **Voir toutes les notifications**, ou sur **Vue d’ensemble** <LayoutDashboard />, puis **Boîte de réception** <Inbox />.
+
+![La boîte de réception, avec le bouton Tout marquer comme lu et l’interrupteur Non lues seulement.](../../../../assets/screenshots/fr/overview/inbox-light.webp)
+![La boîte de réception, avec le bouton Tout marquer comme lu et l’interrupteur Non lues seulement.](../../../../assets/screenshots/fr/overview/inbox-dark.webp)
+
+Là, **Non lues seulement** masque celles que vous avez lues.
+
+## Ce qui vous en envoie une
+
+| Où             | Vous êtes prévenu(e) quand…                                                                                                                                                                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tâches**     | quelqu’un vous attribue une tâche ; quelqu’un commente une tâche qui est à vous, que vous avez créée, ou sur laquelle vous avez écrit                                                                                                                               |
+| **Pages**      | quelqu’un écrit votre nom avec `@` ; commente une page dont vous êtes propriétaire, ou répond dans un fil de commentaires où vous avez écrit ; approuve votre page ou demande des modifications ; modifie une page que vous [suivez](../../documents/write-a-page/) |
+| **Relectures** | une page que vous relisez, ou votre page si personne ne la relit, arrive à sa date de relecture                                                                                                                                                                     |
+| **Agenda**     | quelqu’un vous invite, ou répond à votre invitation ; une personne externe attend dans l’appel de votre événement                                                                                                                                                   |
+| **Rappels**    | un [rappel](../reminders/) arrive à son heure                                                                                                                                                                                                                       |
+| **Compte**     | un administrateur change votre photo ou supprime votre emoji ; l’export de vos données est prêt                                                                                                                                                                     |
+
+**Les messages des discussions ne sont pas ici.** Ils ont leurs propres nombres, à côté de chaque discussion : voyez [Choisir ce qui vous prévient](../../chats/notifications/). Ce que vous faites vous-même ne vous prévient jamais.
+
+## Un exemple
+
+De retour de la visite de la salle, Alice voit un 6 sur la cloche. Elle clique dessus. Karim a commenté « Commander les badges », qui lui est attribuée : elle clique, lit que l’imprimerie peut livrer vendredi, et répond. Zoé l’a mentionnée dans « Texte de l’affiche » : elle ouvre la page au bon paragraphe. Le reste, ce sont des réponses à ses invitations. Elle clique sur **Tout marquer comme lu**.
+
+## Essayez vous-même
+
+1. [Créez un rappel](../reminders/) pour dans deux minutes.
+2. Attendez que le nombre sur la cloche <Bell /> augmente.
+3. Cliquez sur la cloche, puis sur la ligne. Le nombre diminue.
+
+## Aller plus loin
+
+- **Rien à supprimer :** une notification lue reste dans la boîte de réception, sans son point.
+- **Les pages suivies** vous préviennent une fois par heure au plus, même après dix changements.
+- **Le nom d’un groupe** dans une page prévient ses membres, sauf si le groupe est trop grand : d’habitude, plus de 100 personnes.
+- **Ce que vous ne pouvez plus ouvrir** reste sans nom : « une page que vous ne pouvez pas voir », « une tâche supprimée ».
+- **Plusieurs espaces de travail :** chacun a sa boîte de réception.
+- **Les administrateurs** reçoivent aussi celles qui concernent les applications installées dans l’espace de travail.
+
+## Ça ne marche pas
+
+| Vous voyez                              | Pourquoi, et que faire                                                                                                              |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Rien de nouveau.**                    | Personne n’a rien fait qui vous concerne. C’est normal au début.                                                                    |
+| Un nombre qui ne diminue pas            | C’est peut-être celui des **Discussions** ou de l’**Agenda**. Pour la cloche, cliquez sur **Tout marquer comme lu** <CheckCheck />. |
+| Pas de notification pour un commentaire | La page ou la tâche n’est pas à vous, et vous n’y avez pas écrit. Pour avoir des nouvelles d’une page, suivez-la.                   |
+| Vous les manquez, ou vous en avez trop  | Choisissez [comment vous êtes prévenu](../choose-how-you-are-told/).                                                                |
+
+## Et ensuite ?
+
+- [Choisir comment vous êtes prévenu](../choose-how-you-are-told/)
+- [Créer et gérer vos rappels](../reminders/)
+- [Choisir ce qui vous prévient dans les discussions](../../chats/notifications/)

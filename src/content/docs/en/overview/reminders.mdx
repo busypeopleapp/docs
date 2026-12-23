@@ -1,0 +1,103 @@
+---
+title: Set and manage your reminders
+description: Ask BusyPeople to remind you of something, remind a colleague, and tick off what is done.
+sidebar: { order: 4 }
+---
+
+import BellOff from '@lucide/astro/icons/bell-off';
+import BellPlus from '@lucide/astro/icons/bell-plus';
+import BellRing from '@lucide/astro/icons/bell-ring';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+import X from '@lucide/astro/icons/x';
+
+"Call the caterer back at four." Write it down once, and stop thinking about it.
+
+## What is a reminder?
+
+A **reminder** is a notification that you order in advance: a text, a day and a time. Think of an alarm clock with a note on it.
+
+| Prefer…                                     | When                                                   |
+| ------------------------------------------- | ------------------------------------------------------ |
+| a **reminder**                              | it's a small thing to remember, for one person         |
+| a [task](../../projects/create-a-task/)     | it's work to do, that others must be able to follow    |
+| an [event](../../calendar/create-an-event/) | it takes place at a given time, and takes up your time |
+
+## Set a reminder
+
+1. Click **Overview** <LayoutDashboard />, then **My reminders** <BellRing />.
+2. Click **Set a reminder** <BellPlus />.
+3. In **What about**, write what you want to read at that time.
+4. Choose the **Day** and the **Time**. Without a time, it comes at 9:00.
+5. Click **Set the reminder**.
+
+![The window Set a reminder: for whom, what about, the day and the time.](../../../../assets/screenshots/en/overview/new-reminder-light.webp)
+![The window Set a reminder: for whom, what about, the day and the time.](../../../../assets/screenshots/en/overview/new-reminder-dark.webp)
+
+At that time, you get a [notification](../inbox/).
+
+### For someone else
+
+In the same window, under **For**, type a name in **Or someone else…**, and choose the person. They receive the reminder with your name on it. **Remind me instead** goes back to you.
+
+## The other ways to set one
+
+| From                | How                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| A message in a chat | **Remind me about this** <BellPlus />, on the message. See [Set a reminder from a chat](../../chats/reminders/) |
+| Any chat            | Type `/remindme call the caterer tomorrow at 10:00`                                                             |
+| A page              | Add a **Date**, click it, and turn on **Remind me**. See [Write a page](../../documents/write-a-page/)          |
+| A to-do in a page   | Put a date in the to-do: the reminder is set by itself                                                          |
+
+They all come together in **My reminders**.
+
+## Find them again
+
+![My reminders, tab Overdue: Call the caterer back, with the button to mark it as done.](../../../../assets/screenshots/en/overview/reminders-light.webp)
+![My reminders, tab Overdue: Call the caterer back, with the button to mark it as done.](../../../../assets/screenshots/en/overview/reminders-dark.webp)
+
+| Tab                | What it holds                                    | What you can do                                                                               |
+| ------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| **Overdue**        | Their time has come, and you haven't ticked them | **Mark as done** <CircleCheck />                                                              |
+| **Upcoming**       | Those to come                                    | **Mark as done** <CircleCheck />, or **Don’t remind me** <BellOff /> if you no longer need it |
+| **Done**           | Those you ticked                                 | **Mark as not done**, if it was a mistake                                                     |
+| **Set for others** | Those you set for colleagues                     | **Cancel this reminder** <X />, until it's sent                                               |
+
+Click a line to go back to the message or the page it comes from.
+
+**Tick what you have done.** A reminder stays in **Overdue** until then, and its number stays beside **My reminders**.
+
+## An example
+
+Alice sets "Call the caterer back" for 14:00. She also sets "Print the badges" for Zoé, tomorrow at 9:00. At 14:00, the bell shows a new notification. She calls, then clicks **Mark as done**. In the evening, she learns that the badges are already printed: in **Set for others**, she cancels Zoé's reminder before it leaves.
+
+## Try it yourself
+
+1. Set a reminder "Test" for today, two minutes from now.
+2. When it arrives, open **My reminders**: it's under **Overdue**.
+3. Click **Mark as done** <CircleCheck />. It moves to **Done**.
+
+## Go further
+
+- **How precise:** a reminder can take up to a minute more.
+- **To-dos:** marking the reminder of a to-do as done also ticks the to-do in the page. Ticking the to-do marks the reminder as done. If the to-do is linked to a task assigned to someone, the reminder is for that person.
+- **Undo:** after you click **Mark as done** or **Don’t remind me**, a message offers **Undo** for a few seconds.
+- **A reminder can't be edited:** turn it off, and set another one. For a page, change the date in the page.
+- **Someone you remind** can turn it off. You then no longer decide.
+- **If you lose access** to the chat or the page, its reminders no longer reach you.
+- **Limits:** 100 waiting for you, 50 that you set for others, and 1,000 characters each.
+
+## It doesn't work
+
+| You see                             | Why, and what to do                                                                                                                         |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **This time is already past.**      | Choose a later time.                                                                                                                        |
+| **This reminder was already sent.** | It's too late to cancel it. Write to the person.                                                                                            |
+| Nothing at the right time           | BusyPeople was closed: the reminder waits under the bell. To be told elsewhere, see [Choose how you are told](../choose-how-you-are-told/). |
+| A number that stays                 | A reminder is still in **Overdue**. Mark it as done.                                                                                        |
+
+## Where to go next
+
+- [Read your notifications](../inbox/)
+- [Set a reminder from a chat](../../chats/reminders/)
+- [Create a task and subtasks](../../projects/create-a-task/)

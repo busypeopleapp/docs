@@ -1,0 +1,104 @@
+---
+title: Créer et gérer vos rappels
+description: Demander à BusyPeople de vous rappeler quelque chose, le rappeler à une autre personne, et cocher ce qui est fait.
+sidebar: { order: 4 }
+translationOf: '87befbe59f9b'
+---
+
+import BellOff from '@lucide/astro/icons/bell-off';
+import BellPlus from '@lucide/astro/icons/bell-plus';
+import BellRing from '@lucide/astro/icons/bell-ring';
+import CircleCheck from '@lucide/astro/icons/circle-check';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+import X from '@lucide/astro/icons/x';
+
+« Rappeler le traiteur à quatre heures. » Notez-le une fois, et n’y pensez plus.
+
+## Qu’est-ce qu’un rappel ?
+
+Un **rappel** est une notification que vous commandez à l’avance : un texte, un jour et une heure. Pensez à un réveil avec un petit mot collé dessus.
+
+| Préférez…                                       | Quand                                                           |
+| ----------------------------------------------- | --------------------------------------------------------------- |
+| un **rappel**                                   | c’est une petite chose à ne pas oublier, pour une personne      |
+| une [tâche](../../projects/create-a-task/)      | c’est un travail à faire, que les autres doivent pouvoir suivre |
+| un [événement](../../calendar/create-an-event/) | cela se passe à un moment donné, et prend votre temps           |
+
+## Créer un rappel
+
+1. Cliquez sur **Vue d’ensemble** <LayoutDashboard />, puis sur **Mes rappels** <BellRing />.
+2. Cliquez sur **Créer un rappel** <BellPlus />.
+3. Dans **À propos de**, écrivez ce que vous voulez lire à ce moment-là.
+4. Choisissez le **Jour** et l’**Heure**. Sans heure, il arrive à 9 h.
+5. Cliquez sur **Créer le rappel**.
+
+![La fenêtre Créer un rappel : pour qui, à propos de quoi, le jour et l’heure.](../../../../assets/screenshots/fr/overview/new-reminder-light.webp)
+![La fenêtre Créer un rappel : pour qui, à propos de quoi, le jour et l’heure.](../../../../assets/screenshots/fr/overview/new-reminder-dark.webp)
+
+À ce moment-là, vous recevez une [notification](../inbox/).
+
+### Pour quelqu’un d’autre
+
+Dans la même fenêtre, sous **Pour**, écrivez un nom dans **Ou quelqu’un d’autre…**, et choisissez la personne. Elle reçoit le rappel avec votre nom. **Me le rappeler à moi** revient à vous.
+
+## Les autres façons d’en créer un
+
+| Depuis                       | Comment                                                                                                                     |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Un message d’une discussion  | **Me le rappeler** <BellPlus />, sur le message. Voyez [Créer un rappel depuis une discussion](../../chats/reminders/)      |
+| N’importe quelle discussion  | Écrivez `/remindme appeler le traiteur demain à 10h`                                                                        |
+| Une page                     | Ajoutez une **Date**, cliquez dessus, et activez **Me le rappeler**. Voyez [Écrire une page](../../documents/write-a-page/) |
+| Une case à cocher d’une page | Mettez une date dans la ligne : le rappel se crée tout seul                                                                 |
+
+Ils se retrouvent tous dans **Mes rappels**.
+
+## Les retrouver
+
+![Mes rappels, onglet En retard : Rappeler le traiteur, avec le bouton pour le marquer comme fait.](../../../../assets/screenshots/fr/overview/reminders-light.webp)
+![Mes rappels, onglet En retard : Rappeler le traiteur, avec le bouton pour le marquer comme fait.](../../../../assets/screenshots/fr/overview/reminders-dark.webp)
+
+| Onglet              | Ce qu’il contient                                     | Ce que vous pouvez faire                                                                                       |
+| ------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **En retard**       | Leur heure est passée, et vous ne les avez pas cochés | **Marquer comme fait** <CircleCheck />                                                                         |
+| **À venir**         | Ceux qui arrivent                                     | **Marquer comme fait** <CircleCheck />, ou **Ne pas me le rappeler** <BellOff /> si vous n’en avez plus besoin |
+| **Faits**           | Ceux que vous avez cochés                             | **Marquer comme non fait**, si c’était une erreur                                                              |
+| **Pour les autres** | Ceux que vous avez créés pour d’autres personnes      | **Annuler ce rappel** <X />, tant qu’il n’est pas parti                                                        |
+
+Cliquez sur une ligne pour revenir au message ou à la page d’où elle vient.
+
+**Cochez ce que vous avez fait.** Un rappel reste dans **En retard** jusque-là, et son nombre reste à côté de **Mes rappels**.
+
+## Un exemple
+
+Alice crée « Rappeler le traiteur » pour 14 h. Elle crée aussi « Imprimer les badges » pour Zoé, demain à 9 h. À 14 h, la cloche montre une nouvelle notification. Elle appelle, puis clique sur **Marquer comme fait**. Le soir, elle apprend que les badges sont déjà imprimés : dans **Pour les autres**, elle annule le rappel de Zoé avant qu’il parte.
+
+## Essayez vous-même
+
+1. Créez un rappel « Test » pour aujourd’hui, dans deux minutes.
+2. Quand il arrive, ouvrez **Mes rappels** : il est sous **En retard**.
+3. Cliquez sur **Marquer comme fait** <CircleCheck />. Il passe dans **Faits**.
+
+## Aller plus loin
+
+- **La précision :** un rappel peut prendre jusqu’à une minute de plus.
+- **Les cases à cocher :** marquer comme fait le rappel d’une case la coche aussi dans la page. Cocher la case marque le rappel comme fait. Si la case est liée à une tâche attribuée à quelqu’un, le rappel est pour cette personne.
+- **Annuler :** après **Marquer comme fait** ou **Ne pas me le rappeler**, un message propose **Annuler** pendant quelques secondes.
+- **Un rappel ne se modifie pas :** désactivez-le, et créez-en un autre. Pour une page, changez la date dans la page.
+- **La personne à qui vous rappelez quelque chose** peut désactiver le rappel. Ce n’est alors plus vous qui décidez.
+- **Si vous perdez l’accès** à la discussion ou à la page, ses rappels ne vous parviennent plus.
+- **Limites :** 100 en attente pour vous, 50 que vous créez pour les autres, et 1 000 caractères chacun.
+
+## Ça ne marche pas
+
+| Vous voyez                       | Pourquoi, et que faire                                                                                                                                           |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ce moment est déjà passé.**    | Choisissez une heure plus tardive.                                                                                                                               |
+| **Ce rappel a déjà été envoyé.** | Il est trop tard pour l’annuler. Écrivez à la personne.                                                                                                          |
+| Rien au bon moment               | BusyPeople était fermé : le rappel attend sous la cloche. Pour être prévenu(e) ailleurs, voyez [Choisir comment vous êtes prévenu](../choose-how-you-are-told/). |
+| Un nombre qui reste              | Un rappel est encore dans **En retard**. Marquez-le comme fait.                                                                                                  |
+
+## Et ensuite ?
+
+- [Lire vos notifications](../inbox/)
+- [Créer un rappel depuis une discussion](../../chats/reminders/)
+- [Créer une tâche et des sous-tâches](../../projects/create-a-task/)

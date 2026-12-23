@@ -22,7 +22,7 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Icon bar**, **menu**, **header**: the narrow bar of icons on the edge, the list next to it, and the top of a page with its title and buttons. The menu can be folded, and the header compact. See [A tour of the screen](../tour/).
 
-**Home**: your day on one page. **Pulse**: what changed lately in the team.
+**Home**: your day on one page. **Pulse**: what changed lately in the team. See [Start your day with Home](../../overview/home/) and [See what changed with Pulse](../../overview/pulse/).
 
 ## Projects and tasks
 
@@ -114,9 +114,9 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 ## Your account
 
-**Notification**: a message from BusyPeople saying that something concerns you. You find them in your **Inbox**.
+**Notification**: a message from BusyPeople saying that something concerns you. You find them in your **Inbox**. See [Read your notifications](../../overview/inbox/).
 
-**Reminder**: a notification you ask for, at a time you choose. See [Set a reminder from a chat](../../chats/reminders/).
+**Reminder**: a notification you ask for, at a time you choose. See [Set and manage your reminders](../../overview/reminders/).
 
 **Second factor**: a second proof that it's you when you sign in, such as a code on your phone. See [Sign in](../sign-in/#the-second-step).
 

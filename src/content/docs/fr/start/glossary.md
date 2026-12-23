@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: '7133568e8647'
+translationOf: 'd376b9ebf677'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -23,7 +23,7 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Barre d’icônes**, **menu**, **en-tête** : la bande étroite d’icônes sur le bord, la liste à côté, et le haut d’une page avec son titre et ses boutons. Le menu peut être replié, et l’en-tête compact. Voyez [Le tour de l’écran](../tour/).
 
-**Accueil** : votre journée sur une page. **Pulse** : ce qui a changé récemment dans l’équipe.
+**Accueil** : votre journée sur une page. **Pulse** : ce qui a changé récemment dans l’équipe. Voyez [Commencer la journée avec l’accueil](../../overview/home/) et [Voir ce qui a changé avec Pulse](../../overview/pulse/).
 
 ## Projets et tâches
 
@@ -115,9 +115,9 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 ## Votre compte
 
-**Notification** : un message de BusyPeople qui vous dit que quelque chose vous concerne. Vous les trouvez dans votre **Boîte de réception**.
+**Notification** : un message de BusyPeople qui vous dit que quelque chose vous concerne. Vous les trouvez dans votre **Boîte de réception**. Voyez [Lire vos notifications](../../overview/inbox/).
 
-**Rappel** : une notification que vous demandez, au moment que vous choisissez. Voyez [Créer un rappel depuis une discussion](../../chats/reminders/).
+**Rappel** : une notification que vous demandez, au moment que vous choisissez. Voyez [Créer et gérer vos rappels](../../overview/reminders/).
 
 **Second facteur** : une deuxième preuve que c’est bien vous quand vous vous connectez, comme un code sur votre téléphone. Voyez [Se connecter](../sign-in/#la-deuxième-étape).
 

@@ -1,0 +1,79 @@
+---
+title: See what changed with Pulse
+description: Come back from a day off and know in two minutes what your team did, without asking anyone.
+sidebar: { order: 5 }
+---
+
+import Activity from '@lucide/astro/icons/activity';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+You were away on Friday. **Pulse** tells you what moved.
+
+## What is Pulse?
+
+**Pulse** is the newspaper of your team: the latest news, and a few figures. Don't confuse it with its two neighbours:
+
+| Page                   | The question it answers           |
+| ---------------------- | --------------------------------- |
+| [**Home**](../home/)   | What do **I** have to do today?   |
+| [**Inbox**](../inbox/) | What was said or asked **to me**? |
+| **Pulse**              | What happened **in the team**?    |
+
+To open it, click **Overview** <LayoutDashboard />, then **Pulse** <Activity />. There is nothing to answer, and nothing to tick.
+
+![Pulse: the activity, the projects, four figures, the calendar of the week, the active channels and the newest members.](../../../../assets/screenshots/en/overview/pulse-light.webp)
+![Pulse: the activity, the projects, four figures, the calendar of the week, the active channels and the newest members.](../../../../assets/screenshots/en/overview/pulse-dark.webp)
+
+## Read the activity
+
+**Activity** lists the latest events, the newest first:
+
+- a **task** created, completed, closed or reopened;
+- a **sprint** started or closed, a **milestone** reached;
+- a **page** created, or approved by a reviewer, which is written "published";
+- a **person** who joined the workspace.
+
+Click a line to open what it's about. For a new member, it opens your direct message. **Older** <ChevronRight /> and **Newer** <ChevronLeft /> turn the pages.
+
+## The other blocks
+
+| Block                       | What it shows                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Projects**                | Your most active projects, six at most. With a [sprint](../../projects/sprints/) going on, the bar says how much of it is done |
+| The four figures            | Open tasks and tasks done this week in your projects, pages waiting for review, and events in your calendar this week          |
+| **Your calendar this week** | The events of your own calendars, over the next seven days                                                                     |
+| **Active channels**         | The public channels where people wrote last. A good way to find one to join                                                    |
+| **New here**                | The newest members, with a button **Message** to welcome them                                                                  |
+
+## An example
+
+Karim comes back on Monday. In **Activity**, he reads that Zoé completed "Write the program", and that Alice started sprint 3 in "Open day". Under **Projects**, 3 tasks of 9 are done in this sprint. In **New here**, he sees a name he doesn't know, and writes "Welcome!". He didn't have to ask anyone what he had missed.
+
+## Try it yourself
+
+1. Open Pulse, and find the last thing you did yourself in **Activity**.
+2. Click **Older** <ChevronRight />, and look for something you didn't know.
+3. Click it to see more.
+
+## Go further
+
+- **Everyone has their own Pulse:** you only see your projects, and the pages you can open.
+- **What isn't there:** comments, messages, subtasks, and tasks that only changed date or person. To see everything that happened to a task, open it.
+- **How far back:** the 100 latest events, over one year.
+- **A small delay:** something new can take about half a minute to appear.
+- **The projects of others** don't count in the figures.
+
+## It doesn't work
+
+| You see                                 | Why, and what to do                                                                      |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Nothing happened lately.**            | You are in no project yet, and nobody wrote a page that you can open.                    |
+| Something your colleague did is missing | It's in a project or a page that you can't open. Ask them to add you.                    |
+| **You aren’t in a project yet.**        | Ask a colleague to add you to theirs, or [create one](../../projects/create-a-project/). |
+
+## Where to go next
+
+- [Start your day with Home](../home/)
+- [Find a channel, join it and leave it](../../chats/find-and-join-channels/)

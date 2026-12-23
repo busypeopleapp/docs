@@ -1,0 +1,80 @@
+---
+title: Voir ce qui a changé avec Pulse
+description: Revenir d’un jour de congé et savoir en deux minutes ce que votre équipe a fait, sans rien demander.
+sidebar: { order: 5 }
+translationOf: '90c5d47dd610'
+---
+
+import Activity from '@lucide/astro/icons/activity';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+
+Vous n’étiez pas là vendredi. **Pulse** vous dit ce qui a bougé.
+
+## Qu’est-ce que Pulse ?
+
+**Pulse** est le journal de votre équipe : les dernières nouvelles, et quelques chiffres. Ne le confondez pas avec ses deux voisins :
+
+| Page                                | La question à laquelle elle répond            |
+| ----------------------------------- | --------------------------------------------- |
+| [**Accueil**](../home/)             | Qu’est-ce que **je** dois faire aujourd’hui ? |
+| [**Boîte de réception**](../inbox/) | Que **m’a**-t-on dit ou demandé ?             |
+| **Pulse**                           | Que s’est-il passé **dans l’équipe** ?        |
+
+Pour l’ouvrir, cliquez sur **Vue d’ensemble** <LayoutDashboard />, puis sur **Pulse** <Activity />. Il n’y a rien à répondre, et rien à cocher.
+
+![Pulse : l’activité, les projets, quatre chiffres, l’agenda de la semaine, les canaux actifs et les derniers membres arrivés.](../../../../assets/screenshots/fr/overview/pulse-light.webp)
+![Pulse : l’activité, les projets, quatre chiffres, l’agenda de la semaine, les canaux actifs et les derniers membres arrivés.](../../../../assets/screenshots/fr/overview/pulse-dark.webp)
+
+## Lire l’activité
+
+**Activité** liste les derniers événements, les plus récents d’abord :
+
+- une **tâche** créée, terminée, fermée ou rouverte ;
+- un **sprint** lancé ou clos, un **jalon** atteint ;
+- une **page** créée, ou approuvée par un relecteur, ce qui s’écrit « a publié » ;
+- une **personne** qui a rejoint l’espace de travail.
+
+Cliquez sur une ligne pour ouvrir ce dont elle parle. Pour un nouveau membre, elle ouvre vos messages directs. **Plus anciennes** <ChevronRight /> et **Plus récentes** <ChevronLeft /> tournent les pages.
+
+## Les autres blocs
+
+| Bloc                               | Ce qu’il montre                                                                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Projets**                        | Vos projets les plus actifs, six au plus. Quand un [sprint](../../projects/sprints/) est en cours, la barre dit quelle part en est faite   |
+| Les quatre chiffres                | Les tâches ouvertes et celles terminées cette semaine dans vos projets, les pages en attente de relecture, et vos événements de la semaine |
+| **Votre calendrier cette semaine** | Les événements de vos propres agendas, sur les sept prochains jours                                                                        |
+| **Canaux actifs**                  | Les canaux publics où l’on a écrit en dernier. Une bonne façon d’en trouver un à rejoindre                                                 |
+| **Nouveaux venus**                 | Les derniers membres arrivés, avec un bouton **Message** pour leur souhaiter la bienvenue                                                  |
+
+## Un exemple
+
+Karim revient lundi. Dans **Activité**, il lit que Zoé a terminé « Écrire le programme », et qu’Alice a lancé le sprint 3 dans « Portes ouvertes ». Sous **Projets**, 3 tâches sur 9 sont terminées dans ce sprint. Dans **Nouveaux venus**, il voit un nom qu’il ne connaît pas, et écrit « Bienvenue ! ». Il n’a eu à demander à personne ce qu’il avait manqué.
+
+## Essayez vous-même
+
+1. Ouvrez Pulse, et trouvez dans **Activité** la dernière chose que vous avez faite.
+2. Cliquez sur **Plus anciennes** <ChevronRight />, et cherchez quelque chose que vous ne saviez pas.
+3. Cliquez dessus pour en voir plus.
+
+## Aller plus loin
+
+- **Chacun a son propre Pulse :** vous ne voyez que vos projets, et les pages que vous pouvez ouvrir.
+- **Ce qui n’y est pas :** les commentaires, les messages, les sous-tâches, et les tâches qui ont seulement changé de date ou de personne. Pour tout savoir d’une tâche, ouvrez-la.
+- **Jusqu’où :** les 100 derniers événements, sur un an.
+- **Un petit délai :** une nouveauté peut prendre une demi-minute environ avant d’apparaître.
+- **Les projets des autres** ne comptent pas dans les chiffres.
+
+## Ça ne marche pas
+
+| Vous voyez                                   | Pourquoi, et que faire                                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| **Rien de neuf ces derniers temps.**         | Vous n’êtes encore dans aucun projet, et personne n’a écrit de page que vous pouvez ouvrir.       |
+| Il manque quelque chose que quelqu’un a fait | C’est dans un projet ou une page que vous ne pouvez pas ouvrir. Demandez qu’on vous y ajoute.     |
+| **Vous n’êtes encore dans aucun projet.**    | Demandez à quelqu’un de vous ajouter au sien, ou [créez-en un](../../projects/create-a-project/). |
+
+## Et ensuite ?
+
+- [Commencer la journée avec l’accueil](../home/)
+- [Trouver un canal, le rejoindre et le quitter](../../chats/find-and-join-channels/)

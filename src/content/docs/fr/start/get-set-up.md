@@ -2,7 +2,7 @@
 title: Terminer la liste « Pour bien démarrer »
 description: Les huit étapes qui vous attendent sur l’accueil la première fois, à quoi sert chacune, et lesquelles comptent le plus.
 sidebar: { order: 7 }
-translationOf: '698f7ed962dd'
+translationOf: '1a5041af89e8'
 ---
 
 La première fois que vous ouvrez un espace de travail, l’accueil montre une liste appelée **Pour bien démarrer**. Elle a jusqu’à huit étapes courtes. Une fois qu’elles sont faites, votre équipe sait qui vous êtes, et votre appareil est prêt pour les discussions et les appels.
@@ -61,7 +61,7 @@ L’accueil vous aide aussi à rencontrer votre équipe :
 - Pour la masquer, cliquez sur **Masquer la configuration** en haut de l’accueil. **Terminer la configuration** la fait revenir.
 - Pour la recommencer, ouvrez **Paramètres**, puis **Recommencer la configuration**.
 
-Quand toutes les étapes sont faites ou ignorées, BusyPeople vous montre **Pulse**, la page des nouveautés de votre équipe. À partir de là, l’accueil est votre journée.
+Quand toutes les étapes sont faites ou ignorées, BusyPeople vous montre [Pulse](../../overview/pulse/), la page des nouveautés de votre équipe. À partir de là, [l’accueil](../../overview/home/) est votre journée.
 
 ## Aller plus loin
 
