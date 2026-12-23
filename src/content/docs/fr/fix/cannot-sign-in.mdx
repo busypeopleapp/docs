@@ -1,0 +1,88 @@
+---
+title: Vous n’arrivez pas à vous connecter
+description: Mot de passe refusé, téléphone perdu, déconnexion inattendue. Trouvez votre cas, et rentrez.
+sidebar: { order: 2 }
+translationOf: 'bdc51d28733b'
+---
+
+La porte ne s’ouvre pas. Cherchez votre cas ci-dessous, du plus courant au plus rare.
+
+## Avant de commencer
+
+Vérifiez que vous êtes devant la bonne porte. L’adresse en haut de votre navigateur doit être celle de votre espace de travail, comme `https://acme.example.com`. Chaque espace a la sienne, et ses propres façons de se connecter. Voyez [Trouver votre adresse](../../start/workspaces/#trouver-votre-adresse).
+
+## Votre adresse ou votre mot de passe est refusé
+
+La page dit **Authentification invalide**. Elle ne dit pas lequel des deux est faux, pour que personne ne puisse deviner qui a un compte.
+
+1. Regardez votre adresse e-mail. Ce doit être celle qui a reçu votre invitation.
+2. Regardez la touche <kbd>Verr. Maj.</kbd>. Les majuscules comptent dans un mot de passe.
+3. Si votre navigateur remplit le mot de passe tout seul, effacez-le et tapez-le.
+4. Toujours refusé ? [Récupérez votre mot de passe](../../start/recover-your-password/) : cela prend deux minutes.
+
+**Vous n’avez jamais choisi de mot de passe ?** Votre compte n’est pas encore activé. Ouvrez le lien de votre invitation : voyez [Activer votre compte](../../start/activate-your-account/).
+
+## Votre second facteur ne marche pas
+
+| Ce qui se passe                                                     | Que faire                                                                                                         |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Le code de votre application est refusé                             | Il change toutes les 30 secondes : tapez le nouveau. Vérifiez que l’heure de votre téléphone se règle toute seule |
+| « Trop de codes erronés. Connectez-vous à nouveau. »                | Recommencez depuis votre mot de passe. Vous avez cinq essais à chaque fois                                        |
+| « La vérification a pris trop de temps. Connectez-vous à nouveau. » | Vous aviez cinq minutes. Recommencez                                                                              |
+| Vous n’avez pas votre téléphone ou votre clé                        | Cliquez sur **Utiliser un code de récupération**, et tapez l’un de ceux que vous avez gardés                      |
+| Vous n’avez plus rien, pas même les codes                           | Demandez à un **administrateur de l’instance** : il peut réinitialiser vos seconds facteurs                       |
+
+Une fois à l’intérieur, [créez de nouveaux codes de récupération](../../account/protect-your-account/#garder-vos-codes-de-récupération).
+
+## Le bouton de Google ou de votre organisation échoue
+
+| La page dit                                                                                                 | Que faire                                                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| « Vous avez annulé chez … »                                                                                 | Vous avez fermé l’autre page, ou refusé. Cliquez de nouveau sur le bouton                                                                                             |
+| « Cette connexion a expiré, a déjà été utilisée ou a été commencée dans un autre navigateur. Recommencez. » | Revenez à la page de connexion de votre espace, et cliquez là sur le bouton, dans le même navigateur                                                                  |
+| « Aucun compte ici n’utilise ce compte … »                                                                  | Vous avez été invité(e) avec une autre adresse. Connectez-vous avec votre mot de passe, puis [liez le compte](../../start/sign-in/#avec-un-compte-que-vous-avez-déjà) |
+| « Votre adresse e-mail n’est pas dans un domaine que cet espace de travail autorise. »                      | L’espace n’accepte que certaines adresses. Demandez à un administrateur de l’espace                                                                                   |
+
+## Vous avez été déconnecté(e) sans l’avoir demandé
+
+La page de connexion dit souvent pourquoi :
+
+| La page dit                                                            | Pourquoi, et que faire                                                                                                            |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Votre session a expiré.**                                            | Vous n’aviez pas utilisé BusyPeople depuis un certain temps. Cochez **Rester connecté** la prochaine fois, sur un appareil à vous |
+| **Votre session a été fermée depuis un autre appareil.**               | Vous l’avez fait depuis la liste de vos sessions. Ce n’était pas vous ? Voyez ci-dessous                                          |
+| **Votre mot de passe a été changé. Connectez-vous avec le nouveau.**   | Vous l’avez changé ailleurs. Ce n’était pas vous ? Voyez ci-dessous                                                               |
+| **Un administrateur a fermé votre session.**                           | Connectez-vous de nouveau. Si c’est refusé, demandez-lui                                                                          |
+| **Connectez-vous à nouveau avec votre second facteur pour continuer.** | Votre espace demande désormais un second facteur. Reconnectez-vous, et suivez la page                                             |
+| **Cet espace de travail n’autorise plus votre méthode de connexion…**  | Les administrateurs ont changé les façons de se connecter. Prenez-en une autre sur la page                                        |
+| **Votre compte a été désactivé. Contactez votre administrateur.**      | Un administrateur de l’instance a fermé votre compte. Seul un administrateur de l’instance peut le rouvrir                        |
+
+Cela arrive tous les jours, sans message ? Votre navigateur efface peut-être ses données en se fermant, ou vous êtes dans une fenêtre privée.
+
+> [!WARNING]
+> Vous n’avez ni changé votre mot de passe, ni fermé votre session ? Quelqu’un d’autre utilise peut-être votre compte. [Réinitialisez votre mot de passe](../../start/recover-your-password/) tout de suite, en cochant **Fermer mes autres sessions**, et prévenez un administrateur.
+
+## Un exemple
+
+Lundi matin, Zoé lit **Votre session a expiré.** Elle était absente deux semaines, et n’avait pas coché **Rester connecté**. Elle valide le mot de passe déjà rempli : **Authentification invalide**. Son navigateur avait mis celui d’un autre site. Elle le tape elle-même, et elle entre.
+
+## Essayez vous-même
+
+Vérifiez dès maintenant que vous ne resterez pas bloqué(e) :
+
+1. Ouvrez **Paramètres**, puis **Sécurité**.
+2. Sous **Seconds facteurs**, regardez combien de codes de récupération il reste, si vous utilisez un second facteur.
+3. Retrouvez l’endroit où vous les avez gardés. Impossible ? Créez-en de nouveaux.
+
+## Aller plus loin
+
+- **« Trop de tentatives. »** BusyPeople ralentit ceux qui essaient beaucoup de mots de passe. Le message dit combien de temps attendre. Réessayer plus tôt ne sert à rien.
+- **L’e-mail de récupération n’arrive pas.** La page dit la même chose, que le compte existe ou non. Vérifiez l’adresse, puis vos courriers indésirables.
+- **L’administrateur de votre espace ne peut pas voir votre mot de passe**, ni en choisir un pour vous. Personne ne le peut.
+- **Vos messages ne dépendent pas de ce mot de passe.** Les discussions chiffrées ont leurs propres clés : voyez [Vous ne pouvez pas lire des messages privés](../unreadable-messages/).
+
+## Et ensuite ?
+
+- [Se connecter](../../start/sign-in/), avec toutes les façons et leurs messages
+- [Protéger votre compte](../../account/protect-your-account/)
+- [Demander de l’aide](../ask-for-help/)

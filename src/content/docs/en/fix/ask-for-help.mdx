@@ -1,0 +1,80 @@
+---
+title: Ask for help
+description: Whom to ask, what to tell them, and what never to send. A good question gets a quick answer.
+sidebar: { order: 8 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import Wrench from '@lucide/astro/icons/wrench';
+
+You tried, and it still doesn't work. Someone can help you, faster if you tell them the right things.
+
+## Whom to ask?
+
+| Your problem                                                          | Ask                                                             |
+| --------------------------------------------------------------------- | --------------------------------------------------------------- |
+| You don't have access to a page                                       | Its owner, or the person who told you about it                  |
+| You don't have access to a project, or can't change it                | An admin of the project                                         |
+| A part of BusyPeople is turned off, you can't sign in, no invitation  | A **workspace admin**                                           |
+| Lost second factor, account deactivated, BusyPeople down for everyone | An **instance administrator**: they look after the installation |
+| Calls blocked at the office                                           | The people who look after your network                          |
+
+You don't know who your workspace admins are? Ask the person who invited you. To understand the difference between them, see [Who does what](../../start/workspaces/#who-does-what).
+
+**You are a workspace admin**, and it's beyond you? Click **Workspace** <Wrench />, then **Settings**: how to reach the instance administrators is written there, if they filled it in.
+
+## What to tell them
+
+Copy this list, and fill it in:
+
+1. **What you wanted to do**: "open the page Program of the day".
+2. **What happened**, with the exact words of the message: "Page not found".
+3. **When**, with the time: it helps them find it in their logs.
+4. **Where**: the address of the page, copied from the top of your browser.
+5. **On what**: your browser, your device, and the version of BusyPeople.
+6. **What you tried**: "I reloaded; it's the same on my phone; it works for Zoé".
+
+### Find the version
+
+Click **Settings** <Settings />, then **Preferences**, and go down to **More settings**. The version is written in small letters just below, such as "BusyPeople v1.14.0".
+
+![The bottom of the preferences: the links to the other settings and, below them, the version of BusyPeople.](../../../../assets/screenshots/en/fix/version-light.webp)
+![The bottom of the preferences: the links to the other settings and, below them, the version of BusyPeople.](../../../../assets/screenshots/en/fix/version-dark.webp)
+
+### Take a picture of your screen
+
+A picture often says more than ten lines. On a Mac, press <kbd>⌘</kbd> <kbd>Shift</kbd> <kbd>4</kbd> and draw a frame. On Windows, press <kbd>Windows</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. Before you send it, check that it shows nothing private: a message, a name, an address.
+
+## What never to send
+
+> [!WARNING]
+> Nobody who helps you needs your **password**, your **master password**, your **recovery key**, your **recovery codes** or a code from your phone. Not even an administrator. If someone asks for one, don't answer, and tell your administrator by another way.
+
+Don't send the link of an invitation or of a password reset either: whoever has it can use it in your place.
+
+## An example
+
+Alice writes to Karim. A question that takes three days: "Hello, BusyPeople doesn't work, can you look?"
+
+The same one, solved in five minutes:
+
+> Hello Karim, I can't open the page "Program of the day". I read "Page not found". It was today at 10:15, in Firefox on my laptop, BusyPeople v1.14.0. Same thing on my phone. Zoé can open it. Here is the address: …
+
+Karim sees at once that the page isn't shared with Alice.
+
+## Try it yourself
+
+1. Find the version of BusyPeople you use.
+2. Take a picture of a part of your screen.
+3. Write down the name of a workspace admin, with a phone number or an email address. If BusyPeople doesn't open, you can't look for it there.
+
+## Go further
+
+- **It's a mistake in BusyPeople itself?** Tell your administrator first: it may be known, or fixed in a newer version than yours. BusyPeople is an open project, and they can report it.
+- **It comes and goes?** Note each time it happens. What the moments have in common is often the answer.
+- **It's solved?** Tell the person who helped you what worked. They will be asked again.
+
+## Where to go next
+
+- [Find what's wrong](../find-the-problem/)
+- [Workspaces and addresses](../../start/workspaces/)

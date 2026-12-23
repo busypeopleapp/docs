@@ -1,0 +1,83 @@
+---
+title: Vous ne pouvez pas lire des messages privés
+description: D’anciens messages qui restent fermés, un nouveau navigateur, un appareil perdu. Retrouvez vos discussions privées, et sachez ce qui ne peut pas l’être.
+sidebar: { order: 7 }
+translationOf: 'b7ea7a5b1962'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+
+Vous êtes connecté(e), tout marche, mais vos discussions privées sont fermées ou vides. Elles ne sont pas supprimées : cet appareil n’a pas les clés.
+
+## Pourquoi cela arrive-t-il ?
+
+Les messages directs, les groupes et les canaux privés sont **chiffrés** : seuls les appareils des personnes qui parlent peuvent les lire. Les clés sont dans votre navigateur, pas dans votre compte. Pensez à un coffre-fort : vous connecter vous amène devant lui, mais ne vous donne pas la clé.
+
+Vous n’avez donc pas de clé, ou pas la bonne, quand vous :
+
+- utilisez un **nouvel ordinateur**, un nouveau téléphone ou **un autre navigateur** ;
+- êtes dans une **fenêtre privée** ;
+- avez **effacé les données** de votre navigateur.
+
+## Trouvez votre cas
+
+Cliquez sur **Paramètres** <Settings />, puis sur **Chiffrement**, et regardez ce que propose la page.
+
+### Vous avez encore un autre appareil qui les lit
+
+1. Sur le nouvel appareil, cliquez sur **Afficher un code de liaison**.
+2. Sur l’autre, ouvrez la même page, et cliquez sur **Ajouter un appareil**. Puis suivez [Ajouter un autre appareil](../../chats/encryption/#3-ajouter-un-autre-appareil).
+
+Cela ouvre les messages envoyés **à partir de maintenant**. Pour les précédents, restaurez aussi votre sauvegarde, si vous en avez une.
+
+### Vous n’avez pas d’autre appareil, mais une sauvegarde
+
+1. Sous **Restaurer depuis votre sauvegarde**, choisissez **Mon mot de passe maître** ou **Ma clé de récupération**.
+2. Tapez-le, et cliquez sur **Restaurer**.
+
+Vos discussions et leurs anciens messages sont de retour.
+
+### Vous n’avez ni autre appareil, ni sauvegarde
+
+Les anciens messages ne peuvent plus être lus de votre côté. Personne ne peut les ouvrir pour vous : ni un administrateur, ni les personnes qui gèrent le serveur.
+
+1. Cliquez sur **Créer une nouvelle identité**, sous **Repartir de zéro**. Vous pouvez de nouveau écrire et recevoir.
+2. [Faites une sauvegarde](../../chats/encryption/#2-faire-une-sauvegarde) tout de suite, pour la prochaine fois.
+3. Demandez ce dont vous avez besoin aux personnes avec qui vous parlez. **Elles** lisent toujours ces messages, et peuvent vous les recopier.
+
+> [!WARNING]
+> Avant de choisir **Créer une nouvelle identité**, cherchez un ancien ordinateur, une tablette, ou un autre navigateur où vous avez utilisé BusyPeople. L’un d’eux a peut-être encore les clés.
+
+## Ce que veut dire le message
+
+| Vous voyez                                                                                | Pourquoi, et que faire                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| « Envoyé avant que cet appareil ne rejoigne la discussion : il ne peut pas être lu ici. » | Le message est plus ancien que cet appareil. Lisez-le sur un autre, ou restaurez votre sauvegarde                             |
+| « Configurez d’abord le chiffrement sur cet appareil. »                                   | Ce navigateur n’est pas prêt. Cliquez sur **Paramètres de chiffrement**                                                       |
+| « Cet appareil pourra écrire une fois qu’un appareil d’un autre membre l’aura ajouté… »   | Attendez qu’une personne de la discussion ouvre BusyPeople, ou ouvrez-le sur un autre de vos appareils                        |
+| **En attente du chiffrement**, à côté d’un nom                                            | Cette personne n’est pas prête. Demandez-lui d’ouvrir **Paramètres**, **Chiffrement**                                         |
+| « Ce navigateur ne peut pas chiffrer »                                                    | Il est trop ancien, ou dans une fenêtre privée. Prenez-en un autre                                                            |
+| « Cet appareil a été révoqué »                                                            | Quelqu’un l’a retiré de vos appareils. Si c’est vous, cliquez sur **L’ajouter de nouveau**. Sinon, changez votre mot de passe |
+| **Les discussions privées sont désactivées dans cet espace de travail.**                  | Un administrateur l’a décidé. Utilisez un canal                                                                               |
+
+## Un exemple
+
+Zoé reçoit un nouvel ordinateur. Elle se connecte, ouvre le groupe « Organisation », et lit partout « Envoyé avant que cet appareil ne rejoigne la discussion ». Son ancien ordinateur est déjà parti, mais elle avait fait une sauvegarde en juin. Elle ouvre **Chiffrement**, tape son mot de passe maître, clique sur **Restaurer**, et retrouve toute la conversation.
+
+## Essayez vous-même
+
+1. Ouvrez **Paramètres**, puis **Chiffrement**.
+2. Regardez **Sauvegarde des clés**. Est-il écrit que vos clés sont sauvegardées ?
+3. Sinon, cliquez sur **Configurer une sauvegarde**. Cela prend deux minutes, et c’est le seul moyen de revenir si vous perdez tout.
+
+## Aller plus loin
+
+- **Changer votre mot de passe** ne change rien ici. Le mot de passe maître en est un autre.
+- **Votre administrateur peut refuser** que les discussions privées soient restaurées depuis une sauvegarde. La page vous dit alors que l’historique reste fermé.
+- **Les canaux publics et fermés** ne sont pas concernés. Si leurs messages manquent, voyez [Il manque quelque chose](../something-is-missing/).
+- **Vous changez de téléphone ou d’ordinateur ?** Ajoutez le nouveau pendant que vous avez encore l’ancien, puis révoquez l’ancien.
+
+## Et ensuite ?
+
+- [Configurer le chiffrement, et ne pas perdre vos messages](../../chats/encryption/)
+- [Vérifier l’identité de quelqu’un](../../chats/verify-someone/)

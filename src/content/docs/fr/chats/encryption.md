@@ -2,7 +2,7 @@
 title: Configurer le chiffrement, et ne pas perdre vos messages
 description: Préparer votre navigateur pour les discussions privées, ajouter vos autres appareils, faire une sauvegarde, et savoir que faire si vous en perdez un.
 sidebar: { order: 8 }
-translationOf: '734c276b9923'
+translationOf: 'edffa17825a9'
 ---
 
 Lisez et écrivez dans vos discussions privées sur tous vos appareils, sans jamais les perdre.
@@ -131,3 +131,4 @@ Vérifiez que vous êtes prêt pour un mauvais jour :
 
 - [Vérifier l’identité de quelqu’un](../verify-someone/)
 - [Messages directs et groupes](../direct-messages-and-groups/)
+- [Vous ne pouvez pas lire des messages privés](../../fix/unreadable-messages/)

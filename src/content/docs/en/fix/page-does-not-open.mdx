@@ -1,0 +1,88 @@
+---
+title: A page doesn't open
+description: Error messages, a lost connection, a new version. What each one means, and whether your work is safe.
+sidebar: { order: 3 }
+---
+
+import CloudOff from '@lucide/astro/icons/cloud-off';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+
+An error message looks worse than it is. In most cases, you reload the page and go on.
+
+## What the message means
+
+| You see                                                          | Why, and what to do                                                                                                                                       |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Something went wrong**                                         | The page couldn't be shown, often because the connection was cut or BusyPeople has just been updated. Click **Reload the page**                           |
+| **Workspace unavailable**                                        | BusyPeople doesn't answer. Check your connection, then click **Reload the page**. If other websites open, wait a few minutes: it may be under maintenance |
+| **Workspace not found**                                          | No workspace has this address. Check each letter, or ask for the right link                                                                               |
+| **Workspace no longer available**                                | It was deleted, or you are no longer a member. Ask a workspace admin                                                                                      |
+| **This workspace is locked**                                     | Its content is closed for now. Ask a workspace admin. You can still [export your data](../../account/your-data/)                                          |
+| **Page not found**                                               | The link is wrong, or what it showed was moved or deleted, or isn't shared with you. See [Something is missing](../something-is-missing/)                 |
+| "… could not be loaded."                                         | One part of the page failed. Check your connection, and reload                                                                                            |
+| Your browser's own message, such as "This site can't be reached" | You aren't connected, or the address is wrong                                                                                                             |
+
+**A link to a project opens All projects, or a link brings you to Home?** BusyPeople didn't find what it leads to: it was deleted, or you have no access.
+
+## Your connection is cut
+
+You can lose the connection in a train, or for a few seconds anywhere. BusyPeople connects again by itself. Until then, what you do isn't sent.
+
+**While you write a page**, look at the top right. It says **Saved**, **Saving…** or **Offline**. In a small window, **Offline** is this icon: <CloudOff />.
+
+![The page "Program of the day" without a connection: the word Offline, in red, at the top right.](../../../../assets/screenshots/en/fix/page-offline-light.webp)
+![The page "Program of the day" without a connection: the word Offline, in red, at the top right.](../../../../assets/screenshots/en/fix/page-offline-dark.webp)
+
+When you see **Offline**:
+
+1. **Leave the page open**, and don't go to another part of BusyPeople. Your changes are kept in this page only, and leave when the connection is back. If you close it, they are lost.
+2. Bring back your connection.
+3. Wait for **Saved**.
+
+**While you write a message**, it stays in the chat with "Not sent: the connection failed." Click **Retry** when you are connected again.
+
+> [!TIP]
+> You don't know when the connection will be back? Select your text, copy it, and paste it in another program before you close anything.
+
+## A new version is there
+
+BusyPeople is updated from time to time, while your page is open. You then see <RefreshCw /> with a dot, at the bottom of the icon bar, above the bell. On a phone, a message says **A new version of BusyPeople is available.**
+
+1. Finish what you are writing, and wait for **Saved**.
+2. Click <RefreshCw />, or **Reload** on a phone.
+
+If you go on without reloading, a page may answer **Something went wrong**: it belongs to the old version. Reload, and it opens.
+
+## It's still broken after a reload
+
+1. Open the same page in a **private window** of your browser, and sign in. If it works, an extension or old data is in the way.
+2. Turn off your browser's extensions, above all those that block ads, then reload the first window.
+3. Update your browser, and restart it.
+4. Ask a colleague if it works for them. If it fails for everyone, nothing on your side can fix it: [tell an administrator](../ask-for-help/).
+
+> [!WARNING]
+> Don't clear the data of the site to solve a problem before you have [a backup of your encryption](../../chats/encryption/#2-make-a-backup). This data holds the keys of your private chats on this device.
+
+## An example
+
+In the train, Alice corrects the "Program of the day". A tunnel: **Offline** appears. She goes on writing, and leaves the page open. Five minutes later, it says **Saved**. Nothing is lost, and Zoé, at the office, sees the new times.
+
+## Try it yourself
+
+1. Open a page you can change, in **Documents**.
+2. Turn off the Wi-Fi of your computer, and add a word. After a moment, **Offline** appears.
+3. Turn the Wi-Fi back on, and wait for **Saved**.
+4. Delete your word.
+
+You know now what a cut looks like, and that your text survives it.
+
+## Go further
+
+- **"Your changes were not saved"** isn't about the connection: the page holds something it can't keep, such as a file that was deleted. The message says what to remove.
+- **You closed the page too soon?** What was **Saved** is there. The [versions of the page](../../documents/versions/) show what it held before.
+- **BusyPeople needs a connection.** You can't open a new page without one.
+
+## Where to go next
+
+- [Something is missing](../something-is-missing/)
+- [Ask for help](../ask-for-help/)

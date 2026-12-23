@@ -1,0 +1,78 @@
+---
+title: Un problème pendant un appel
+description: Personne ne vous entend, vous n’entendez personne, pas d’image, ou un appel qui ne se connecte pas. Que vérifier, dans le bon ordre.
+sidebar: { order: 6 }
+translationOf: 'f96c7004f42a'
+---
+
+import MicOff from '@lucide/astro/icons/mic-off';
+import Settings from '@lucide/astro/icons/settings';
+import Settings2 from '@lucide/astro/icons/settings-2';
+
+Les autres attendent, alors faites vite. Suivez la première ligne de votre cas, puis la suivante.
+
+> [!TIP]
+> Vous êtes pressé(e) ? Quittez l’appel, rechargez la page, et cliquez sur **Rejoindre** dans la discussion. Les autres restent dans l’appel pendant ce temps.
+
+## Personne ne vous entend
+
+1. Regardez le micro dans l’appel. Il est barré <MicOff /> ? Cliquez dessus.
+2. Cliquez sur **Périphériques** <Settings2 />, et choisissez le bon **Microphone** : celui de votre casque, par exemple.
+3. Regardez votre casque : beaucoup ont leur propre bouton pour couper le son.
+4. **Votre micro est bloqué** ? Cliquez sur l’icône à gauche de l’adresse dans votre navigateur, autorisez le micro, et rechargez la page.
+
+## Vous n’entendez personne
+
+1. **Votre navigateur bloque le son de l’appel.** Cliquez sur **Activer le son**.
+2. Montez le **Volume** dans l’appel, puis le son de votre ordinateur.
+3. Cliquez sur **Périphériques** <Settings2 />, et choisissez le bon **Haut-parleur**. S’il n’y est pas, choisissez-le dans les réglages du son de votre ordinateur.
+
+## Les autres ne vous voient pas
+
+1. La caméra est-elle allumée ? Cliquez sur son bouton dans l’appel. S’il n’y en a pas, c’est un appel sans vidéo.
+2. Son cache est-il ouvert ? Certains portables ont une petite glissière, ou une touche.
+3. **Votre caméra ne peut pas démarrer** ? Un autre programme l’utilise, comme un autre appel vidéo. Fermez-le, puis rallumez la caméra.
+4. **Votre caméra est bloquée** ? Autorisez-la dans votre navigateur, comme pour le micro.
+
+## L’appel ne se connecte pas, ou coupe
+
+| Vous voyez                                         | Que faire                                                                                                                                             |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Reconnexion…**                                   | Votre connexion est faible. Attendez quelques secondes : l’appel revient tout seul                                                                    |
+| **L’audio et la vidéo n’ont pas pu se connecter…** | Quittez l’appel, et rejoignez-le. Si cela continue, essayez un autre réseau, comme celui de votre téléphone : un pare-feu bloque peut-être les appels |
+| **Cet appel n’a ni audio ni vidéo…**               | Les appels ne sont pas configurés sur votre instance. Prévenez un administrateur                                                                      |
+| L’image se fige, le son est haché                  | Éteignez votre caméra et votre arrière-plan, rapprochez-vous du Wi-Fi, et fermez ce qui télécharge                                                    |
+| **L’appel est complet**                            | Attendez que quelqu’un parte                                                                                                                          |
+| **L’appel continue ailleurs**                      | Vous l’avez rejoint dans un autre onglet. Continuez là-bas                                                                                            |
+
+Un **pare-feu** est un gardien à la porte d’un réseau : il laisse passer certaines choses et en arrête d’autres. Dans une entreprise ou une école, seules les personnes qui s’occupent du réseau peuvent l’ouvrir aux appels. Montrez-leur [la page sur le serveur média](../../server/deploy/calls/).
+
+## Tout le monde entend un écho
+
+Le micro de quelqu’un capte son haut-parleur. Coupez vos micros, chacun à votre tour. Quand l’écho s’arrête, vous avez trouvé qui. Un casque règle le problème.
+
+## Un exemple
+
+Karim rejoint l’appel « Portes ouvertes ». Alice lui fait signe : elle le voit, mais n’entend rien. Son micro n’est pas barré. Il clique sur **Périphériques** : c’est réglé sur « Webcam », qu’il a laissée chez lui. Il choisit « Casque », et redit bonjour.
+
+## Essayez vous-même
+
+Deux minutes, au calme, avant votre prochain appel :
+
+1. Cliquez sur **Paramètres** <Settings />, puis sur **Appels**.
+2. Parlez : la barre sous votre image doit bouger.
+3. Cliquez sur **Jouer un son de test** : vous devez l’entendre.
+
+Si les deux marchent ici, ils marcheront dans l’appel.
+
+## Aller plus loin
+
+- **Cela marche sur cette page, et pas dans l’appel ?** Le problème vient du réseau, pas de vos périphériques.
+- **Un autre navigateur** est le test le plus rapide. Les autorisations et les choix appartiennent à chaque navigateur.
+- **L’autre personne** a peut-être le problème. Si une seule ne vous entend pas, c’est de son côté.
+
+## Et ensuite ?
+
+- [Choisir votre caméra, votre micro et vos sons](../../calls/camera-microphone-and-sound/)
+- [Pendant un appel](../../calls/during-a-call/)
+- [Partager votre écran](../../calls/share-your-screen/), et que faire quand cela ne démarre pas

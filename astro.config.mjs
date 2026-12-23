@@ -95,6 +95,12 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'workspace' } }],
                 },
                 {
+                    label: 'Fix a problem',
+                    translations: { fr: 'Résoudre un problème' },
+                    collapsed: true,
+                    items: [{ autogenerate: { directory: 'fix' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

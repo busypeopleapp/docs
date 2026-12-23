@@ -1,0 +1,84 @@
+---
+title: Something is missing
+description: A menu, a button, a project, a page or a chat isn't there. It's rarely lost. See where it is, and whom to ask.
+sidebar: { order: 4 }
+---
+
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Folders from '@lucide/astro/icons/folders';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import PanelLeft from '@lucide/astro/icons/panel-left';
+import Wrench from '@lucide/astro/icons/wrench';
+
+What you look for is almost never lost. It's hidden, filtered, or not shared with you.
+
+## Why don't you see the same thing as your colleague?
+
+BusyPeople shows each person what they have **access** to. Think of an office building: your key opens some doors, and your colleague's key opens others. You don't even see the doors you can't open. That's why someone can tell you "it's on the page", when for you there is no page.
+
+## A menu or a button isn't there
+
+| What is missing                                               | Why, and what to do                                                            |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| The whole menu, next to the icons                             | It's folded. Click <PanelLeft />, above the icons                              |
+| The names of the buttons                                      | The header is compact: rest your mouse on an icon to read its name             |
+| The buttons at the top of a page                              | Your window is small: they are behind <Ellipsis />                             |
+| **Projects** <Folders />                                      | You are in no project yet. Ask the admin of one to add you                     |
+| **Chats** <MessageCircle /> or **Calendar** <CalendarRange /> | Turned off in your workspace. Ask a workspace admin                            |
+| **Workspace** <Wrench />                                      | Only workspace admins have it                                                  |
+| **Edit project**                                              | Only the project's admins and the workspace admins have it                     |
+| All the buttons that create or change something               | The workspace is read-only: [see below](#you-can-read-but-not-change-anything) |
+
+To know more, see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden).
+
+## A project, a task, a page or a chat isn't there
+
+Do these in order:
+
+1. **Search for it.** Press <kbd>⌘</kbd> <kbd>K</kbd> on a Mac, <kbd>Ctrl</kbd> <kbd>K</kbd> elsewhere, and type a word of its name. See [Find anything](../../start/find-anything/).
+2. **Check the workspace.** You belong to several? Read the address: you may be in the wrong one.
+3. **Look where it may hide**, in the table below.
+4. **Ask the person who told you about it.** They see if you have access.
+
+| What is missing       | Where to look                                                                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A project             | In **All projects**: the menu shows only your favorites and those active lately                                                                            |
+| A task                | Remove the [filters](../../projects/filter-tasks/) of the list. Look also at **Completed** and **Archived**                                                |
+| A page                | In the [trash](../../documents/search-and-trash/#get-a-page-back), if you manage it. Otherwise, ask its owner to [share it](../../documents/share-a-page/) |
+| A chat                | At the bottom of the menu, under **Muted** or **Archived**. You may also have [hidden it](../../chats/notifications/#hide-a-chat)                          |
+| A channel             | Under **Browse channels**. A private or closed one isn't shown: [ask to be added](../../chats/find-and-join-channels/#enter-a-closed-or-a-private-channel) |
+| An event              | In another calendar, or you declined it: see [Find your way in the calendar](../../calendar/find-your-way/)                                                |
+| A paragraph of a page | In its [versions](../../documents/versions/): you can read an older one, and go back to it                                                                 |
+
+## You can read, but not change anything
+
+![A project in a read-only workspace: a yellow band says that you can read and export its content, but not change it, and the buttons to create something are gone.](../../../../assets/screenshots/en/fix/read-only-workspace-light.webp)
+![A project in a read-only workspace: a yellow band says that you can read and export its content, but not change it, and the buttons to create something are gone.](../../../../assets/screenshots/en/fix/read-only-workspace-dark.webp)
+
+- **A yellow band says "This workspace is read-only."** It's the whole workspace, for everyone. The administrators decided it, and the message doesn't say why. Nothing is deleted. Ask a workspace admin.
+- **It's only one page.** You have the access to read it, not to change it. Ask its owner for the access **Can edit**.
+- **It's only one project.** You aren't a member of it, or it's archived. Ask one of its admins.
+- **It's only one chat.** It's archived or closed, or you haven't joined the channel yet.
+
+## An example
+
+Zoé tells Karim: "Click **Edit project** and change the date." Karim has no such button. He isn't an admin of "Open day": Zoé is. She changes the date herself, then makes him an admin of the project, and the button appears.
+
+## Try it yourself
+
+1. Fold the menu with <PanelLeft />, then bring it back.
+2. Open **All projects**, and count them. Are there more than in your menu?
+3. In **Chats**, go to the bottom of the menu. Is there something under **Muted** or **Archived**?
+
+## Go further
+
+- **"You no longer have access to this project."** Someone has just removed you from it, or made it private.
+- **"Page not found"** and **"Chat not found"** say the same thing for what was deleted and for what isn't shared with you. BusyPeople doesn't tell you that something you can't see exists.
+- **Private messages that you see but can't read** are another matter: see [You can't read private messages](../unreadable-messages/).
+- **An admin doesn't see everything either.** Private chats stay closed to them.
+
+## Where to go next
+
+- [Ask for help](../ask-for-help/)
+- [Workspaces and addresses](../../start/workspaces/), to know who does what

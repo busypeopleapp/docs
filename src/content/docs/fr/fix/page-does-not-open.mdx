@@ -1,0 +1,89 @@
+---
+title: Une page ne s’ouvre pas
+description: Messages d’erreur, connexion coupée, nouvelle version. Ce que chacun veut dire, et si votre travail est à l’abri.
+sidebar: { order: 3 }
+translationOf: 'd9bc5b1d6fd7'
+---
+
+import CloudOff from '@lucide/astro/icons/cloud-off';
+import RefreshCw from '@lucide/astro/icons/refresh-cw';
+
+Un message d’erreur a l’air pire qu’il ne l’est. Le plus souvent, vous rechargez la page et vous continuez.
+
+## Ce que veut dire le message
+
+| Vous voyez                                                               | Pourquoi, et que faire                                                                                                                                                     |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Une erreur est survenue**                                              | La page n’a pas pu s’afficher, souvent parce que la connexion a été coupée ou que BusyPeople vient d’être mis à jour. Cliquez sur **Recharger la page**                    |
+| **Espace de travail indisponible**, avec le bouton **Recharger la page** | BusyPeople ne répond pas. Vérifiez votre connexion, puis cliquez sur le bouton. Si les autres sites s’ouvrent, attendez quelques minutes : il est peut-être en maintenance |
+| **Espace de travail introuvable**                                        | Aucun espace n’a cette adresse. Vérifiez chaque lettre, ou demandez le bon lien                                                                                            |
+| **Espace de travail indisponible**, sans ce bouton                       | Il a été supprimé, ou vous n’en êtes plus membre. Demandez à un administrateur de l’espace                                                                                 |
+| **Cet espace de travail est verrouillé**                                 | Son contenu est fermé pour le moment. Demandez à un administrateur de l’espace. Vous pouvez toujours [exporter vos données](../../account/your-data/)                      |
+| **Page introuvable**                                                     | Le lien est faux, ou ce qu’il montrait a été déplacé ou supprimé, ou n’est pas partagé avec vous. Voyez [Il manque quelque chose](../something-is-missing/)                |
+| Un message qui dit que quelque chose n’a pas pu être chargé              | Une partie de la page a échoué. Vérifiez votre connexion, et rechargez                                                                                                     |
+| Le message de votre navigateur, comme « Ce site est inaccessible »       | Vous n’êtes pas connecté(e) à internet, ou l’adresse est fausse                                                                                                            |
+
+**Un lien vers un projet ouvre Tous les projets, ou un lien vous mène à l’accueil ?** BusyPeople n’a pas trouvé ce qu’il désigne : c’est supprimé, ou vous n’y avez pas accès.
+
+## Votre connexion est coupée
+
+Vous pouvez perdre la connexion dans un train, ou quelques secondes n’importe où. BusyPeople se reconnecte tout seul. D’ici là, ce que vous faites n’est pas envoyé.
+
+**Pendant que vous écrivez une page**, regardez en haut à droite. Il est écrit **Enregistré**, **Enregistrement…** ou **Hors ligne**. Dans une petite fenêtre, **Hors ligne** est cette icône : <CloudOff />.
+
+![La page « Programme de la journée » sans connexion : les mots Hors ligne, en rouge, en haut à droite.](../../../../assets/screenshots/fr/fix/page-offline-light.webp)
+![La page « Programme de la journée » sans connexion : les mots Hors ligne, en rouge, en haut à droite.](../../../../assets/screenshots/fr/fix/page-offline-dark.webp)
+
+Quand vous voyez **Hors ligne** :
+
+1. **Laissez la page ouverte**, et n’allez pas dans une autre partie de BusyPeople. Vos modifications sont gardées dans cette page seulement, et partent au retour de la connexion. Si vous la fermez, elles sont perdues.
+2. Rétablissez votre connexion.
+3. Attendez **Enregistré**.
+
+**Pendant que vous écrivez un message**, il reste dans la discussion avec « Non envoyé : la connexion a échoué. » Cliquez sur **Réessayer** quand la connexion est revenue.
+
+> [!TIP]
+> Vous ne savez pas quand la connexion reviendra ? Sélectionnez votre texte, copiez-le, et collez-le dans un autre programme avant de fermer quoi que ce soit.
+
+## Une nouvelle version est là
+
+BusyPeople est mis à jour de temps en temps, pendant que votre page est ouverte. Vous voyez alors <RefreshCw /> avec un point, en bas de la barre d’icônes, au-dessus de la cloche. Sur un téléphone, un message dit **Une nouvelle version de BusyPeople est disponible.**
+
+1. Finissez ce que vous écrivez, et attendez **Enregistré**.
+2. Cliquez sur <RefreshCw />, ou sur **Recharger** sur un téléphone.
+
+Si vous continuez sans recharger, une page peut répondre **Une erreur est survenue** : elle appartient à l’ancienne version. Rechargez, et elle s’ouvre.
+
+## C’est toujours cassé après avoir rechargé
+
+1. Ouvrez la même page dans une **fenêtre privée** de votre navigateur, et connectez-vous. Si cela marche, une extension ou d’anciennes données gênent.
+2. Désactivez les extensions de votre navigateur, surtout celles qui bloquent les publicités, puis rechargez la première fenêtre.
+3. Mettez votre navigateur à jour, et redémarrez-le.
+4. Demandez à un(e) collègue si cela marche de son côté. Si c’est cassé pour tout le monde, vous n’y pouvez rien : [prévenez un administrateur](../ask-for-help/).
+
+> [!WARNING]
+> N’effacez pas les données du site pour résoudre un problème avant d’avoir [une sauvegarde de votre chiffrement](../../chats/encryption/#2-faire-une-sauvegarde). Ces données contiennent les clés de vos discussions privées sur cet appareil.
+
+## Un exemple
+
+Dans le train, Alice corrige le « Programme de la journée ». Un tunnel : **Hors ligne** apparaît. Elle continue d’écrire, et laisse la page ouverte. Cinq minutes plus tard, il est écrit **Enregistré**. Rien n’est perdu, et Zoé, au bureau, voit les nouveaux horaires.
+
+## Essayez vous-même
+
+1. Ouvrez une page que vous pouvez modifier, dans **Documents**.
+2. Coupez le Wi-Fi de votre ordinateur, et ajoutez un mot. Après un moment, **Hors ligne** apparaît.
+3. Rallumez le Wi-Fi, et attendez **Enregistré**.
+4. Effacez votre mot.
+
+Vous savez maintenant à quoi ressemble une coupure, et que votre texte y survit.
+
+## Aller plus loin
+
+- **« Vos modifications n'ont pas été enregistrées »** ne parle pas de la connexion : la page contient quelque chose qu’elle ne peut pas garder, comme un fichier supprimé. Le message dit quoi retirer.
+- **Vous avez fermé la page trop tôt ?** Ce qui était **Enregistré** est là. Les [versions de la page](../../documents/versions/) montrent ce qu’elle contenait avant.
+- **BusyPeople a besoin d’une connexion.** Vous ne pouvez pas ouvrir une nouvelle page sans elle.
+
+## Et ensuite ?
+
+- [Il manque quelque chose](../something-is-missing/)
+- [Demander de l’aide](../ask-for-help/)

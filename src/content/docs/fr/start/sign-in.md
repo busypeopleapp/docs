@@ -2,7 +2,7 @@
 title: Se connecter
 description: Se connecter avec un mot de passe, un compte Google ou d’entreprise et un second facteur, et que faire quand cela échoue.
 sidebar: { order: 4 }
-translationOf: '09d41c1facfb'
+translationOf: 'c752896e4581'
 ---
 
 Se connecter, c’est dire à BusyPeople qui vous êtes, pour qu’il ouvre votre espace de travail, et le compte de personne d’autre.
@@ -96,3 +96,4 @@ Vous avez perdu à la fois votre second facteur et vos codes de récupération ?
 
 - [Faire le tour de l’écran](../tour/)
 - [Récupérer un mot de passe perdu](../recover-your-password/)
+- [Vous n’arrivez pas à vous connecter](../../fix/cannot-sign-in/), pas à pas

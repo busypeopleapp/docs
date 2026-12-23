@@ -130,3 +130,4 @@ Check that you are ready for a bad day:
 
 - [Verify someone's identity](../verify-someone/)
 - [Direct messages and groups](../direct-messages-and-groups/)
+- [You can't read private messages](../../fix/unreadable-messages/)

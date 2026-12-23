@@ -1,0 +1,87 @@
+---
+title: You can't sign in
+description: Wrong password, lost phone, signed out without asking. Find your case, and get back in.
+sidebar: { order: 2 }
+---
+
+The door doesn't open. Look for your case below, from the most common to the rarest.
+
+## Before you start
+
+Check that you are at the right door. The address at the top of your browser must be the one of your workspace, such as `https://acme.example.com`. Each workspace has its own, and its own ways to sign in. See [Find your address](../../start/workspaces/#find-your-address).
+
+## Your email or your password is refused
+
+The page says **Bad authentication**. It doesn't say which of the two is wrong, so that nobody can guess who has an account.
+
+1. Look at your email address. It must be the one your invitation was sent to.
+2. Look at the <kbd>Caps Lock</kbd> key. Capital letters count in a password.
+3. If your browser fills in the password by itself, delete it and type it.
+4. Still refused? [Recover your password](../../start/recover-your-password/): it takes two minutes.
+
+**You have never chosen a password?** Your account isn't active yet. Open the link in your invitation: see [Activate your account](../../start/activate-your-account/).
+
+## Your second factor doesn't work
+
+| What happens                                     | What to do                                                                                    |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| The code of your app is refused                  | It changes every 30 seconds: type the new one. Check that the clock of your phone sets itself |
+| "Too many wrong codes. Sign in again."           | Start again from your password. You have five tries each time                                 |
+| "The verification took too long. Sign in again." | You had five minutes. Start again                                                             |
+| You don't have your phone or your key            | Click **Use a recovery code**, and type one of those you saved                                |
+| You have nothing left, not even the codes        | Ask an **instance administrator**: they can reset your second factors                         |
+
+Once you are in, [make new recovery codes](../../account/protect-your-account/#keep-your-recovery-codes).
+
+## The button of Google or of your organization fails
+
+| The page says                                                                             | What to do                                                                                                                                        |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "You cancelled at …"                                                                      | You closed the other page, or refused. Click the button again                                                                                     |
+| "This sign-in expired, was already used, or was started in another browser. Start again." | Go back to the sign-in page of your workspace, and click the button there, in the same browser                                                    |
+| "No account here uses this … account."                                                    | You were invited with another address. Sign in with your password, then [link the account](../../start/sign-in/#with-an-account-you-already-have) |
+| "Your email address is not in a domain this workspace allows."                            | The workspace takes only some addresses. Ask a workspace admin                                                                                    |
+
+## You were signed out without asking
+
+The sign-in page often says why:
+
+| The page says                                                 | Why, and what to do                                                                                  |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Your session expired.**                                     | You hadn't used BusyPeople for some time. Tick **Keep me signed in** next time, on a device of yours |
+| **You were signed out from another device.**                  | You did it from the list of your sessions. It wasn't you? See below                                  |
+| **Your password was changed. Sign in with the new one.**      | You changed it elsewhere. It wasn't you? See below                                                   |
+| **An administrator signed you out.**                          | Sign in again. If it's refused, ask them                                                             |
+| **Sign in again with your second factor to continue.**        | Your workspace now asks for a second factor. Sign in again, and follow the page                      |
+| **This workspace no longer allows the way you signed in…**    | The administrators changed the ways to sign in. Use another one shown on the page                    |
+| **Your account was deactivated. Contact your administrator.** | An instance administrator closed your account. Only they can open it again                           |
+
+It happens every day, with no message? Your browser may delete its data when it closes, or you are in a private window.
+
+> [!WARNING]
+> You didn't change your password, and you didn't sign yourself out? Someone else may be using your account. [Reset your password](../../start/recover-your-password/) at once, with **Sign out my other sessions** ticked, and tell an administrator.
+
+## An example
+
+Monday morning, Zoé reads **Your session expired.** She was away for two weeks, and hadn't ticked **Keep me signed in**. She types her password: **Bad authentication**. Her browser had filled in the one of another site. She types it herself, and she is in.
+
+## Try it yourself
+
+Check now that you won't get stuck:
+
+1. Open **Settings**, then **Security**.
+2. Under **Second factors**, look at how many recovery codes are left, if you use a second factor.
+3. Find where you saved them. You can't? Make new ones.
+
+## Go further
+
+- **"Too many attempts."** BusyPeople slows down whoever tries many passwords. The message says how long to wait. Trying again sooner doesn't help.
+- **The recovery email doesn't come.** The page says the same thing whether an account exists or not. Check the address, then your spam folder.
+- **Your workspace admin can't see your password**, nor choose one for you. Nobody can.
+- **Your messages don't need this password.** Encrypted chats have their own keys: see [You can't read private messages](../unreadable-messages/).
+
+## Where to go next
+
+- [Sign in](../../start/sign-in/), with all the ways and their messages
+- [Protect your account](../../account/protect-your-account/)
+- [Ask for help](../ask-for-help/)

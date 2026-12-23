@@ -109,3 +109,4 @@ In both cases, ask the workspace's administrator.
 
 - [Activate your account](../activate-your-account/), if you have just been invited
 - [Sign in](../sign-in/), if you already have a password
+- [Find what's wrong](../../fix/find-the-problem/), when something doesn't work

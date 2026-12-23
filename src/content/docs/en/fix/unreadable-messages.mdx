@@ -1,0 +1,82 @@
+---
+title: You can't read private messages
+description: Old messages that stay closed, a new browser, a lost device. Get your private chats back, and know what can't be.
+sidebar: { order: 7 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+
+You are signed in, everything works, but your private chats are closed or empty. They aren't deleted: this device doesn't have the keys.
+
+## Why does it happen?
+
+Direct messages, groups and private channels are **encrypted**: only the devices of the people who talk can read them. The keys are in your browser, not in your account. Think of a safe: signing in brings you in front of it, but it doesn't give you the key.
+
+So you have no key, or not the right one, when you:
+
+- use a **new computer**, a new phone or **another browser**;
+- are in a **private window**;
+- have **cleared the data** of your browser.
+
+## Find your case
+
+Click **Settings** <Settings />, then **Encryption**, and look at what the page offers.
+
+### You still have another device that reads them
+
+1. On the new device, click **Show a link code**.
+2. On the other one, open the same page, and click **Add a device**. Then follow [Add another device](../../chats/encryption/#3-add-another-device).
+
+This opens the messages sent **from now on**. For the earlier ones, also restore your backup, if you have one.
+
+### You have no other device, but you made a backup
+
+1. Under **Restore from your backup**, choose **My master password** or **My recovery key**.
+2. Type it, and click **Restore**.
+
+Your chats and their earlier messages are back.
+
+### You have no other device and no backup
+
+The earlier messages can't be read again on your side. Nobody can open them for you: not an administrator, not the people who run the server.
+
+1. Click **Make a new identity**, under **Start over**. You can write and receive again.
+2. [Make a backup](../../chats/encryption/#2-make-a-backup) right away, for next time.
+3. Ask the people you talk with for what you need. **They** still read those messages, and can copy them for you.
+
+> [!WARNING]
+> Before you choose **Make a new identity**, look for an old computer, a tablet, or another browser where you once used BusyPeople. One of them may still have the keys.
+
+## What the message means
+
+| You see                                                       | Why, and what to do                                                                                      |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| "Sent before this device joined: it can not be read here."    | The message is older than this device. Read it on another one, or restore your backup                    |
+| "Set up encryption on this device first."                     | This browser isn't ready. Click **Encryption settings**                                                  |
+| "This device can write once another member's device adds it…" | Wait for someone of the chat to open BusyPeople, or open it on another of your devices                   |
+| **Waiting for encryption setup**, next to a name              | That person isn't ready. Ask them to open **Settings**, **Encryption**                                   |
+| "This browser can not encrypt"                                | It's too old, or in a private window. Use another one                                                    |
+| "This device was revoked"                                     | Someone removed it from your devices. If it was you, click **Add it back**. If not, change your password |
+| **Private chats are turned off in this workspace.**           | An administrator decided it. Use a channel                                                               |
+
+## An example
+
+Zoé gets a new computer. She signs in, opens the group "Organizers", and reads "Sent before this device joined" everywhere. Her old computer is already gone, but she had made a backup in June. She opens **Encryption**, types her master password, clicks **Restore**, and finds the whole conversation.
+
+## Try it yourself
+
+1. Open **Settings**, then **Encryption**.
+2. Look at **Key backup**. Does it say that your keys are backed up?
+3. If not, click **Set up a backup**. It takes two minutes, and it's the only way back if you lose everything.
+
+## Go further
+
+- **Changing your password** changes nothing here. The master password is another one.
+- **Your administrator can refuse** that private chats be restored from a backup. The page then tells you that the history stays closed.
+- **Public and closed channels** aren't concerned. If their messages are missing, see [Something is missing](../something-is-missing/).
+- **You changed phone or computer on purpose?** Add the new device while you still have the old one, then revoke the old one.
+
+## Where to go next
+
+- [Set up encryption, and don't lose your messages](../../chats/encryption/)
+- [Verify someone's identity](../../chats/verify-someone/)

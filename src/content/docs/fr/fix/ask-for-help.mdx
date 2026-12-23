@@ -1,0 +1,81 @@
+---
+title: Demander de l’aide
+description: À qui demander, quoi dire, et ce qu’il ne faut jamais envoyer. Une bonne question reçoit une réponse rapide.
+sidebar: { order: 8 }
+translationOf: '63eb344c9c7f'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import Wrench from '@lucide/astro/icons/wrench';
+
+Vous avez essayé, et cela ne marche toujours pas. Quelqu’un peut vous aider, plus vite si vous lui dites ce qu’il faut.
+
+## À qui demander ?
+
+| Votre problème                                                                                 | Demandez à                                                          |
+| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Vous n’avez pas accès à une page                                                               | Son propriétaire, ou la personne qui vous en a parlé                |
+| Vous n’avez pas accès à un projet, ou ne pouvez pas le modifier                                | Un administrateur du projet                                         |
+| Une partie de BusyPeople est désactivée, vous n’arrivez pas à vous connecter, pas d’invitation | Un **administrateur de l’espace de travail**                        |
+| Second facteur perdu, compte désactivé, BusyPeople en panne pour tout le monde                 | Un **administrateur de l’instance** : il s’occupe de l’installation |
+| Des appels bloqués au bureau                                                                   | Les personnes qui s’occupent de votre réseau                        |
+
+Vous ne savez pas qui sont les administrateurs de votre espace ? Demandez à la personne qui vous a invité(e). Pour comprendre la différence entre eux, voyez [Qui fait quoi](../../start/workspaces/#qui-fait-quoi).
+
+**Vous êtes administrateur de l’espace**, et cela vous dépasse ? Cliquez sur **Espace de travail** <Wrench />, puis sur **Réglages** : la façon de joindre les administrateurs de l’instance y est écrite, s’ils l’ont indiquée.
+
+## Quoi leur dire
+
+Copiez cette liste, et remplissez-la :
+
+1. **Ce que vous vouliez faire** : « ouvrir la page Programme de la journée ».
+2. **Ce qui s’est passé**, avec les mots exacts du message : « Page introuvable ».
+3. **Quand**, avec l’heure : cela aide à le retrouver dans les journaux du serveur.
+4. **Où** : l’adresse de la page, copiée en haut de votre navigateur.
+5. **Avec quoi** : votre navigateur, votre appareil, et la version de BusyPeople.
+6. **Ce que vous avez essayé** : « j’ai rechargé ; c’est pareil sur mon téléphone ; cela marche pour Zoé ».
+
+### Trouver la version
+
+Cliquez sur **Paramètres** <Settings />, puis sur **Préférences**, et descendez jusqu’à **Autres réglages**. La version est écrite en petit juste en dessous, comme « BusyPeople v1.14.0 ».
+
+![Le bas des préférences : les liens vers les autres réglages et, en dessous, la version de BusyPeople.](../../../../assets/screenshots/fr/fix/version-light.webp)
+![Le bas des préférences : les liens vers les autres réglages et, en dessous, la version de BusyPeople.](../../../../assets/screenshots/fr/fix/version-dark.webp)
+
+### Prendre une image de votre écran
+
+Une image en dit souvent plus que dix lignes. Sur un Mac, appuyez sur <kbd>⌘</kbd> <kbd>Maj</kbd> <kbd>4</kbd> et tracez un cadre. Sur Windows, appuyez sur <kbd>Windows</kbd> <kbd>Maj</kbd> <kbd>S</kbd>. Avant de l’envoyer, vérifiez qu’elle ne montre rien de privé : un message, un nom, une adresse.
+
+## Ce qu’il ne faut jamais envoyer
+
+> [!WARNING]
+> Personne n’a besoin, pour vous aider, de votre **mot de passe**, de votre **mot de passe maître**, de votre **clé de récupération**, de vos **codes de récupération** ou d’un code de votre téléphone. Pas même un administrateur. Si quelqu’un vous en demande un, ne répondez pas, et prévenez votre administrateur par un autre moyen.
+
+N’envoyez pas non plus le lien d’une invitation ou d’une réinitialisation de mot de passe : qui l’a peut s’en servir à votre place.
+
+## Un exemple
+
+Alice écrit à Karim. Une question qui prend trois jours : « Bonjour, BusyPeople ne marche pas, tu peux regarder ? »
+
+La même, réglée en cinq minutes :
+
+> Bonjour Karim, je n’arrive pas à ouvrir la page « Programme de la journée ». Je lis « Page introuvable ». C’était aujourd’hui à 10 h 15, dans Firefox sur mon portable, BusyPeople v1.14.0. Pareil sur mon téléphone. Zoé peut l’ouvrir. Voici l’adresse : …
+
+Karim voit tout de suite que la page n’est pas partagée avec Alice.
+
+## Essayez vous-même
+
+1. Trouvez la version de BusyPeople que vous utilisez.
+2. Prenez une image d’une partie de votre écran.
+3. Notez le nom d’un administrateur de votre espace, avec un numéro de téléphone ou une adresse e-mail. Si BusyPeople ne s’ouvre pas, vous ne pourrez pas les y chercher.
+
+## Aller plus loin
+
+- **C’est une erreur de BusyPeople lui-même ?** Prévenez d’abord votre administrateur : elle est peut-être connue, ou corrigée dans une version plus récente que la vôtre. BusyPeople est un projet ouvert, et il peut la signaler.
+- **Cela va et vient ?** Notez chaque fois que cela arrive. Ce que ces moments ont en commun est souvent la réponse.
+- **C’est réglé ?** Dites à la personne qui vous a aidé(e) ce qui a marché. On lui posera encore la question.
+
+## Et ensuite ?
+
+- [Trouver ce qui ne va pas](../find-the-problem/)
+- [Espaces de travail et adresses](../../start/workspaces/)

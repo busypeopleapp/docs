@@ -1,0 +1,77 @@
+---
+title: Trouble in a call
+description: Nobody hears you, you hear nobody, no picture, or a call that doesn't connect. What to check, in the right order.
+sidebar: { order: 6 }
+---
+
+import MicOff from '@lucide/astro/icons/mic-off';
+import Settings from '@lucide/astro/icons/settings';
+import Settings2 from '@lucide/astro/icons/settings-2';
+
+The others are waiting, so be quick. Do the first line of your case, then the next.
+
+> [!TIP]
+> In a hurry? Leave the call, reload the page, and click **Join** in the chat. The others stay in the call while you do it.
+
+## Nobody hears you
+
+1. Look at the microphone in the call. Crossed out <MicOff />? Click it.
+2. Click **Devices** <Settings2 />, and choose the right **Microphone**: the one of your headset, for example.
+3. Look at your headset: many have their own button to cut the sound.
+4. **Your microphone is blocked**? Click the icon to the left of the address in your browser, allow the microphone, and reload the page.
+
+## You hear nobody
+
+1. **Your browser blocks the sound of the call.** Click **Turn on sound**.
+2. Turn up **Volume** in the call, then the sound of your computer.
+3. Click **Devices** <Settings2 />, and choose the right **Speaker**. If it isn't there, choose it in the sound settings of your computer.
+
+## The others don't see you
+
+1. Is the camera on? Click its button in the call. If there isn't one, it's a call without video.
+2. Is its cover open? Some laptops have a small slide, or a key.
+3. **Your camera can't start**? Another program is using it, such as another video call. Close it, then turn the camera on again.
+4. **Your camera is blocked**? Allow it in your browser, as for the microphone.
+
+## The call doesn't connect, or cuts
+
+| You see                                | What to do                                                                                                                       |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Reconnecting…**                      | Your connection is weak. Wait a few seconds: the call comes back by itself                                                       |
+| **Audio and video could not connect…** | Leave the call, and join it again. If it goes on, try another network, such as the one of your phone: a firewall may block calls |
+| **This call has no audio or video…**   | Calls aren't set up on your instance. Tell an administrator                                                                      |
+| The picture freezes, the sound is cut  | Turn off your camera and your background, move closer to the Wi-Fi, and close what downloads                                     |
+| **The call is full**                   | Wait until someone leaves                                                                                                        |
+| **The call continues elsewhere**       | You joined it in another tab. Go on there                                                                                        |
+
+A **firewall** is a guard at the door of a network: it lets some things through and stops others. In a company or a school, only the people who look after the network can open it to calls. Show them [the page about the media server](../../server/deploy/calls/).
+
+## Everyone hears an echo
+
+Someone's microphone picks up their speaker. Mute yourselves, one after the other. When the echo stops, you have found who. A headset solves it.
+
+## An example
+
+Karim joins the call "Open day". Alice makes a sign: she sees him, but hears nothing. His microphone isn't crossed out. He clicks **Devices**: it's on "Webcam", which he left at home. He chooses "Headset", and says hello again.
+
+## Try it yourself
+
+Two minutes, alone, before your next call:
+
+1. Click **Settings** <Settings />, then **Calls**.
+2. Speak: the bar under your picture must move.
+3. Click **Play a test sound**: you must hear it.
+
+If both work here, they will work in the call.
+
+## Go further
+
+- **It works on this page, and not in the call?** The problem is the network, not your devices.
+- **Another browser** is the fastest test. Permissions and choices belong to each browser.
+- **The person on the other side** may have the problem. If only one person doesn't hear you, it's on their side.
+
+## Where to go next
+
+- [Choose your camera, your microphone and your sounds](../../calls/camera-microphone-and-sound/)
+- [During a call](../../calls/during-a-call/)
+- [Share your screen](../../calls/share-your-screen/), and what to do when it doesn't start

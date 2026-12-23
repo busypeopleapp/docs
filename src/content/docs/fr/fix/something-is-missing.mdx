@@ -1,0 +1,85 @@
+---
+title: Il manque quelque chose
+description: Un menu, un bouton, un projet, une page ou une discussion n’est pas là. C’est rarement perdu. Voyez où cela se trouve, et à qui demander.
+sidebar: { order: 4 }
+translationOf: '8b9d9f7d2cc6'
+---
+
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Folders from '@lucide/astro/icons/folders';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import PanelLeft from '@lucide/astro/icons/panel-left';
+import Wrench from '@lucide/astro/icons/wrench';
+
+Ce que vous cherchez n’est presque jamais perdu. C’est caché, filtré, ou pas partagé avec vous.
+
+## Pourquoi ne voyez-vous pas la même chose que les autres ?
+
+BusyPeople montre à chaque personne ce à quoi elle a **accès**. Pensez à un immeuble de bureaux : votre clé ouvre certaines portes, celle d’un(e) collègue en ouvre d’autres. Ici, vous ne voyez même pas les portes que vous ne pouvez pas ouvrir. C’est pourquoi on peut vous dire « c’est sur la page », alors que pour vous il n’y a pas de page.
+
+## Un menu ou un bouton n’est pas là
+
+| Ce qui manque                                                     | Pourquoi, et que faire                                                                          |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Tout le menu, à côté des icônes                                   | Il est replié. Cliquez sur <PanelLeft />, au-dessus des icônes                                  |
+| Le nom des boutons                                                | L’en-tête est compact : laissez votre souris sur une icône pour lire son nom                    |
+| Les boutons en haut d’une page                                    | Votre fenêtre est petite : ils sont derrière <Ellipsis />                                       |
+| **Projets** <Folders />                                           | Vous n’êtes encore dans aucun projet. Demandez à l’administrateur de l’un d’eux de vous ajouter |
+| **Discussions** <MessageCircle /> ou **Agenda** <CalendarRange /> | Désactivé dans votre espace. Demandez à un administrateur de l’espace                           |
+| **Espace de travail** <Wrench />                                  | Seuls les administrateurs de l’espace l’ont                                                     |
+| **Modifier le projet**                                            | Seuls les administrateurs du projet et ceux de l’espace l’ont                                   |
+| Tous les boutons qui créent ou modifient quelque chose            | L’espace est en lecture seule : [voyez plus bas](#vous-pouvez-lire-mais-rien-changer)           |
+
+Pour en savoir plus, voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché).
+
+## Un projet, une tâche, une page ou une discussion n’est pas là
+
+Faites ceci dans l’ordre :
+
+1. **Cherchez.** Appuyez sur <kbd>⌘</kbd> <kbd>K</kbd> sur un Mac, <kbd>Ctrl</kbd> <kbd>K</kbd> ailleurs, et tapez un mot de son nom. Voyez [Tout trouver](../../start/find-anything/).
+2. **Vérifiez l’espace de travail.** Vous appartenez à plusieurs ? Lisez l’adresse : vous êtes peut-être dans le mauvais.
+3. **Regardez où cela peut se cacher**, dans le tableau ci-dessous.
+4. **Demandez à la personne qui vous en a parlé.** Elle peut voir si vous avez accès.
+
+| Ce qui manque            | Où regarder                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Un projet                | Dans **Tous les projets** : le menu ne montre que vos favoris et ceux qui ont bougé récemment                                                                                   |
+| Une tâche                | Retirez les [filtres](../../projects/filter-tasks/) de la liste. Regardez aussi **Terminées** et **Archivées**                                                                  |
+| Une page                 | Dans la [corbeille](../../documents/search-and-trash/#reprendre-une-page), si vous la gérez. Sinon, demandez à son propriétaire de [la partager](../../documents/share-a-page/) |
+| Une discussion           | En bas du menu, sous **En sourdine** ou **Archivées**. Vous l’avez peut-être aussi [masquée](../../chats/notifications/#masquer-une-discussion)                                 |
+| Un canal                 | Sous **Parcourir les canaux**. Un canal privé ou fermé n’y est pas : [demandez à y entrer](../../chats/find-and-join-channels/#entrer-dans-un-canal-fermé-ou-privé)             |
+| Un événement             | Dans un autre agenda, ou vous l’avez refusé : voyez [Se repérer dans l’agenda](../../calendar/find-your-way/)                                                                   |
+| Un paragraphe d’une page | Dans ses [versions](../../documents/versions/) : vous pouvez en lire une ancienne, et y revenir                                                                                 |
+
+## Vous pouvez lire, mais rien changer
+
+![Un projet dans un espace en lecture seule : une bande jaune dit que vous pouvez lire et exporter son contenu, mais pas le modifier, et les boutons pour créer ont disparu.](../../../../assets/screenshots/fr/fix/read-only-workspace-light.webp)
+![Un projet dans un espace en lecture seule : une bande jaune dit que vous pouvez lire et exporter son contenu, mais pas le modifier, et les boutons pour créer ont disparu.](../../../../assets/screenshots/fr/fix/read-only-workspace-dark.webp)
+
+- **Une bande jaune dit « Cet espace de travail est en lecture seule. »** C’est tout l’espace, pour tout le monde. Les administrateurs l’ont décidé, et le message ne dit pas pourquoi. Rien n’est supprimé. Demandez à un administrateur de l’espace.
+- **C’est une seule page.** Vous avez l’accès pour la lire, pas pour la modifier. Demandez à son propriétaire l’accès **Peut modifier**.
+- **C’est un seul projet.** Vous n’en êtes pas membre, ou il est archivé. Demandez à l’un de ses administrateurs.
+- **C’est une seule discussion.** Elle est archivée ou fermée, ou vous n’avez pas encore rejoint le canal.
+
+## Un exemple
+
+Zoé dit à Karim : « Clique sur **Modifier le projet** et change la date. » Karim n’a pas ce bouton. Il n’est pas administrateur de « Portes ouvertes » : Zoé l’est. Elle change la date elle-même, puis le nomme administrateur du projet, et le bouton apparaît.
+
+## Essayez vous-même
+
+1. Repliez le menu avec <PanelLeft />, puis faites-le revenir.
+2. Ouvrez **Tous les projets**, et comptez-les. Y en a-t-il plus que dans votre menu ?
+3. Dans **Discussions**, allez en bas du menu. Y a-t-il quelque chose sous **En sourdine** ou **Archivées** ?
+
+## Aller plus loin
+
+- **« Vous n’avez plus accès à ce projet. »** On vient de vous en retirer, ou de le rendre privé.
+- **« Page introuvable »** et **« Discussion introuvable »** disent la même chose pour ce qui est supprimé et pour ce qui n’est pas partagé avec vous. BusyPeople ne vous dit pas que quelque chose existe si vous ne pouvez pas le voir.
+- **Des messages privés que vous voyez sans pouvoir les lire** sont un autre sujet : voyez [Vous ne pouvez pas lire des messages privés](../unreadable-messages/).
+- **Un administrateur ne voit pas tout non plus.** Les discussions privées lui restent fermées.
+
+## Et ensuite ?
+
+- [Demander de l’aide](../ask-for-help/)
+- [Espaces de travail et adresses](../../start/workspaces/), pour savoir qui fait quoi
