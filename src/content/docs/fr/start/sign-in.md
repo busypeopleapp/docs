@@ -2,7 +2,7 @@
 title: Se connecter
 description: Se connecter avec un mot de passe, un compte Google ou d’entreprise et un second facteur, et que faire quand cela échoue.
 sidebar: { order: 4 }
-translationOf: '661ba52454b1'
+translationOf: '09d41c1facfb'
 ---
 
 Se connecter, c’est dire à BusyPeople qui vous êtes, pour qu’il ouvre votre espace de travail, et le compte de personne d’autre.
@@ -45,11 +45,11 @@ Un **second facteur** est une deuxième preuve que c’est bien vous, en plus de
 
 Si vous en avez ajouté un à votre compte, BusyPeople le demande après votre mot de passe.
 
-| Ce que vous utilisez                   | Que faire                                                                                                                                  |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Une clé de sécurité ou une passkey** | Cliquez sur **Utiliser votre clé de sécurité**, puis suivez votre navigateur : touchez la clé, ou utilisez votre empreinte ou votre visage |
-| **Une application d’authentification** | Ouvrez l’application sur votre téléphone, et tapez le code à 6 chiffres qu’elle affiche. Il change toutes les 30 secondes                  |
-| **Un code de récupération**            | Vous n’avez ni votre téléphone ni votre clé : cliquez sur **Utiliser un code de récupération**, et tapez l’un de ceux que vous avez gardés |
+| Ce que vous utilisez                                 | Que faire                                                                                                                                  |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Une clé de sécurité ou une clé d’accès** (passkey) | Cliquez sur **Utiliser votre clé de sécurité**, puis suivez votre navigateur : touchez la clé, ou utilisez votre empreinte ou votre visage |
+| **Une application d’authentification**               | Ouvrez l’application sur votre téléphone, et tapez le code à 6 chiffres qu’elle affiche. Il change toutes les 30 secondes                  |
+| **Un code de récupération**                          | Vous n’avez ni votre téléphone ni votre clé : cliquez sur **Utiliser un code de récupération**, et tapez l’un de ceux que vous avez gardés |
 
 Cochez **Faire confiance à ce navigateur**, quand c’est proposé, pour que cette étape ne vous soit plus demandée sur cet appareil pendant quelques jours. Ne le faites que sur un appareil à vous.
 
@@ -74,9 +74,9 @@ C’est réussi si l’application est maintenant dans la liste de vos seconds f
 
 - **Combien de temps vous restez connecté.** Avec **Rester connecté**, vous êtes déconnecté après 31 jours sans ouvrir BusyPeople. Sans cela, une heure après avoir cessé de l’utiliser. Les administrateurs de votre instance peuvent changer ces deux durées.
 - **Codes de récupération.** Vous en recevez dix, et chacun sert une fois. **Sécurité** montre combien il en reste, et en crée de nouveaux : les anciens cessent alors de fonctionner.
-- **Navigateurs de confiance.** 30 jours, sauf si les administrateurs de votre espace de travail ont changé cette durée ou l’ont désactivée. La liste est dans **Sécurité**, où **Oublier** en retire un.
-- **Clés de sécurité et passkeys.** Une même clé fonctionne dans tous les espaces de travail de l’instance.
-- **Vos sessions.** **Sécurité** liste aussi tous les endroits où vous êtes connecté. Déconnectez un appareil que vous ne reconnaissez pas, puis changez votre mot de passe.
+- **Navigateurs de confiance.** 30 jours, sauf si les administrateurs de votre espace de travail ont changé cette durée ou l’ont désactivée. La liste est dans **Sécurité**, où **Oublier** en retire un. Pour en savoir plus, voyez [Protéger votre compte](../../account/protect-your-account/).
+- **Clés de sécurité et clés d’accès.** Une même clé fonctionne dans tous les espaces de travail de l’instance.
+- **Vos sessions.** **Sécurité** liste aussi tous les endroits où vous êtes connecté. Déconnectez un appareil que vous ne reconnaissez pas, puis changez votre mot de passe. Voyez [Voir où vous êtes connecté](../../account/sessions/).
 
 ## Vous n’arrivez pas à vous connecter
 

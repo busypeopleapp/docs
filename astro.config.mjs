@@ -83,6 +83,12 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'overview' } }],
                 },
                 {
+                    label: 'Your account',
+                    translations: { fr: 'Votre compte' },
+                    collapsed: true,
+                    items: [{ autogenerate: { directory: 'account' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

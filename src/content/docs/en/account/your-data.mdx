@@ -1,0 +1,93 @@
+---
+title: Get a copy of your data, or delete it
+description: Download what you wrote in a workspace, and erase it when you leave for good.
+sidebar: { order: 6 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import SlidersHorizontal from '@lucide/astro/icons/sliders-horizontal';
+import FolderDown from '@lucide/astro/icons/folder-down';
+
+What you wrote is yours. You can take a copy with you, and you can ask for it to disappear.
+
+| You want to                            | Do this                                                |
+| -------------------------------------- | ------------------------------------------------------ |
+| Keep a copy                            | **Export** your data. Nothing changes in the workspace |
+| Leave a workspace, and erase your data | Export first, then **delete** your data                |
+| Leave, but keep what you wrote there   | Ask a workspace admin to remove you                    |
+
+## Export your data
+
+An **export** is one file, a ZIP archive, that holds your data from one workspace. It's like a box where you put your things before you move.
+
+1. Click **Settings** <Settings />, then **Preferences** <SlidersHorizontal />.
+2. Under **Export my data**, click **Export my data**.
+3. Wait. An email and a notification tell you when it's ready, usually after a few minutes.
+4. Click **Settings** <Settings />, then **My exports** <FolderDown />, and click **Download**.
+
+You have 7 days to download it. Open the file `index.html` in it: it lists everything else.
+
+| In the archive                                                         | Not in the archive                                                                         |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Your profile, your groups and your projects                            | What the others wrote                                                                      |
+| Your messages in public and closed channels, and your comments         | Your messages in [encrypted](../../chats/encryption/) chats: they are only on your devices |
+| The pages you own or created, and the tasks you created or have        | The history of the other people's changes                                                  |
+| Your events, your activity, your notifications, and the files you sent |                                                                                            |
+
+## Delete your data
+
+> [!CAUTION]
+> Nobody can undo this, not even an administrator. You leave the workspace at once.
+
+1. Export your data first if you want a copy.
+2. In **Preferences** <SlidersHorizontal />, at the very bottom, under **Danger zone**, click **Delete my data**.
+3. Read what will happen.
+4. Type the short name of the workspace, shown just above the field, and click **Delete my data**.
+
+![The window that explains what is deleted and what stays, and asks to type the name of the workspace.](../../../../assets/screenshots/en/account/delete-my-data-light.webp)
+![The window that explains what is deleted and what stays, and asks to type the name of the workspace.](../../../../assets/screenshots/en/account/delete-my-data-dark.webp)
+
+| Deleted                                                             | Stays for the team, without your name              |
+| ------------------------------------------------------------------- | -------------------------------------------------- |
+| Your messages and comments: "Message deleted" takes their place     | The pages you shared                               |
+| The files you sent in chats and comments                            | The tasks: nobody is in charge of yours any more   |
+| Your private pages, your personal calendar and your personal boards | The events of shared calendars                     |
+| Your profile, your notifications, and the apps you connected        | The groups, the shared boards and the custom emoji |
+
+Your **account** stays: you can still sign in to your other workspaces.
+
+## An example
+
+Zoé leaves the association at the end of the season. She exports her data, downloads the archive, and checks that her pages are in it. She gives her open tasks to Karim. Then she deletes her data. The program she wrote is still there for next year, without her name. Her account still opens the workspace of her choir.
+
+## Try it yourself
+
+An export is safe: it changes nothing.
+
+1. Ask for an export.
+2. When the notification comes, download the archive from **My exports** <FolderDown />.
+3. Open it, then `index.html`. You see how many messages, tasks and pages you have.
+
+## Go further
+
+- **One an hour,** for each workspace. If you ask while one is being prepared, you get that one.
+- **After you leave,** your exports stay in **My exports** until they expire. Sign in at `admin.` followed by the domain, such as `https://admin.example.com`.
+- **A locked or read-only workspace** still lets you export and delete your data.
+- **The last administrator** of a workspace must name another one before deleting their data, unless they are alone in it.
+- **If you are invited again** after deleting, you start with nothing.
+- **The formats:** pages come as web pages, the rest as JSON, a text format that other programs can read.
+
+## It doesn't work
+
+| You see                                      | Why, and what to do                                                                 |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **Being prepared…**, for a long time         | A workspace with many files takes longer. You can close the page: you will be told. |
+| **Failed**                                   | Click **Ask again**. If it goes on, tell an administrator of the instance.          |
+| The export isn't in the list any more        | It's more than 7 days old. Ask for a new one.                                       |
+| **You are the last admin of this workspace** | Make another member an admin first.                                                 |
+| **Delete my data** can't be clicked          | The short name isn't typed exactly as shown.                                        |
+
+## Where to go next
+
+- [Workspaces and addresses](../../start/workspaces/)
+- [Archive, move or delete a project](../../projects/archive-move-delete/)

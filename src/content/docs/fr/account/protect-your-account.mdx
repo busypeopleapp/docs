@@ -1,0 +1,103 @@
+---
+title: Protéger votre compte
+description: Choisir un bon mot de passe, ajouter un second facteur, et garder une porte d’entrée pour le jour où vous perdez votre téléphone.
+sidebar: { order: 3 }
+translationOf: '02f907349566'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+Votre compte ouvre vos messages, vos pages et le travail de votre équipe. Dix minutes suffisent pour bien le protéger.
+
+## Qu’est-ce qui protège un compte ?
+
+| Protection                    | Ce que c’est                                                                                                 |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Un mot de passe**           | Quelque chose que vous savez. Comme une clé, il peut être copié sans que vous le remarquiez                  |
+| **Un second facteur**         | Quelque chose que vous avez : votre téléphone, ou une petite clé. Un mot de passe copié ne suffit alors plus |
+| **Des codes de récupération** | Le double des clés, pour le jour où vous perdez le second facteur                                            |
+
+Tout est au même endroit : cliquez sur **Paramètres** <Settings />, puis sur **Sécurité** <LockKeyhole />.
+
+## Changer votre mot de passe
+
+1. Sous **Mot de passe**, tapez votre **Mot de passe actuel**.
+2. Tapez le **Nouveau mot de passe**, puis une deuxième fois dans **Confirmer le nouveau mot de passe**.
+3. Laissez **Fermer mes autres sessions** coché : une personne qui utilisait votre ancien mot de passe est mise dehors.
+4. Cliquez sur **Changer le mot de passe**.
+
+Un bon mot de passe est long, et vous ne l’utilisez nulle part ailleurs. Quatre ou cinq mots sans rapport entre eux sont faciles à retenir et difficiles à deviner. Un gestionnaire de mots de passe peut aussi en créer un et le retenir pour vous.
+
+Vous vous connectez toujours avec Google ou avec votre organisation ? Vous voyez **Définir un mot de passe** à la place : il vous permet de vous connecter aussi avec votre adresse e-mail.
+
+## Ajouter un second facteur
+
+| Choisissez                                      | Si                                                                                                                             |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Une application d’authentification**          | Vous avez toujours votre téléphone. Une application gratuite montre un code qui change toutes les 30 secondes                  |
+| **Une clé de sécurité**, ou une **clé d’accès** | Vous voulez le plus sûr et le plus rapide : une petite clé à toucher, ou l’empreinte ou le visage que reconnaît votre appareil |
+
+### Une application d’authentification
+
+1. Sous **Seconds facteurs**, cliquez sur **Ajouter une application d’authentification**. Si BusyPeople vous demande de confirmer votre identité, tapez votre mot de passe.
+2. Dans l’application de votre téléphone, ajoutez un compte, et scannez le code carré.
+3. Tapez le code que montre le téléphone dans **Code affiché par l’application**, et cliquez sur **Ajouter l’application**.
+4. **Enregistrez vos codes de récupération** apparaît. Lisez la suite, puis cliquez sur **Je les ai enregistrés**.
+
+![La fenêtre Ajouter une application d’authentification : un code carré à scanner, une clé à taper sinon, et le champ du code.](../../../../assets/screenshots/fr/account/second-factor-light.webp)
+![La fenêtre Ajouter une application d’authentification : un code carré à scanner, une clé à taper sinon, et le champ du code.](../../../../assets/screenshots/fr/account/second-factor-dark.webp)
+
+### Une clé de sécurité ou une clé d’accès
+
+1. Cliquez sur **Ajouter une clé de sécurité**, et donnez-lui un nom : « Clé bleue ».
+2. Cliquez sur **Ajouter la clé**, et suivez votre navigateur : touchez la clé, ou utilisez votre empreinte.
+
+## Garder vos codes de récupération
+
+Les **codes de récupération** sont dix codes qui vous connectent chacun une fois, sans votre téléphone. Ils ne s’affichent qu’une seule fois, avec votre premier second facteur.
+
+1. Cliquez sur **Copier** ou sur **Télécharger**.
+2. Gardez-les loin de votre téléphone : dans un gestionnaire de mots de passe, ou sur papier dans un tiroir.
+
+Vous les avez perdus, ou vous en avez utilisé beaucoup ? Cliquez sur **Obtenir de nouveaux codes de récupération**. Les anciens ne fonctionnent plus.
+
+> [!WARNING]
+> Sans votre téléphone et sans un code, vous ne pouvez pas vous connecter. Seul un administrateur de l’instance peut alors réinitialiser vos seconds facteurs.
+
+## Un exemple
+
+Alice ajoute une application d’authentification, et met ses codes dans son gestionnaire de mots de passe. En juin, son téléphone tombe à l’eau. Elle se connecte avec son mot de passe, clique sur **Utiliser un code de récupération**, et en tape un. Dans **Sécurité**, elle retire le téléphone perdu, ajoute le nouveau, et obtient de nouveaux codes.
+
+## Essayez vous-même
+
+1. Ouvrez **Sécurité**, et lisez **Seconds facteurs**. En avez-vous un ?
+2. Si oui, lisez combien de codes de récupération il vous reste, et retrouvez où vous les avez mis.
+3. Sinon, ajoutez maintenant une application d’authentification. Pour revenir en arrière, cliquez sur **Retirer** à côté.
+
+## Aller plus loin
+
+- **Un compte, tous vos espaces de travail :** le mot de passe et les seconds facteurs sont les mêmes dans tous les espaces de travail de l’instance.
+- **Ajoutez-en deux :** un téléphone et une clé, par exemple. Si vous en perdez un, l’autre fonctionne encore.
+- **Confirmez votre identité :** changer vos seconds facteurs demande une connexion de moins de cinq minutes.
+- **Vous recevez un e-mail** quand un second facteur est ajouté ou retiré, et quand vos codes sont remplacés. Si ce n’était pas vous, changez tout de suite votre mot de passe.
+- **Les navigateurs de confiance** évitent le second facteur, pendant 30 jours au plus sauf si votre administrateur l’a changé. La liste est sous **Navigateurs de confiance** ; **Oublier** en retire un.
+- **Retirer votre dernier second facteur** supprime aussi les codes de récupération, et oublie les navigateurs de confiance.
+- **Les comptes liés** vous permettent de vous connecter avec un compte que vous avez déjà, comme Google. **Lier** en ajoute un, **Délier** le retire. Voyez [Se connecter](../../start/sign-in/#avec-un-compte-que-vous-avez-déjà).
+- **Vos discussions privées** ont leur propre protection, avec un autre mot de passe. Voyez [Configurer le chiffrement](../../chats/encryption/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                                     | Pourquoi, et que faire                                                                                                              |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Ce code ne correspond pas…**                                                 | Le code a changé pendant que vous tapiez : tapez le nouveau. Si cela continue, réglez l’horloge de votre téléphone sur automatique. |
+| **Le mot de passe est trop faible.**                                           | Allongez-le, avec des mots qui ne vont pas ensemble.                                                                                |
+| **Ce navigateur ne peut pas utiliser de clés de sécurité ni de clés d’accès.** | Utilisez un navigateur récent, ou une application d’authentification.                                                               |
+| **Les seconds facteurs sont désactivés sur cette instance.**                   | L’administrateur l’a décidé.                                                                                                        |
+| **C’est le dernier moyen de vous connecter à votre compte…**                   | Définissez d’abord un mot de passe. Vous pourrez ensuite délier le compte.                                                          |
+
+## Et ensuite ?
+
+- [Voir où vous êtes connecté, et vous déconnecter](../sessions/)
+- [Se connecter](../../start/sign-in/)
+- [Récupérer un mot de passe perdu](../../start/recover-your-password/)

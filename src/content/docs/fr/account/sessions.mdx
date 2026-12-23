@@ -1,0 +1,73 @@
+---
+title: Voir où vous êtes connecté, et vous déconnecter
+description: Fermer la porte laissée ouverte sur un autre ordinateur, et repérer un appareil qui n’est pas à vous.
+sidebar: { order: 4 }
+translationOf: '497ba4a3e602'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+import LogOut from '@lucide/astro/icons/log-out';
+
+Vous êtes-vous déconnecté de l’ordinateur de la salle de réunion ? Vous pouvez le vérifier, et le faire d’ici.
+
+## Qu’est-ce qu’une session ?
+
+Une **session** est un endroit où vous êtes connecté : un navigateur sur un ordinateur, un téléphone. Elle commence quand vous vous connectez et finit quand vous vous déconnectez, comme une porte qu’on ouvre et qu’on ferme. On en a souvent plusieurs ouvertes en même temps.
+
+## Les voir
+
+1. Cliquez sur **Paramètres** <Settings />, puis sur **Sécurité** <LockKeyhole />.
+2. Regardez sous **Sessions**.
+
+![La liste Sessions : l’ordinateur du bureau, qui est cette session, le téléphone d’Alice, et un Firefox sur Windows utilisé il y a trois jours.](../../../../assets/screenshots/fr/account/sessions-light.webp)
+![La liste Sessions : l’ordinateur du bureau, qui est cette session, le téléphone d’Alice, et un Firefox sur Windows utilisé il y a trois jours.](../../../../assets/screenshots/fr/account/sessions-dark.webp)
+
+Chaque ligne dit quel navigateur et quel système, l’espace de travail, à peu près où dans le monde, et la dernière utilisation. **Cette session** est celle que vous utilisez en ce moment.
+
+## En fermer une
+
+- **Sur un autre appareil :** cliquez sur **Déconnecter** sur sa ligne, et confirmez.
+- **Partout sauf ici :** cliquez sur **Fermer toutes les autres sessions**.
+- **Ici :** cliquez sur **Paramètres** <Settings />, puis sur **Se déconnecter** <LogOut />, et confirmez.
+
+L’appareil doit alors se connecter de nouveau. Rien de ce que vous avez écrit n’est perdu.
+
+## Vous n’en reconnaissez pas une
+
+1. Vérifiez la date, le système et le lieu. Le lieu n’est pas précis, et peut se tromper de toute une région.
+2. Vous doutez encore ? Cliquez sur **Déconnecter** sur sa ligne.
+3. [Changez votre mot de passe](../protect-your-account/#changer-votre-mot-de-passe), en laissant **Fermer mes autres sessions** coché.
+4. Ajoutez un [second facteur](../protect-your-account/#ajouter-un-second-facteur) si vous n’en avez pas.
+
+## Un exemple
+
+Lundi, Alice regarde ses sessions. Elle connaît « Ordinateur du bureau », qu’elle a nommé, et son téléphone. Mais « Firefox sur Windows », à Paris, il y a trois jours ? Elle se souvient : elle a montré le programme sur l’ordinateur de la salle. Elle clique sur **Déconnecter**. Cet ordinateur n’ouvre plus son compte.
+
+## Essayez vous-même
+
+1. Sous **Sessions**, cliquez sur **Renommer** à côté de **Cette session**.
+2. Écrivez un nom que vous reconnaîtrez, comme « Portable à la maison », et appuyez sur <kbd>Entrée</kbd>.
+
+La prochaine fois, vous saurez d’un coup d’œil laquelle est laquelle.
+
+## Aller plus loin
+
+- **La durée d’une session :** si vous avez coché **Rester connecté**, jusqu’à ce que vous passiez 31 jours sans ouvrir BusyPeople. Sinon, une heure après votre dernière visite. Votre administrateur peut changer les deux.
+- **Une par espace de travail :** vous vous connectez à chacun séparément, le même navigateur peut donc y être plusieurs fois.
+- **Les noms :** vous ne pouvez renommer que la session que vous utilisez, avec 64 caractères au plus. Videz le champ pour retirer le nom.
+- **Lieu inconnu** est normal sur un réseau privé, ou quand l’instance ne cherche pas les lieux.
+- **Discussions privées :** vous déconnecter n’est pas la même chose que retirer un appareil de vos discussions chiffrées. Pour un appareil perdu, faites les deux. Voyez [Vous avez perdu un appareil](../../chats/encryption/#vous-avez-perdu-un-appareil-ou-ne-lutilisez-plus).
+
+## Ça ne marche pas
+
+| Vous voyez                             | Pourquoi, et que faire                                                                        |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Vous êtes souvent déconnecté(e)        | Cochez **Rester connecté** en vous connectant, sur un appareil à vous.                        |
+| **Appareil inconnu**                   | BusyPeople n’a pas su dire ce que c’est. Regardez la date, et déconnectez-le en cas de doute. |
+| **La session n’a pas pu être fermée.** | Vérifiez votre connexion, et réessayez.                                                       |
+
+## Et ensuite ?
+
+- [Protéger votre compte](../protect-your-account/)
+- [Se connecter](../../start/sign-in/)

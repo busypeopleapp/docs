@@ -1,0 +1,94 @@
+---
+title: Obtenir une copie de vos données, ou les supprimer
+description: Télécharger ce que vous avez écrit dans un espace de travail, et l’effacer quand vous partez pour de bon.
+sidebar: { order: 6 }
+translationOf: '175f991250cd'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import SlidersHorizontal from '@lucide/astro/icons/sliders-horizontal';
+import FolderDown from '@lucide/astro/icons/folder-down';
+
+Ce que vous avez écrit est à vous. Vous pouvez en emporter une copie, et vous pouvez demander que cela disparaisse.
+
+| Vous voulez                                          | Faites ceci                                                            |
+| ---------------------------------------------------- | ---------------------------------------------------------------------- |
+| Garder une copie                                     | **Exportez** vos données. Rien ne change dans l’espace de travail      |
+| Quitter un espace de travail, et effacer vos données | Exportez d’abord, puis **supprimez** vos données                       |
+| Partir, mais laisser ce que vous y avez écrit        | Demandez à un administrateur de l’espace de travail de vous en retirer |
+
+## Exporter vos données
+
+Un **export** est un fichier, une archive ZIP, qui contient vos données d’un espace de travail. C’est comme un carton où vous rangez vos affaires avant de déménager.
+
+1. Cliquez sur **Paramètres** <Settings />, puis sur **Préférences** <SlidersHorizontal />.
+2. Sous **Exporter mes données**, cliquez sur **Exporter mes données**.
+3. Attendez. Un e-mail et une notification vous disent quand il est prêt, d’habitude après quelques minutes.
+4. Cliquez sur **Paramètres** <Settings />, puis sur **Mes exports** <FolderDown />, et cliquez sur **Télécharger**.
+
+Vous avez 7 jours pour le télécharger. Ouvrez le fichier `index.html` qu’il contient : il liste tout le reste.
+
+| Dans l’archive                                                                                                           | Pas dans l’archive                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Votre profil, vos groupes et vos projets                                                                                 | Ce que les autres ont écrit                                                                                   |
+| Vos messages dans les canaux publics et fermés, et vos commentaires                                                      | Vos messages dans les discussions [chiffrées](../../chats/encryption/) : ils sont seulement sur vos appareils |
+| Les pages dont vous êtes propriétaire ou que vous avez créées, et les tâches créées par vous ou qui vous sont attribuées | L’historique des modifications des autres                                                                     |
+| Vos événements, votre activité, vos notifications, et les fichiers que vous avez envoyés                                 |                                                                                                               |
+
+## Supprimer vos données
+
+> [!CAUTION]
+> Personne ne peut revenir en arrière, pas même un administrateur. Vous quittez l’espace de travail tout de suite.
+
+1. Exportez d’abord vos données si vous en voulez une copie.
+2. Dans **Préférences** <SlidersHorizontal />, tout en bas, sous **Zone sensible**, cliquez sur **Supprimer mes données**.
+3. Lisez ce qui va se passer.
+4. Tapez le nom court de l’espace de travail, écrit juste au-dessus du champ, et cliquez sur **Supprimer mes données**.
+
+![La fenêtre qui explique ce qui est supprimé et ce qui reste, et demande de taper le nom de l’espace de travail.](../../../../assets/screenshots/fr/account/delete-my-data-light.webp)
+![La fenêtre qui explique ce qui est supprimé et ce qui reste, et demande de taper le nom de l’espace de travail.](../../../../assets/screenshots/fr/account/delete-my-data-dark.webp)
+
+| Supprimé                                                                      | Reste à l’équipe, sans votre nom                              |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Vos messages et commentaires : « Message supprimé » prend leur place          | Les pages que vous avez partagées                             |
+| Les fichiers envoyés dans les discussions et les commentaires                 | Les tâches : plus personne n’est responsable des vôtres       |
+| Vos pages privées, votre agenda personnel et vos tableaux personnels          | Les événements des agendas partagés                           |
+| Votre profil, vos notifications, et les applications que vous avez connectées | Les groupes, les tableaux partagés et les emoji personnalisés |
+
+Votre **compte** reste : vous pouvez toujours vous connecter à vos autres espaces de travail.
+
+## Un exemple
+
+Zoé quitte l’association à la fin de la saison. Elle exporte ses données, télécharge l’archive, et vérifie que ses pages y sont. Elle confie ses tâches ouvertes à Karim. Puis elle supprime ses données. Le programme qu’elle a écrit est toujours là pour l’année prochaine, sans son nom. Son compte ouvre toujours l’espace de travail de sa chorale.
+
+## Essayez vous-même
+
+Un export est sans danger : il ne change rien.
+
+1. Demandez un export.
+2. Quand la notification arrive, téléchargez l’archive depuis **Mes exports** <FolderDown />.
+3. Ouvrez-la, puis `index.html`. Vous voyez combien vous avez de messages, de tâches et de pages.
+
+## Aller plus loin
+
+- **Un par heure,** pour chaque espace de travail. Si vous en demandez un pendant qu’un autre se prépare, vous recevez celui-là.
+- **Après votre départ,** vos exports restent dans **Mes exports** jusqu’à leur expiration. Connectez-vous à `admin.` suivi du domaine, comme `https://admin.example.com`.
+- **Un espace de travail verrouillé ou en lecture seule** vous laisse quand même exporter et supprimer vos données.
+- **Le dernier administrateur** d’un espace de travail doit en nommer un autre avant de supprimer ses données, sauf s’il y est seul.
+- **Si l’on vous invite de nouveau** après la suppression, vous repartez de zéro.
+- **Les formats :** les pages sont des pages web, le reste est en JSON, un format de texte que d’autres programmes savent lire.
+
+## Ça ne marche pas
+
+| Vous voyez                                                       | Pourquoi, et que faire                                                                                                  |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **En préparation…**, longtemps                                   | Un espace de travail avec beaucoup de fichiers prend plus de temps. Vous pouvez fermer la page : vous serez prévenu(e). |
+| **Échec**                                                        | Cliquez sur **Redemander**. Si cela continue, dites-le à un administrateur de l’instance.                               |
+| L’export n’est plus dans la liste                                | Il a plus de 7 jours. Demandez-en un nouveau.                                                                           |
+| **Vous êtes le dernier administrateur de cet espace de travail** | Donnez d’abord ce rôle à un autre membre.                                                                               |
+| **Supprimer mes données** ne se laisse pas cliquer               | Le nom court n’est pas écrit exactement comme affiché.                                                                  |
+
+## Et ensuite ?
+
+- [Espaces de travail et adresses](../../start/workspaces/)
+- [Archiver, déplacer ou supprimer un projet](../../projects/archive-move-delete/)

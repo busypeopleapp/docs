@@ -1,0 +1,89 @@
+---
+title: Connecter une application d’IA
+description: Laisser un assistant comme Claude ou ChatGPT lire votre espace de travail et y agir pour vous, en gardant la main.
+sidebar: { order: 5 }
+translationOf: '45f4371bcc5d'
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import Plug from '@lucide/astro/icons/plug';
+
+« Qu’est-ce qui est en retard dans le projet Portes ouvertes ? » Une application d’IA peut répondre, si vous la laissez regarder.
+
+## Qu’est-ce qu’une application connectée ?
+
+Une **application d’IA** est un assistant à qui vous parlez avec vos propres mots, comme Claude, ChatGPT ou Cursor. **La connecter**, c’est lui donner une clé de votre espace de travail : elle voit alors ce que vous voyez, et peut agir en votre nom. Pensez à un assistant à qui vous prêtez votre badge. Vous choisissez quelles portes il ouvre, et vous pouvez reprendre le badge.
+
+Elle ne fait pas partie de BusyPeople : il vous faut un compte chez l’application que vous choisissez.
+
+## Avant de commencer
+
+- **Votre espace de travail doit le permettre.** Sinon, la page le dit. Demandez à un administrateur de l’espace de travail.
+- **Pensez à ce qu’elle va lire.** La plupart des applications d’IA envoient ce qu’elles lisent à l’entreprise qui les fabrique. Suivez les règles de votre organisation.
+
+## La connecter
+
+1. Dans BusyPeople, cliquez sur **Paramètres** <Settings />, puis sur **Applications connectées** <Plug />.
+2. Sous **Assistants IA (MCP)**, copiez l’adresse. **MCP** est le nom de la prise qu’utilisent les applications d’IA.
+3. Dans votre application d’IA, ajoutez un connecteur personnalisé, ou un serveur MCP, et collez l’adresse. Le nom de ce menu dépend de l’application.
+4. BusyPeople s’ouvre, et demande ce que l’application peut faire.
+
+![La page où Alice choisit ce que l’application Assistant peut faire : lire, créer et modifier, inviter des personnes de l’extérieur.](../../../../assets/screenshots/fr/account/approve-an-app-light.webp)
+![La page où Alice choisit ce que l’application Assistant peut faire : lire, créer et modifier, inviter des personnes de l’extérieur.](../../../../assets/screenshots/fr/account/approve-an-app-dark.webp)
+
+5. Décochez ce que vous ne voulez pas donner, et cliquez sur **Approuver**.
+
+| Accès à donner            | Ce que l’application peut faire                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Lire**                  | Voir vos projets, tâches, documents, agendas, discussions et notifications. Toujours inclus                                            |
+| **Créer et modifier**     | Aussi créer et changer des tâches, des documents et des événements, répondre aux invitations et publier des messages, **en votre nom** |
+| **Inviter des personnes** | Aussi inviter par e-mail des personnes extérieures à l’espace de travail. Il faut l’accès précédent                                    |
+
+Vous hésitez ? Ne donnez que **Lire**. Vous pourrez reconnecter l’application plus tard, et donner plus.
+
+> [!NOTE]
+> L’application ne voit jamais vos messages directs, vos groupes ni les canaux privés : ils sont [chiffrés](../../chats/encryption/).
+
+## La garder à l’œil
+
+![La page Applications connectées : Assistant, son accès, sa dernière utilisation, et la liste de ce qu’elle a fait.](../../../../assets/screenshots/fr/account/connected-apps-light.webp)
+![La page Applications connectées : Assistant, son accès, sa dernière utilisation, et la liste de ce qu’elle a fait.](../../../../assets/screenshots/fr/account/connected-apps-dark.webp)
+
+Chaque application montre son accès et sa dernière utilisation. **Afficher l’activité** liste ce qu’elle a fait, comme « A listé les événements » ou « A créé une tâche ».
+
+**Pour l’arrêter,** cliquez sur **Déconnecter** et confirmez. Elle perd son accès tout de suite. Ce qu’elle a créé reste.
+
+## Un exemple
+
+Alice connecte son assistant, avec **Lire** seulement. Lundi, elle demande : « Quelles tâches des portes ouvertes sont en retard, et qui les a ? » Il répond par une liste. Une semaine plus tard, elle veut qu’il crée les tâches du compte rendu de réunion. Elle le connecte de nouveau, et coche aussi le deuxième accès. Les tâches qu’il crée portent son nom à elle.
+
+## Essayez vous-même
+
+1. Connectez votre application avec **Lire** seulement.
+2. Demandez-lui : « Quelles sont mes tâches de la semaine dans BusyPeople ? »
+3. Dans **Applications connectées** <Plug />, cliquez sur **Afficher l’activité**. Vous voyez ce qu’elle a regardé.
+4. Cliquez sur **Déconnecter** si vous ne voulez pas la garder.
+
+## Aller plus loin
+
+- **Jamais plus que vous :** l’application ne voit et ne change que ce que vous pourriez voir et changer. Un projet que vous ne pouvez pas ouvrir lui reste fermé.
+- **Un espace de travail à la fois :** chacun a sa propre adresse. Pour utiliser l’application dans deux espaces, connectez-la deux fois.
+- **La vitesse :** 60 actions par minute, sauf si votre administrateur l’a changé.
+- **L’activité** est gardée 90 jours, d’habitude. Elle dit ce que l’application a fait, pas ce que vous avez demandé.
+- **Une application inutilisée** pendant 30 jours, d’habitude, doit être reconnectée.
+- **Les détails techniques :** voyez [le serveur MCP](../../developers/mcp/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                             | Pourquoi, et que faire                                                                           |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| **Les assistants IA ne sont pas activés dans cet espace de travail…**  | Demandez à un administrateur de l’espace de travail de les activer.                              |
+| « Le forfait de cet espace de travail n’inclut pas les assistants IA » | L’instance ne les donne pas à cet espace de travail. Demandez à un administrateur de l’instance. |
+| **Ce lien a expiré**                                                   | Vous avez 10 minutes pour répondre. Recommencez depuis l’application d’IA.                       |
+| **Mauvais espace de travail**                                          | Vous êtes dans un autre espace de travail que celui de l’adresse. Ouvrez le bon, et recommencez. |
+| L’application dit qu’elle ne peut pas faire quelque chose              | Vous n’avez pas donné cet accès. Connectez-la de nouveau, et cochez-le.                          |
+
+## Et ensuite ?
+
+- [Voir où vous êtes connecté, et vous déconnecter](../sessions/)
+- [Protéger votre compte](../protect-your-account/)

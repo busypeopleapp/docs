@@ -1,0 +1,88 @@
+---
+title: Connect an AI app
+description: Let an assistant such as Claude or ChatGPT read your workspace and work in it for you, and stay in control.
+sidebar: { order: 5 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import Plug from '@lucide/astro/icons/plug';
+
+"What is late in the open day project?" An AI app can answer, if you let it look.
+
+## What is a connected app?
+
+An **AI app** is an assistant you talk to in your own words, such as Claude, ChatGPT or Cursor. **To connect** it is to give it a key to your workspace: it then sees what you see, and can act in your name. Think of an assistant to whom you lend your badge. You choose which doors it opens, and you can take the badge back.
+
+It isn't part of BusyPeople: you need an account with the app you choose.
+
+## Before you start
+
+- **Your workspace must allow it.** If not, the page says so. Ask a workspace admin.
+- **Think about what it will read.** Most AI apps send what they read to the company that makes them. Follow the rules of your organization.
+
+## Connect it
+
+1. In BusyPeople, click **Settings** <Settings />, then **Connected apps** <Plug />.
+2. Under **AI assistants (MCP)**, copy the address. **MCP** is the name of the plug that AI apps use.
+3. In your AI app, add a custom connector, or an MCP server, and paste the address. The name of this menu depends on the app.
+4. BusyPeople opens, and asks what the app may do.
+
+![The page where Alice chooses what the app Assistant may do: read, create and update, invite people from outside.](../../../../assets/screenshots/en/account/approve-an-app-light.webp)
+![The page where Alice chooses what the app Assistant may do: read, create and update, invite people from outside.](../../../../assets/screenshots/en/account/approve-an-app-dark.webp)
+
+5. Untick what you don't want to give, and click **Approve**.
+
+| Access to give        | What the app can do                                                                                        |
+| --------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Read**              | See your projects, tasks, documents, calendars, chats and notifications. Always included                   |
+| **Create and update** | Also create and change tasks, documents and events, answer invitations and post messages, **in your name** |
+| **Invite people**     | Also invite people from outside the workspace by email. It needs the one above                             |
+
+Not sure? Give **Read** only. You can connect the app again later, and give more.
+
+> [!NOTE]
+> The app never sees your direct messages, your groups or the private channels: they are [encrypted](../../chats/encryption/).
+
+## Keep an eye on it
+
+![The page Connected apps: Assistant, its access, when it was last used, and the list of what it did.](../../../../assets/screenshots/en/account/connected-apps-light.webp)
+![The page Connected apps: Assistant, its access, when it was last used, and the list of what it did.](../../../../assets/screenshots/en/account/connected-apps-dark.webp)
+
+Each app shows its access and when it was last used. **Show activity** lists what it did, such as "Listed events" or "Created a task".
+
+**To stop it,** click **Disconnect** and confirm. It loses its access at once. What it created stays.
+
+## An example
+
+Alice connects her assistant, with **Read** only. On Monday, she asks: "Which tasks of the open day are late, and who has them?" It answers with a list. A week later, she wants it to create the tasks of the meeting notes. She connects it again, and also ticks the second access. The tasks it creates have her name.
+
+## Try it yourself
+
+1. Connect your app with **Read** only.
+2. Ask it: "What are my tasks for this week in BusyPeople?"
+3. In **Connected apps** <Plug />, click **Show activity**. You see what it looked at.
+4. Click **Disconnect** if you don't want to keep it.
+
+## Go further
+
+- **Never more than you:** the app sees and changes only what you could. A project you can't open stays closed to it.
+- **One workspace at a time:** each has its own address. To use the app in two workspaces, connect it twice.
+- **How fast:** 60 actions a minute, unless your administrator changed it.
+- **The activity** is kept for 90 days, usually. It says what the app did, not what you asked.
+- **An app you don't use** for 30 days, usually, must be connected again.
+- **Technical details:** see [the MCP server](../../developers/mcp/).
+
+## It doesn't work
+
+| You see                                               | Why, and what to do                                                                            |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **AI assistants aren't turned on in this workspace…** | Ask a workspace admin to turn them on.                                                         |
+| "This workspace's plan doesn't include AI assistants" | The instance doesn't give them to this workspace. Ask an administrator of the instance.        |
+| **This link has expired**                             | You have 10 minutes to answer. Start again from the AI app.                                    |
+| **Wrong workspace**                                   | You are in another workspace than the one of the address. Open the right one, and start again. |
+| The app says that it can't do something               | You didn't give that access. Connect it again, and tick it.                                    |
+
+## Where to go next
+
+- [See where you are signed in, and log out](../sessions/)
+- [Protect your account](../protect-your-account/)

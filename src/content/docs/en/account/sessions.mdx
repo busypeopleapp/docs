@@ -1,0 +1,72 @@
+---
+title: See where you are signed in, and log out
+description: Close the door you left open on another computer, and spot a device that isn’t yours.
+sidebar: { order: 4 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+import LogOut from '@lucide/astro/icons/log-out';
+
+Did you log out of the computer in the meeting room? You can check, and do it from here.
+
+## What is a session?
+
+A **session** is one place where you are signed in: a browser on a computer, a phone. It starts when you sign in and ends when you log out, like a door you open and close. You often have several open at once.
+
+## See them
+
+1. Click **Settings** <Settings />, then **Security** <LockKeyhole />.
+2. Look under **Sessions**.
+
+![The list Sessions: the office computer, which is this session, the phone of Alice, and a Firefox on Windows used three days ago.](../../../../assets/screenshots/en/account/sessions-light.webp)
+![The list Sessions: the office computer, which is this session, the phone of Alice, and a Firefox on Windows used three days ago.](../../../../assets/screenshots/en/account/sessions-dark.webp)
+
+Each line says which browser and which system, the workspace, about where in the world, and when it was last used. **This session** is the one you are using now.
+
+## Close one
+
+- **On another device:** click **Sign out** on its line, and confirm.
+- **Everywhere but here:** click **Sign out all other sessions**.
+- **Here:** click **Settings** <Settings />, then **Log out** <LogOut />, and confirm.
+
+The device must sign in again. Nothing you wrote is lost.
+
+## You don't recognize one
+
+1. Check the date, the system and the place. The place isn't precise, and may be wrong by a whole region.
+2. Still unsure? Click **Sign out** on its line.
+3. [Change your password](../protect-your-account/#change-your-password), with **Sign out my other sessions** ticked.
+4. Add a [second factor](../protect-your-account/#add-a-second-factor) if you have none.
+
+## An example
+
+On Monday, Alice looks at her sessions. She knows "Office computer", which she named, and her phone. But "Firefox on Windows", in Paris, three days ago? She remembers: she showed the program on the computer of the hall. She clicks **Sign out**. That computer no longer opens her account.
+
+## Try it yourself
+
+1. Under **Sessions**, click **Rename** next to **This session**.
+2. Write a name you will recognize, such as "Laptop at home", and press <kbd>Enter</kbd>.
+
+Next time, you will know at a glance which one is which.
+
+## Go further
+
+- **How long a session lasts:** if you ticked **Keep me signed in**, until you spend 31 days without opening BusyPeople. Otherwise, one hour after your last visit. Your administrator can change both.
+- **One for each workspace:** you sign in to each workspace apart, so the same browser can be there several times.
+- **Names:** you can only rename the session you are using, with 64 characters at most. Empty the field to remove the name.
+- **Unknown location** is normal on a private network, or when the instance doesn't look for places.
+- **Private chats:** logging out isn't the same as removing a device from your encrypted chats. For a lost device, do both. See [You lost a device](../../chats/encryption/#you-lost-a-device-or-no-longer-use-it).
+
+## It doesn't work
+
+| You see                                  | Why, and what to do                                                                 |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- |
+| You are signed out often                 | Tick **Keep me signed in** when you sign in, on a device of yours.                  |
+| **Unknown device**                       | BusyPeople couldn't tell what it is. Look at the date, and sign it out if in doubt. |
+| **The session could not be signed out.** | Check your connection, and try again.                                               |
+
+## Where to go next
+
+- [Protect your account](../protect-your-account/)
+- [Sign in](../../start/sign-in/)

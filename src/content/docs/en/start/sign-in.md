@@ -73,9 +73,9 @@ It worked if the app is now in the list of your second factors. The next time yo
 
 - **How long you stay signed in.** With **Keep me signed in**, you are signed out after 31 days without opening BusyPeople. Without it, one hour after you stop using it. The administrators of your instance can change both.
 - **Recovery codes.** You get ten, and each works once. **Security** shows how many are left, and makes new ones: the old ones then stop working.
-- **Trusted browsers.** 30 days, unless your workspace's admins changed it or turned it off. The list is in **Security**, where **Forget** removes one.
+- **Trusted browsers.** 30 days, unless your workspace's admins changed it or turned it off. The list is in **Security**, where **Forget** removes one. To know more, see [Protect your account](../../account/protect-your-account/).
 - **Security keys and passkeys.** One key works in all the workspaces of the instance.
-- **Your sessions.** **Security** also lists every place where you are signed in. Sign out a device you don't recognize, then change your password.
+- **Your sessions.** **Security** also lists every place where you are signed in. Sign out a device you don't recognize, then change your password. See [See where you are signed in](../../account/sessions/).
 
 ## You can't sign in
 

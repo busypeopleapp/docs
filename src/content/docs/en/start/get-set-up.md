@@ -65,7 +65,7 @@ When every step is done or skipped, BusyPeople shows you [Pulse](../../overview/
 ## Go further
 
 - **Each workspace has its own list**, because your name, your projects and your calendar are different in each.
-- **Steps follow what you really do.** Setting your time zone in **Preferences**, for example, ticks the step as well.
+- **Steps follow what you really do.** Setting [your time zone](../../account/look-and-language/#the-time-zone) in **Preferences**, for example, ticks the step as well.
 - **Some steps may be missing.** The calendar one isn't there when calendars are turned off.
 - **Camera and encryption are per device.** The step is ticked once, but each new device has to be set up too.
 

@@ -2,7 +2,7 @@
 title: Terminer la liste « Pour bien démarrer »
 description: Les huit étapes qui vous attendent sur l’accueil la première fois, à quoi sert chacune, et lesquelles comptent le plus.
 sidebar: { order: 7 }
-translationOf: '1a5041af89e8'
+translationOf: 'b3c629bfe071'
 ---
 
 La première fois que vous ouvrez un espace de travail, l’accueil montre une liste appelée **Pour bien démarrer**. Elle a jusqu’à huit étapes courtes. Une fois qu’elles sont faites, votre équipe sait qui vous êtes, et votre appareil est prêt pour les discussions et les appels.
@@ -66,7 +66,7 @@ Quand toutes les étapes sont faites ou ignorées, BusyPeople vous montre [Pulse
 ## Aller plus loin
 
 - **Chaque espace de travail a sa propre liste**, parce que votre nom, vos projets et votre agenda y sont différents.
-- **Les étapes suivent ce que vous faites vraiment.** Choisir votre fuseau horaire dans **Préférences**, par exemple, coche aussi l’étape.
+- **Les étapes suivent ce que vous faites vraiment.** Choisir [votre fuseau horaire](../../account/look-and-language/#le-fuseau-horaire) dans **Préférences**, par exemple, coche aussi l’étape.
 - **Il peut manquer des étapes.** Celle de l’agenda n’y est pas quand les agendas sont désactivés.
 - **La caméra et le chiffrement sont propres à chaque appareil.** L’étape est cochée une fois, mais chaque nouvel appareil est à configurer aussi.
 

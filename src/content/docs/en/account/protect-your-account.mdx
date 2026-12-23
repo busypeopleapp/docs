@@ -1,0 +1,102 @@
+---
+title: Protect your account
+description: Choose a good password, add a second factor, and keep a way in for the day you lose your phone.
+sidebar: { order: 3 }
+---
+
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+Your account opens your messages, your pages and your team's work. Ten minutes are enough to protect it well.
+
+## What protects an account?
+
+| Protection          | What it is                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| **A password**      | Something you know. Like a key, it can be copied without you noticing                |
+| **A second factor** | Something you have: your phone, or a small key. A copied password is then not enough |
+| **Recovery codes**  | The spare key, for the day you lose the second factor                                |
+
+Everything is in one place: click **Settings** <Settings />, then **Security** <LockKeyhole />.
+
+## Change your password
+
+1. Under **Password**, type your **Current password**.
+2. Type the **New password**, then again in **Confirm new password**.
+3. Leave **Sign out my other sessions** ticked: whoever used your old password is out.
+4. Click **Change password**.
+
+A good password is long, and you use it nowhere else. Four or five words that have nothing to do with each other are easy to remember and hard to guess. A password manager can also make one and remember it for you.
+
+You always sign in with Google or your organization? You see **Set a password** instead: with one, you can also sign in with your email address.
+
+## Add a second factor
+
+| Choose                               | If                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **An authenticator app**             | You always have your phone. A free app shows a code that changes every 30 seconds                    |
+| **A security key**, or a **passkey** | You want the safest and the fastest: a small key to touch, or the fingerprint or face of your device |
+
+### An authenticator app
+
+1. Under **Second factors**, click **Add an authenticator app**. If BusyPeople asks you to confirm that it's you, type your password.
+2. In the app on your phone, add an account, and scan the square code.
+3. Type the code the phone shows in **Code the app shows**, and click **Add the app**.
+4. **Save your recovery codes** appears. See below, then click **I saved them**.
+
+![The window Add an authenticator app: a square code to scan, a key to type instead, and the box for the code.](../../../../assets/screenshots/en/account/second-factor-light.webp)
+![The window Add an authenticator app: a square code to scan, a key to type instead, and the box for the code.](../../../../assets/screenshots/en/account/second-factor-dark.webp)
+
+### A security key or a passkey
+
+1. Click **Add a security key**, and give it a name: "Blue key".
+2. Click **Add the key**, and follow your browser: touch the key, or use your fingerprint.
+
+## Keep your recovery codes
+
+**Recovery codes** are ten codes that each sign you in once, without your phone. They show only once, with your first second factor.
+
+1. Click **Copy** or **Download**.
+2. Keep them away from your phone: in a password manager, or on paper in a drawer.
+
+You lost them, or used many? Click **Get new recovery codes**. The old ones stop working.
+
+> [!WARNING]
+> Without your phone and without a code, you can't sign in. Only an administrator of the instance can then reset your second factors.
+
+## An example
+
+Alice adds an authenticator app, and puts her codes in her password manager. In June, her phone falls into the water. She signs in with her password, clicks **Use a recovery code**, and types one. In **Security**, she removes the lost phone, adds the new one, and gets new codes.
+
+## Try it yourself
+
+1. Open **Security**, and read **Second factors**. Do you have one?
+2. If you do, read how many recovery codes are left, and find where you put them.
+3. If you don't, add an authenticator app now. To go back, click **Remove** next to it.
+
+## Go further
+
+- **One account, all your workspaces:** the password and the second factors are the same in every workspace of the instance.
+- **Add two:** a phone and a key, for example. If you lose one, the other still works.
+- **Confirm it is you:** changing your second factors asks for a sign-in less than five minutes old.
+- **You get an email** when a second factor is added or removed, and when your codes are replaced. If it wasn't you, change your password at once.
+- **Trusted browsers** skip the second factor, for up to 30 days unless your administrator changed it. The list is under **Trusted browsers**; **Forget** removes one.
+- **Removing your last second factor** also deletes the recovery codes, and forgets the trusted browsers.
+- **Linked accounts** let you sign in with an account you already have, such as Google. **Link** adds one, **Unlink** removes it. See [Sign in](../../start/sign-in/#with-an-account-you-already-have).
+- **Your private chats** have their own protection, with another password. See [Set up encryption](../../chats/encryption/).
+
+## It doesn't work
+
+| You see                                                | Why, and what to do                                                                                          |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| **This code does not match…**                          | The code changed while you typed: type the new one. If it goes on, set the clock of your phone to automatic. |
+| "Password is too weak."                                | Make it longer, with words that don't go together.                                                           |
+| **This browser cannot use security keys or passkeys.** | Use a recent browser, or an authenticator app.                                                               |
+| **Second factors are turned off on this instance.**    | The administrator decided it.                                                                                |
+| **This is the last way to sign in to your account…**   | Set a password first. Then you can unlink the account.                                                       |
+
+## Where to go next
+
+- [See where you are signed in, and log out](../sessions/)
+- [Sign in](../../start/sign-in/)
+- [Recover a lost password](../../start/recover-your-password/)
