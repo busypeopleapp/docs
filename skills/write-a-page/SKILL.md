@@ -17,6 +17,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | `calendar/`   | Events, invitations, shared calendars, calendar apps |
 | `overview/`   | Home, Inbox, notifications, reminders, Pulse         |
 | `account/`    | Profile, look, security, sessions, AI apps, own data |
+| `workspace/`  | For workspace admins: members, settings, sign-in     |
 | `apps/`       | Installing and using each app                        |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |

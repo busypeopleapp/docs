@@ -1,0 +1,80 @@
+---
+title: Ajouter une intégration
+description: Laisser un autre service travailler dans l’espace de travail par son bot, en gardant la main sur ce qu’il peut faire.
+sidebar: { order: 9 }
+translationOf: 'e58e48b72c10'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Blocks from '@lucide/astro/icons/blocks';
+
+Annoncer chaque nouvelle commande dans un canal, ou créer une tâche depuis un formulaire : un autre service peut le faire, si vous le laissez entrer.
+
+## Qu’est-ce qu’une intégration ?
+
+Une **intégration** est un service extérieur connecté à votre espace de travail. Elle travaille par un **bot** : un membre qui n’est pas une personne, avec un nom et une image. Pensez à une personne en intérim : vous lisez ce qu’elle demande, vous ne lui donnez que les clés utiles, et vous pouvez mettre fin à la mission.
+
+Ce n’est pas la même chose qu’une [application d’IA](../../account/connected-apps/) : celle-ci agit pour un membre, alors qu’une intégration travaille pour tout l’espace.
+
+## Avant de commencer
+
+- **Activez-les :** dans **Espace de travail** <Wrench />, **Réglages** <Sliders />, activez **Intégrations**. L’instance doit aussi le permettre.
+- **Ayez son adresse :** chaque intégration a un **manifeste**, un fichier qui la décrit. Son développeur vous donne l’adresse, qui commence par `https://`.
+- **Faites-lui confiance :** elle va lire une partie de votre travail. Regardez qui la fabrique, et sa politique de confidentialité.
+
+## L’ajouter
+
+1. Cliquez sur **Espace de travail** <Wrench />, puis sur **Intégrations** <Blocks />, puis sur **Ajouter une intégration**.
+2. Collez l’**URL du manifeste**, et cliquez sur **Vérifier**.
+3. Lisez **Ce qu’elle peut lire et écrire** et **Ce dont elle est informée**. Vous ne pouvez pas accepter une partie et refuser le reste : si c’est trop, cliquez sur **Annuler**.
+4. Cliquez sur **Ajouter et configurer**. Vous allez sur son propre site pour terminer.
+
+Son bot est maintenant dans l’espace. Pour lui demander quelque chose, un membre le mentionne : `@`, puis son nom.
+
+> [!NOTE]
+> Un bot voit les projets et les canaux publics, et les privés où quelqu’un l’ajoute. Rien d’autre.
+
+## La suivre
+
+Cliquez sur une intégration pour l’ouvrir. Vous voyez son bot, son site, et ce qu’elle a fait.
+
+| Pour                                                 | Cliquez sur                                                                         |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Terminer ou refaire sa configuration                 | **Relancer sa configuration**                                                       |
+| La bloquer tout de suite, si vous craignez une fuite | **Changer son secret**. Elle s’arrête jusqu’à ce que sa configuration soit relancée |
+| Y mettre fin                                         | **Retirer**. Son bot s’en va, et ce qu’il a écrit reste                             |
+
+Quand elle demande plus d’accès qu’avant, elle dit **Une mise à jour attend votre approbation**. Elle continue avec ce qu’elle avait jusqu’à ce que vous cliquiez sur **Approuver la mise à jour**.
+
+## Un exemple
+
+L’association vend des billets en ligne. Le service de billetterie propose une intégration. Karim regarde ce qu’elle demande : écrire dans les discussions, rien sur les documents. Il l’ajoute, et choisit le canal « Billetterie » sur son site. Le lendemain matin, son bot a écrit : « 12 billets vendus hier. » En juin, la vente est finie : Karim la retire, et les messages restent.
+
+## Essayez vous-même
+
+1. Regardez **Intégrations** <Blocks />. Y en a-t-il une que plus personne n’utilise ?
+2. Ouvrez-la, et regardez ce qu’elle a fait récemment sous **Appels**.
+3. Retirez-la si elle ne sert plus.
+
+## Aller plus loin
+
+- **Les limites** sont dans **Réglages** <Sliders /> : **Nombre maximal d’intégrations** (10 au départ), **Appels API par minute** pour chacune (600), et **File d’attente des webhooks**, les messages qui peuvent attendre pour chacune (1 000). Laissez les deux derniers comme ils sont, sauf si son développeur vous le demande.
+- **Désactiver Intégrations** les arrête toutes, et n’en retire aucune. Elles redémarrent quand vous réactivez le réglage.
+- **Un bot n’est pas un membre comme les autres :** il n’a pas de mot de passe, et ne compte pas dans le nombre de membres. Vous le trouvez dans **Membres**, sous **Bots**.
+- **Pour écrire la vôtre,** voyez [Développeurs](../../developers/overview/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                           | Pourquoi, et que faire                                                                                       |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| « Les intégrations sont désactivées sur cette instance BusyPeople… » | Demandez à un administrateur de l’instance de les activer.                                                   |
+| **Le manifeste n’a pas pu être récupéré à cette URL.**               | Vérifiez l’adresse avec son développeur.                                                                     |
+| **Sa configuration n’est pas terminée**                              | Cliquez sur **Terminer sa configuration**. D’ici là, elle ne fait rien.                                      |
+| **Son webhook est en pause**                                         | Son site n’a pas répondu pendant un jour. BusyPeople réessaie tout seul ; **Reprendre** réessaie maintenant. |
+| **Arrêtée**                                                          | Les intégrations ont été désactivées dans l’espace ou sur l’instance.                                        |
+
+## Et ensuite ?
+
+- [Connecter une application d’IA](../../account/connected-apps/)
+- [Changer les réglages](../settings/)

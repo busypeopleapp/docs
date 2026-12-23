@@ -1,0 +1,79 @@
+---
+title: Choose how members sign in
+description: Accept only some addresses, require a second factor, and pick the sign-in buttons.
+sidebar: { order: 7 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Settings from '@lucide/astro/icons/settings';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Lock from '@lucide/astro/icons/lock';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+You decide who can come in, and what they show at the door.
+
+You must be a workspace admin. Everything on this page is in **Workspace** <Wrench />, **Settings** <Sliders />, under **Sign-in** and **Sign-in methods**.
+
+## Require a second factor
+
+A **second factor** is a second proof, on top of the password: a code on a phone, or a small key. A stolen password is then not enough. It's the best protection you can give your team. See [Protect your account](../../account/protect-your-account/).
+
+1. Add one to your own account first: **Settings** <Settings />, **Security** <LockKeyhole />.
+2. Tell your team, with the day and the link to the page above.
+3. In the workspace's settings, click **Require a second factor**, turn it on, and click **Save**.
+
+Those who have none must add one the next time they sign in.
+
+**Trusted browsers** says for how many days a browser can skip this step: 30 at first. With 0, the second factor is asked each time.
+
+## Accept only some addresses
+
+By default, you can add anyone. To accept only the addresses of your organization:
+
+1. Click **Allowed email domains**.
+2. Write the **domain**, which is what comes after the `@`: `example.com`. You can add several.
+3. Click **Save**. If some members have another address, BusyPeople says how many will no longer be able to sign in. Read it before you confirm.
+
+`example.com` doesn't include `eu.example.com`: add both. Empty the list to accept everyone again.
+
+## Choose the buttons of the sign-in page
+
+Under **Sign-in methods**, each line is a way to sign in:
+
+| Method                                                      | Good to know                                                                                                                |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Sign in with email and password**                         | You can turn it off only once your organization's accounts work: see [Use your organization's accounts](../single-sign-on/) |
+| **Sign in with Google**, Apple, Microsoft, LinkedIn, GitHub | Only if the instance offers it. Otherwise the line has a padlock <Lock />                                                   |
+
+When you turn one off, the members who signed in with it are signed out, and must use another way.
+
+## An example
+
+A volunteer's password was stolen on another site. Nothing happened here, but Alice prefers to be careful. She adds a second factor to her account, writes to everyone on Monday, and turns on **Require a second factor** on Friday. Zoé, who had read the message, needs two minutes. Hugo hadn't: the sign-in page explains it to him.
+
+## Try it yourself
+
+1. Click **Require a second factor**, and read its description. Don't save yet.
+2. Ask in a channel: who already has a second factor?
+3. Choose a day together.
+
+## Go further
+
+- **It applies to this workspace only.** The members' other workspaces have their own rules.
+- **Guests** don't sign in: these settings don't concern them.
+- **Someone lost their phone and their codes?** Only an instance administrator can reset their second factors.
+- **Allowed domains** need no proof. Verified domains are something else: they are for [your organization's accounts](../single-sign-on/).
+
+## It doesn't work
+
+| You see                                              | Why, and what to do                                                                |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **This change would lock you out of the workspace.** | Your own address isn't in the domains you wrote. Add its domain too.               |
+| "Add a second factor of your own first…"             | BusyPeople doesn't let you require what you don't have. Add yours, then come back. |
+| **Turned off on this instance**                      | Ask an instance administrator.                                                     |
+| Nobody can sign in with your organization anymore    | Passwords come back on their own while no identity provider works.                 |
+
+## Where to go next
+
+- [Use your organization's accounts](../single-sign-on/)
+- [Protect your account](../../account/protect-your-account/)

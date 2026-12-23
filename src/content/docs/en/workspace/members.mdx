@@ -1,0 +1,97 @@
+---
+title: Add and manage members
+description: Invite people, name admins, correct a name, and take back access when someone leaves.
+sidebar: { order: 2 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Users from '@lucide/astro/icons/users-round';
+import Shield from '@lucide/astro/icons/shield';
+import UserPlus from '@lucide/astro/icons/user-plus';
+import UserMinus from '@lucide/astro/icons/user-minus';
+import LogOut from '@lucide/astro/icons/log-out';
+import Mail from '@lucide/astro/icons/mail';
+
+Someone new arrives on Monday? Two minutes are enough to have everything ready for them.
+
+A **member** is a person with an account who belongs to the workspace. Adding someone is like giving them a badge. To show one page to someone from outside, or have them in one call, you don't need a badge: [invite them as an external person](../external-people/).
+
+You must be a workspace admin. Everything is in **Workspace** <Wrench />, **Members** <Users />.
+
+## Add someone
+
+1. Click **Add a member** <UserPlus />.
+2. Type their **Email**, their **First name** and their **Last name**.
+3. If you want, choose the **Projects** and the **Groups** they start in. Their Home then shows them the right people and pages.
+4. Click **Add**.
+
+![The window Add a member: the email, the names, the position, the language and the projects.](../../../../assets/screenshots/en/workspace/add-a-member-light.webp)
+![The window Add a member: the email, the names, the position, the language and the projects.](../../../../assets/screenshots/en/workspace/add-a-member-dark.webp)
+
+- **They never used this instance:** they get an email to choose their password. Until then, their line says **Invitation pending**.
+- **They already have an account:** they get an email that says they were added, and sign in as usual.
+- **Your instance doesn't send emails:** an **Invitation link** shows instead. Give it to them yourself, and only to them.
+
+## Resend an invitation
+
+The link of the email works for a limited time. If they missed it, click their name, then **Resend invitation** <Mail />. You can do it once an hour.
+
+## Change a member
+
+Click a name in the list. The details open next to it, or over it on a small screen.
+
+![The page Members: the list on the left, and the details of Hugo, whose invitation is pending, on the right.](../../../../assets/screenshots/en/workspace/members-light.webp)
+![The page Members: the list on the left, and the details of Hugo, whose invitation is pending, on the right.](../../../../assets/screenshots/en/workspace/members-dark.webp)
+
+| To                                 | Do this                                                                                                     |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Correct a name, or give a position | Under **Names in this workspace**, write it and click **Save**                                              |
+| Change or remove a picture         | Under **Picture**. They get a notification                                                                  |
+| Let them manage the workspace      | **Make admin** <Shield />, then confirm. **Remove admin rights** takes it back. They get an email each time |
+| Make them sign in again            | **Sign out of this workspace** <LogOut />, on all their devices. Useful when a computer is lost             |
+| Take back their access             | **Remove from workspace** <UserMinus />: see below                                                          |
+
+## Remove someone
+
+1. If they are an admin, click **Remove admin rights** first.
+2. Click **Remove from workspace** <UserMinus />, and confirm.
+
+They lose access at once, and get an email. **What they wrote stays:** messages, tasks, pages and events. Their open tasks still have their name: give them to someone else.
+
+They come back? Add them again with the same address. They find their projects and channels again.
+
+## An example
+
+Hugo joins to help on the open day. Alice adds him with the position "Volunteer", the project "Open day" and the group "Volunteers". On Wednesday his line still says **Invitation pending**: the email was in his spam folder. She clicks **Resend invitation**, and calls him. After the open day, she removes him. His notes about the parking stay for next year.
+
+## Try it yourself
+
+1. Open **Members** <Users />, and look for a line with **Invitation pending**.
+2. Click your own name. **Sign out of this workspace** closes your other devices, not this one.
+3. Give a **Position** to someone who has none, and click **Save**. It shows under their name.
+
+## Go further
+
+- **Search** looks in the names, the email, the nickname and the position. Accents and capital letters don't matter.
+- **Sort** by name, with **Recently joined** first, or with **Admins first**.
+- **Bots** are in their own list, next to **People**. A bot belongs to an [integration](../integrations/), and is managed there.
+- **Names belong to one workspace.** Changing one here changes nothing in the person's other workspaces.
+- **Language:** the one you choose is for a new account. Someone who already has an account keeps theirs.
+- **Removing isn't erasing.** To have their data deleted, the person does it themselves: see [Get a copy of your data, or delete it](../../account/your-data/). Do it before you remove them.
+- **People they invited from outside** lose their access when you remove the member.
+
+## It doesn't work
+
+| You see                                 | Why, and what to do                                                                                                   |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Already a member of this workspace.** | Search for the address in the list.                                                                                   |
+| The address is refused                  | The workspace may accept only some domains: see [Choose how members sign in](../sign-in/#accept-only-some-addresses). |
+| "Your plan’s member limit is reached…"  | The instance limits the number of members. Remove one, or ask an instance administrator.                              |
+| "Too many requests"                     | You sent an invitation less than an hour ago. Wait, and ask them to look in their spam folder.                        |
+| **Remove their admin rights first.**    | You can't remove an admin directly.                                                                                   |
+| **Account disabled, can’t sign in**     | An instance administrator disabled the account. Ask them.                                                             |
+
+## Where to go next
+
+- [Create groups of members](../groups/)
+- [Welcome newcomers](../welcome-newcomers/)

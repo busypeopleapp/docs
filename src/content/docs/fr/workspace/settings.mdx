@@ -1,0 +1,119 @@
+---
+title: Changer les réglages de l’espace de travail
+description: Ce que fait chaque réglage, comment le changer, et comment revenir en arrière.
+sidebar: { order: 6 }
+translationOf: 'fe873ba05959'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Lock from '@lucide/astro/icons/lock';
+
+Désactiver ce que votre équipe n’utilise pas, relever une limite trop basse, donner son nom à l’espace : tout est sur une seule page.
+
+## Comment ça marche
+
+1. Cliquez sur **Espace de travail** <Wrench />, puis sur **Réglages** <Sliders />.
+2. Cliquez sur un réglage dans la liste, ou cherchez-le par son nom.
+3. Lisez ce qu’il fait, changez la **Valeur**, et cliquez sur **Enregistrer**.
+
+![La page Réglages de l’espace de travail : ce que l’espace utilise, la liste des réglages, et le réglage Taille des groupes ouvert à droite.](../../../../assets/screenshots/fr/workspace/settings-light.webp)
+![La page Réglages de l’espace de travail : ce que l’espace utilise, la liste des réglages, et le réglage Taille des groupes ouvert à droite.](../../../../assets/screenshots/fr/workspace/settings-dark.webp)
+
+Cela vaut pour toutes les personnes de l’espace. **Utiliser la valeur par défaut** revient à la première valeur, et **Modifiés uniquement** montre ce que vous avez changé.
+
+Le bloc du haut montre ce que l’espace utilise : les membres, le stockage, les messages, et les limites s’il y en a.
+
+> [!NOTE]
+> Un cadenas <Lock /> veut dire que l’instance garde ce réglage désactivé, ou ne l’inclut pas pour votre espace. Seul un administrateur de l’instance peut changer cela.
+
+**Désactiver ne supprime rien.** Désactivez **Documents**, et les pages disparaissent. Réactivez-le, et elles reviennent.
+
+## Espace de travail
+
+| Réglage                                          | Ce qu’il fait                                                                                                                           |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Nom**, **Description**                         | Ce que voient les membres. L’adresse ne change pas avec le nom                                                                          |
+| **Langue par défaut**                            | La langue des nouveaux comptes. Vous pouvez en choisir une autre pour chaque personne                                                   |
+| **Fuseau horaire**                               | Celui des heures de travail de l’espace. Chaque membre garde [le sien](../../account/look-and-language/#le-fuseau-horaire)              |
+| **Civilité**, **Surnoms**, **Photos de profil**  | Si les membres peuvent en avoir                                                                                                         |
+| **Les membres ajoutent des emoji personnalisés** | Activé : tout le monde. Désactivé : seulement les administrateurs. Voyez [Ajouter les emoji de votre équipe](../../chats/custom-emoji/) |
+
+## Heures de travail
+
+Elles vont du lundi au vendredi, de 8 h à 20 h, dans le fuseau horaire de l’espace. L’application n’a pas d’écran pour changer ces heures. Vous choisissez ce qui est refusé en dehors. Les trois réglages sont désactivés au départ :
+
+| Réglage                                                               | Ce qui est refusé                                                        |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Bloquer les événements de calendrier hors des horaires de travail** | Les événements, sauf ceux qui durent toute la journée ou plusieurs jours |
+| **Bloquer les appels hors des horaires de travail**                   | Lancer ou rejoindre un appel. Un appel en cours n’est pas coupé          |
+| **Bloquer les messages de discussion hors des horaires de travail**   | Écrire, réagir, voter. Tout le monde peut encore lire                    |
+
+## Discussions et appels
+
+| Réglage                                                   | Ce qu’il fait                                                                                                                                |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Discussions**                                           | Toutes les discussions et les appels, activés ou non                                                                                         |
+| **Discussions privées**                                   | Les messages directs, les groupes et les canaux privés, qui sont [chiffrés](../../chats/encryption/) : aucun administrateur ne peut les lire |
+| **Récupération des discussions privées**                  | Si une personne qui a perdu tous ses appareils peut retrouver ses discussions privées avec sa clé de récupération                            |
+| **Robustesse du mot de passe maître**                     | À quel point le mot de passe qui protège les discussions privées doit être solide. Plus le nombre est grand, plus il l’est                   |
+| **Taille des groupes**                                    | Combien de personnes dans un groupe de discussion : de 3 à 50, 10 au départ                                                                  |
+| **Taille des appels**                                     | Combien de personnes dans un appel : de 2 à 100, 25 au départ                                                                                |
+| **Fonds d’appel personnalisés**                           | Si les membres peuvent utiliser leurs propres images                                                                                         |
+| **Longueur des messages**, **Pièces jointes par message** | 4 000 caractères et 10 fichiers au départ                                                                                                    |
+| **Fenêtre de synchronisation des discussions**            | Pendant combien de mois une application restée fermée rattrape ce qui a changé. Laissez-la comme elle est                                    |
+
+## Documents
+
+| Réglage                                                                                                                                   | Ce qu’il fait                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Documents**                                                                                                                             | Toutes les pages et tous les dossiers, activés ou non. Les descriptions des tâches fonctionnent toujours       |
+| **Coédition**, **Commentaires de pages**, **Approbations de pages**, **Modèles de pages**, **Imports de pages**, **Exports de documents** | Chacune de ces fonctions, activée ou non                                                                       |
+| **Conservation de la corbeille**                                                                                                          | Après combien de jours une page à la corbeille est supprimée pour de bon : 30 au départ                        |
+| **Versions conservées**                                                                                                                   | Combien de versions garde une page : 1 000 au départ. Baissez ce nombre, et les plus anciennes sont supprimées |
+| **Mentions de groupe**                                                                                                                    | Mentionner un groupe plus grand que ce nombre ne prévient personne : 100 au départ                             |
+| **Taille d'export**                                                                                                                       | Le plus gros export, en mégaoctets : 50 au départ                                                              |
+
+## Le reste
+
+| Réglage                                                 | Ce qu’il fait                                                                                             |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Connexion**, **Méthodes de connexion**                | Voyez [Choisir comment les membres se connectent](../sign-in/)                                            |
+| **Intégrations** et ses limites                         | Voyez [Ajouter une intégration](../integrations/)                                                         |
+| **Accès invité**                                        | Voyez [Suivre les personnes invitées de l’extérieur](../external-people/)                                 |
+| **Calendriers**                                         | Tous les agendas, activés ou non                                                                          |
+| **Synchronisation externe des agendas**                 | Si les membres peuvent [connecter une autre application d’agenda](../../calendar/connect-a-calendar-app/) |
+| **Durée de créneau libre**                              | La durée proposée d’abord quand on cherche un moment libre : 30 minutes                                   |
+| **Assistants IA (MCP)**                                 | Si les membres peuvent [connecter une application d’IA](../../account/connected-apps/)                    |
+| **Afficher le contenu écrit par des applications d’IA** | Signale ce qu’une application d’IA a créé ou modifié                                                      |
+
+## Un exemple
+
+L’équipe de Karim compte 14 personnes, et son groupe de discussion est plein à 10. Karim, administrateur, cherche « groupe », clique sur **Taille des groupes**, écrit 20 et clique sur **Enregistrer**. Le groupe peut s’agrandir tout de suite.
+
+## Essayez vous-même
+
+1. Cliquez sur **Description**, écrivez à quoi sert l’espace, et cliquez sur **Enregistrer**.
+2. Cochez **Modifiés uniquement** : la liste ne montre que ce qui n’a plus sa première valeur.
+3. Cliquez sur quelques réglages pour lire ce qu’ils font. Rien ne change tant que vous n’enregistrez pas.
+
+## Aller plus loin
+
+- **Quand cela a changé :** sous la valeur, **Modifié** donne la date, et **Par défaut** la première valeur.
+- **Les limites** dépendent de votre instance : le panneau dit de combien à combien vous pouvez aller.
+- **Baisser une limite** ne supprime pas ce qui la dépasse, sauf pour **Conservation de la corbeille** et **Versions conservées**.
+- **Prévenez votre équipe** avant de désactiver quelque chose. Les personnes qui s’en servent le perdent tout de suite.
+
+## Ça ne marche pas
+
+| Vous voyez                                                       | Pourquoi, et que faire                                                                          |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Désactivé sur cette instance**                                 | Demandez à un administrateur de l’instance. Son contact est sur cette page, s’il l’a écrit.     |
+| **Hors de votre forfait**                                        | L’instance ne le donne pas à cet espace de travail. Demandez à un administrateur de l’instance. |
+| « Un nombre entier de 3 à 50. »                                  | Écrivez un nombre entre les deux.                                                               |
+| La page montre les réglages, mais vous ne pouvez pas les changer | L’espace de travail est en lecture seule pour le moment.                                        |
+
+## Et ensuite ?
+
+- [Choisir comment les membres se connectent](../sign-in/)
+- [S’occuper d’un espace de travail](../look-after-a-workspace/)

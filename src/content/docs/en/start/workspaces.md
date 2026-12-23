@@ -79,6 +79,8 @@ The same person can be several of these: a workspace admin is also a member.
 
 **Whom to ask?** To join a project, ask one of its admins. For anything about your access or a missing menu, ask a workspace admin.
 
+You are one yourself? See [Look after a workspace](../../workspace/look-after-a-workspace/).
+
 ## Try it yourself
 
 Find your way in your own workspace, in two minutes:

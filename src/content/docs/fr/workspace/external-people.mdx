@@ -1,0 +1,73 @@
+---
+title: Suivre les personnes invitées de l’extérieur
+description: Voir qui a été invité sans compte, arrêter une invitation, et décider si les membres peuvent inviter.
+sidebar: { order: 5 }
+translationOf: '248358bd222a'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import External from '@lucide/astro/icons/user-round-plus';
+import Lock from '@lucide/astro/icons/lock';
+
+Une traiteuse dans un appel, un imprimeur qui approuve une affiche : des personnes de l’extérieur vous aident. Gardez un œil sur qui a une clé.
+
+## Qu’est-ce qu’une personne externe ?
+
+Une **personne externe** n’a pas de compte. Un membre l’a invitée par e-mail à une page, un appel ou un événement, et elle ne voit que cela. C’est un laissez-passer de visiteur, pas un badge.
+
+Les membres l’invitent depuis la page, l’appel ou l’événement. Voyez [Inviter une personne externe sur une page](../../documents/invite-someone-external/) et [à un appel](../../calls/invite-someone-external/).
+
+## Laisser les membres inviter
+
+Inviter à une page ou à un appel est désactivé au départ.
+
+1. Cliquez sur **Espace de travail** <Wrench />, puis sur **Réglages** <Sliders />.
+2. Sous **Accès invité**, cliquez sur **Accès invité**, activez-le, et cliquez sur **Enregistrer**.
+3. Si vous voulez, changez la **Durée des invitations aux pages (jours)** : de 1 à 90 jours, 7 au départ.
+
+Un événement peut toujours avoir des invités par e-mail, même quand c’est désactivé. Ils ne peuvent simplement pas entrer dans un appel.
+
+## Voir qui a été invité
+
+Cliquez sur **Espace de travail** <Wrench />, puis sur **Personnes externes** <External />. Chaque ligne montre la personne, à quoi elle a été invitée, par qui, et jusqu’à quand.
+
+| État           | Ce que cela veut dire                                                       |
+| -------------- | --------------------------------------------------------------------------- |
+| **En attente** | La personne n’est pas encore entrée                                         |
+| **Acceptée**   | La personne est entrée                                                      |
+| **Expirée**    | Le temps est écoulé                                                         |
+| **Révoquée**   | Quelqu’un a arrêté l’invitation, ou le membre qui l’avait envoyée est parti |
+
+**Pour en arrêter une,** cliquez sur **Révoquer** sur sa ligne, et confirmez. Son lien cesse tout de suite de fonctionner. Un membre pourra l’inviter de nouveau.
+
+## Un exemple
+
+Les portes ouvertes sont finies. Alice ouvre **Personnes externes**, choisit **Acceptée** dans **État**, et lit la liste. L’imprimeur peut encore ouvrir l’affiche : elle clique sur **Révoquer**. L’appel de la traiteuse est terminé, son invitation est donc déjà **Expirée** : rien à faire.
+
+## Essayez vous-même
+
+1. Ouvrez **Personnes externes** <External />, et choisissez **Acceptée**.
+2. Pour chaque ligne, demandez-vous : cette personne en a-t-elle encore besoin ?
+3. Révoquez les autres.
+
+## Aller plus loin
+
+- **Désactiver l’accès invité** arrête d’un coup toutes les invitations à une page ou à un appel. Elles refonctionnent quand vous le réactivez, si elles n’ont pas expiré.
+- **Une invitation garde sa durée :** changer le nombre de jours ne vaut que pour les prochaines.
+- **La personne prouve qui elle est** avec un code envoyé à son adresse : un lien transféré ne suffit pas.
+- **Ce qu’elle a approuvé reste,** même une fois l’invitation révoquée.
+- **Elle ne compte pas comme un membre.**
+
+## Ça ne marche pas
+
+| Vous voyez                                                         | Pourquoi, et que faire                                                                                              |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| Un cadenas <Lock /> sur **Accès invité**                           | Il est désactivé sur toute l’instance, ou pas inclus pour votre espace. Demandez à un administrateur de l’instance. |
+| **Aucune personne externe à l’espace de travail n’a été invitée.** | Il n’y a rien à suivre.                                                                                             |
+| Les membres ne trouvent pas comment inviter                        | **Accès invité** est désactivé.                                                                                     |
+
+## Et ensuite ?
+
+- [Changer les réglages](../settings/)
+- [Ajouter et gérer les membres](../members/)

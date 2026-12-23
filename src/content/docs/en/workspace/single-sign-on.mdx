@@ -1,0 +1,90 @@
+---
+title: Use your organization's accounts
+description: Let members sign in with the account they already have at work, instead of one more password.
+sidebar: { order: 8 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Globe from '@lucide/astro/icons/globe';
+import Fingerprint from '@lucide/astro/icons/fingerprint-pattern';
+
+Your organization already has accounts, with Microsoft, Google or its own directory? Members can use them here.
+
+This page is more technical than the others. Do it with the person who manages your organization's accounts and its website.
+
+## What is single sign-on?
+
+**Single sign-on** means one account for several tools. An **identity provider** is the service that keeps these accounts and says "yes, it's really them": Microsoft Entra ID, Okta, Google Workspace, Keycloak. It's like a passport: BusyPeople trusts it, and doesn't ask for its own papers.
+
+It has two parts: prove that the addresses are yours, then connect the provider.
+
+## 1. Prove that the domain is yours
+
+The **domain** is what comes after the `@` in your addresses.
+
+1. Click **Workspace** <Wrench />, then **Domains** <Globe />.
+2. Under **Add a domain**, write it, such as `example.com`, and click **Add**.
+3. BusyPeople shows a **Name** and a **Value**. Where your domain is managed, add a record of type **TXT** with both.
+4. Come back, and click **Verify**.
+
+![The page Domains: acme.example, pending, with the name and the value of the record to add.](../../../../assets/screenshots/en/workspace/domain-light.webp)
+![The page Domains: acme.example, pending, with the name and the value of the record to add.](../../../../assets/screenshots/en/workspace/domain-dark.webp)
+
+This can take from a few minutes to a few hours: these records spread slowly. **Keep the record afterwards:** BusyPeople checks it every day.
+
+| State         | What it means                                                            |
+| ------------- | ------------------------------------------------------------------------ |
+| **Pending**   | The record hasn't been found yet                                         |
+| **Verified**  | The domain is yours: your identity providers can sign in its addresses   |
+| **Suspended** | The record disappeared. Put it back within a week, then click **Verify** |
+
+## 2. Connect the identity provider
+
+1. Click **Identity providers** <Fingerprint />, then **Add an identity provider**.
+2. Choose the **Protocol** that your provider uses: **OpenID Connect**, **SAML** or **LDAP**. When in doubt, choose OpenID Connect.
+3. Open **Setup help for common providers**. It says where to go at Microsoft, Okta, Google or Keycloak, and what to copy.
+4. Give it a **Name**: members read it on the button. Fill in the rest, and click **Add**.
+5. The page now shows what to register at your provider. For OpenID Connect, it's the **Redirect URL**.
+6. Turn on **Members sign in with it**.
+
+It's off until you do this last step: you can prepare it calmly.
+
+## 3. Check, then turn off passwords if you want
+
+1. Keep this window open. In a private window, open the workspace, and sign in with the new button.
+2. It works? Ask a colleague to try too.
+3. To have only this way, sign in with it yourself. Then, in **Settings** <Sliders />, turn off **Sign in with email and password**.
+
+## An example
+
+Alice's association uses Microsoft for its email. Karim, who manages it, adds the TXT record on Monday. On Tuesday, the domain is **Verified**. He creates the application at Microsoft, pastes its details, and names the button "Acme account". Zoé clicks it, and she is in. Passwords stay on for a month, to be safe.
+
+## Try it yourself
+
+1. Add your domain in **Domains** <Globe />. This changes nothing for the members.
+2. Send the **Name** and the **Value** to the person who manages your website.
+3. Click **Verify** the next day.
+
+## Go further
+
+- **Members must exist first.** The provider signs people in, but doesn't add them: [add each one](../members/#add-someone).
+- **Only verified addresses:** a provider can't sign in someone whose address is on another domain.
+- **Each domain counts:** `example.com` doesn't include `eu.example.com`.
+- **LDAP** has no button: members type the password of their directory in the usual form. **Test the directory** checks it.
+- **Turning a provider off** signs out the members who used it. **Remove** also unlinks their accounts.
+- **Limits:** 10 identity providers and 20 domains.
+
+## It doesn't work
+
+| You see                                                 | Why, and what to do                                                                                                    |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| "The verification record was not found…"                | Wait, then try again. If it lasts, check the name: some sites want only the part before the domain. The page shows it. |
+| **Another workspace has already verified this domain.** | A domain belongs to one workspace at a time. Remove it from the other one.                                             |
+| **Turned off on this instance**, **Not in your plan**   | Ask an instance administrator.                                                                                         |
+| A member is refused, but others aren't                  | Their address at the provider must be the one of their BusyPeople account, on a verified domain.                       |
+
+## Where to go next
+
+- [Choose how members sign in](../sign-in/)
+- [Add and manage members](../members/)

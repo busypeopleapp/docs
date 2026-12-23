@@ -1,0 +1,86 @@
+---
+title: S’occuper d’un espace de travail
+description: Ce que fait un administrateur, où sont ses outils, et par quoi commencer dans un nouvel espace.
+sidebar: { order: 1 }
+translationOf: 'd10f14b36c24'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Users from '@lucide/astro/icons/users-round';
+import External from '@lucide/astro/icons/user-round-plus';
+import Group from '@lucide/astro/icons/group';
+import Blocks from '@lucide/astro/icons/blocks';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Globe from '@lucide/astro/icons/globe';
+import Fingerprint from '@lucide/astro/icons/fingerprint-pattern';
+
+Il faut bien que quelqu’un ouvre la porte, donne les clés et choisisse les règles. Dans un espace de travail, c’est son administrateur. C’est peut-être vous.
+
+## Qu’est-ce qu’un administrateur ?
+
+Un **administrateur de l’espace de travail** est un membre qui gère aussi l’espace. Pensez à la personne qui s’occupe d’un immeuble : elle donne les clés, mais elle ne lit pas le courrier. Il peut y en avoir plusieurs, et c’est mieux : si l’un est absent, le travail continue.
+
+| Vous pouvez                                                     | Vous ne pouvez pas                                                           |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Ajouter et retirer des membres, nommer d’autres administrateurs | Lire les discussions [chiffrées](../../chats/encryption/) où vous n’êtes pas |
+| Créer des groupes et des canaux                                 | Voir le mot de passe de quelqu’un, ni le choisir à sa place                  |
+| Choisir les réglages, et la façon de se connecter               | Changer l’adresse de l’espace : demandez à un administrateur de l’instance   |
+| Voir et arrêter les invitations des personnes de l’extérieur    | Activer ce que l’instance garde désactivé                                    |
+
+Un **administrateur de l’instance**, c’est autre chose : il s’occupe de toute l’installation. Voyez [Qui fait quoi](../../start/workspaces/#qui-fait-quoi).
+
+## Où sont les outils
+
+Cliquez sur **Espace de travail** <Wrench /> en bas de la barre d’icônes. Seuls les administrateurs l’ont.
+
+| Menu                                                                | Pour quoi faire                                                                                                             |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Réglages** <Sliders />                                            | Le nom, les limites, ce qui est activé ou non. Voyez [Changer les réglages](../settings/)                                   |
+| **Membres** <Users />                                               | Qui est là. Voyez [Ajouter et gérer les membres](../members/)                                                               |
+| **Personnes externes** <External />                                 | Qui a été invité sans compte. Voyez [Suivre les personnes invitées de l’extérieur](../external-people/)                     |
+| **Groupes** <Group />                                               | Plusieurs membres sous un seul nom. Voyez [Créer des groupes de membres](../groups/)                                        |
+| **Intégrations** <Blocks />                                         | Des services qui travaillent par un bot. Voyez [Ajouter une intégration](../integrations/)                                  |
+| **À lire en premier** <BookOpen />                                  | Ce que lisent les nouveaux venus. Voyez [Accueillir les nouveaux venus](../welcome-newcomers/)                              |
+| **Domaines** <Globe />, **Fournisseurs d’identité** <Fingerprint /> | Se connecter avec les comptes de votre organisation. Voyez [Utiliser les comptes de votre organisation](../single-sign-on/) |
+
+## Un nouvel espace : par quoi commencer
+
+1. Dans **Réglages**, vérifiez le **Nom**, la **Langue par défaut** et le **Fuseau horaire**.
+2. Créez un premier [projet](../../projects/create-a-project/), pour que chacun ait un point de départ.
+3. Écrivez une page qui explique comment vous travaillez, et mettez-la dans **À lire en premier**.
+4. Ajoutez deux ou trois membres. Demandez-leur ce qu’ils ne comprennent pas, avant d’ajouter les autres.
+5. Nommez un deuxième administrateur.
+6. [Protégez votre propre compte](../../account/protect-your-account/) avec un second facteur. Le compte d’un administrateur ouvre beaucoup de portes.
+
+## Un exemple
+
+L’association d’Alice commence avec BusyPeople. Alice règle le fuseau horaire sur Paris, crée le projet « Portes ouvertes », et écrit la page « Comment nous travaillons ». Elle ajoute Karim et Zoé, et nomme Karim administrateur : il prend le relais pendant ses vacances.
+
+## Essayez vous-même
+
+1. Cliquez sur **Espace de travail** <Wrench />, puis sur **Réglages** <Sliders />.
+2. Lisez le premier bloc : combien il y a de membres, de projets et de messages.
+3. Cliquez sur **Membres** <Users />, et choisissez **Administrateurs d’abord** dans la liste qui dit **Par nom**. Y a-t-il plus d’un administrateur ?
+
+Rien ne change tant que vous n’enregistrez pas : vous pouvez regarder partout.
+
+## Aller plus loin
+
+- **Les projets :** gérer l’espace ne vous met pas dans tous les projets. Rejoignez-en un depuis la liste des projets pour y travailler.
+- **Tout est noté :** les changements que font les administrateurs sont inscrits dans le journal de l’instance.
+- **Vos propres droits :** vous ne pouvez pas les retirer vous-même. Un autre administrateur le fait.
+- **Un espace en lecture seule** vous montre tout, mais n’accepte aucun changement.
+
+## Ça ne marche pas
+
+| Vous voyez                                                    | Pourquoi, et que faire                                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas d’**Espace de travail** <Wrench />                        | Vous n’êtes pas administrateur de cet espace. Demandez à l’un d’eux.                                                                                 |
+| Pas le menu ou le bouton nommé ici                            | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| « Seuls les administrateurs de l’espace de travail peuvent… » | Vos droits ont été retirés, ou vous êtes dans un autre espace. Vérifiez le nom dans l’adresse.                                                       |
+
+## Et ensuite ?
+
+- [Ajouter et gérer les membres](../members/)
+- [Changer les réglages](../settings/)

@@ -1,0 +1,118 @@
+---
+title: Change the settings of the workspace
+description: What each setting does, how to change it, and how to go back.
+sidebar: { order: 6 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Lock from '@lucide/astro/icons/lock';
+
+Turn off what your team doesn't use, raise a limit that is too low, give the workspace its name. It's all on one page.
+
+## How it works
+
+1. Click **Workspace** <Wrench />, then **Settings** <Sliders />.
+2. Click a setting in the list, or search for it by its name.
+3. Read what it does, change the **Value**, and click **Save**.
+
+![The page Workspace settings: what the workspace uses, the list of settings, and the setting Group size open on the right.](../../../../assets/screenshots/en/workspace/settings-light.webp)
+![The page Workspace settings: what the workspace uses, the list of settings, and the setting Group size open on the right.](../../../../assets/screenshots/en/workspace/settings-dark.webp)
+
+It applies to everyone in the workspace. **Use the default** goes back to the first value, and **Modified only** shows what you changed.
+
+The block at the top shows what the workspace uses: members, storage, messages, and the limits if there are some.
+
+> [!NOTE]
+> A padlock <Lock /> means that the instance keeps the setting off, or doesn't include it for your workspace. Only an instance administrator can change that.
+
+**Turning something off deletes nothing.** Turn off **Documents**, and the pages disappear. Turn it on again, and they are back.
+
+## Workspace
+
+| Setting                                           | What it does                                                                                                            |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| **Name**, **Description**                         | What the members see. The address doesn't change with the name                                                          |
+| **Default language**                              | The language of new accounts. You can choose another for each person                                                    |
+| **Time zone**                                     | The one of the workspace's working hours. Each member keeps [their own](../../account/look-and-language/#the-time-zone) |
+| **Civility**, **Nicknames**, **Profile pictures** | If members can have them                                                                                                |
+| **Members add custom emoji**                      | On: everyone. Off: only admins. See [Add your team's own emoji](../../chats/custom-emoji/)                              |
+
+## Working hours
+
+They are Monday to Friday, from 8:00 to 20:00, in the workspace's time zone. The app has no screen to change these hours. You choose what is refused outside of them. All three are off at first:
+
+| Setting                                         | What is refused                                               |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| **Block calendar events outside working hours** | Events, except those that last all day or several days        |
+| **Block calls outside working hours**           | Starting or joining a call. A call that is going on isn't cut |
+| **Block chat messages outside working hours**   | Writing, reacting, voting. Everyone can still read            |
+
+## Chats and calls
+
+| Setting                                         | What it does                                                                                                         |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Chats**                                       | All the chats and the calls, on or off                                                                               |
+| **Private chats**                               | Direct messages, groups and private channels, which are [encrypted](../../chats/encryption/): no admin can read them |
+| **Private chats recovery**                      | If someone who lost all their devices can get their private chats back with their recovery key                       |
+| **Master password strength**                    | How strong the password that protects private chats must be. Higher is stronger                                      |
+| **Group size**                                  | How many people in a group chat: 3 to 50, 10 at first                                                                |
+| **Call size**                                   | How many people in a call: 2 to 100, 25 at first                                                                     |
+| **Custom call backgrounds**                     | If members can use their own images                                                                                  |
+| **Message length**, **Attachments per message** | 4,000 characters and 10 files at first                                                                               |
+| **Chat sync window**                            | For how many months an app that was closed catches up on what changed. Leave it as it is                             |
+
+## Documents
+
+| Setting                                                                                                           | What it does                                                                         |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Documents**                                                                                                     | All the pages and folders, on or off. The descriptions of tasks keep working         |
+| **Co-editing**, **Page comments**, **Page approvals**, **Page templates**, **Page imports**, **Document exports** | Each of these features, on or off                                                    |
+| **Trash retention**                                                                                               | After how many days a page in the trash is deleted for good: 30 at first             |
+| **Versions kept**                                                                                                 | How many versions a page keeps: 1,000 at first. Lower it, and the oldest are deleted |
+| **Group mentions**                                                                                                | Mentioning a group larger than this tells nobody: 100 at first                       |
+| **Export size**                                                                                                   | The largest export, in megabytes: 50 at first                                        |
+
+## The rest
+
+| Setting                             | What it does                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| **Sign-in**, **Sign-in methods**    | See [Choose how members sign in](../sign-in/)                                         |
+| **Integrations** and its limits     | See [Add an integration](../integrations/)                                            |
+| **Guest access**                    | See [Follow the people invited from outside](../external-people/)                     |
+| **Calendars**                       | All the calendars, on or off                                                          |
+| **External calendar sync**          | If members can [connect another calendar app](../../calendar/connect-a-calendar-app/) |
+| **Free slot length**                | The length first offered when someone looks for a free moment: 30 minutes             |
+| **AI assistants (MCP)**             | If members can [connect an AI app](../../account/connected-apps/)                     |
+| **Show content written by AI apps** | Marks what an AI app created or changed                                               |
+
+## An example
+
+Karim's team meets with 14 people, and their group chat is full at 10. Karim, an admin, searches "group", clicks **Group size**, writes 20 and clicks **Save**. The group can grow at once.
+
+## Try it yourself
+
+1. Click **Description**, write what the workspace is for, and click **Save**.
+2. Tick **Modified only**: the list shows only what isn't at its first value.
+3. Click a few settings to read what they do. Nothing changes as long as you don't save.
+
+## Go further
+
+- **When it changed:** under the value, **Changed** gives the date, and **Default** the first value.
+- **Limits** depend on your instance: the panel says from what to what you can go.
+- **Lowering a limit** doesn't delete what is above it, except for **Trash retention** and **Versions kept**.
+- **Tell your team first** before you turn something off. Those who use it lose it at once.
+
+## It doesn't work
+
+| You see                                                | Why, and what to do                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| **Turned off on this instance**                        | Ask an instance administrator. Their contact is on this page, if they wrote it. |
+| **Not in your plan**                                   | The instance doesn't give it to this workspace. Ask an instance administrator.  |
+| "A whole number from 3 to 50."                         | Write a number between the two.                                                 |
+| The page shows the settings, but you can't change them | The workspace is read-only for now.                                             |
+
+## Where to go next
+
+- [Choose how members sign in](../sign-in/)
+- [Look after a workspace](../look-after-a-workspace/)

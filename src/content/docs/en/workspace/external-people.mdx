@@ -1,0 +1,72 @@
+---
+title: Follow the people invited from outside
+description: See who was invited without an account, stop an invitation, and decide if members can invite.
+sidebar: { order: 5 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import External from '@lucide/astro/icons/user-round-plus';
+import Lock from '@lucide/astro/icons/lock';
+
+A caterer in a call, a printer who approves a poster: people from outside help you. Keep an eye on who has a key.
+
+## What is an external person?
+
+An **external person** has no account. A member invited them by email to one page, one call or one event, and they see only that. It's a visitor's pass, not a badge.
+
+Members invite them from the page, the call or the event itself. See [Invite someone external to a page](../../documents/invite-someone-external/) and [to a call](../../calls/invite-someone-external/).
+
+## Let members invite
+
+Inviting to a page or a call is off at first.
+
+1. Click **Workspace** <Wrench />, then **Settings** <Sliders />.
+2. Under **Guest access**, click **Guest access**, turn it on, and click **Save**.
+3. If you want, change **Page invitations last (days)**: from 1 to 90 days, 7 at first.
+
+An event can always have guests by email, even when this is off. They just can't come in a call.
+
+## See who was invited
+
+Click **Workspace** <Wrench />, then **External people** <External />. Each line shows the person, what they were invited to, by whom, and until when.
+
+| State        | What it means                                                       |
+| ------------ | ------------------------------------------------------------------- |
+| **Pending**  | They haven't come in yet                                            |
+| **Accepted** | They came in                                                        |
+| **Expired**  | The time is over                                                    |
+| **Revoked**  | Someone stopped the invitation, or the member who invited them left |
+
+**To stop one,** click **Revoke** on its line, and confirm. Their link stops working at once. A member can invite them again later.
+
+## An example
+
+The open day is over. Alice opens **External people**, chooses **Accepted** in **State**, and reads the list. The printer can still open the poster: she clicks **Revoke**. The caterer's call has ended, so that invitation is already **Expired**: nothing to do.
+
+## Try it yourself
+
+1. Open **External people** <External />, and choose **Accepted**.
+2. For each line, ask yourself: does this person still need it?
+3. Revoke those who don't.
+
+## Go further
+
+- **Turning off Guest access** stops every invitation to a page or a call at once. They work again when you turn it back on, if they haven't expired.
+- **An invitation keeps its length:** changing the number of days applies only to the next ones.
+- **They prove who they are** with a code sent to their address: a link that was forwarded isn't enough.
+- **What they approved stays,** even once the invitation is revoked.
+- **They don't count as members.**
+
+## It doesn't work
+
+| You see                                            | Why, and what to do                                                                                |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A padlock <Lock /> on **Guest access**             | It's off on the whole instance, or not included for your workspace. Ask an instance administrator. |
+| **Nobody from outside the workspace was invited.** | There is nothing to follow.                                                                        |
+| Members don't find how to invite                   | **Guest access** is off.                                                                           |
+
+## Where to go next
+
+- [Change the settings](../settings/)
+- [Add and manage members](../members/)

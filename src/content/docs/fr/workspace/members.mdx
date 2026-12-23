@@ -1,0 +1,98 @@
+---
+title: Ajouter et gérer les membres
+description: Inviter des personnes, nommer des administrateurs, corriger un nom, et reprendre l’accès quand quelqu’un part.
+sidebar: { order: 2 }
+translationOf: '4d28f0b6a4a6'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Users from '@lucide/astro/icons/users-round';
+import Shield from '@lucide/astro/icons/shield';
+import UserPlus from '@lucide/astro/icons/user-plus';
+import UserMinus from '@lucide/astro/icons/user-minus';
+import LogOut from '@lucide/astro/icons/log-out';
+import Mail from '@lucide/astro/icons/mail';
+
+Une nouvelle personne arrive lundi ? Deux minutes suffisent pour que tout soit prêt.
+
+Un **membre** est une personne qui a un compte et qui appartient à l’espace de travail. Ajouter quelqu’un, c’est lui donner un badge. Pour montrer une seule page à une personne de l’extérieur, ou l’avoir dans un appel, pas besoin de badge : [invitez-la comme personne externe](../external-people/).
+
+Il faut être administrateur de l’espace de travail. Tout est dans **Espace de travail** <Wrench />, **Membres** <Users />.
+
+## Ajouter quelqu’un
+
+1. Cliquez sur **Ajouter un membre** <UserPlus />.
+2. Tapez son **Adresse email**, son **Prénom** et son **Nom**.
+3. Si vous voulez, choisissez les **Projets** et les **Groupes** où la personne commence. Son accueil lui montre alors les bonnes personnes et les bonnes pages.
+4. Cliquez sur **Ajouter**.
+
+![La fenêtre Ajouter un membre : l’adresse, les noms, le poste, la langue et les projets.](../../../../assets/screenshots/fr/workspace/add-a-member-light.webp)
+![La fenêtre Ajouter un membre : l’adresse, les noms, le poste, la langue et les projets.](../../../../assets/screenshots/fr/workspace/add-a-member-dark.webp)
+
+- **La personne n’a jamais utilisé cette instance :** elle reçoit un e-mail pour choisir son mot de passe. En attendant, sa ligne dit **Invitation en attente**.
+- **Elle a déjà un compte :** elle reçoit un e-mail qui lui dit qu’elle a été ajoutée, et se connecte comme d’habitude.
+- **Votre instance n’envoie pas d’e-mails :** un **Lien d’invitation** s’affiche à la place. Donnez-le vous-même à la personne, et à elle seule.
+
+## Renvoyer une invitation
+
+Le lien de l’e-mail fonctionne pour un temps limité. Si la personne l’a manqué, cliquez sur son nom, puis sur **Renvoyer l’invitation** <Mail />. Vous pouvez le faire une fois par heure.
+
+## Modifier un membre
+
+Cliquez sur un nom dans la liste. Les détails s’ouvrent à côté, ou par-dessus sur un petit écran.
+
+![La page Membres : la liste à gauche, et à droite les détails d’Hugo, dont l’invitation est en attente.](../../../../assets/screenshots/fr/workspace/members-light.webp)
+![La page Membres : la liste à gauche, et à droite les détails d’Hugo, dont l’invitation est en attente.](../../../../assets/screenshots/fr/workspace/members-dark.webp)
+
+| Pour                                | Faites ceci                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Corriger un nom, ou donner un poste | Sous **Noms dans cet espace de travail**, écrivez-le et cliquez sur **Enregistrer**                                                   |
+| Changer ou retirer une photo        | Sous **Photo**. La personne reçoit une notification                                                                                   |
+| Lui permettre de gérer l’espace     | **Nommer admin** <Shield />, puis confirmez. **Retirer les droits d’administrateur** revient en arrière. Un e-mail part à chaque fois |
+| L’obliger à se connecter de nouveau | **Déconnecter de cet espace de travail** <LogOut />, sur tous ses appareils. Utile quand un ordinateur est perdu                      |
+| Reprendre son accès                 | **Retirer de l’espace de travail** <UserMinus /> : voyez plus bas                                                                     |
+
+## Retirer quelqu’un
+
+1. Si la personne est administratrice, cliquez d’abord sur **Retirer les droits d’administrateur**.
+2. Cliquez sur **Retirer de l’espace de travail** <UserMinus />, et confirmez.
+
+Elle perd son accès tout de suite, et reçoit un e-mail. **Ce qu’elle a écrit reste :** les messages, les tâches, les pages et les événements. Ses tâches ouvertes portent toujours son nom : confiez-les à quelqu’un d’autre.
+
+Elle revient ? Ajoutez-la de nouveau avec la même adresse. Elle retrouve ses projets et ses canaux.
+
+## Un exemple
+
+Hugo vient aider pour les portes ouvertes. Alice l’ajoute avec le poste « Bénévole », le projet « Portes ouvertes » et le groupe « Bénévoles ». Mercredi, sa ligne dit toujours **Invitation en attente** : l’e-mail était dans ses indésirables. Alice clique sur **Renvoyer l’invitation**, et l’appelle. Après les portes ouvertes, elle le retire. Ses notes sur le parking restent pour l’année prochaine.
+
+## Essayez vous-même
+
+1. Ouvrez **Membres** <Users />, et cherchez une ligne avec **Invitation en attente**.
+2. Cliquez sur votre propre nom. **Déconnecter de cet espace de travail** ferme vos autres appareils, pas celui-ci.
+3. Donnez un **Poste** à une personne qui n’en a pas, et cliquez sur **Enregistrer**. Il s’affiche sous son nom.
+
+## Aller plus loin
+
+- **La recherche** regarde les noms, l’adresse, le surnom et le poste. Les accents et les majuscules ne comptent pas.
+- **Le tri** se fait par nom, avec les **Arrivés récemment** en tête, ou avec les **Administrateurs d’abord**.
+- **Les bots** ont leur propre liste, à côté de **Personnes**. Un bot appartient à une [intégration](../integrations/), et se gère là-bas.
+- **Les noms appartiennent à un seul espace.** En changer un ici ne change rien dans les autres espaces de la personne.
+- **La langue** que vous choisissez vaut pour un nouveau compte. Une personne qui a déjà un compte garde la sienne.
+- **Retirer n’est pas effacer.** Pour que ses données soient supprimées, la personne le fait elle-même : voyez [Obtenir une copie de vos données, ou les supprimer](../../account/your-data/). Elle doit le faire avant que vous la retiriez.
+- **Les personnes qu’elle a invitées de l’extérieur** perdent leur accès quand vous retirez le membre.
+
+## Ça ne marche pas
+
+| Vous voyez                                              | Pourquoi, et que faire                                                                                                                                |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Déjà membre de cet espace de travail.**               | Cherchez l’adresse dans la liste.                                                                                                                     |
+| L’adresse est refusée                                   | L’espace n’accepte peut-être que certains domaines : voyez [Choisir comment les membres se connectent](../sign-in/#naccepter-que-certaines-adresses). |
+| « La limite de membres de votre forfait est atteinte… » | L’instance limite le nombre de membres. Retirez-en un, ou demandez à un administrateur de l’instance.                                                 |
+| « Too many requests »                                   | Vous avez envoyé une invitation il y a moins d’une heure. Attendez, et demandez à la personne de regarder dans ses indésirables.                      |
+| **Retirez d’abord ses droits d’administrateur.**        | On ne peut pas retirer directement un administrateur.                                                                                                 |
+| **Compte désactivé, connexion impossible**              | Un administrateur de l’instance a désactivé le compte. Demandez-lui.                                                                                  |
+
+## Et ensuite ?
+
+- [Créer des groupes de membres](../groups/)
+- [Accueillir les nouveaux venus](../welcome-newcomers/)

@@ -1,0 +1,80 @@
+---
+title: Choisir comment les membres se connectent
+description: N’accepter que certaines adresses, exiger un second facteur, et choisir les boutons de connexion.
+sidebar: { order: 7 }
+translationOf: '35838ffbc6ef'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Settings from '@lucide/astro/icons/settings';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Lock from '@lucide/astro/icons/lock';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+Vous décidez qui peut entrer, et ce qu’il faut montrer à la porte.
+
+Il faut être administrateur de l’espace de travail. Tout ce que décrit cette page est dans **Espace de travail** <Wrench />, **Réglages** <Sliders />, sous **Connexion** et **Méthodes de connexion**.
+
+## Exiger un second facteur
+
+Un **second facteur** est une deuxième preuve, en plus du mot de passe : un code sur un téléphone, ou une petite clé. Un mot de passe volé ne suffit alors plus. C’est la meilleure protection que vous puissiez donner à votre équipe. Voyez [Protéger votre compte](../../account/protect-your-account/).
+
+1. Ajoutez-en d’abord un à votre propre compte : **Paramètres** <Settings />, **Sécurité** <LockKeyhole />.
+2. Prévenez votre équipe, avec le jour et le lien vers la page ci-dessus.
+3. Dans les réglages de l’espace, cliquez sur **Exiger un second facteur**, activez-le, et cliquez sur **Enregistrer**.
+
+Les personnes qui n’en ont pas doivent en ajouter un à leur prochaine connexion.
+
+**Navigateurs de confiance** dit pendant combien de jours un navigateur peut éviter cette étape : 30 au départ. Avec 0, le second facteur est demandé à chaque fois.
+
+## N’accepter que certaines adresses
+
+Au départ, vous pouvez ajouter n’importe qui. Pour n’accepter que les adresses de votre organisation :
+
+1. Cliquez sur **Domaines d’e-mail autorisés**.
+2. Écrivez le **domaine**, c’est-à-dire ce qui suit le `@` : `example.com`. Vous pouvez en ajouter plusieurs.
+3. Cliquez sur **Enregistrer**. Si des membres ont une autre adresse, BusyPeople dit combien ne pourront plus se connecter. Lisez-le avant de confirmer.
+
+`example.com` ne comprend pas `eu.example.com` : ajoutez les deux. Videz la liste pour accepter de nouveau tout le monde.
+
+## Choisir les boutons de la page de connexion
+
+Sous **Méthodes de connexion**, chaque ligne est une façon de se connecter :
+
+| Méthode                                                          | Bon à savoir                                                                                                                                                   |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Se connecter avec e-mail et mot de passe**                     | Vous ne pouvez la désactiver que quand les comptes de votre organisation fonctionnent : voyez [Utiliser les comptes de votre organisation](../single-sign-on/) |
+| **Se connecter avec Google**, Apple, Microsoft, LinkedIn, GitHub | Seulement si l’instance le propose. Sinon, la ligne a un cadenas <Lock />                                                                                      |
+
+Quand vous en désactivez une, les membres qui se sont connectés avec elle sont déconnectés, et doivent en utiliser une autre.
+
+## Un exemple
+
+Le mot de passe d’un bénévole a été volé sur un autre site. Il ne s’est rien passé ici, mais Alice préfère être prudente. Elle ajoute un second facteur à son compte, écrit à tout le monde lundi, et active **Exiger un second facteur** vendredi. Zoé, qui avait lu le message, met deux minutes. Hugo ne l’avait pas lu : la page de connexion lui explique quoi faire.
+
+## Essayez vous-même
+
+1. Cliquez sur **Exiger un second facteur**, et lisez sa description. N’enregistrez pas encore.
+2. Demandez dans un canal : qui a déjà un second facteur ?
+3. Choisissez un jour ensemble.
+
+## Aller plus loin
+
+- **Cela ne vaut que pour cet espace.** Les autres espaces des membres ont leurs propres règles.
+- **Les invités** ne se connectent pas : ces réglages ne les concernent pas.
+- **Quelqu’un a perdu son téléphone et ses codes ?** Seul un administrateur de l’instance peut réinitialiser ses seconds facteurs.
+- **Les domaines autorisés** ne demandent aucune preuve. Les domaines vérifiés, c’est autre chose : ils servent aux [comptes de votre organisation](../single-sign-on/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                          | Pourquoi, et que faire                                                                        |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **Ce changement vous empêcherait d’accéder à l’espace de travail.** | Votre propre adresse n’est pas dans les domaines que vous avez écrits. Ajoutez aussi le sien. |
+| « Ajoutez d’abord votre propre second facteur… »                    | BusyPeople ne vous laisse pas exiger ce que vous n’avez pas. Ajoutez le vôtre, puis revenez.  |
+| **Désactivé sur cette instance**                                    | Demandez à un administrateur de l’instance.                                                   |
+| Plus personne ne peut se connecter avec votre organisation          | Les mots de passe reviennent d’eux-mêmes tant qu’aucun fournisseur d’identité ne fonctionne.  |
+
+## Et ensuite ?
+
+- [Utiliser les comptes de votre organisation](../single-sign-on/)
+- [Protéger votre compte](../../account/protect-your-account/)

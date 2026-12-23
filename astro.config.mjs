@@ -89,6 +89,12 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'account' } }],
                 },
                 {
+                    label: 'Manage a workspace',
+                    translations: { fr: 'Gérer un espace de travail' },
+                    collapsed: true,
+                    items: [{ autogenerate: { directory: 'workspace' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

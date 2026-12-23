@@ -1,0 +1,91 @@
+---
+title: Utiliser les comptes de votre organisation
+description: Laisser les membres se connecter avec le compte qu’ils ont déjà au travail, plutôt qu’avec un mot de passe de plus.
+sidebar: { order: 8 }
+translationOf: '2f25c9726422'
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Globe from '@lucide/astro/icons/globe';
+import Fingerprint from '@lucide/astro/icons/fingerprint-pattern';
+
+Votre organisation a déjà des comptes, chez Microsoft, Google ou dans son propre annuaire ? Les membres peuvent les utiliser ici.
+
+Cette page est plus technique que les autres. Faites-le avec la personne qui gère les comptes et le site web de votre organisation.
+
+## Qu’est-ce que l’authentification unique ?
+
+L’**authentification unique**, c’est un seul compte pour plusieurs outils. Un **fournisseur d’identité** est le service qui garde ces comptes et qui dit « oui, c’est bien cette personne » : Microsoft Entra ID, Okta, Google Workspace, Keycloak. C’est comme un passeport : BusyPeople lui fait confiance, et ne demande pas ses propres papiers.
+
+Il y a deux parties : prouver que les adresses sont à vous, puis connecter le fournisseur.
+
+## 1. Prouver que le domaine est à vous
+
+Le **domaine** est ce qui suit le `@` dans vos adresses.
+
+1. Cliquez sur **Espace de travail** <Wrench />, puis sur **Domaines** <Globe />.
+2. Sous **Ajouter un domaine**, écrivez-le, comme `example.com`, et cliquez sur **Ajouter**.
+3. BusyPeople affiche un **Nom** et une **Valeur**. Là où votre domaine est géré, ajoutez un enregistrement de type **TXT** avec les deux.
+4. Revenez, et cliquez sur **Vérifier**.
+
+![La page Domaines : acme.example, en attente, avec le nom et la valeur de l’enregistrement à ajouter.](../../../../assets/screenshots/fr/workspace/domain-light.webp)
+![La page Domaines : acme.example, en attente, avec le nom et la valeur de l’enregistrement à ajouter.](../../../../assets/screenshots/fr/workspace/domain-dark.webp)
+
+Cela peut prendre de quelques minutes à quelques heures : ces enregistrements se propagent lentement. **Gardez l’enregistrement ensuite :** BusyPeople le vérifie chaque jour.
+
+| État           | Ce que cela veut dire                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| **En attente** | L’enregistrement n’a pas encore été trouvé                                               |
+| **Vérifié**    | Le domaine est à vous : vos fournisseurs d’identité peuvent connecter ses adresses       |
+| **Suspendu**   | L’enregistrement a disparu. Remettez-le avant une semaine, puis cliquez sur **Vérifier** |
+
+## 2. Connecter le fournisseur d’identité
+
+1. Cliquez sur **Fournisseurs d’identité** <Fingerprint />, puis sur **Ajouter un fournisseur d’identité**.
+2. Choisissez le **Protocole** qu’utilise votre fournisseur : **OpenID Connect**, **SAML** ou **LDAP**. Dans le doute, choisissez OpenID Connect.
+3. Ouvrez **Aide à la configuration des fournisseurs courants**. Elle dit où aller chez Microsoft, Okta, Google ou Keycloak, et quoi copier.
+4. Donnez-lui un **Nom** : les membres le lisent sur le bouton. Remplissez le reste, et cliquez sur **Ajouter**.
+5. La page montre maintenant ce qu’il faut enregistrer chez votre fournisseur. Pour OpenID Connect, c’est l’**URL de redirection**.
+6. Activez **Connexion des membres**.
+
+Rien n’est actif avant cette dernière étape : vous pouvez préparer tranquillement.
+
+## 3. Vérifier, puis désactiver les mots de passe si vous voulez
+
+1. Gardez cette fenêtre ouverte. Dans une fenêtre privée, ouvrez l’espace de travail, et connectez-vous avec le nouveau bouton.
+2. Cela fonctionne ? Demandez à une autre personne d’essayer aussi.
+3. Pour n’avoir que cette façon, connectez-vous vous-même avec elle. Puis, dans **Réglages** <Sliders />, désactivez **Se connecter avec e-mail et mot de passe**.
+
+## Un exemple
+
+L’association d’Alice utilise Microsoft pour ses e-mails. Karim, qui s’en occupe, ajoute l’enregistrement TXT lundi. Mardi, le domaine est **Vérifié**. Il crée l’application chez Microsoft, colle ses informations, et nomme le bouton « Compte Acme ». Zoé clique dessus, et elle est entrée. Les mots de passe restent activés un mois, par prudence.
+
+## Essayez vous-même
+
+1. Ajoutez votre domaine dans **Domaines** <Globe />. Cela ne change rien pour les membres.
+2. Envoyez le **Nom** et la **Valeur** à la personne qui gère votre site web.
+3. Cliquez sur **Vérifier** le lendemain.
+
+## Aller plus loin
+
+- **Les membres doivent d’abord exister.** Le fournisseur connecte les personnes, mais ne les ajoute pas : [ajoutez chacune](../members/#ajouter-quelquun).
+- **Seulement les adresses vérifiées :** un fournisseur ne peut pas connecter une personne dont l’adresse est sur un autre domaine.
+- **Chaque domaine compte :** `example.com` ne comprend pas `eu.example.com`.
+- **LDAP** n’a pas de bouton : les membres tapent le mot de passe de leur annuaire dans le formulaire habituel. **Tester l’annuaire** le vérifie.
+- **Désactiver un fournisseur** déconnecte les membres qui l’ont utilisé. **Retirer** délie aussi leurs comptes.
+- **Les limites :** 10 fournisseurs d’identité et 20 domaines.
+
+## Ça ne marche pas
+
+| Vous voyez                                                  | Pourquoi, et que faire                                                                                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| « L’enregistrement de vérification est introuvable… »       | Attendez, puis réessayez. Si cela dure, vérifiez le nom : certains sites ne veulent que la partie avant le domaine. La page la montre. |
+| **Un autre espace de travail a déjà vérifié ce domaine.**   | Un domaine appartient à un seul espace à la fois. Retirez-le de l’autre.                                                               |
+| **Désactivé sur cette instance**, **Hors de votre forfait** | Demandez à un administrateur de l’instance.                                                                                            |
+| Un membre est refusé, mais pas les autres                   | Son adresse chez le fournisseur doit être celle de son compte BusyPeople, sur un domaine vérifié.                                      |
+
+## Et ensuite ?
+
+- [Choisir comment les membres se connectent](../sign-in/)
+- [Ajouter et gérer les membres](../members/)

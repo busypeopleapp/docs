@@ -1,0 +1,79 @@
+---
+title: Add an integration
+description: Let another service work in the workspace through its bot, and keep control of what it can do.
+sidebar: { order: 9 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Blocks from '@lucide/astro/icons/blocks';
+
+Announce each new order in a channel, or create a task from a form: another service can do it, if you let it in.
+
+## What is an integration?
+
+An **integration** is an outside service connected to your workspace. It works through a **bot**: a member that isn't a person, with a name and a picture. Think of a temporary worker: you read what they ask for, you give them only the keys they need, and you can end the job.
+
+It isn't the same as an [AI app](../../account/connected-apps/): an AI app acts for one member, while an integration works for the whole workspace.
+
+## Before you start
+
+- **Turn them on:** in **Workspace** <Wrench />, **Settings** <Sliders />, turn on **Integrations**. The instance must allow them too.
+- **Have its address:** each integration has a **manifest**, a file that describes it. Its developer gives you the address, which starts with `https://`.
+- **Trust it:** it will read a part of your work. Look at who makes it, and at its privacy policy.
+
+## Add it
+
+1. Click **Workspace** <Wrench />, then **Integrations** <Blocks />, then **Add an integration**.
+2. Paste the **Manifest URL**, and click **Check**.
+3. Read **What it may read and write** and **What it is told about**. You can't pick some and refuse others: if it's too much, click **Cancel**.
+4. Click **Add and set up**. You go to its own site to finish.
+
+Its bot is now in the workspace. To ask it something, a member mentions it: type `@` and its name.
+
+> [!NOTE]
+> A bot sees the public projects and channels, and the private ones where someone adds it. Nothing else.
+
+## Look after it
+
+Click an integration to open it. You see its bot, its site, and what it did.
+
+| To                                      | Click                                                        |
+| --------------------------------------- | ------------------------------------------------------------ |
+| Finish or redo its settings             | **Run its setup again**                                      |
+| Lock it out at once, if you fear a leak | **Change its secret**. It stops until its setup is run again |
+| End it                                  | **Remove**. Its bot leaves, and what it wrote stays          |
+
+When it asks for more access than before, it says **An update waits for approval**. It keeps working with what it had until you click **Approve the update**.
+
+## An example
+
+The association sells tickets online. The ticket service offers an integration. Karim checks what it asks for: write in chats, nothing about documents. He adds it, and picks the channel "Tickets" on its site. The next morning, its bot has written: "12 tickets sold yesterday." In June, the sale is over: Karim removes it, and the messages stay.
+
+## Try it yourself
+
+1. Look at **Integrations** <Blocks />. Is there one that nobody uses anymore?
+2. Open it, and look at what it did lately under **Calls**.
+3. Remove it if it no longer serves.
+
+## Go further
+
+- **The limits** are in **Settings** <Sliders />: **Most integrations** (10 at first), **API calls per minute** for each one (600), and **Webhook backlog**, the messages that may wait for each one (1,000). Leave the last two as they are unless its developer asks.
+- **Turning off Integrations** stops them all, and removes none. They start again when you turn it back on.
+- **A bot isn't a member like the others:** it has no password, and doesn't count in the number of members. You find it in **Members**, under **Bots**.
+- **To write your own,** see [Developers](../../developers/overview/).
+
+## It doesn't work
+
+| You see                                                    | Why, and what to do                                                                       |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| "Integrations are turned off on this BusyPeople instance…" | Ask an instance administrator to turn them on.                                            |
+| **The manifest couldn’t be fetched from this URL.**        | Check the address with its developer.                                                     |
+| **Its setup isn’t finished**                               | Click **Finish its setup**. It does nothing until then.                                   |
+| **Its webhook is paused**                                  | Its site didn't answer for a day. BusyPeople tries again by itself; **Resume** tries now. |
+| **Stopped**                                                | Integrations were turned off in the workspace or on the instance.                         |
+
+## Where to go next
+
+- [Connect an AI app](../../account/connected-apps/)
+- [Change the settings](../settings/)

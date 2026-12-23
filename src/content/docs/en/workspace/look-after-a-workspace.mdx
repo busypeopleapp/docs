@@ -1,0 +1,85 @@
+---
+title: Look after a workspace
+description: What a workspace admin does, where the tools are, and what to do first in a new workspace.
+sidebar: { order: 1 }
+---
+
+import Wrench from '@lucide/astro/icons/wrench';
+import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Users from '@lucide/astro/icons/users-round';
+import External from '@lucide/astro/icons/user-round-plus';
+import Group from '@lucide/astro/icons/group';
+import Blocks from '@lucide/astro/icons/blocks';
+import BookOpen from '@lucide/astro/icons/book-open';
+import Globe from '@lucide/astro/icons/globe';
+import Fingerprint from '@lucide/astro/icons/fingerprint-pattern';
+
+Someone has to open the door, hand out the keys and choose the rules. In a workspace, that's its admin. Maybe it's you.
+
+## What is a workspace admin?
+
+A **workspace admin** is a member who also manages the workspace. Think of the person who looks after a building: they give the keys, but they don't read the mail. There can be several, and it's better: if one is away, the work goes on.
+
+| You can                                             | You can't                                                     |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| Add and remove members, and name other admins       | Read [encrypted](../../chats/encryption/) chats you aren't in |
+| Create groups and channels                          | See someone's password, or choose it for them                 |
+| Choose the settings, and how people sign in         | Change the workspace's address: ask an instance administrator |
+| See and stop the invitations of people from outside | Turn on what the instance keeps off                           |
+
+An **instance administrator** is someone else: they look after the whole installation. See [Who does what](../../start/workspaces/#who-does-what).
+
+## Where the tools are
+
+Click **Workspace** <Wrench /> at the bottom of the icon bar. Only admins have it.
+
+| Menu                                                          | What for                                                                                                 |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Settings** <Sliders />                                      | The name, the limits, what is on or off. See [Change the settings](../settings/)                         |
+| **Members** <Users />                                         | Who is in. See [Add and manage members](../members/)                                                     |
+| **External people** <External />                              | Who was invited without an account. See [Follow the people invited from outside](../external-people/)    |
+| **Groups** <Group />                                          | Several members under one name. See [Create groups of members](../groups/)                               |
+| **Integrations** <Blocks />                                   | Services that work through a bot. See [Add an integration](../integrations/)                             |
+| **Pages to read first** <BookOpen />                          | What newcomers read. See [Welcome newcomers](../welcome-newcomers/)                                      |
+| **Domains** <Globe />, **Identity providers** <Fingerprint /> | Signing in with your organization's accounts. See [Use your organization's accounts](../single-sign-on/) |
+
+## A new workspace: what to do first
+
+1. In **Settings**, check the **Name**, the **Default language** and the **Time zone**.
+2. Create a first [project](../../projects/create-a-project/), so that people have somewhere to start.
+3. Write one page that explains how you work, and put it in **Pages to read first**.
+4. Add two or three members. Ask them what they don't understand, before you add the others.
+5. Name a second admin.
+6. [Protect your own account](../../account/protect-your-account/) with a second factor. An admin's account opens a lot of doors.
+
+## An example
+
+Alice's association starts with BusyPeople. She sets the time zone to Paris, creates the project "Open day", and writes the page "How we work". She adds Karim and Zoé, and makes Karim an admin: he takes over while she is on holiday.
+
+## Try it yourself
+
+1. Click **Workspace** <Wrench />, then **Settings** <Sliders />.
+2. Read the first block: how many members, projects and messages there are.
+3. Click **Members** <Users />, and choose **Admins first** in the list that says **By name**. Is there more than one admin?
+
+Nothing changes until you save something: you can look everywhere.
+
+## Go further
+
+- **Projects:** managing the workspace doesn't put you in every project. Join one from the list of projects to work in it.
+- **Everything is noted:** the changes admins make are recorded in the instance's admin log.
+- **Your own rights:** you can't remove them yourself. Another admin does it.
+- **A read-only workspace** shows you everything, but accepts no change.
+
+## It doesn't work
+
+| You see                               | Why, and what to do                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| No **Workspace** <Wrench />           | You aren't an admin of this workspace. Ask one of them.                                                                                     |
+| Not the menu or the button named here | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| "Only workspace admins can…"          | Your rights were removed, or you are in another workspace. Check the name in the address.                                                   |
+
+## Where to go next
+
+- [Add and manage members](../members/)
+- [Change the settings](../settings/)
