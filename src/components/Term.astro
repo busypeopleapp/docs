@@ -1,0 +1,12 @@
+---
+// A word of the glossary: its description is the content. `Glossary` shows it.
+interface Props {
+    /** The word. */
+    name: string;
+    /** What it belongs to: "Projects and tasks". */
+    topic: string;
+}
+
+const html = await Astro.slots.render('default');
+Astro.locals.glossary?.push({ ...Astro.props, html });
+---

@@ -1,3 +1,10 @@
+declare namespace App {
+    interface Locals {
+        /** The words of the glossary being shown (src/components/Glossary.astro). */
+        glossary?: { html: string; name: string; topic: string }[];
+    }
+}
+
 /** What Starlight gives to Pagefind, which has no types of its own. */
 declare module 'virtual:starlight/pagefind-config' {
     export const pagefindUserConfig: Record<string, unknown>;

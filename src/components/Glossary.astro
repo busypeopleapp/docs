@@ -1,0 +1,346 @@
+---
+// The words of the glossary (`Term`), in alphabetical order whatever their
+// order in the page: a search, the letters, and each description on demand.
+import { Icon } from '@astrojs/starlight/components';
+
+import { letterOf, slug } from '../lib/glossary.ts';
+
+const { lang } = Astro.locals.starlightRoute;
+const texts = lang.startsWith('fr')
+    ? {
+          all: 'Tout',
+          count: '%d mots',
+          letters: 'Première lettre',
+          mentioned: 'Aucun mot ne contient « %s ». Ces descriptions en parlent :',
+          none: 'Rien pour « %s ». Essayez un mot plus court.',
+          one: '1 mot',
+          search: 'Chercher un mot',
+      }
+    : {
+          all: 'All',
+          count: '%d words',
+          letters: 'First letter',
+          mentioned: 'No word contains “%s”. These descriptions do:',
+          none: 'Nothing for “%s”. Try a shorter word.',
+          one: '1 word',
+          search: 'Search a word',
+      };
+
+// Each `Term` of the content adds itself here.
+Astro.locals.glossary = [];
+await Astro.slots.render('default');
+const terms = Astro.locals.glossary.sort((a, b) => a.name.localeCompare(b.name, lang));
+
+const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
+    letter,
+    terms: terms.filter(({ name }) => letterOf(name) === letter),
+}));
+---
+
+<glossary-list class="glossary" data-texts={JSON.stringify(texts)}>
+    <search class="glossary-tools not-content" hidden>
+        <label class="glossary-search">
+            <span class="sr-only">{texts.search}</span>
+            <Icon name="magnifier" />
+            <input type="search" autocomplete="off" placeholder={texts.search} />
+        </label>
+        <div class="glossary-letters" role="group" aria-label={texts.letters}>
+            <button type="button" data-letter="" aria-pressed="true">{texts.all}</button>
+            {
+                letters.map(({ letter, terms }) => (
+                    <button
+                        type="button"
+                        data-letter={letter}
+                        aria-pressed="false"
+                        disabled={terms.length === 0}
+                    >
+                        {letter}
+                    </button>
+                ))
+            }
+        </div>
+        <p class="glossary-count" role="status"></p>
+    </search>
+    {
+        letters
+            .filter(({ terms }) => terms.length > 0)
+            .map(({ letter, terms }) => (
+                <section data-letter={letter}>
+                    <h2 id={`letter-${letter.toLowerCase()}`}>{letter}</h2>
+                    {terms.map(({ html, name, topic }) => (
+                        <div class="glossary-term" data-name={name}>
+                            <h3 id={slug(name)}>
+                                <button
+                                    type="button"
+                                    aria-controls={`${slug(name)}-text`}
+                                    aria-expanded="false"
+                                >
+                                    <Icon name="right-caret" />
+                                    {name}
+                                </button>
+                            </h3>
+                            <span class="glossary-topic" data-pagefind-ignore>
+                                {topic}
+                            </span>
+                            <div
+                                class="glossary-text"
+                                id={`${slug(name)}-text`}
+                                hidden="until-found"
+                            >
+                                <Fragment set:html={html} />
+                            </div>
+                        </div>
+                    ))}
+                </section>
+            ))
+    }
+</glossary-list>
+
+<noscript>
+    <style>
+        .glossary-text[hidden] {
+            content-visibility: visible;
+            display: block;
+        }
+    </style>
+</noscript>
+
+<script>
+    import { find } from '../lib/glossary.ts';
+
+    class GlossaryList extends HTMLElement {
+        connectedCallback() {
+            const texts = JSON.parse(this.dataset['texts'] ?? '{}') as Record<string, string>;
+            const tools = this.querySelector<HTMLElement>('search');
+            const input = this.querySelector('input');
+            const count = this.querySelector('.glossary-count');
+            if (!tools || !input || !count) return;
+
+            const sections = [...this.querySelectorAll('section')];
+            const letters = [...tools.querySelectorAll('button')];
+            const entries = [...this.querySelectorAll<HTMLElement>('.glossary-term')].map(
+                (element) => ({
+                    element,
+                    name: element.dataset['name'] ?? '',
+                    text: element.querySelector('.glossary-text')?.textContent ?? '',
+                }),
+            );
+
+            const show = (letter: string) => {
+                const query = input.value.trim();
+                const { found, mentioned } = find(entries, query);
+                const shown = new Set(found.map(({ element }) => element));
+                for (const { element } of entries) element.hidden = !shown.has(element);
+                for (const section of sections) {
+                    section.hidden =
+                        (letter !== '' && section.dataset['letter'] !== letter) ||
+                        !section.querySelector('.glossary-term:not([hidden])');
+                }
+                for (const button of letters) {
+                    button.setAttribute(
+                        'aria-pressed',
+                        String(button.dataset['letter'] === letter),
+                    );
+                }
+
+                const total = this.querySelectorAll(
+                    'section:not([hidden]) .glossary-term:not([hidden])',
+                ).length;
+                let text = total === 1 ? texts['one'] : texts['count'];
+                if (total === 0) text = texts['none'];
+                else if (mentioned) text = texts['mentioned'];
+                count.textContent = (text ?? '')
+                    .replace('%d', () => String(total))
+                    .replace('%s', () => query);
+            };
+
+            const unfold = (term: Element, open: boolean) => {
+                term.querySelector('h3 button')?.setAttribute('aria-expanded', String(open));
+                const text = term.querySelector('.glossary-text');
+                if (open) text?.removeAttribute('hidden');
+                else text?.setAttribute('hidden', 'until-found');
+            };
+
+            // The word of the address, `#kanban`: from a link or the search of the site.
+            const follow = () => {
+                const id = decodeURIComponent(location.hash.slice(1));
+                const term = id && document.getElementById(id)?.closest('.glossary-term');
+                if (!term || !this.contains(term)) return;
+                input.value = '';
+                show('');
+                unfold(term, true);
+                term.scrollIntoView();
+            };
+
+            input.addEventListener('input', () => show(''));
+            for (const button of letters) {
+                button.addEventListener('click', () => {
+                    input.value = '';
+                    show(button.dataset['letter'] ?? '');
+                });
+            }
+            for (const { element } of entries) {
+                const button = element.querySelector('h3 button');
+                button?.addEventListener('click', () => {
+                    unfold(element, button.getAttribute('aria-expanded') !== 'true');
+                });
+                // The search of the browser found a word in there.
+                element.addEventListener('beforematch', () => unfold(element, true));
+            }
+            window.addEventListener('hashchange', follow);
+
+            tools.hidden = false;
+            show('');
+            follow();
+        }
+    }
+    customElements.define('glossary-list', GlossaryList);
+</script>
+
+<style>
+    .glossary {
+        display: block;
+    }
+
+    .glossary-tools:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .glossary-search {
+        align-items: center;
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 0.5rem;
+        display: flex;
+        gap: 0.5rem;
+        padding-inline: 0.75rem;
+    }
+
+    .glossary-search:focus-within {
+        border-color: var(--sl-color-accent);
+        outline: 1px solid var(--sl-color-accent);
+    }
+
+    .glossary-search input {
+        background: none;
+        border: 0;
+        color: var(--sl-color-white);
+        flex: 1;
+        font: inherit;
+        min-width: 0;
+        outline: 0;
+        padding-block: 0.6rem;
+    }
+
+    .glossary-letters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .glossary-letters button {
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 0.375rem;
+        color: var(--sl-color-white);
+        cursor: pointer;
+        font: inherit;
+        min-height: 2rem;
+        min-width: 2rem;
+        padding: 0 0.4rem;
+    }
+
+    .glossary-letters button:hover:not(:disabled) {
+        border-color: var(--sl-color-gray-5);
+    }
+
+    .glossary-letters button[aria-pressed='true'] {
+        background: var(--sl-color-accent-low);
+        color: var(--sl-color-accent-high);
+        font-weight: 600;
+    }
+
+    .glossary-letters button:disabled {
+        color: var(--sl-color-gray-4);
+        cursor: default;
+    }
+
+    .glossary-count {
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-sm);
+        margin: 0;
+    }
+
+    .glossary h2 {
+        margin-block: 1.5rem 0.25rem;
+    }
+
+    .glossary-term {
+        align-items: center;
+        border-block-end: 1px solid var(--sl-color-hairline);
+        column-gap: 0.75rem;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        margin: 0 !important;
+        scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+    }
+
+    .glossary-term[hidden] {
+        display: none;
+    }
+
+    .glossary-term h3 {
+        font-size: var(--sl-text-base);
+        margin: 0;
+    }
+
+    .glossary-term h3 button {
+        align-items: center;
+        background: none;
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+        display: flex;
+        font: inherit;
+        gap: 0.5rem;
+        padding-block: 0.7rem;
+        text-align: start;
+        width: 100%;
+    }
+
+    .glossary-term h3 button:hover {
+        color: var(--sl-color-text-accent);
+    }
+
+    .glossary-term h3 svg {
+        flex: none;
+        transition: transform 0.15s;
+    }
+
+    .glossary-term h3 button[aria-expanded='true'] svg {
+        transform: rotate(90deg);
+    }
+
+    .glossary-topic {
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-xs);
+        margin: 0 !important;
+    }
+
+    .glossary-text {
+        grid-column: 1 / -1;
+        margin: 0 !important;
+    }
+
+    .glossary-text > :global(p) {
+        margin: 0;
+        padding: 0 0 1rem 1.5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glossary-term h3 svg {
+            transition: none;
+        }
+    }
+</style>

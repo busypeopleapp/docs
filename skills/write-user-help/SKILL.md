@@ -11,7 +11,7 @@ The reader may never have used a tool like this one. Another reader uses it ever
 
 1. **Complete and explicit.** Cover the whole topic: every option on the screen, who can use it, what happens next, what can go wrong. Never "just" or "simply", never a step left to guess. When a page gets long, add headings, or split it by question; don't cut the answer.
 2. **First-time users and experts.** Start with the simplest case, for someone who knows nothing. Put limits, rights, defaults and special cases under `## Go further`, at the end, so that they are there without getting in the way.
-3. **Define the concepts again.** Say what a thing is before how to use it: what a task is, what a kanban is, what a sprint is for. One or two plain sentences and a comparison from everyday life, on each page that depends on it, even if another page did it. Every concept is also in the glossary, `start/glossary`: add it there, and link to it.
+3. **Define the concepts again.** Say what a thing is before how to use it: what a task is, what a kanban is, what a sprint is for. One or two plain sentences and a comparison from everyday life, on each page that depends on it, even if another page did it. Every concept is also in the glossary, `start/glossary`: add a `<Term>` there, in any order (the page sorts them), and link to it, such as `../../start/glossary/#kanban`.
 4. **Show, then let them do it.** Give a concrete example with invented people and content, and a guide the reader can follow in their own workspace.
 
 ## The page
