@@ -1,0 +1,119 @@
+---
+title: Lancer un appel, y répondre ou le rejoindre
+description: Parlez avec une personne, un groupe ou tout un canal, avec ou sans votre caméra.
+sidebar: { order: 1 }
+translationOf: 'e007f5b06bba'
+---
+
+import Phone from '@lucide/astro/icons/phone';
+import PhoneOff from '@lucide/astro/icons/phone-off';
+import Video from '@lucide/astro/icons/video';
+
+Quand écrire prend trop de temps, parlez. Un appel part d’une conversation, en un clic.
+
+## Qu’est-ce qu’un appel ?
+
+Un **appel** vous permet de parler de vive voix avec vos collègues, par internet. Il n’y a rien à installer et pas de numéro de téléphone : il se passe dans la même page que le reste de BusyPeople.
+
+| Vous lancez                  | À quoi ça sert                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------------- |
+| Un **appel** <Phone />       | Seulement parler. Personne n’a de caméra, et personne ne peut montrer son écran |
+| Un **appel vidéo** <Video /> | Parler, se voir, et [partager un écran](../share-your-screen/)                  |
+
+Un appel appartient à la **discussion** d’où il part : ses membres peuvent le rejoindre, et personne d’autre ne le voit. Ce qui se passe dépend de la discussion :
+
+| Dans                              | Ce que voient les autres                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------ |
+| Un message direct, ou un groupe   | Ça **sonne** pendant une minute au plus, où qu’ils soient dans BusyPeople            |
+| Un canal, ou le sujet d’une tâche | Rien ne sonne. La discussion montre qu’un appel est en cours, et le rejoint qui veut |
+
+Pensez à un téléphone dans le premier cas, et à une salle de réunion dont la porte est ouverte dans le second.
+
+## Avant de commencer
+
+- Il vous faut un **microphone**. Celui de votre ordinateur ou de votre casque convient. La caméra ne sert que pour les appels vidéo.
+- La première fois, votre navigateur demande si BusyPeople peut les utiliser : répondez **Autoriser**.
+- Dans un canal, vous devez être membre et avoir le droit d’y écrire.
+
+## Lancer un appel
+
+1. Ouvrez la discussion.
+2. En haut, cliquez sur **Appel** <Phone /> ou **Appel vidéo** <Video />.
+3. La première fois, la fenêtre **Avant de rejoindre** s’ouvre. Vérifiez votre image, votre micro et votre arrière-plan, puis cliquez sur **Rejoindre**. Personne n’est appelé avant ce clic.
+
+![La fenêtre Avant de rejoindre : l’image de la caméra et les périphériques à gauche, les arrière-plans à droite.](../../../../assets/screenshots/fr/calls/before-joining-light.webp)
+![La fenêtre Avant de rejoindre : l’image de la caméra et les périphériques à gauche, les arrière-plans à droite.](../../../../assets/screenshots/fr/calls/before-joining-dark.webp)
+
+Vous êtes dans l’appel. Il s’affiche dans une petite fenêtre, qui vous suit de page en page : voyez [Pendant un appel](../during-a-call/).
+
+Tant que **Retenir mes choix pour les prochains appels** est coché, les prochains appels commencent tout de suite, avec les mêmes choix. Vous pouvez [les changer](../camera-microphone-and-sound/) à tout moment.
+
+:::note[Dans un canal, prévenez]
+Rien ne sonne dans un canal. Si personne ne vous rejoint au bout d’une minute environ, l’appel se termine tout seul. Écrivez d’abord « @Karim @Zoé, je lance un appel » : voyez [Mentionner quelqu’un](../../chats/mention-someone/).
+:::
+
+## Répondre à un appel
+
+Quand quelqu’un vous appelle, une fenêtre s’ouvre, une sonnerie retentit, et le nom de l’onglet du navigateur clignote.
+
+![L’appel vidéo d’Alice : les boutons Refuser, Répondre et Répondre en vidéo.](../../../../assets/screenshots/fr/calls/incoming-call-light.webp)
+![L’appel vidéo d’Alice : les boutons Refuser, Répondre et Répondre en vidéo.](../../../../assets/screenshots/fr/calls/incoming-call-dark.webp)
+
+- **Répondre en vidéo** <Video /> : on vous entend et on vous voit. Seulement pour un appel vidéo.
+- **Répondre** <Phone /> : on vous entend, et votre caméra reste éteinte. Vous voyez quand même les autres.
+- **Refuser** <PhoneOff /> : dans un message direct, l’appel se termine. Dans un groupe, il continue sans vous.
+- **Fermer la fenêtre** : ça ne sonne plus ici, et la personne qui appelle n’est prévenue de rien.
+
+## Rejoindre un appel en cours
+
+Dans le menu, un petit <Phone /> ou <Video /> à côté d’une discussion signifie qu’un appel y est en cours. Ouvrez la discussion, et cliquez sur **Rejoindre**, en haut ou sur le message de l’appel.
+
+![Le canal Journée portes ouvertes, avec « Appel vidéo en cours » et le bouton Rejoindre.](../../../../assets/screenshots/fr/calls/join-a-call-light.webp)
+![Le canal Journée portes ouvertes, avec « Appel vidéo en cours » et le bouton Rejoindre.](../../../../assets/screenshots/fr/calls/join-a-call-dark.webp)
+
+Il y a un seul appel à la fois dans une discussion. Vous pouvez arriver en retard, partir, et revenir tant que quelqu’un y est.
+
+## Un exemple
+
+Le traiteur change le menu au téléphone, et Alice doit le dire à Karim avant midi. Elle ouvre leur message direct, et clique sur **Appel**. Karim lit une page : l’appel y sonne. Il clique sur **Répondre**, ils se mettent d’accord en deux minutes, et reprennent leur travail.
+
+L’après-midi, Alice veut dire un mot à toute l’équipe. Elle écrit « Petit appel au sujet de la salle, venez si vous pouvez » dans **Journée portes ouvertes**, et clique sur **Appel vidéo**. Zoé la rejoint tout de suite, et Karim dix minutes plus tard.
+
+## Essayez vous-même
+
+1. Dites à un ou une collègue que vous essayez les appels.
+2. Ouvrez votre message direct, et cliquez sur **Appel vidéo**.
+3. Dans **Avant de rejoindre**, regardez votre image, et cliquez sur **Rejoindre**.
+4. Une fois que l’on vous a répondu, dites bonjour, puis cliquez sur **Quitter**.
+
+Regardez la discussion : un message indique **Appel vidéo**, la durée, et le nombre de personnes présentes.
+
+## Aller plus loin
+
+- **De n’importe où :** ouvrez la [palette](../../start/find-anything/), tapez le nom d’une personne, appuyez sur la flèche droite, et choisissez **Lancer un appel** ou **Lancer un appel vidéo**.
+- **Au clavier :** tapez `/call`, `/video` ou `/join-call` dans le champ de la discussion.
+- **Ce qui reste dans la discussion :** chaque appel laisse un message avec sa durée et le nombre de personnes. Il peut aussi indiquer **Appel manqué**, **Appel refusé**, ou qui a terminé l’appel. Ce qui s’est dit n’est pas enregistré.
+- **À combien :** 25 personnes au plus au départ. Les administrateurs de l’espace de travail peuvent changer ce nombre.
+- **Combien de temps :** un appel se termine au bout de 12 heures.
+- **Un appel à la fois :** quand vous en lancez ou en rejoignez un autre, vous quittez le premier.
+- **Pas d’appel** avec vous-même, ni dans un message direct avec une application.
+- **Chiffrement :** un appel est chiffré entre chaque appareil et le serveur, **pas de bout en bout**, même dans une discussion privée. Personne ne peut écouter en chemin, mais le serveur traite le son et l’image. Voyez [Configurer le chiffrement](../../chats/encryption/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                          | Pourquoi, et que faire                                                                                                                               |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                                  | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Ni **Appel**, ni **Appel vidéo**                                    | Un appel est déjà en cours : cliquez sur **Rejoindre**. Ou vous ne pouvez pas écrire dans cette discussion.                                          |
+| **En dehors des heures de travail : les appels sont indisponibles** | Votre espace de travail ferme les appels en dehors de ses heures de travail. Passez la souris sur le bouton pour voir quand ils rouvrent.            |
+| **L’appel est complet**                                             | Il compte autant de personnes qu’il peut en accueillir. Réessayez quand quelqu’un part.                                                              |
+| **Appel manqué**                                                    | Personne n’a rejoint l’appel en une minute. Envoyez un message, ou rappelez plus tard.                                                               |
+| **Heures d’appel du mois épuisées**                                 | L’espace de travail a utilisé les heures d’appel auxquelles il a droit ce mois-ci. Demandez à un administrateur.                                     |
+| Ça ne sonne pas chez l’autre personne                               | BusyPeople doit être ouvert chez elle. Dans un canal, rien ne sonne.                                                                                 |
+| **Votre micro est bloqué**, ou **Votre caméra est bloquée**         | Voyez [Choisir votre caméra, votre micro et vos sons](../camera-microphone-and-sound/#ça-ne-marche-pas).                                             |
+
+## Et ensuite ?
+
+- [Pendant un appel](../during-a-call/)
+- [Choisir votre caméra, votre micro et vos sons](../camera-microphone-and-sound/)
+- [Prévoir un appel dans l’agenda](../call-from-an-event/)

@@ -57,6 +57,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'chats' } }],
                 },
                 {
+                    label: 'Calls',
+                    translations: { fr: 'Appels' },
+                    items: [{ autogenerate: { directory: 'calls' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

@@ -1,0 +1,112 @@
+---
+title: During a call
+description: Mute yourself, turn your camera off, see everyone, write to the others, and leave.
+sidebar: { order: 2 }
+---
+
+import ImageIcon from '@lucide/astro/icons/image';
+import Maximize2 from '@lucide/astro/icons/maximize-2';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Mic from '@lucide/astro/icons/mic';
+import MicOff from '@lucide/astro/icons/mic-off';
+import Minimize2 from '@lucide/astro/icons/minimize-2';
+import Move from '@lucide/astro/icons/move';
+import PhoneOff from '@lucide/astro/icons/phone-off';
+import ScreenShare from '@lucide/astro/icons/screen-share';
+import Settings2 from '@lucide/astro/icons/settings-2';
+import UserPlus from '@lucide/astro/icons/user-plus';
+import Video from '@lucide/astro/icons/video';
+import VideoOff from '@lucide/astro/icons/video-off';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import X from '@lucide/astro/icons/x';
+
+The call stays in a corner while you work, or fills the window when you want to see everyone.
+
+## What is the call window?
+
+It's a small window over the app. It stays there when you open a task or a page: you can talk **and** look something up. At the top are the name of the chat and the time since the call started. At the bottom are the buttons.
+
+![The call window in the corner of a chat: Alice, Karim, and the buttons below.](../../../../assets/screenshots/en/calls/call-window-light.webp)
+![The call window in the corner of a chat: Alice, Karim, and the buttons below.](../../../../assets/screenshots/en/calls/call-window-dark.webp)
+
+| Icon            | Name                    | What it does                                                                                |
+| --------------- | ----------------------- | ------------------------------------------------------------------------------------------- |
+| <Mic />         | **Mute the microphone** | The others no longer hear you. The icon becomes <MicOff />; click again to speak            |
+| <Video />       | **Turn the camera off** | The others see your avatar. The icon becomes <VideoOff />; click again to be seen           |
+| <Settings2 />   | **Devices**             | Changes the microphone, the camera or the speaker, without leaving the call                 |
+| <Volume2 />     | **Volume**              | How loud you hear the others, and how loud the call sounds are. It changes nothing for them |
+| <ImageIcon />   | **Background**          | [Hides what is behind you](../background/)                                                  |
+| <ScreenShare /> | **Share your screen**   | [Shows your screen](../share-your-screen/) to the others                                    |
+| <UserPlus />    | **Invite by email**     | [Brings in someone external](../invite-someone-external/), in the call of a public channel  |
+| <X />           | **End for everyone**    | Closes the call for all                                                                     |
+| <PhoneOff />    | **Leave**               | You leave, and the others go on                                                             |
+
+The camera, the background and the screen are only in video calls. **Invite by email** and **End for everyone** show only when you can use them.
+
+## See everyone
+
+1. Click **Expand the call** <Maximize2 />. The call fills the window.
+2. The person who speaks is outlined, and shown large. The others are below.
+3. To keep someone large, click their picture. Click the large picture to go back to normal.
+4. To make the call small again, click **Shrink the call** <Minimize2 />, or press <kbd>Esc</kbd>.
+
+![The expanded call: Karim large, Zoé below, Alice in the corner, and the chat of the call on the right.](../../../../assets/screenshots/en/calls/expanded-call-light.webp)
+![The expanded call: Karim large, Zoé below, Alice in the corner, and the chat of the call on the right.](../../../../assets/screenshots/en/calls/expanded-call-dark.webp)
+
+If the small window hides something, click **Move to another corner** <Move />.
+
+## Write during the call
+
+A link, a number, a name to spell: write it rather than say it.
+
+1. Click **Open the call chat** <MessageSquare />. The call expands, with its chat beside it.
+2. Write, and press <kbd>Enter</kbd>.
+
+These messages are the [thread](../../chats/reply-and-react/#reply-in-a-thread) of the call's message in the chat. They stay there after the call, for those who couldn't come too. **Hide the chat** gives the room back to the pictures.
+
+## Leave, or end the call
+
+- **Leave** <PhoneOff />: you go, and the call goes on. It ends when the last person leaves.
+- **End for everyone** <X />: the call ends for all, after a confirmation. Only the person who started the call, or an admin of the chat, has this button. The others read who ended it.
+
+## An example
+
+In the team's call, a truck passes under Alice's window. She clicks **Mute the microphone** until it's gone. Karim asks for the caterer's address: she opens the page "Suppliers", with the call in its corner, copies the address, and pastes it in the chat of the call. Zoé, who arrives late, finds it there.
+
+## Try it yourself
+
+Start a video call with a colleague, then:
+
+1. Click **Mute the microphone**, speak, and ask with a gesture if they hear you.
+2. Click **Expand the call**, then their picture, then your own.
+3. Write "test" in the chat of the call.
+4. Shrink the call, and open a task: the call follows you.
+5. Click **Leave**. In the chat, open the thread under the call's message: "test" is there.
+
+## Go further
+
+- **Mute yourself when you don't speak.** In a call with many people, it's what helps everyone the most.
+- **You see yourself as in a mirror.** The others see you the right way round: a text you hold up can be read.
+- **You reload the tab by mistake:** BusyPeople takes you back into the call.
+- **Your connection drops:** the window says **Reconnecting…**, and the call resumes by itself.
+- **From two devices:** you can join from your computer and from your phone. You count as one person. Mute one of the two, or you will hear an echo.
+- **You can't mute someone else.** Ask them.
+
+## It doesn't work
+
+| You see                                        | Why, and what to do                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Your browser blocks the sound of the call.** | Click **Turn on sound**.                                                                                                                                |
+| You hear nobody                                | Look at **Volume**, then at the speaker chosen in **Devices**, then at the sound of your computer.                                                      |
+| Nobody hears you                               | Look at the microphone's icon: is it crossed out? In **Devices**, is it the right microphone? Many headsets also have a mute button.                    |
+| No button for the camera                       | It's a call without video, or you chose **Answer** instead of **Answer with video**. In the second case, leave, and click **Join** in the chat.         |
+| **Audio and video could not connect.**         | Leave the call and join it again. If it comes back, a firewall may be blocking calls: tell the person who looks after your network, or try another one. |
+| **This call has no audio or video**            | Calls aren't set up on your instance. Tell its administrator: see [the media server of calls](../../server/deploy/calls/).                              |
+| **The call continues elsewhere**               | You joined it from another tab or window, which took it over. Go on there.                                                                              |
+| An echo                                        | Someone's microphone picks up their speaker. Each in turn, mute yourselves to find who, and give that person a headset.                                 |
+
+## Where to go next
+
+- [Share your screen](../share-your-screen/)
+- [Choose your camera, your microphone and your sounds](../camera-microphone-and-sound/)
+- [Invite someone external to a call](../invite-someone-external/)

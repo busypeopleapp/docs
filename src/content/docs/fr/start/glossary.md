@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: 'f3166bd92926'
+translationOf: '5bdfd194d2c9'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -17,7 +17,7 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Administrateur** : un membre qui gère aussi quelque chose. Un administrateur de l’espace de travail gère l’espace de travail, un administrateur de projet gère un projet.
 
-**Personne externe**, ou **invité** : une personne sans compte, invitée par e-mail à une page, un appel ou un événement. _Exemple : le traiteur, invité à un appel._ Voyez [Inviter une personne externe sur une page](../../documents/invite-someone-external/).
+**Personne externe**, ou **invité** : une personne sans compte, invitée par e-mail à une page, un appel ou un événement. _Exemple : le traiteur, invité à un appel._ Voyez [Inviter une personne externe sur une page](../../documents/invite-someone-external/), ou [à un appel](../../calls/invite-someone-external/).
 
 **Groupe** : des membres réunis sous un nom, pour leur donner à tous accès à des documents d’un coup. _Exemple : « Bénévoles »._ À ne pas confondre avec un groupe de discussion, ni avec un groupe de projets.
 
@@ -86,6 +86,12 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 **Chiffrement de bout en bout** : les messages sont verrouillés sur votre appareil, et seuls les appareils des personnes de la conversation peuvent les ouvrir. Le serveur les transporte sans pouvoir les lire, comme la poste transporte une lettre cachetée. Voyez [Configurer le chiffrement](../../chats/encryption/).
 
 **Vérifier l’identité de quelqu’un** : comparer avec cette personne une série de chiffres, pour être sûr que c’est bien à elle que vous écrivez. Voyez [Vérifier l’identité de quelqu’un](../../chats/verify-someone/).
+
+**Appel** : parler de vive voix avec les personnes d’une discussion ou d’un événement, avec ou sans caméra. Voyez [Lancer un appel, y répondre ou le rejoindre](../../calls/start-a-call/).
+
+**Partage d’écran** : montrer votre écran, une fenêtre ou un onglet aux autres dans un appel vidéo. Voyez [Partager votre écran](../../calls/share-your-screen/).
+
+**Arrière-plan** : ce que les autres voient derrière vous dans un appel vidéo. Vous pouvez le flouter, ou mettre une image à sa place. Voyez [Cacher ce qu’il y a derrière vous](../../calls/background/).
 
 ## Agenda
 

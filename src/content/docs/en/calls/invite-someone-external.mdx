@@ -1,0 +1,100 @@
+---
+title: Invite someone external to a call
+description: Bring a customer or a supplier into a call, with a link sent by email and no account.
+sidebar: { order: 7 }
+---
+
+import UserPlus from '@lucide/astro/icons/user-plus';
+
+"Wait, I'll ask the caterer." Bring them in: they need a browser and their email, and nothing else.
+
+## Who is an external person?
+
+An **external person**, or **guest**, is someone who isn't a member of your workspace. In a call, it's a visitor whom you walk to the meeting room, and back to the door.
+
+| They can                                     | They can't                                                     |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| Hear, speak, be seen, and share their screen | Read or write in the chat of the call                          |
+| See the names of the people in the call      | See the name of the channel, or anything else in the workspace |
+| Leave and come back while the call goes on   | Start a call, or be alone in one                               |
+
+Their name is followed by **(external)** in the call, so that everybody knows.
+
+## Before you start
+
+- The call must be in a **public channel**, and **you** must have started it. For another call, use [an event](../call-from-an-event/#let-external-people-join).
+- **Guest access** must be on. It's off at first. An administrator of the workspace turns it on, and only if the instance allows it.
+
+## Invite them
+
+1. In a public channel, start a call or a video call.
+2. In the call, click **Invite by email** <UserPlus />.
+3. Type their **Email addresses**, separated by commas. Five people at most.
+4. Click **Invite**.
+
+![External people in the call: Léa Moreau is Pending, with the button Revoke.](../../../../assets/screenshots/en/calls/invite-to-a-call-light.webp)
+![External people in the call: Léa Moreau is Pending, with the button Revoke.](../../../../assets/screenshots/en/calls/invite-to-a-call-dark.webp)
+
+They receive an email at once. If you are alone, the call waits for them; without an invitation, it would end after about a minute.
+
+## What they do
+
+You can send them these lines:
+
+1. Open the email "… invites you to a call", and click **Join the call**.
+2. Click **Send the code**. A 6-digit code arrives at the same address: type it, and click **Verify**.
+3. Type your name, and click **Continue**.
+4. Click **Join the call**, check your camera and your microphone, and click **Join**.
+
+![What Léa sees first: Alice invites her to a call, and a code will be sent to her address.](../../../../assets/screenshots/en/calls/guest-entry-light.webp)
+![What Léa sees first: Alice invites her to a call, and a code will be sent to her address.](../../../../assets/screenshots/en/calls/guest-entry-dark.webp)
+
+The call then fills their page:
+
+![The call as Léa sees it.](../../../../assets/screenshots/en/calls/guest-call-light.webp)
+![The call as Léa sees it.](../../../../assets/screenshots/en/calls/guest-call-dark.webp)
+
+## Take someone out
+
+Click **Invite by email** again. Beside the person, click **Revoke**, and confirm. They leave the call at once, and their link no longer works.
+
+At the end of the call, there is nothing to do: all the links stop working.
+
+## An example
+
+In the call of the channel **Open day**, nobody knows if the oven fits in the kitchen. Alice clicks **Invite by email**, and types `lea@example.com`. Two minutes later, Léa Moreau is there, on her phone, and shows the oven with her camera. The question is settled before the end of the call.
+
+## Try it yourself
+
+If you have a second email address, outside the workspace:
+
+1. Start a video call in a public channel, and invite this address.
+2. Open the link in a private window of your browser, and follow the steps.
+3. Back in the call, click **Revoke**: the visitor is out.
+
+Mute one of the two windows, or you will hear an echo.
+
+## Go further
+
+- **The code** works for 10 minutes. It proves that they are the person you invited: a link passed on to someone else opens nothing.
+- **They count** in the number of people that a call can take.
+- **They never stay alone:** when the last member leaves, the call ends for them too.
+- **The history** of the chat says how many external people took part, not their names.
+- **The email** is in your language, not in theirs. On their page, they can choose another one at the top.
+- **Before a meeting,** prefer an event: they have the link in advance, and it's in their own calendar.
+
+## It doesn't work
+
+| You see                                             | Why, and what to do                                                                                                     |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| No **Invite by email**                              | You didn't start the call, the chat isn't a public channel, guest access is off, or your instance doesn't send emails.  |
+| "A call takes 5 people from outside the workspace…" | Revoke an invitation to invite someone else.                                                                            |
+| They received nothing                               | Ask them to look in their spam folder. Check the address, then invite them again: the new link replaces the former one. |
+| They see **Nobody from … is in the call yet**       | No member is in the call. As soon as one joins, they can come in.                                                       |
+| They read **You are no longer in the call**         | Their invitation was revoked, or the channel is no longer public.                                                       |
+| "… is a member of the workspace"                    | This address belongs to someone in the workspace. They join from the channel.                                           |
+
+## Where to go next
+
+- [Plan a call in the calendar](../call-from-an-event/)
+- [Invite someone external to a page](../../documents/invite-someone-external/)

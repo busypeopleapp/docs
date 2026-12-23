@@ -1,0 +1,118 @@
+---
+title: Start, answer or join a call
+description: Talk with one person, a group or a whole channel, with or without your camera.
+sidebar: { order: 1 }
+---
+
+import Phone from '@lucide/astro/icons/phone';
+import PhoneOff from '@lucide/astro/icons/phone-off';
+import Video from '@lucide/astro/icons/video';
+
+When writing takes too long, talk. A call starts from a conversation, in one click.
+
+## What is a call?
+
+A **call** lets you talk out loud with your colleagues, over the internet. There is nothing to install and no phone number: it runs in the same page as the rest of BusyPeople.
+
+| You start                  | What it's for                                                             |
+| -------------------------- | ------------------------------------------------------------------------- |
+| A **call** <Phone />       | Talking only. Nobody has a camera, and nobody can show their screen       |
+| A **video call** <Video /> | Talking, seeing each other, and [sharing a screen](../share-your-screen/) |
+
+A call belongs to the **chat** it starts from: the members of the chat can join it, and nobody else sees it. What happens depends on the chat:
+
+| In                           | What the others see                                                                 |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| A direct message, or a group | It **rings** for up to one minute, wherever they are in BusyPeople                  |
+| A channel, or a task's topic | Nothing rings. The chat shows that a call is in progress, and who wants to joins it |
+
+Think of a phone in the first case, and of a meeting room with its door open in the second.
+
+## Before you start
+
+- You need a **microphone**. The one in your computer or your headset will do. A camera is only for video calls.
+- The first time, your browser asks if BusyPeople may use them: answer **Allow**.
+- In a channel, you must be a member and be allowed to write in it.
+
+## Start a call
+
+1. Open the chat.
+2. At the top, click **Call** <Phone /> or **Video call** <Video />.
+3. The first time, the window **Before joining** opens. Check your picture, your microphone and your background, then click **Join**. Nobody is called before that click.
+
+![The window Before joining: the camera's picture and the devices on the left, the backgrounds on the right.](../../../../assets/screenshots/en/calls/before-joining-light.webp)
+![The window Before joining: the camera's picture and the devices on the left, the backgrounds on the right.](../../../../assets/screenshots/en/calls/before-joining-dark.webp)
+
+You are in the call. It shows in a small window, which follows you from page to page: see [During a call](../during-a-call/).
+
+While **Remember my choices for next calls** is ticked, the next calls start at once, with the same choices. You can [change them](../camera-microphone-and-sound/) at any time.
+
+:::note[In a channel, tell people]
+Nothing rings in a channel. If nobody joins within about a minute, the call ends by itself. Write "@Karim @Zoé, I'm calling now" first: see [Mention someone](../../chats/mention-someone/).
+:::
+
+## Answer a call
+
+When someone calls you, a window opens, a ringtone plays, and the name of the browser tab blinks.
+
+![Alice's video call: the buttons Decline, Answer, and Answer with video.](../../../../assets/screenshots/en/calls/incoming-call-light.webp)
+![Alice's video call: the buttons Decline, Answer, and Answer with video.](../../../../assets/screenshots/en/calls/incoming-call-dark.webp)
+
+- **Answer with video** <Video />: they hear you and see you. Only for a video call.
+- **Answer** <Phone />: they hear you, and you keep your camera off. You still see the others.
+- **Decline** <PhoneOff />: in a direct message, the call ends. In a group, it goes on without you.
+- **Close the window**: it stops ringing here, and the caller isn't told anything.
+
+## Join a call in progress
+
+In the menu, a small <Phone /> or <Video /> beside a chat means that a call is going on there. Open the chat, and click **Join** at the top, or on the message of the call.
+
+![The channel Open day, with "Video call in progress" and the button Join.](../../../../assets/screenshots/en/calls/join-a-call-light.webp)
+![The channel Open day, with "Video call in progress" and the button Join.](../../../../assets/screenshots/en/calls/join-a-call-dark.webp)
+
+There is one call at a time in a chat. You can arrive late, leave, and come back as long as someone is in it.
+
+## An example
+
+The caterer changes the menu on the phone, and Alice must tell Karim before noon. She opens their direct message, and clicks **Call**. Karim is reading a page: the call rings there. He clicks **Answer**, they agree in two minutes, and go on with their work.
+
+In the afternoon, Alice wants a word with the whole team. She writes "Quick call about the hall, join if you can" in **Open day**, and clicks **Video call**. Zoé joins at once, and Karim ten minutes later.
+
+## Try it yourself
+
+1. Tell a colleague that you are trying the calls.
+2. Open your direct message, and click **Video call**.
+3. In **Before joining**, look at your picture, and click **Join**.
+4. When they have answered, say hello, then click **Leave**.
+
+Look at the chat: a message says **Video call**, how long it lasted, and how many people were there.
+
+## Go further
+
+- **From anywhere:** open the [palette](../../start/find-anything/), type a person's name, press the right arrow, and choose **Start a call** or **Start a video call**.
+- **From the keyboard:** type `/call`, `/video` or `/join-call` in the box of the chat.
+- **What stays in the chat:** each call leaves a message with its length and the number of people. It can also say **Missed call**, **Call declined**, or who ended the call. What was said is not recorded.
+- **How many:** up to 25 people at first. The administrators of the workspace can change this number.
+- **How long:** a call ends after 12 hours.
+- **One call at a time:** when you start or join another call, you leave the first one.
+- **No call** with yourself, nor in a direct message with an app.
+- **Encryption:** a call is encrypted between each device and the server, **not end to end**, even in a private chat. Nobody on the way can listen, but the server handles the sound and the picture. See [Set up encryption](../../chats/encryption/).
+
+## It doesn't work
+
+| You see                                                       | Why, and what to do                                                                                                                         |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not the menu or the button named here                         | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| No **Call** nor **Video call**                                | A call is already going on: click **Join**. Or you can't write in this chat.                                                                |
+| **Outside working hours: calls are unavailable**              | Your workspace closes calls outside its working hours. Hover over the button to see when they open again.                                   |
+| **The call is full**                                          | It has as many people as it can take. Try again when someone leaves.                                                                        |
+| **Missed call**                                               | Nobody joined within a minute. Send a message, or call again later.                                                                         |
+| **Monthly call hours used up**                                | The workspace has used the hours of calls it's allowed this month. Ask an administrator.                                                    |
+| It doesn't ring for them                                      | BusyPeople must be open on their side. In a channel, nothing rings.                                                                         |
+| **Your microphone is blocked**, or **Your camera is blocked** | See [Choose your camera, your microphone and your sounds](../camera-microphone-and-sound/#it-doesnt-work).                                  |
+
+## Where to go next
+
+- [During a call](../during-a-call/)
+- [Choose your camera, your microphone and your sounds](../camera-microphone-and-sound/)
+- [Plan a call in the calendar](../call-from-an-event/)

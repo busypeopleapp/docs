@@ -16,7 +16,7 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Admin**: a member who also manages something. A workspace admin manages the workspace, a project admin manages one project.
 
-**External person**, or **guest**: someone without an account, invited by email to a page, a call or an event. _Example: the caterer, invited to one call._ See [Invite someone external to a page](../../documents/invite-someone-external/).
+**External person**, or **guest**: someone without an account, invited by email to a page, a call or an event. _Example: the caterer, invited to one call._ See [Invite someone external to a page](../../documents/invite-someone-external/), or [to a call](../../calls/invite-someone-external/).
 
 **Group**: members gathered under one name, to give them all access to documents at once. _Example: "Volunteers"._ Don't confuse it with a group chat, or with a project group.
 
@@ -85,6 +85,12 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 **End-to-end encryption**: messages are locked on your device, and only the devices of the people in the conversation can open them. The server carries them without being able to read them, as the post carries a sealed letter. See [Set up encryption](../../chats/encryption/).
 
 **Verify someone's identity**: compare a series of numbers with them, to be sure that you are really writing to that person. See [Verify someone's identity](../../chats/verify-someone/).
+
+**Call**: talking out loud with the people of a chat or of an event, with or without a camera. See [Start, answer or join a call](../../calls/start-a-call/).
+
+**Screen sharing**: showing your screen, a window or a tab to the others in a video call. See [Share your screen](../../calls/share-your-screen/).
+
+**Background**: what the others see behind you in a video call. You can blur it, or put an image in its place. See [Hide what is behind you](../../calls/background/).
 
 ## Calendar
 

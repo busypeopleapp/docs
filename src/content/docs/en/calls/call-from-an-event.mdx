@@ -1,0 +1,85 @@
+---
+title: Plan a call in the calendar
+description: Give an event its own call, that the people invited join in one click when the time comes.
+sidebar: { order: 6 }
+---
+
+import Video from '@lucide/astro/icons/video';
+
+For a meeting on Thursday at 10:00, there is no link to send: the call is in the event.
+
+## What is the call of an event?
+
+An **event** is an entry in the calendar, with a day, a time and people. Its **call** is a room reserved for it: it opens a little before the start, and only the people invited can come in.
+
+| A call from a chat                  | The call of an event                                                     |
+| ----------------------------------- | ------------------------------------------------------------------------ |
+| Now, with the members of the chat   | At the time planned, with the people invited, even without a common chat |
+| Rings in direct messages and groups | Never rings: everyone comes when it's time                               |
+| Has a chat beside it                | Has no chat                                                              |
+| Ends after a minute if nobody comes | Waits for you: you can be the first, and wait alone                      |
+
+## Before you start
+
+You must be able to change the event. An event that lasts **all day** can't have a call.
+
+## Add a call to an event
+
+1. Open the calendar, and create an event, or open one and click **Edit**.
+2. Turn on **Add a call**.
+3. Under **Attendees**, choose the members.
+4. Save the event.
+
+## Join the call
+
+1. In the calendar, click the event.
+2. From **15 minutes before the start**, click **Start the call** <Video />, or **Join the call** if someone is already there.
+
+![The event Caterer meeting: nobody is in the call yet, and the button Start the call.](../../../../assets/screenshots/en/calls/event-call-light.webp)
+![The event Caterer meeting: nobody is in the call yet, and the button Start the call.](../../../../assets/screenshots/en/calls/event-call-dark.webp)
+
+Earlier than that, the event says when the call opens. In the call, everything works as in the others: see [During a call](../during-a-call/).
+
+## Let external people join
+
+People that you invite to the event by email can join its call too, without an account:
+
+1. In the event, add their address under **Invite by email**.
+2. Leave **Can join the call** ticked for those who should come. Five people at most.
+
+They receive a link, which works from the start of the event. They come in when a member is there. If they are early or nobody is there, they wait, and the organizer is notified that someone is waiting. This needs guest access: see [Invite someone external to a call](../invite-someone-external/).
+
+## An example
+
+Alice creates "Caterer meeting", on Thursday from 10:00 to 10:45. She turns on **Add a call**, chooses Karim and Zoé, and adds `lea@example.com`, the caterer. On Thursday at 9:55, she opens the event and clicks **Start the call**. Karim joins from his calendar. At 10:00, Léa opens the link in her email, and comes in.
+
+## Try it yourself
+
+1. Create an event "Test" that starts in five minutes, with a colleague and **Add a call**.
+2. Save it, then click it in the calendar.
+3. Click **Start the call**. Your colleague opens the event on their side, and clicks **Join the call**.
+4. Leave, and delete the event.
+
+## Go further
+
+- **Events that repeat:** the setting is for the whole series, and each event of the series has its own call.
+- **If the meeting overruns:** nothing cuts you off. The call can still be joined up to 12 hours after the end of the event.
+- **You can leave and come back:** if everyone left, **Start the call** opens it again.
+- **End for everyone** is for the person who created the event, and for the one who started the call.
+- **If you cancel or delete the event**, or turn its call off, a call in progress ends.
+
+## It doesn't work
+
+| You see                                          | Why, and what to do                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| No **Add a call**                                | The event lasts all day, or chats are turned off in your workspace.          |
+| No call in an event that has one                 | You aren't invited to it. Ask the organizer to add you.                      |
+| **The call opens on…**                           | It's too early. Come back 15 minutes before the start.                       |
+| **The call is over.**                            | More than 12 hours have passed since the end of the event. Call from a chat. |
+| **Outside working hours: calls are unavailable** | Your workspace closes calls outside its working hours.                       |
+| "They can answer, but not join the call…"        | Guest access is off in your workspace: ask an administrator.                 |
+
+## Where to go next
+
+- [During a call](../during-a-call/)
+- [Invite someone external to a call](../invite-someone-external/)

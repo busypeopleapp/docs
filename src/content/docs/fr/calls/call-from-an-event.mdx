@@ -1,0 +1,86 @@
+---
+title: Prévoir un appel dans l’agenda
+description: Donnez à un événement son propre appel, que les personnes invitées rejoignent en un clic le moment venu.
+sidebar: { order: 6 }
+translationOf: '3dd82872d3da'
+---
+
+import Video from '@lucide/astro/icons/video';
+
+Pour une réunion jeudi à 10 h, il n’y a pas de lien à envoyer : l’appel est dans l’événement.
+
+## Qu’est-ce que l’appel d’un événement ?
+
+Un **événement** est une entrée de l’agenda, avec un jour, une heure et des personnes. Son **appel** est une salle qui lui est réservée : elle ouvre un peu avant le début, et seules les personnes invitées peuvent entrer.
+
+| Un appel depuis une discussion                       | L’appel d’un événement                                                      |
+| ---------------------------------------------------- | --------------------------------------------------------------------------- |
+| Maintenant, avec les membres de la discussion        | À l’heure prévue, avec les personnes invitées, même sans discussion commune |
+| Sonne dans les messages directs et les groupes       | Ne sonne jamais : chacun vient quand c’est l’heure                          |
+| A une discussion à côté                              | N’a pas de discussion                                                       |
+| Se termine au bout d’une minute si personne ne vient | Vous attend : vous pouvez arriver en premier, et patienter                  |
+
+## Avant de commencer
+
+Vous devez pouvoir modifier l’événement. Un événement qui dure **toute la journée** ne peut pas avoir d’appel.
+
+## Ajouter un appel à un événement
+
+1. Ouvrez l’agenda, et créez un événement, ou ouvrez-en un et cliquez sur **Modifier**.
+2. Activez **Ajouter un appel**.
+3. Sous **Participants**, choisissez les membres.
+4. Enregistrez l’événement.
+
+## Rejoindre l’appel
+
+1. Dans l’agenda, cliquez sur l’événement.
+2. À partir de **15 minutes avant le début**, cliquez sur **Démarrer l’appel** <Video />, ou sur **Rejoindre l’appel** si quelqu’un y est déjà.
+
+![L’événement Point avec le traiteur : personne n’est encore dans l’appel, et le bouton Démarrer l’appel.](../../../../assets/screenshots/fr/calls/event-call-light.webp)
+![L’événement Point avec le traiteur : personne n’est encore dans l’appel, et le bouton Démarrer l’appel.](../../../../assets/screenshots/fr/calls/event-call-dark.webp)
+
+Plus tôt, l’événement indique quand l’appel ouvre. Dans l’appel, tout se passe comme dans les autres : voyez [Pendant un appel](../during-a-call/).
+
+## Laisser entrer des personnes externes
+
+Les personnes que vous invitez à l’événement par e-mail peuvent aussi rejoindre son appel, sans compte :
+
+1. Dans l’événement, ajoutez leur adresse sous **Inviter par e-mail**.
+2. Laissez **Peut rejoindre l’appel** coché pour celles qui doivent venir. Cinq personnes au plus.
+
+Elles reçoivent un lien, qui fonctionne à partir du début de l’événement. Elles entrent quand un membre est là. Si personne n’est là, elles attendent, et l’organisateur est prévenu que quelqu’un attend. Il faut l’accès invité : voyez [Inviter une personne externe à un appel](../invite-someone-external/).
+
+## Un exemple
+
+Alice crée « Point avec le traiteur », jeudi de 10 h à 10 h 45. Elle active **Ajouter un appel**, choisit Karim et Zoé, et ajoute `lea@example.com`, la traiteuse. Jeudi à 9 h 55, elle ouvre l’événement et clique sur **Démarrer l’appel**. Karim le rejoint depuis son agenda. À 10 h, Léa ouvre le lien de son e-mail, et entre.
+
+## Essayez vous-même
+
+1. Créez un événement « Test » qui commence dans cinq minutes, avec un ou une collègue et **Ajouter un appel**.
+2. Enregistrez-le, puis cliquez dessus dans l’agenda.
+3. Cliquez sur **Démarrer l’appel**. Votre collègue ouvre l’événement de son côté, et clique sur **Rejoindre l’appel**.
+4. Quittez l’appel, et supprimez l’événement.
+
+## Aller plus loin
+
+- **Les événements qui se répètent :** le réglage vaut pour toute la série, et chaque événement de la série a son propre appel.
+- **Si la réunion déborde :** rien ne vous coupe. On peut encore rejoindre l’appel jusqu’à 12 heures après la fin de l’événement.
+- **Vous pouvez partir et revenir :** si tout le monde est parti, **Démarrer l’appel** le rouvre.
+- **Terminer pour tous** est réservé à la personne qui a créé l’événement, et à celle qui a lancé l’appel.
+- **Si vous annulez ou supprimez l’événement**, ou désactivez son appel, un appel en cours se termine.
+
+## Ça ne marche pas
+
+| Vous voyez                                                          | Pourquoi, et que faire                                                                               |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Pas d’**Ajouter un appel**                                          | L’événement dure toute la journée, ou les discussions sont désactivées dans votre espace de travail. |
+| Pas d’appel dans un événement qui en a un                           | Vous n’y êtes pas invité(e). Demandez à l’organisateur de vous ajouter.                              |
+| **L’appel ouvre le…**                                               | C’est trop tôt. Revenez 15 minutes avant le début.                                                   |
+| **L’appel est terminé.**                                            | Plus de 12 heures ont passé depuis la fin de l’événement. Appelez depuis une discussion.             |
+| **En dehors des heures de travail : les appels sont indisponibles** | Votre espace de travail ferme les appels en dehors de ses heures de travail.                         |
+| « Elles peuvent répondre, mais pas rejoindre l’appel… »             | L’accès invité est désactivé dans votre espace de travail : demandez à un administrateur.            |
+
+## Et ensuite ?
+
+- [Pendant un appel](../during-a-call/)
+- [Inviter une personne externe à un appel](../invite-someone-external/)

@@ -1,0 +1,113 @@
+---
+title: Pendant un appel
+description: Coupez votre micro, éteignez votre caméra, voyez tout le monde, écrivez aux autres, et quittez l’appel.
+sidebar: { order: 2 }
+translationOf: 'e3575c7987b4'
+---
+
+import ImageIcon from '@lucide/astro/icons/image';
+import Maximize2 from '@lucide/astro/icons/maximize-2';
+import MessageSquare from '@lucide/astro/icons/message-square';
+import Mic from '@lucide/astro/icons/mic';
+import MicOff from '@lucide/astro/icons/mic-off';
+import Minimize2 from '@lucide/astro/icons/minimize-2';
+import Move from '@lucide/astro/icons/move';
+import PhoneOff from '@lucide/astro/icons/phone-off';
+import ScreenShare from '@lucide/astro/icons/screen-share';
+import Settings2 from '@lucide/astro/icons/settings-2';
+import UserPlus from '@lucide/astro/icons/user-plus';
+import Video from '@lucide/astro/icons/video';
+import VideoOff from '@lucide/astro/icons/video-off';
+import Volume2 from '@lucide/astro/icons/volume-2';
+import X from '@lucide/astro/icons/x';
+
+L’appel reste dans un coin pendant que vous travaillez, ou remplit la fenêtre quand vous voulez voir tout le monde.
+
+## Qu’est-ce que la fenêtre d’appel ?
+
+C’est une petite fenêtre posée sur l’application. Elle reste là quand vous ouvrez une tâche ou une page : vous pouvez parler **et** chercher une information. En haut, le nom de la discussion et le temps écoulé depuis le début de l’appel. En bas, les boutons.
+
+![La fenêtre d’appel dans le coin d’une discussion : Alice, Karim, et les boutons en dessous.](../../../../assets/screenshots/fr/calls/call-window-light.webp)
+![La fenêtre d’appel dans le coin d’une discussion : Alice, Karim, et les boutons en dessous.](../../../../assets/screenshots/fr/calls/call-window-dark.webp)
+
+| Icône           | Nom                      | Ce que ça fait                                                                                            |
+| --------------- | ------------------------ | --------------------------------------------------------------------------------------------------------- |
+| <Mic />         | **Couper le micro**      | Les autres ne vous entendent plus. L’icône devient <MicOff /> ; cliquez de nouveau pour parler            |
+| <Video />       | **Éteindre la caméra**   | Les autres voient votre avatar. L’icône devient <VideoOff /> ; cliquez de nouveau pour que l’on vous voie |
+| <Settings2 />   | **Périphériques**        | Change le micro, la caméra ou le haut-parleur, sans quitter l’appel                                       |
+| <Volume2 />     | **Volume**               | Le volume des autres, et celui des sons de l’appel. Cela ne change rien pour eux                          |
+| <ImageIcon />   | **Arrière-plan**         | [Cache ce qu’il y a derrière vous](../background/)                                                        |
+| <ScreenShare /> | **Partager votre écran** | [Montre votre écran](../share-your-screen/) aux autres                                                    |
+| <UserPlus />    | **Inviter par e-mail**   | [Fait venir une personne externe](../invite-someone-external/), dans l’appel d’un canal public            |
+| <X />           | **Terminer pour tous**   | Ferme l’appel pour tout le monde                                                                          |
+| <PhoneOff />    | **Quitter**              | Vous partez, et les autres continuent                                                                     |
+
+La caméra, l’arrière-plan et l’écran n’existent que dans les appels vidéo. **Inviter par e-mail** et **Terminer pour tous** ne s’affichent que si vous pouvez les utiliser.
+
+## Voir tout le monde
+
+1. Cliquez sur **Agrandir l’appel** <Maximize2 />. L’appel remplit la fenêtre.
+2. La personne qui parle est entourée, et affichée en grand. Les autres sont en dessous.
+3. Pour garder quelqu’un en grand, cliquez sur son image. Cliquez sur la grande image pour revenir à la normale.
+4. Pour rendre l’appel petit, cliquez sur **Réduire l’appel** <Minimize2 />, ou appuyez sur <kbd>Échap</kbd>.
+
+![L’appel agrandi : Karim en grand, Zoé en dessous, Alice dans le coin, et la discussion de l’appel à droite.](../../../../assets/screenshots/fr/calls/expanded-call-light.webp)
+![L’appel agrandi : Karim en grand, Zoé en dessous, Alice dans le coin, et la discussion de l’appel à droite.](../../../../assets/screenshots/fr/calls/expanded-call-dark.webp)
+
+Si la petite fenêtre cache quelque chose, cliquez sur **Déplacer dans un autre coin** <Move />.
+
+## Écrire pendant l’appel
+
+Un lien, un numéro, un nom à épeler : écrivez-le plutôt que de le dire.
+
+1. Cliquez sur **Ouvrir la discussion de l’appel** <MessageSquare />. L’appel s’agrandit, avec sa discussion à côté.
+2. Écrivez, et appuyez sur <kbd>Entrée</kbd>.
+
+Ces messages forment le [fil](../../chats/reply-and-react/#répondre-dans-un-fil) du message de l’appel, dans la discussion. Ils y restent après l’appel, pour les absents aussi. **Masquer la discussion** rend la place aux images.
+
+## Quitter l’appel, ou le terminer
+
+- **Quitter** <PhoneOff /> : vous partez, et l’appel continue. Il se termine quand la dernière personne part.
+- **Terminer pour tous** <X /> : l’appel se termine pour tout le monde, après une confirmation. Seule la personne qui a lancé l’appel, ou un administrateur de la discussion, a ce bouton. Les autres lisent qui l’a terminé.
+
+## Un exemple
+
+Pendant l’appel de l’équipe, un camion passe sous la fenêtre d’Alice. Elle clique sur **Couper le micro** le temps qu’il s’éloigne. Karim demande l’adresse du traiteur : elle ouvre la page « Fournisseurs », l’appel dans son coin, copie l’adresse, et la colle dans la discussion de l’appel. Zoé, qui arrive en retard, l’y trouve.
+
+## Essayez vous-même
+
+Lancez un appel vidéo avec un ou une collègue, puis :
+
+1. Cliquez sur **Couper le micro**, parlez, et demandez par un geste si l’on vous entend.
+2. Cliquez sur **Agrandir l’appel**, puis sur l’image de l’autre personne, puis sur la vôtre.
+3. Écrivez « test » dans la discussion de l’appel.
+4. Réduisez l’appel, et ouvrez une tâche : l’appel vous suit.
+5. Cliquez sur **Quitter**. Dans la discussion, ouvrez le fil sous le message de l’appel : « test » y est.
+
+## Aller plus loin
+
+- **Coupez votre micro quand vous ne parlez pas.** Dans un appel à plusieurs, c’est ce qui aide le plus tout le monde.
+- **Vous vous voyez comme dans un miroir.** Les autres vous voient à l’endroit : un texte que vous montrez reste lisible.
+- **Vous rechargez l’onglet par erreur :** BusyPeople vous ramène dans l’appel.
+- **Votre connexion est coupée :** la fenêtre indique **Reconnexion…**, et l’appel reprend tout seul.
+- **Depuis deux appareils :** vous pouvez rejoindre l’appel depuis votre ordinateur et votre téléphone. Vous comptez pour une personne. Coupez l’un des deux micros, sinon vous entendrez un écho.
+- **Vous ne pouvez pas couper le micro de quelqu’un d’autre.** Demandez-le-lui.
+
+## Ça ne marche pas
+
+| Vous voyez                                         | Pourquoi, et que faire                                                                                                                                                              |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Votre navigateur bloque le son de l’appel.**     | Cliquez sur **Activer le son**.                                                                                                                                                     |
+| Vous n’entendez personne                           | Regardez **Volume**, puis le haut-parleur choisi dans **Périphériques**, puis le son de votre ordinateur.                                                                           |
+| Personne ne vous entend                            | Regardez l’icône du micro : est-elle barrée ? Dans **Périphériques**, est-ce le bon micro ? Beaucoup de casques ont aussi un bouton qui coupe le son.                               |
+| Pas de bouton pour la caméra                       | C’est un appel sans vidéo, ou vous avez choisi **Répondre** au lieu de **Répondre en vidéo**. Dans le second cas, quittez l’appel, et cliquez sur **Rejoindre** dans la discussion. |
+| **L’audio et la vidéo n’ont pas pu se connecter.** | Quittez l’appel et rejoignez-le. Si cela recommence, un pare-feu bloque peut-être les appels : dites-le à la personne qui s’occupe de votre réseau, ou essayez-en un autre.         |
+| **Cet appel n’a ni audio ni vidéo**                | Les appels ne sont pas configurés sur votre instance. Prévenez son administrateur : voyez [le serveur média des appels](../../server/deploy/calls/).                                |
+| **L’appel continue ailleurs**                      | Vous l’avez rejoint depuis un autre onglet ou une autre fenêtre, qui l’a repris. Continuez là-bas.                                                                                  |
+| Un écho                                            | Le micro de quelqu’un capte son haut-parleur. Coupez vos micros chacun à votre tour pour trouver qui, et donnez un casque à cette personne.                                         |
+
+## Et ensuite ?
+
+- [Partager votre écran](../share-your-screen/)
+- [Choisir votre caméra, votre micro et vos sons](../camera-microphone-and-sound/)
+- [Inviter une personne externe à un appel](../invite-someone-external/)

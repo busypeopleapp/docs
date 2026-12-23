@@ -1,0 +1,101 @@
+---
+title: Inviter une personne externe à un appel
+description: Faites entrer un client ou un fournisseur dans un appel, avec un lien envoyé par e-mail et sans compte.
+sidebar: { order: 7 }
+translationOf: '1930ccb40598'
+---
+
+import UserPlus from '@lucide/astro/icons/user-plus';
+
+« Attendez, je demande au traiteur. » Faites-le entrer : il lui faut un navigateur et son e-mail, et rien d’autre.
+
+## Qui est une personne externe ?
+
+Une **personne externe** n’est pas membre de votre espace de travail. Dans un appel, c’est une visiteuse que vous accompagnez jusqu’à la salle de réunion, puis jusqu’à la porte.
+
+| Elle peut                                         | Elle ne peut pas                                             |
+| ------------------------------------------------- | ------------------------------------------------------------ |
+| Entendre, parler, être vue, et partager son écran | Lire la discussion de l’appel, ni y écrire                   |
+| Voir le nom des personnes présentes               | Voir le nom du canal, ni rien d’autre de l’espace de travail |
+| Partir et revenir tant que l’appel dure           | Lancer un appel, ni y rester seule                           |
+
+Son nom est suivi de **(externe)** dans l’appel, pour que tout le monde le sache.
+
+## Avant de commencer
+
+- L’appel doit être dans un **canal public**, et c’est **vous** qui devez l’avoir lancé. Pour un autre appel, passez par [un événement](../call-from-an-event/#laisser-entrer-des-personnes-externes).
+- L’**accès invité** doit être activé. Il ne l’est pas au départ. Un administrateur de l’espace de travail l’active, et seulement si l’instance le permet.
+
+## Inviter
+
+1. Dans un canal public, lancez un appel ou un appel vidéo.
+2. Dans l’appel, cliquez sur **Inviter par e-mail** <UserPlus />.
+3. Tapez les **Adresses e-mail**, séparées par des virgules. Cinq personnes au plus.
+4. Cliquez sur **Inviter**.
+
+![Les personnes externes de l’appel : lea@example.com est En attente, avec le bouton Révoquer.](../../../../assets/screenshots/fr/calls/invite-to-a-call-light.webp)
+![Les personnes externes de l’appel : lea@example.com est En attente, avec le bouton Révoquer.](../../../../assets/screenshots/fr/calls/invite-to-a-call-dark.webp)
+
+L’e-mail part tout de suite. Si vous êtes seul(e), l’appel attend vos invités ; sans invitation, il se terminerait au bout d’une minute environ.
+
+## Ce que fait la personne invitée
+
+Vous pouvez lui envoyer ces lignes :
+
+1. Ouvrez l’e-mail « … vous invite à un appel », et cliquez sur **Rejoindre l’appel**.
+2. Cliquez sur **Envoyer le code**. Un code à 6 chiffres arrive à la même adresse : tapez-le, et cliquez sur **Vérifier**.
+3. Tapez votre nom, et cliquez sur **Continuer**.
+4. Cliquez sur **Rejoindre l’appel**, vérifiez votre caméra et votre micro, et cliquez sur **Rejoindre**.
+
+![Ce que Léa voit d’abord : Alice l’invite à un appel, et un code sera envoyé à son adresse.](../../../../assets/screenshots/fr/calls/guest-entry-light.webp)
+![Ce que Léa voit d’abord : Alice l’invite à un appel, et un code sera envoyé à son adresse.](../../../../assets/screenshots/fr/calls/guest-entry-dark.webp)
+
+L’appel remplit alors sa page :
+
+![L’appel tel que Léa le voit.](../../../../assets/screenshots/fr/calls/guest-call-light.webp)
+![L’appel tel que Léa le voit.](../../../../assets/screenshots/fr/calls/guest-call-dark.webp)
+
+## Faire sortir quelqu’un
+
+Cliquez de nouveau sur **Inviter par e-mail**. À côté de la personne, cliquez sur **Révoquer**, et confirmez. Elle quitte l’appel immédiatement, et son lien ne marche plus.
+
+À la fin de l’appel, il n’y a rien à faire : tous les liens cessent de fonctionner.
+
+## Un exemple
+
+Dans l’appel du canal **Journée portes ouvertes**, personne ne sait si le four entre dans la cuisine. Alice clique sur **Inviter par e-mail**, et tape `lea@example.com`. Deux minutes plus tard, Léa Moreau est là, sur son téléphone, et montre le four avec sa caméra. La question est réglée avant la fin de l’appel.
+
+## Essayez vous-même
+
+Si vous avez une deuxième adresse e-mail, en dehors de l’espace de travail :
+
+1. Lancez un appel vidéo dans un canal public, et invitez cette adresse.
+2. Ouvrez le lien dans une fenêtre privée de votre navigateur, et suivez les étapes.
+3. De retour dans l’appel, cliquez sur **Révoquer** : la personne invitée est dehors.
+
+Coupez le micro d’une des deux fenêtres, sinon vous entendrez un écho.
+
+## Aller plus loin
+
+- **Le code** fonctionne pendant 10 minutes. Il prouve que c’est bien la personne invitée : un lien transmis à quelqu’un d’autre n’ouvre rien.
+- **Ces personnes comptent** dans le nombre de personnes qu’un appel peut accueillir.
+- **Elles ne restent jamais seules :** quand le dernier membre part, l’appel se termine pour elles aussi.
+- **Le message de l’appel**, dans la discussion, dit combien de personnes externes ont participé, sans leur nom.
+- **L’e-mail** est dans votre langue, pas dans la leur. Sur leur page, elles peuvent en choisir une autre en haut.
+- **Avant une réunion,** préférez un événement : elles ont le lien à l’avance, et il est dans leur propre agenda.
+
+## Ça ne marche pas
+
+| Vous voyez                                            | Pourquoi, et que faire                                                                                                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas d’**Inviter par e-mail**                          | Vous n’avez pas lancé l’appel, la discussion n’est pas un canal public, l’accès invité est désactivé, ou votre instance n’envoie pas d’e-mails. |
+| « Un appel accepte 5 personnes externes au maximum… » | Révoquez une invitation pour inviter quelqu’un d’autre.                                                                                         |
+| La personne n’a rien reçu                             | Demandez-lui de regarder dans ses indésirables. Vérifiez l’adresse, puis invitez-la de nouveau : le nouveau lien remplace l’ancien.             |
+| Elle voit **Personne de … n’est encore dans l’appel** | Aucun membre n’est dans l’appel. Dès que l’un d’eux arrive, elle peut entrer.                                                                   |
+| Elle lit **Vous n’êtes plus dans l’appel**            | Son invitation a été révoquée, ou le canal n’est plus public.                                                                                   |
+| L’adresse est celle d’un membre                       | Cette personne est déjà dans l’espace de travail. Elle rejoint l’appel depuis le canal.                                                         |
+
+## Et ensuite ?
+
+- [Prévoir un appel dans l’agenda](../call-from-an-event/)
+- [Inviter une personne externe sur une page](../../documents/invite-someone-external/)
