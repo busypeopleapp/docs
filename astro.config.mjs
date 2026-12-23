@@ -23,6 +23,7 @@ export default defineConfig({
             ],
             components: {
                 MarkdownContent: './src/components/MarkdownContent.astro',
+                Search: './src/components/Search.astro',
             },
             // Shiki has no grammar for Caddyfiles; nginx's is close.
             expressiveCode: { shiki: { langAlias: { caddyfile: 'nginx' } } },

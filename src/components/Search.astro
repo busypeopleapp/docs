@@ -1,0 +1,19 @@
+---
+// Starlight's search, which doesn't search for the small words of a query
+// ("mot de passe" found the sections with the most "de").
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<Default />
+
+<script>
+    // The options Starlight gives to Pagefind when it starts the search, once
+    // the page is idle. Only values that JSON can hold fit in its configuration.
+    import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
+
+    import { searchWords } from '../lib/search-words.ts';
+
+    Object.assign(pagefindUserConfig, {
+        processTerm: (query: string) => searchWords(query, document.documentElement.lang),
+    });
+</script>

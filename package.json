@@ -16,7 +16,7 @@
         "type-check": "astro sync && tsc6 --noEmit",
         "lint": "prettier --check .",
         "lint:fix": "prettier --write .",
-        "test": "node --test \"scripts/**/*.test.ts\""
+        "test": "node --test \"{scripts,src}/**/*.test.ts\""
     },
     "engines": {
         "node": ">=22.18"
