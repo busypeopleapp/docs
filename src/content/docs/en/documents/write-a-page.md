@@ -77,7 +77,7 @@ Leave the mouse on a button for a moment to read its name.
 
 Several people can write in the same page **at the same time**. You see their pictures at the top, and their cursor in the text. Everyone's words are kept.
 
-If your connection drops, the page shows **Offline**. Go on writing, and leave the page open: your changes are sent once the connection is back.
+If your connection drops, the page shows **Offline**. Go on writing, and leave the page open: your changes are sent once the connection is back. If you go elsewhere before that, BusyPeople asks you first: choose **Stay on page**.
 
 ## An example
 

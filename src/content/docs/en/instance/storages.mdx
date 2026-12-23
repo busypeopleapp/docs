@@ -54,6 +54,8 @@ The **default storage** is the one a new workspace gets. The first storage you c
 
 To change it, click another storage, then **Set as default** <Star />, and confirm. Existing workspaces keep theirs: only the next ones are concerned.
 
+A workspace created while there was no default storage gets the first one you make the default. You have nothing to do.
+
 ## An example
 
 The library scans old posters, and the server's disk is filling up. Alice opens a bucket at a host, adds it as an S3 storage, tests it, and makes it the default. The files already there don't move. She creates a workspace "Archives" for the posters: its files go to the new storage.
@@ -74,11 +76,11 @@ The library scans old posters, and the server's disk is filling up. Alice opens 
 
 ## It doesn't work
 
-| You see                               | Why, and what to do                                                                                        |
-| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Settings are invalid**              | A typing mistake, or a wrong key. With Azure, the role is often missing. Check each field, and test again. |
-| **The storage could not be deleted.** | A workspace uses it, even a deleted one that isn't purged yet. A storage in use can't be deleted.          |
-| Nobody can add a file in a workspace  | It has no storage. Choose one: see [Create and manage workspaces](../workspaces/).                         |
+| You see                                                        | Why, and what to do                                                                                        |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Settings are invalid**                                       | A typing mistake, or a wrong key. With Azure, the role is often missing. Check each field, and test again. |
+| "This storage is in use: workspaces or files are still on it." | A storage in use can't be deleted. A deleted workspace still counts, until it is purged.                   |
+| Nobody can add a file in a workspace                           | It has no storage. Choose one: see [Create and manage workspaces](../workspaces/).                         |
 
 ## Where to go next
 

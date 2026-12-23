@@ -33,6 +33,8 @@ To change a task or comment on it, you must be a **member of the project** or an
 
 A **status** says where the task is, from **Todo** to **Completed**. Between the two, each project has its own steps, such as "In progress". To change it, choose another one under **Status**.
 
+Some steps finish the task by themselves, such as "Done" in a new project: a task you move there is completed, and moving it back reopens it. They have a tick beside their name.
+
 The list only offers the steps allowed from where the task is: an admin of the project [chose them](../task-statuses/).
 
 ## Finish it: complete, close or archive?
@@ -43,7 +45,7 @@ The list only offers the steps allowed from where the task is: an admin of the p
 | **Close**    | It's over, but it wasn't carried out | The posters are no longer needed   | It also counts as finished, but is marked "Closed"  |
 | **Archive**  | Put it away                          | An old task that clutters the list | It leaves the list and the board, with its subtasks |
 
-None of them deletes the task. **Reopen** brings back a completed or closed task, with the status it had. **Unarchive** brings back an archived one.
+None of them deletes the task. **Reopen** brings back a completed or closed task, with the status it had, even if that status completes tasks. **Unarchive** brings back an archived one.
 
 If some subtasks are still open, BusyPeople asks what to do: only the task, or the task with all its subtasks. And when you tick the last subtask, it offers to complete the task too.
 

@@ -2,7 +2,7 @@
 title: Suivre une tâche jusqu’au bout
 description: Changer qui la fait et pour quand, la commenter, la terminer ou la fermer, et lire son historique.
 sidebar: { order: 3 }
-translationOf: '7a65982bf773'
+translationOf: 'c02cb6c694b5'
 ---
 
 Voyez où en est une tâche, dites ce que vous avez fait et finissez-la proprement : plus personne n’a à demander « ça avance ? ».
@@ -34,6 +34,8 @@ Pour modifier une tâche ou la commenter, il faut être **membre du projet** ou 
 
 Un **statut** dit où en est la tâche, de **À faire** à **Terminée**. Entre les deux, chaque projet a ses propres étapes, comme « En cours ». Pour en changer, choisissez-en un autre sous **Statut**.
 
+Certaines étapes finissent la tâche toutes seules, comme « Fait » dans un nouveau projet : une tâche que vous y déplacez est terminée, et la ramener en arrière la rouvre. Elles ont une coche à côté de leur nom.
+
 La liste ne propose que les étapes permises depuis là où se trouve la tâche : un administrateur du projet [les a choisies](../task-statuses/).
 
 ## La finir : terminer, fermer ou archiver ?
@@ -44,7 +46,7 @@ La liste ne propose que les étapes permises depuis là où se trouve la tâche 
 | **Fermer**   | C’est fini, mais cela n’a pas été réalisé | On n’a plus besoin des affiches         | Elle compte aussi comme finie, mais porte la mention « Fermée » |
 | **Archiver** | On la range                               | Une vieille tâche qui encombre la liste | Elle quitte la liste et le tableau, avec ses sous-tâches        |
 
-Aucun ne supprime la tâche. **Rouvrir** ramène une tâche terminée ou fermée, avec le statut qu’elle avait. **Désarchiver** ramène une tâche archivée.
+Aucun ne supprime la tâche. **Rouvrir** ramène une tâche terminée ou fermée, avec le statut qu’elle avait, même si ce statut termine les tâches. **Désarchiver** ramène une tâche archivée.
 
 Si des sous-tâches sont encore ouvertes, BusyPeople demande quoi faire : seulement la tâche, ou la tâche et toutes ses sous-tâches. Et quand vous cochez la dernière sous-tâche, il propose de terminer aussi la tâche.
 

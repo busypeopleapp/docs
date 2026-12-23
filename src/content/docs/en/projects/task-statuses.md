@@ -10,7 +10,9 @@ Make the columns of the kanban match the way your team really works.
 
 A **status** is a step between the start and the end of a task. A letter is written, then checked, then sent: three steps. On the [kanban](../kanban-and-boards/), each status is a column.
 
-Two are always there, and can't be changed: **Todo**, at the start, and **Completed**, at the end. A new project also has two between them, "In progress" then "Done". You can rename them, delete them and add others.
+Two are always there, and can't be changed: **Todo**, at the start, and **Completed**, at the end. A new project also has two between them, "In progress" then "Done", named in the language of the person who creates it. You can rename them, delete them and add others.
+
+A status can also **complete the tasks** you move to it. "Done" does in a new project: see [Let a status complete the task](#let-a-status-complete-the-task).
 
 You also decide **which step can follow which**. For example, that nothing is sent before it was checked.
 
@@ -55,12 +57,22 @@ The drawing goes from **Todo**, on the left, to **Archived/Closed**, on the righ
 ![The drawing of the statuses: Todo, In progress, To check, Ready, then Archived/Closed, linked by arrows.](../../../../assets/screenshots/en/projects/statuses-dark.webp)
 
 - Drag **Drag to add status** into the drawing, to add one.
-- Click a status to change its **Name** and **Color**, or to delete it.
+- Click a status to change its **Name** and **Color**, to turn on **Completes the task**, or to delete it.
 - Drag from the edge of a status to another one: the arrow means "can be followed by".
 - Click an arrow, then press <kbd>Delete</kbd>, to remove it.
 - **Auto layout** tidies the drawing.
 
 Then click **Save**, at the top: nothing is saved before that.
+
+## Let a status complete the task
+
+Your last step means that the work is over? Then nobody should have to click **Complete** as well. On the line of the status, or in the drawing, turn on **Completes the task**, and click **Save**.
+
+- **A task that arrives** there is completed.
+- **A task that leaves** it for another step is reopened.
+- **The tasks already there** stay as they are. BusyPeople tells you how many are still open.
+
+A tick beside the name of a status says that it completes the tasks. Several statuses can do it.
 
 ## Delete a status
 
@@ -68,7 +80,7 @@ Click the bin on its line. BusyPeople counts the tasks that use it. If there are
 
 ## An example
 
-For "Open day", Alice wants every text to be read by someone else before it's published. She renames "Done" to "To check", and adds "Ready", reachable from "To check" only. A card in "In progress" can no longer jump to "Ready": it goes through "To check". And since Zoé may find a mistake, Alice also lets "In progress" be reached from "To check".
+For "Open day", Alice wants every text to be read by someone else before it's published. She renames "Done" to "To check" and turns off its **Completes the task**, since a text to check isn't finished. Then she adds "Ready", reachable from "To check" only. A card in "In progress" can no longer jump to "Ready": it goes through "To check". And since Zoé may find a mistake, Alice also lets "In progress" be reached from "To check".
 
 ## Try it yourself
 
@@ -84,7 +96,9 @@ To undo it, take the card out, then delete the status.
 ## Go further
 
 - **Todo and Completed are always possible**, whatever the arrows: a task can go back to **Todo**, be completed or be closed from any step.
-- **"Done" isn't "Completed".** "Done" is a status like the others, created with the project: a task in it is still open. Only **Completed** ends a task. If this confuses your team, rename "Done".
+- **In an older project,** "Done" may not complete the tasks: this setting came later, and is off for the statuses that already existed. Turn it on if you want it.
+- **Subtasks:** a status completes the task alone. If some of its subtasks are still open, BusyPeople asks what to do with them.
+- **Completing without moving** still works: click **Complete** from any step, and the task keeps its status.
 - **Names:** up to 64 characters, each one only once in the project. Your statuses keep the name you typed, whatever the language of the person who reads them.
 - **The arrows guide the app.** They decide what the kanban and the **Status** list offer. An integration or an AI app can still put a task in any status.
 - **Columns** follow the steps, from **Todo** on. For another order, make a [board](../kanban-and-boards/).

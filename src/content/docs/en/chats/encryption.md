@@ -49,7 +49,7 @@ A **key backup** is a copy of your keys, kept on the server in a safe that only 
 > [!WARNING]
 > The recovery key is shown only once, and nobody can reset the master password. If you lose both, the backup can't be opened.
 
-From then on, your keys are saved as you go. If you have several devices, open the backup on each of them: under **Key backup**, type the master password and click **Open the backup**.
+From then on, your keys are saved as you go. If you already had several devices, open the backup on each of the others: under **Key backup**, type the master password and click **Open the backup**.
 
 ## 3. Add another device
 
@@ -66,9 +66,9 @@ The new device then has to be added to each conversation. It happens by itself, 
 
 ### Keep your old messages
 
-A device added this way reads **the messages sent from now on**. For the earlier ones, it shows "Sent before this device joined: it can not be read here." They can still be read on your other devices.
+**With a [key backup](#2-make-a-backup), a device added this way also reads the earlier messages.** It needs no password for that: your first device gives it what opens the backup.
 
-**Restoring your backup** is what brings the earlier messages to a new device: see below.
+**Without a backup,** it reads only the messages sent from now on. For the earlier ones, it shows "Sent before this device joined: it can not be read here." They can still be read on your other devices. So make the backup first, then add the device.
 
 ## You no longer have any device
 

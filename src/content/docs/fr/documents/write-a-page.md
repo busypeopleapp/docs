@@ -2,7 +2,7 @@
 title: Écrire une page
 description: Ce qu’est une page, comment en créer une, y mettre des titres, des listes, des tableaux et des images, et écrire à plusieurs en même temps.
 sidebar: { order: 1 }
-translationOf: 'bc7e61eb9e2a'
+translationOf: '5d5210cef357'
 ---
 
 Réunissez en un seul endroit ce que votre équipe doit savoir, et écrivez-le ensemble.
@@ -78,7 +78,7 @@ Laissez la souris un instant sur un bouton pour lire son nom.
 
 Plusieurs personnes peuvent écrire dans la même page **en même temps**. Vous voyez leurs photos en haut, et leur curseur dans le texte. Les mots de chacun sont gardés.
 
-Si votre connexion s’interrompt, la page affiche **Hors ligne**. Continuez à écrire, et laissez la page ouverte : vos modifications sont envoyées quand la connexion revient.
+Si votre connexion s’interrompt, la page affiche **Hors ligne**. Continuez à écrire, et laissez la page ouverte : vos modifications sont envoyées quand la connexion revient. Si vous allez ailleurs avant cela, BusyPeople vous pose la question : choisissez **Rester sur la page**.
 
 ## Un exemple
 

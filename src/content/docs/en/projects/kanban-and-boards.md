@@ -33,7 +33,7 @@ Any member of the workspace can look at the boards of a project that isn't priva
 2. Press on a card and drag it to another column. The columns where it can go light up; the others fade.
 3. Drop it where you want it in the column. The status of the task has changed, for everyone.
 
-Dropping a card in **Completed** completes the task. Taking it out reopens it.
+Dropping a card in **Completed** completes the task. Taking it out reopens it. A column with a tick beside its name does the same: its status [completes the tasks](../task-statuses/#let-a-status-complete-the-task).
 
 ![The kanban of the project "Open day": columns Todo, In progress, To check and Ready, with a card for each task.](../../../../assets/screenshots/en/projects/kanban-light.webp)
 ![The kanban of the project "Open day": columns Todo, In progress, To check and Ready, with a card for each task.](../../../../assets/screenshots/en/projects/kanban-dark.webp)
@@ -90,6 +90,7 @@ You see only your cards. Nobody else has this board in their list. To delete it:
 - **"Only for you" isn't "secret":** the members of the project can open your board if you send them its address.
 - **Current sprint, or a given one:** the choice **Current sprint** follows the project from one sprint to the next. **Specific sprints** stay fixed.
 - **Subtasks** have no card of their own: they are inside their task's. **Closed** tasks never show on a board.
+- **A completed task shows only once:** in the column with a tick where it is, if there is one, in grey with a tick. Otherwise, in **Completed**.
 - **Long columns:** 20 cards at first, then **Show more**.
 - **Straight to the page:** <kbd>⌘</kbd> click or <kbd>Ctrl</kbd> click on a card opens the page of the task.
 - **A small folder sign** on a column means that its status comes from the [project group](../project-groups/).

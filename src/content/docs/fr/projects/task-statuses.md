@@ -2,7 +2,7 @@
 title: Choisir les étapes du travail
 description: Ce qu’est le statut d’une tâche, comment ajouter les vôtres, et comment décider quelle étape peut en suivre une autre.
 sidebar: { order: 6 }
-translationOf: '042549c6345a'
+translationOf: 'c004fa13159d'
 ---
 
 Faites correspondre les colonnes du kanban à la façon dont votre équipe travaille vraiment.
@@ -11,7 +11,9 @@ Faites correspondre les colonnes du kanban à la façon dont votre équipe trava
 
 Un **statut** est une étape entre le début et la fin d’une tâche. Une lettre est écrite, puis relue, puis envoyée : trois étapes. Sur le [kanban](../kanban-and-boards/), chaque statut est une colonne.
 
-Deux sont toujours là, et ne se modifient pas : **À faire**, au début, et **Terminée**, à la fin. Un nouveau projet en a aussi deux entre eux, « In progress » (en cours) puis « Done » (fait), créés en anglais. Vous pouvez les renommer, les supprimer et en ajouter d’autres.
+Deux sont toujours là, et ne se modifient pas : **À faire**, au début, et **Terminée**, à la fin. Un nouveau projet en a aussi deux entre eux, « En cours » puis « Fait », nommés dans la langue de la personne qui le crée. Vous pouvez les renommer, les supprimer et en ajouter d’autres.
+
+Un statut peut aussi **terminer les tâches** que vous y déplacez. C’est le cas de « Fait » dans un nouveau projet : voyez [Laisser un statut terminer la tâche](#laisser-un-statut-terminer-la-tâche).
 
 Vous décidez aussi **quelle étape peut en suivre une autre**. Par exemple, que rien n’est envoyé avant d’avoir été relu.
 
@@ -50,18 +52,28 @@ Pour modifier un statut, changez sa ligne, puis cliquez sur **Enregistrer**. Cha
 
 ## Avec le dessin
 
-Le dessin va d’**À faire**, à gauche, à **Archivé/Fermé**, à droite. Ces deux-là sont toujours là, et s’affichent en anglais : « Todo » et « Archived/Closed ».
+Le dessin va d’**À faire**, à gauche, à **Archivé/Fermé**, à droite. Ces deux-là sont toujours là.
 
-![Le dessin des statuts : Todo, En cours, À vérifier, Prêt, puis Archived/Closed, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-light.webp)
-![Le dessin des statuts : Todo, En cours, À vérifier, Prêt, puis Archived/Closed, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-dark.webp)
+![Le dessin des statuts : À faire, En cours, À vérifier, Prêt, puis Archivé/Fermé, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-light.webp)
+![Le dessin des statuts : À faire, En cours, À vérifier, Prêt, puis Archivé/Fermé, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-dark.webp)
 
 - Faites glisser **Glissez pour ajouter un statut** dans le dessin, pour en ajouter un.
-- Cliquez sur un statut pour changer son **Nom** et sa **Couleur**, ou pour le supprimer.
+- Cliquez sur un statut pour changer son **Nom** et sa **Couleur**, pour activer **Termine la tâche**, ou pour le supprimer.
 - Tirez un trait du bord d’un statut jusqu’à un autre : la flèche veut dire « peut être suivi de ».
 - Cliquez sur une flèche, puis appuyez sur <kbd>Suppr</kbd>, pour la retirer.
 - **Disposition automatique** range le dessin.
 
 Cliquez ensuite sur **Enregistrer**, en haut : rien n’est enregistré avant.
+
+## Laisser un statut terminer la tâche
+
+Votre dernière étape veut dire que le travail est fini ? Alors personne ne devrait avoir à cliquer aussi sur **Terminer**. Sur la ligne du statut, ou dans le dessin, activez **Termine la tâche**, et cliquez sur **Enregistrer**.
+
+- **Une tâche qui y arrive** est terminée.
+- **Une tâche qui en part** pour une autre étape est rouverte.
+- **Les tâches qui y sont déjà** restent comme elles sont. BusyPeople vous dit combien sont encore ouvertes.
+
+Une coche à côté du nom d’un statut dit qu’il termine les tâches. Plusieurs statuts peuvent le faire.
 
 ## Supprimer un statut
 
@@ -69,23 +81,25 @@ Cliquez sur la corbeille de sa ligne. BusyPeople compte les tâches qui l’util
 
 ## Un exemple
 
-Pour « Portes ouvertes », Alice veut que chaque texte soit lu par quelqu’un d’autre avant d’être publié. Elle renomme « In progress » en « En cours » et « Done » en « À vérifier », et ajoute « Prêt », accessible seulement depuis « À vérifier ». Une carte « En cours » ne peut plus sauter à « Prêt » : elle passe par « À vérifier ». Et comme Zoé peut trouver une erreur, Alice rend aussi « En cours » accessible depuis « À vérifier ».
+Pour « Portes ouvertes », Alice veut que chaque texte soit lu par quelqu’un d’autre avant d’être publié. Elle renomme « Fait » en « À vérifier » et désactive son option **Termine la tâche**, puisqu’un texte à vérifier n’est pas fini. Puis elle ajoute « Prêt », accessible seulement depuis « À vérifier ». Une carte « En cours » ne peut plus sauter à « Prêt » : elle passe par « À vérifier ». Et comme Zoé peut trouver une erreur, Alice rend aussi « En cours » accessible depuis « À vérifier ».
 
 ## Essayez vous-même
 
 Dans votre projet « Test » :
 
 1. Ouvrez **Modifier le projet**, et allez à **Statuts des tâches**.
-2. Ajoutez « En attente de réponse », accessible depuis « In progress ».
+2. Ajoutez « En attente de réponse », accessible depuis « En cours ».
 3. Ouvrez l’onglet **Kanban** : il y a une nouvelle colonne.
-4. Faites glisser une carte d’**À faire** vers elle : la colonne s’estompe, puisque vous ne l’avez pas permis. Passez par « In progress » : cette fois, cela marche.
+4. Faites glisser une carte d’**À faire** vers elle : la colonne s’estompe, puisque vous ne l’avez pas permis. Passez par « En cours » : cette fois, cela marche.
 
 Pour revenir en arrière, sortez la carte, puis supprimez le statut.
 
 ## Aller plus loin
 
 - **À faire et Terminée sont toujours possibles**, quelles que soient les flèches : depuis n’importe quelle étape, une tâche peut revenir à **À faire**, être terminée ou être fermée.
-- **« Done » n’est pas « Terminée ».** « Done » est un statut comme les autres, créé avec le projet : une tâche qui s’y trouve est encore ouverte. Seul **Terminée** finit une tâche. Si cela trouble votre équipe, renommez « Done ».
+- **Dans un projet plus ancien,** « Fait » ou « Done » peut ne pas terminer les tâches : cette option est venue après, et elle est désactivée pour les statuts qui existaient déjà. Activez-la si vous le souhaitez.
+- **Les sous-tâches** : un statut termine la tâche seule. Si certaines de ses sous-tâches sont encore ouvertes, BusyPeople demande quoi en faire.
+- **Terminer sans déplacer** marche toujours : cliquez sur **Terminer** depuis n’importe quelle étape, et la tâche garde son statut.
 - **Les noms** : jusqu’à 64 caractères, chacun une seule fois dans le projet. Vos statuts gardent le nom que vous avez tapé, quelle que soit la langue de la personne qui les lit.
 - **Les flèches guident l’application.** Elles décident de ce que proposent le kanban et la liste **Statut**. Une intégration ou une application d’IA peut quand même mettre une tâche dans n’importe quel statut.
 - **Les colonnes** suivent les étapes, à partir d’**À faire**. Pour un autre ordre, faites un [tableau](../kanban-and-boards/).

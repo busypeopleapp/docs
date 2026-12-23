@@ -2,7 +2,7 @@
 title: Gérer les comptes
 description: Faire entrer quelqu’un, nommer un administrateur, aider une personne bloquée dehors, et fermer un compte.
 sidebar: { order: 3 }
-translationOf: '9d123c562570'
+translationOf: 'be772f1064a1'
 ---
 
 import Store from '@lucide/astro/icons/store';
@@ -11,6 +11,7 @@ import Wrench from '@lucide/astro/icons/wrench';
 import UsersRound from '@lucide/astro/icons/users-round';
 import Plus from '@lucide/astro/icons/plus';
 import Mail from '@lucide/astro/icons/mail';
+import Copy from '@lucide/astro/icons/copy';
 import Search from '@lucide/astro/icons/search';
 
 Une personne n’arrive pas à entrer, une autre s’en va, une troisième a perdu son téléphone. La plupart des appels que vous recevez finissent sur cette page.
@@ -21,29 +22,37 @@ Un **compte**, c’est une adresse e-mail et un mot de passe : il prouve qui l�
 
 Vous devez être administrateur de l’instance. Tout est dans **Annuaire** <Store />, **Utilisateurs** <Users />.
 
-![La page Utilisateurs : la liste des comptes à gauche, dont deux inactifs, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-light.webp)
-![La page Utilisateurs : la liste des comptes à gauche, dont deux inactifs, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-dark.webp)
+![La page Utilisateurs : la liste des comptes à gauche, dont deux en attente, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-light.webp)
+![La page Utilisateurs : la liste des comptes à gauche, dont deux en attente, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-dark.webp)
 
 Pour trouver quelqu’un, tapez son adresse et cliquez sur <Search />, ou choisissez un espace dans la liste qui dit **Tous les espaces de travail**.
 
 ## Faire entrer quelqu’un
 
-**Le mieux est de passer par l’espace de travail**, pas par ici. Un administrateur de l’espace ajoute la personne dans **Espace de travail** <Wrench />, **Membres** <UsersRound />, et BusyPeople envoie une invitation. Voyez [Ajouter et gérer les membres](../../workspace/members/).
-
-Vous pouvez aussi créer le compte ici, par exemple quand votre instance n’envoie pas d’e-mails :
+Tout le monde travaille dans un espace : un nouveau compte en rejoint donc toujours au moins un.
 
 1. Cliquez sur **Créer** <Plus />.
-2. Écrivez son **Adresse email**.
-3. Sous **Espaces de travail à rejoindre**, cochez ses espaces. Écrivez son **Prénom** et son **Nom**.
-4. Cliquez sur **Créer**.
+2. Écrivez son **Adresse email**, son **Prénom** et son **Nom**.
+3. Sous **Espaces de travail à rejoindre**, cochez-en un ou plusieurs. L’invitation est pour le premier que vous cochez.
+4. Si cette personne doit s’occuper de l’instance avec vous, cochez **Administrateur d’instance**.
+5. Cliquez sur **Créer**.
 
-> [!IMPORTANT]
-> La personne ne reçoit **aucun e-mail**, et le compte est **Inactif** : elle ne peut pas encore entrer. « J’ai perdu mes identifiants » ne lui envoie rien non plus. Faites l’une des deux choses ci-dessous.
+![Le formulaire Nouvel utilisateur : l’adresse, la case Administrateur d’instance, les noms, et les espaces à rejoindre, avec Chorale cochée.](../../../../assets/screenshots/fr/instance/new-user-light.webp)
+![Le formulaire Nouvel utilisateur : l’adresse, la case Administrateur d’instance, les noms, et les espaces à rejoindre, avec Chorale cochée.](../../../../assets/screenshots/fr/instance/new-user-dark.webp)
 
-| Vous voulez                                          | Faites ceci                                                                                                                                                                               |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Un e-mail qui lui permet de choisir son mot de passe | Demandez à un administrateur de l’espace de cliquer sur son nom dans **Membres**, puis sur **Renvoyer l’invitation** <Mail />                                                             |
-| Lui donner vous-même un mot de passe                 | Cliquez sur son adresse, écrivez un **Nouveau mot de passe**, activez **Actif**, et cliquez sur **Enregistrer**. Dites-le-lui de vive voix, et demandez-lui de le changer le premier jour |
+La suite dépend de votre instance :
+
+| Votre instance     | Ce qui se passe                              | Ce que vous faites                                                                                            |
+| ------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Envoie des e-mails | La personne reçoit une invitation par e-mail | Rien. La page dit « Invitation envoyée à… »                                                                   |
+| N’en envoie pas    | La page montre un **Lien d’invitation**      | Copiez-le <Copy />, et envoyez-le vous-même à la personne. À elle seule : qui l’ouvre choisit le mot de passe |
+
+La personne ouvre le lien et [choisit un mot de passe](../../start/activate-your-account/). D’ici là, sa ligne dit **En attente**.
+
+**Elle a perdu l’invitation ?** Cliquez sur son adresse, puis sur **Renvoyer l’invitation** <Mail />. Par e-mail, vous pouvez le faire une fois par heure. Sans e-mails, vous retrouvez le lien.
+
+> [!TIP]
+> Un administrateur d’espace de travail n’a pas besoin de vous pour cela. Il ajoute des personnes à son espace dans **Espace de travail** <Wrench />, **Membres** <UsersRound /> : voyez [Ajouter et gérer les membres](../../workspace/members/).
 
 ## Nommer un administrateur
 
@@ -96,7 +105,8 @@ Nadia appelle un dimanche : on lui a volé son sac, avec son téléphone et son 
 
 1. Cliquez sur votre propre adresse. Regardez **Espaces de travail** : ce sont tous les espaces dont vous êtes membre.
 2. Regardez **Seconds facteurs**. S’il est écrit **Aucun configuré**, [ajoutez-en un maintenant](../../account/protect-your-account/).
-3. Dans la liste, cherchez les lignes qui disent **Inactif**. Est-ce chaque fois une personne partie, ou qui attend encore son invitation ?
+3. Dans la liste, cherchez les lignes qui disent **En attente** : ces personnes ont été invitées, et ne sont jamais venues. Cliquez sur l’une d’elles, et sur **Renvoyer l’invitation**.
+4. Cherchez celles qui disent **Inactif**. Est-ce chaque fois une personne partie ?
 
 ## Aller plus loin
 
@@ -108,14 +118,15 @@ Nadia appelle un dimanche : on lui a volé son sac, avec son téléphone et son 
 
 ## Ça ne marche pas
 
-| Vous voyez                                                               | Pourquoi, et que faire                                                                 |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| **Un utilisateur avec cette adresse email existe déjà.**                 | Le compte est déjà là. Cherchez-le, et ajoutez-le à l’espace.                          |
-| « L’utilisateur a été créé, mais n’a pas pu être ajouté à… »             | Le compte existe. Cliquez dessus, et servez-vous d’**Ajouter à l’espace de travail**.  |
-| **Vous ne pouvez pas désactiver votre propre compte.**                   | Demandez à un autre administrateur.                                                    |
-| « Ce membre est le dernier administrateur de l’espace de travail… »      | Avant d’effacer ses données, nommez quelqu’un d’autre administrateur de l’espace.      |
-| « Les données de ce membre ont été exportées il y a moins d’une heure. » | Regardez dans **Mes exports**, ou attendez.                                            |
-| La nouvelle personne n’a jamais reçu d’e-mail                            | Vous avez créé le compte ici : voyez [Faire entrer quelqu’un](#faire-entrer-quelquun). |
+| Vous voyez                                                               | Pourquoi, et que faire                                                                                                                                                                             |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Un utilisateur avec cette adresse email existe déjà.**                 | Le compte est déjà là. Cherchez-le, et ajoutez-le à l’espace.                                                                                                                                      |
+| **Vous ne pouvez pas désactiver votre propre compte.**                   | Demandez à un autre administrateur.                                                                                                                                                                |
+| « Ce membre est le dernier administrateur de l’espace de travail… »      | Avant d’effacer ses données, nommez quelqu’un d’autre administrateur de l’espace.                                                                                                                  |
+| « Les données de ce membre ont été exportées il y a moins d’une heure. » | Regardez dans **Mes exports**, ou attendez.                                                                                                                                                        |
+| La nouvelle personne n’a jamais reçu l’e-mail                            | Demandez-lui de regarder dans ses indésirables, et vérifiez l’adresse avec elle. Les [e-mails sont-ils activés](../settings/#activer-les-e-mails) ? Cliquez ensuite sur **Renvoyer l’invitation**. |
+| « Une invitation peut être envoyée une fois par heure… »                 | Une autre est partie il y a moins d’une heure. Attendez un peu.                                                                                                                                    |
+| **Sélectionnez au moins 1 élément.**                                     | Cochez un espace sous **Espaces de travail à rejoindre**.                                                                                                                                          |
 
 ## Et ensuite ?
 

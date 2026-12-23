@@ -2,7 +2,7 @@
 title: Voir le travail sur un kanban
 description: Ce qu’est un kanban, comment déplacer des cartes, et comment faire votre propre tableau avec ses colonnes et ses filtres.
 sidebar: { order: 5 }
-translationOf: '191c6656021e'
+translationOf: '52627a20d5cd'
 ---
 
 Voyez d’un coup d’œil ce qui attend, ce qui est en cours et ce qui est fait.
@@ -34,7 +34,7 @@ Tout membre de l’espace de travail peut regarder les tableaux d’un projet qu
 2. Appuyez sur une carte et faites-la glisser vers une autre colonne. Les colonnes où elle peut aller s’allument ; les autres s’estompent.
 3. Lâchez-la où vous voulez dans la colonne. Le statut de la tâche a changé, pour tout le monde.
 
-Lâcher une carte dans **Terminée** termine la tâche. L’en sortir la rouvre.
+Lâcher une carte dans **Terminée** termine la tâche. L’en sortir la rouvre. Une colonne avec une coche à côté de son nom fait de même : son statut [termine les tâches](../task-statuses/#laisser-un-statut-terminer-la-tâche).
 
 ![Le kanban du projet « Portes ouvertes » : les colonnes À faire, En cours, À vérifier et Prêt, avec une carte par tâche.](../../../../assets/screenshots/fr/projects/kanban-light.webp)
 ![Le kanban du projet « Portes ouvertes » : les colonnes À faire, En cours, À vérifier et Prêt, avec une carte par tâche.](../../../../assets/screenshots/fr/projects/kanban-dark.webp)
@@ -91,6 +91,7 @@ Vous ne voyez que vos cartes. Personne d’autre n’a ce tableau dans sa liste.
 - **« Pour vous seul » ne veut pas dire « secret »** : les membres du projet peuvent ouvrir votre tableau si vous leur envoyez son adresse.
 - **Le sprint en cours, ou un sprint donné** : le choix **Sprint en cours** suit le projet d’un sprint au suivant. **Sprints précis** ne bouge pas.
 - **Les sous-tâches** n’ont pas de carte à elles : elles sont dans celle de leur tâche. **Les tâches fermées** n’apparaissent jamais sur un tableau.
+- **Une tâche terminée n’apparaît qu’une fois** : dans la colonne avec une coche où elle se trouve, s’il y en a une, en gris avec une coche. Sinon, dans **Terminée**.
 - **Longues colonnes** : 20 cartes au départ, puis **Afficher plus**.
 - **Ouvrir la page directement** : <kbd>⌘</kbd> clic ou <kbd>Ctrl</kbd> clic sur une carte ouvre la page de la tâche.
 - **Un petit signe de dossier** sur une colonne veut dire que son statut vient du [groupe de projets](../project-groups/).

@@ -2,7 +2,7 @@
 title: Créer et gérer les espaces de travail
 description: Ouvrir un espace pour une équipe, lui donner un administrateur, le verrouiller, le supprimer ou le récupérer.
 sidebar: { order: 2 }
-translationOf: '9d134a952277'
+translationOf: 'd3550e128390'
 ---
 
 import Store from '@lucide/astro/icons/store';
@@ -23,7 +23,7 @@ Vous devez être administrateur de l’instance. Tout est dans **Annuaire** <Sto
 2. Écrivez son **Nom**, 30 caractères au plus : « Chorale ».
 3. Laissez **Slug** vide, ou choisissez-le. Le **slug** est le nom court dans l’adresse : avec `chorale`, on ouvre `https://chorale.example.com`.
 4. Laissez **Forfait** sur **Aucun forfait**, sauf si vous [fixez des limites](../limits/).
-5. Laissez **Stockage** tel quel : les fichiers vont dans le [stockage](../storages/) par défaut. Ce choix est **définitif**.
+5. Laissez **Stockage** tel quel : les fichiers vont dans le [stockage](../storages/) par défaut. Ce choix est **définitif**. Avec **Aucun(e)**, personne ne peut ajouter de fichier tant que vous n’avez pas choisi un stockage.
 6. Cliquez sur **Créer**.
 
 L’espace est prêt, mais **il n’y a personne dedans**, pas même vous. Donnez-lui maintenant un administrateur.
@@ -42,7 +42,13 @@ L’espace est prêt, mais **il n’y a personne dedans**, pas même vous. Donne
 
 Elle reçoit un e-mail à chaque étape. Elle peut maintenant ajouter les autres : voyez [Ajouter et gérer les membres](../../workspace/members/).
 
-**La personne n’a pas encore de compte :** faites d’abord la même chose avec votre propre compte. Ouvrez ensuite l’adresse de l’espace, et ajoutez-la depuis **Membres** : elle reçoit une invitation, et c’est là que vous pouvez la nommer administratrice. Un compte créé dans ces écrans-ci ne reçoit pas d’invitation : voyez [Faire entrer quelqu’un](../users/#faire-entrer-quelquun).
+**La personne n’a pas encore de compte :**
+
+1. Cliquez sur **Utilisateurs** <Users />, puis sur **Créer** <Plus />. Donnez son adresse et ses noms, et cochez l’espace : voyez [Faire entrer quelqu’un](../users/#faire-entrer-quelquun).
+2. Cliquez sur **Créer**. La personne est invitée dans l’espace.
+3. Plus bas sur la même page, sur la ligne de l’espace, cliquez sur **Accorder admin**, et confirmez.
+
+Pas besoin d’attendre qu’elle accepte.
 
 ## Le verrouiller, ou le passer en lecture seule
 

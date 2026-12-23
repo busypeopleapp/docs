@@ -2,7 +2,7 @@
 title: Choisir où sont gardés les fichiers
 description: Ajouter un stockage pour les fichiers des espaces de travail, le vérifier, et en faire celui par défaut.
 sidebar: { order: 6 }
-translationOf: '5199d7b3e1c7'
+translationOf: '750172d0b860'
 ---
 
 import Server from '@lucide/astro/icons/server';
@@ -55,6 +55,8 @@ Le **stockage par défaut** est celui que reçoit un nouvel espace de travail. L
 
 Pour en changer, cliquez sur un autre stockage, puis sur **Définir par défaut** <Star />, et confirmez. Les espaces qui existent gardent le leur : seuls les prochains sont concernés.
 
+Un espace créé quand il n’y avait pas de stockage par défaut reçoit le premier que vous mettez par défaut. Vous n’avez rien à faire.
+
 ## Un exemple
 
 La bibliothèque numérise d’anciennes affiches, et le disque du serveur se remplit. Alice ouvre un « bucket » chez un hébergeur, l’ajoute comme stockage S3, le vérifie, et le met par défaut. Les fichiers déjà là ne bougent pas. Elle crée un espace « Archives » pour les affiches : ses fichiers vont dans le nouveau stockage.
@@ -75,11 +77,11 @@ La bibliothèque numérise d’anciennes affiches, et le disque du serveur se re
 
 ## Ça ne marche pas
 
-| Vous voyez                                         | Pourquoi, et que faire                                                                                                         |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **Les paramètres ne sont pas valides**             | Une faute de frappe, ou une mauvaise clé. Avec Azure, c’est souvent le rôle qui manque. Vérifiez chaque champ, et recommencez. |
-| **Le stockage n’a pas pu être supprimé.**          | Un espace s’en sert, même un espace supprimé qui n’est pas encore purgé. Un stockage utilisé ne peut pas être supprimé.        |
-| Personne ne peut ajouter de fichier dans un espace | Il n’a pas de stockage. Choisissez-en un : voyez [Créer et gérer les espaces de travail](../workspaces/).                      |
+| Vous voyez                                                                                | Pourquoi, et que faire                                                                                                         |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Les paramètres ne sont pas valides**                                                    | Une faute de frappe, ou une mauvaise clé. Avec Azure, c’est souvent le rôle qui manque. Vérifiez chaque champ, et recommencez. |
+| « Ce stockage est utilisé : des espaces de travail ou des fichiers s’y trouvent encore. » | Un stockage utilisé ne peut pas être supprimé. Un espace supprimé compte encore, tant qu’il n’est pas purgé.                   |
+| Personne ne peut ajouter de fichier dans un espace                                        | Il n’a pas de stockage. Choisissez-en un : voyez [Créer et gérer les espaces de travail](../workspaces/).                      |
 
 ## Et ensuite ?
 

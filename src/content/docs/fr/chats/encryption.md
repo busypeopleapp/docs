@@ -2,7 +2,7 @@
 title: Configurer le chiffrement, et ne pas perdre vos messages
 description: Préparer votre navigateur pour les discussions privées, ajouter vos autres appareils, faire une sauvegarde, et savoir que faire si vous en perdez un.
 sidebar: { order: 8 }
-translationOf: 'edffa17825a9'
+translationOf: 'b38420ba0f3c'
 ---
 
 Lisez et écrivez dans vos discussions privées sur tous vos appareils, sans jamais les perdre.
@@ -50,7 +50,7 @@ Une **sauvegarde des clés** est une copie de vos clés, gardée sur le serveur 
 > [!WARNING]
 > La clé de récupération n’est affichée qu’une fois, et personne ne peut réinitialiser le mot de passe maître. Si vous perdez les deux, la sauvegarde ne peut plus être ouverte.
 
-Ensuite, vos clés sont sauvegardées au fur et à mesure. Si vous avez plusieurs appareils, ouvrez la sauvegarde sur chacun : sous **Sauvegarde des clés**, tapez le mot de passe maître et cliquez sur **Ouvrir la sauvegarde**.
+Ensuite, vos clés sont sauvegardées au fur et à mesure. Si vous aviez déjà plusieurs appareils, ouvrez la sauvegarde sur chacun des autres : sous **Sauvegarde des clés**, tapez le mot de passe maître et cliquez sur **Ouvrir la sauvegarde**.
 
 ## 3. Ajouter un autre appareil
 
@@ -67,9 +67,9 @@ Le nouvel appareil doit encore être ajouté à chaque conversation. Cela se fai
 
 ### Garder vos anciens messages
 
-Un appareil ajouté ainsi lit **les messages envoyés à partir de maintenant**. Pour les précédents, il affiche « Envoyé avant que cet appareil ne rejoigne la discussion : il ne peut pas être lu ici. » Vous pouvez toujours les lire sur vos autres appareils.
+**Avec une [sauvegarde des clés](#2-faire-une-sauvegarde), un appareil ajouté ainsi lit aussi les messages précédents.** Il n’a pas besoin de mot de passe : votre premier appareil lui donne ce qui ouvre la sauvegarde.
 
-**Restaurer votre sauvegarde** est ce qui ramène les anciens messages sur un nouvel appareil : voyez ci-dessous.
+**Sans sauvegarde,** il lit seulement les messages envoyés à partir de maintenant. Pour les précédents, il affiche « Envoyé avant que cet appareil ne rejoigne la discussion : il ne peut pas être lu ici. » Vous pouvez toujours les lire sur vos autres appareils. Faites donc la sauvegarde d’abord, puis ajoutez l’appareil.
 
 ## Vous n’avez plus aucun appareil
 

@@ -10,6 +10,7 @@ import Wrench from '@lucide/astro/icons/wrench';
 import UsersRound from '@lucide/astro/icons/users-round';
 import Plus from '@lucide/astro/icons/plus';
 import Mail from '@lucide/astro/icons/mail';
+import Copy from '@lucide/astro/icons/copy';
 import Search from '@lucide/astro/icons/search';
 
 Someone can't get in, someone leaves, someone lost their phone. Most calls you get end on this page.
@@ -20,29 +21,37 @@ An **account** is an email address with a password: it proves who someone is, on
 
 You must be an instance administrator. Everything is in **Tenants** <Store />, **Users** <Users />.
 
-![The page Users: the list of accounts on the left, two of them inactive, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-light.webp)
-![The page Users: the list of accounts on the left, two of them inactive, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-dark.webp)
+![The page Users: the list of accounts on the left, two of them pending, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-light.webp)
+![The page Users: the list of accounts on the left, two of them pending, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-dark.webp)
 
 To find someone, type their address and click <Search />, or choose a workspace in the list that says **All workspaces**.
 
 ## Let someone new in
 
-**The best way is from the workspace**, not from here. A workspace admin adds the person in **Workspace** <Wrench />, **Members** <UsersRound />, and BusyPeople sends an invitation. See [Add and manage members](../../workspace/members/).
-
-You can also create the account here, for example when your instance doesn't send emails:
+Everyone works in a workspace, so a new account always joins at least one.
 
 1. Click **Create** <Plus />.
-2. Write their **Email**.
-3. Under **Workspaces to join**, tick their workspaces. Write their **First name** and **Last name**.
-4. Click **Create**.
+2. Write their **Email**, their **First name** and their **Last name**.
+3. Under **Workspaces to join**, tick one or more. The invitation is for the first one you tick.
+4. If this person must look after the instance with you, tick **Instance admin**.
+5. Click **Create**.
 
-> [!IMPORTANT]
-> The person gets **no email**, and the account is **Inactive**: they can't come in yet. "I lost my credentials" sends them nothing either. Do one of the two things below.
+![The form New user: the email, the box Instance admin, the names, and the workspaces to join, with Choir ticked.](../../../../assets/screenshots/en/instance/new-user-light.webp)
+![The form New user: the email, the box Instance admin, the names, and the workspaces to join, with Choir ticked.](../../../../assets/screenshots/en/instance/new-user-dark.webp)
 
-| You want                                  | Do this                                                                                                                                                         |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| An email that lets them choose a password | Ask an admin of the workspace to click their name in **Members**, then **Resend invitation** <Mail />                                                           |
-| To give them a password yourself          | Click their address, write a **New password**, turn on **Active**, and click **Save**. Tell them the password by voice, and ask them to change it the first day |
+What comes next depends on your instance:
+
+| Your instance    | What happens                           | What you do                                                                                               |
+| ---------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Sends emails     | The person gets an invitation by email | Nothing. The page says "Invitation sent to…"                                                              |
+| Doesn't send any | The page shows an **Invitation link**  | Copy it <Copy />, and send it to the person yourself. Only to them: whoever opens it chooses the password |
+
+The person opens the link and [chooses a password](../../start/activate-your-account/). Until then, their line says **Pending**.
+
+**They lost the invitation?** Click their address, then **Resend invitation** <Mail />. By email, you can do it once an hour. Without emails, you get the link again.
+
+> [!TIP]
+> A workspace admin doesn't need you for this. They add people to their own workspace in **Workspace** <Wrench />, **Members** <UsersRound />: see [Add and manage members](../../workspace/members/).
 
 ## Name an administrator
 
@@ -95,7 +104,8 @@ Nadia calls on a Sunday: her bag was stolen, with her phone and her laptop. Alic
 
 1. Click your own address. Look at **Workspaces**: these are all the workspaces you belong to.
 2. Look at **Second factors**. Does it say **Set up**? If it says **None set up**, [add one now](../../account/protect-your-account/).
-3. In the list, look for the lines that say **Inactive**. Is each one someone who left, or who still waits for an invitation?
+3. In the list, look for the lines that say **Pending**: these people were invited, and never came. Click one, and **Resend invitation**.
+4. Look for those that say **Inactive**. Is each one someone who left?
 
 ## Go further
 
@@ -107,14 +117,15 @@ Nadia calls on a Sunday: her bag was stolen, with her phone and her laptop. Alic
 
 ## It doesn't work
 
-| You see                                                  | Why, and what to do                                                          |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| **A user with this email already exists.**               | The account is there already. Search for it, and add it to the workspace.    |
-| "The user was created, but could not be added to…"       | The account exists. Click it, and use **Add to workspace**.                  |
-| **You cannot deactivate your own account.**              | Ask another administrator.                                                   |
-| "This member is the last admin of the workspace…"        | Before you erase their data, make someone else an admin of the workspace.    |
-| "This member’s data was exported less than an hour ago." | Look in your **My exports**, or wait.                                        |
-| The new person never got an email                        | You created the account here: see [Let someone new in](#let-someone-new-in). |
+| You see                                                  | Why, and what to do                                                                                                                                     |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A user with this email already exists.**               | The account is there already. Search for it, and add it to the workspace.                                                                               |
+| **You cannot deactivate your own account.**              | Ask another administrator.                                                                                                                              |
+| "This member is the last admin of the workspace…"        | Before you erase their data, make someone else an admin of the workspace.                                                                               |
+| "This member’s data was exported less than an hour ago." | Look in your **My exports**, or wait.                                                                                                                   |
+| The new person never got the email                       | Ask them to look in their spam folder, and check the address with them. Are [emails on](../settings/#turn-on-emails)? Then click **Resend invitation**. |
+| "An invitation can be sent once an hour…"                | One left less than an hour ago. Wait a little.                                                                                                          |
+| **Select at least 1 item.**                              | Tick a workspace under **Workspaces to join**.                                                                                                          |
 
 ## Where to go next
 

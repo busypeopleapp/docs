@@ -2,12 +2,14 @@
 title: Changer les réglages de l’espace de travail
 description: Ce que fait chaque réglage, comment le changer, et comment revenir en arrière.
 sidebar: { order: 6 }
-translationOf: 'fe873ba05959'
+translationOf: '990248607cce'
 ---
 
 import Wrench from '@lucide/astro/icons/wrench';
 import Sliders from '@lucide/astro/icons/sliders-horizontal';
 import Lock from '@lucide/astro/icons/lock';
+import Plus from '@lucide/astro/icons/plus';
+import CopyCheck from '@lucide/astro/icons/copy-check';
 
 Désactiver ce que votre équipe n’utilise pas, relever une limite trop basse, donner son nom à l’espace : tout est sur une seule page.
 
@@ -41,13 +43,30 @@ Le bloc du haut montre ce que l’espace utilise : les membres, le stockage, les
 
 ## Heures de travail
 
-Elles vont du lundi au vendredi, de 8 h à 20 h, dans le fuseau horaire de l’espace. L’application n’a pas d’écran pour changer ces heures. Vous choisissez ce qui est refusé en dehors. Les trois réglages sont désactivés au départ :
+Elles vont au départ du lundi au vendredi, de 8 h à 20 h, dans le fuseau horaire de l’espace. Les agendas montrent les autres heures en gris.
+
+Pour les changer, cliquez sur **Heures de travail** dans la liste :
+
+1. Activez les jours où l’équipe travaille, et désactivez les autres.
+2. Pour chaque jour, écrivez l’heure du début et celle de la fin.
+3. Une pause à midi ? Cliquez sur **Ajouter des heures** <Plus />, et donnez deux plages à ce jour : de 9 h à 12 h, puis de 14 h à 18 h. Un jour peut en avoir jusqu’à six.
+4. **Copier vers les autres jours travaillés** <CopyCheck /> donne les mêmes heures au reste de la semaine.
+5. Cliquez sur **Enregistrer**.
+
+![Le réglage Heures de travail : les jours de la semaine, chacun avec ses heures, et le mercredi en deux plages.](../../../../assets/screenshots/fr/workspace/working-hours-light.webp)
+![Le réglage Heures de travail : les jours de la semaine, chacun avec ses heures, et le mercredi en deux plages.](../../../../assets/screenshots/fr/workspace/working-hours-dark.webp)
+
+### Ce qui est refusé en dehors
+
+Au départ, rien. Vous pouvez activer :
 
 | Réglage                                                               | Ce qui est refusé                                                        |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | **Bloquer les événements de calendrier hors des horaires de travail** | Les événements, sauf ceux qui durent toute la journée ou plusieurs jours |
 | **Bloquer les appels hors des horaires de travail**                   | Lancer ou rejoindre un appel. Un appel en cours n’est pas coupé          |
 | **Bloquer les messages de discussion hors des horaires de travail**   | Écrire, réagir, voter. Tout le monde peut encore lire                    |
+
+**Une personne doit pouvoir travailler à toute heure ?** Cliquez sur **Membres exemptés**, choisissez-la, et cliquez sur **Enregistrer** : rien ne lui est refusé. Les administrateurs sont arrêtés comme tout le monde : ajoutez-vous s’il le faut.
 
 ## Discussions et appels
 
@@ -65,14 +84,14 @@ Elles vont du lundi au vendredi, de 8 h à 20 h, dans le fuseau horaire de l’e
 
 ## Documents
 
-| Réglage                                                                                                                                   | Ce qu’il fait                                                                                                  |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Documents**                                                                                                                             | Toutes les pages et tous les dossiers, activés ou non. Les descriptions des tâches fonctionnent toujours       |
-| **Coédition**, **Commentaires de pages**, **Approbations de pages**, **Modèles de pages**, **Imports de pages**, **Exports de documents** | Chacune de ces fonctions, activée ou non                                                                       |
-| **Conservation de la corbeille**                                                                                                          | Après combien de jours une page à la corbeille est supprimée pour de bon : 30 au départ                        |
-| **Versions conservées**                                                                                                                   | Combien de versions garde une page : 1 000 au départ. Baissez ce nombre, et les plus anciennes sont supprimées |
-| **Mentions de groupe**                                                                                                                    | Mentionner un groupe plus grand que ce nombre ne prévient personne : 100 au départ                             |
-| **Taille d'export**                                                                                                                       | Le plus gros export, en mégaoctets : 50 au départ                                                              |
+| Réglage                                                                                                                                   | Ce qu’il fait                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Documents**                                                                                                                             | Toutes les pages et tous les dossiers, activés ou non. Les descriptions des tâches fonctionnent toujours                                            |
+| **Coédition**, **Commentaires de pages**, **Approbations de pages**, **Modèles de pages**, **Imports de pages**, **Exports de documents** | Chacune de ces fonctions, activée ou non                                                                                                            |
+| **Conservation de la corbeille**                                                                                                          | Après combien de jours une page à la corbeille est supprimée pour de bon : 30 au départ                                                             |
+| **Versions conservées**                                                                                                                   | Combien de versions garde une page : 1 000 au départ. Baissez ce nombre, et les plus anciennes sont supprimées                                      |
+| **Mentions de groupe**                                                                                                                    | Pour les intégrations : l’application elle-même ne permet pas de mentionner un groupe. Au-delà de ce nombre, personne n’est prévenu : 100 au départ |
+| **Taille d'export**                                                                                                                       | Le plus gros export, en mégaoctets : 50 au départ                                                                                                   |
 
 ## Le reste
 
@@ -106,12 +125,13 @@ L’équipe de Karim compte 14 personnes, et son groupe de discussion est plein 
 
 ## Ça ne marche pas
 
-| Vous voyez                                                       | Pourquoi, et que faire                                                                          |
-| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Désactivé sur cette instance**                                 | Demandez à un administrateur de l’instance. Son contact est sur cette page, s’il l’a écrit.     |
-| **Hors de votre forfait**                                        | L’instance ne le donne pas à cet espace de travail. Demandez à un administrateur de l’instance. |
-| « Un nombre entier de 3 à 50. »                                  | Écrivez un nombre entre les deux.                                                               |
-| La page montre les réglages, mais vous ne pouvez pas les changer | L’espace de travail est en lecture seule pour le moment.                                        |
+| Vous voyez                                                       | Pourquoi, et que faire                                                                                                    |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Désactivé sur cette instance**                                 | Demandez à un administrateur de l’instance. Son contact est sur cette page, s’il l’a écrit.                               |
+| **Hors de votre forfait**                                        | L’instance ne le donne pas à cet espace de travail. Demandez à un administrateur de l’instance.                           |
+| « Un nombre entier de 3 à 50. »                                  | Écrivez un nombre entre les deux.                                                                                         |
+| « Un membre exempté n’est plus dans l’espace de travail… »       | Une personne a quitté l’espace. Retirez-la des **Membres exemptés**, enregistrez, puis enregistrez de nouveau les heures. |
+| La page montre les réglages, mais vous ne pouvez pas les changer | L’espace de travail est en lecture seule pour le moment.                                                                  |
 
 ## Et ensuite ?
 

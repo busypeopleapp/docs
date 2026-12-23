@@ -6,6 +6,8 @@ sidebar: { order: 6 }
 
 import Wrench from '@lucide/astro/icons/wrench';
 import Sliders from '@lucide/astro/icons/sliders-horizontal';
+import Plus from '@lucide/astro/icons/plus';
+import CopyCheck from '@lucide/astro/icons/copy-check';
 import Lock from '@lucide/astro/icons/lock';
 
 Turn off what your team doesn't use, raise a limit that is too low, give the workspace its name. It's all on one page.
@@ -40,13 +42,30 @@ The block at the top shows what the workspace uses: members, storage, messages, 
 
 ## Working hours
 
-They are Monday to Friday, from 8:00 to 20:00, in the workspace's time zone. The app has no screen to change these hours. You choose what is refused outside of them. All three are off at first:
+They are Monday to Friday, from 8:00 to 20:00 at first, in the workspace's time zone. Calendars show the other hours in grey.
+
+To change them, click **Working hours** in the list:
+
+1. Turn on the days when the team works, and turn off the others.
+2. For each day, write when it starts and when it ends.
+3. A break at noon? Click **Add hours** <Plus />, and give the day two ranges: 9:00 to 12:00, then 14:00 to 18:00. A day can have up to six.
+4. **Copy to the other worked days** <CopyCheck /> gives the same hours to the rest of the week.
+5. Click **Save**.
+
+![The setting Working hours: the days of the week, each with its hours, and Wednesday in two ranges.](../../../../assets/screenshots/en/workspace/working-hours-light.webp)
+![The setting Working hours: the days of the week, each with its hours, and Wednesday in two ranges.](../../../../assets/screenshots/en/workspace/working-hours-dark.webp)
+
+### What is refused outside of them
+
+By default, nothing. You can turn on:
 
 | Setting                                         | What is refused                                               |
 | ----------------------------------------------- | ------------------------------------------------------------- |
 | **Block calendar events outside working hours** | Events, except those that last all day or several days        |
 | **Block calls outside working hours**           | Starting or joining a call. A call that is going on isn't cut |
 | **Block chat messages outside working hours**   | Writing, reacting, voting. Everyone can still read            |
+
+**Someone must be able to work at any time?** Click **Exempt members**, choose them, and click **Save**: nothing is refused to them. Admins are stopped like everyone else, so add yourself if you need to.
 
 ## Chats and calls
 
@@ -64,14 +83,14 @@ They are Monday to Friday, from 8:00 to 20:00, in the workspace's time zone. The
 
 ## Documents
 
-| Setting                                                                                                           | What it does                                                                         |
-| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| **Documents**                                                                                                     | All the pages and folders, on or off. The descriptions of tasks keep working         |
-| **Co-editing**, **Page comments**, **Page approvals**, **Page templates**, **Page imports**, **Document exports** | Each of these features, on or off                                                    |
-| **Trash retention**                                                                                               | After how many days a page in the trash is deleted for good: 30 at first             |
-| **Versions kept**                                                                                                 | How many versions a page keeps: 1,000 at first. Lower it, and the oldest are deleted |
-| **Group mentions**                                                                                                | Mentioning a group larger than this tells nobody: 100 at first                       |
-| **Export size**                                                                                                   | The largest export, in megabytes: 50 at first                                        |
+| Setting                                                                                                           | What it does                                                                                                  |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Documents**                                                                                                     | All the pages and folders, on or off. The descriptions of tasks keep working                                  |
+| **Co-editing**, **Page comments**, **Page approvals**, **Page templates**, **Page imports**, **Document exports** | Each of these features, on or off                                                                             |
+| **Trash retention**                                                                                               | After how many days a page in the trash is deleted for good: 30 at first                                      |
+| **Versions kept**                                                                                                 | How many versions a page keeps: 1,000 at first. Lower it, and the oldest are deleted                          |
+| **Group mentions**                                                                                                | For integrations: the app itself has no way to mention a group. Above this size, nobody is told: 100 at first |
+| **Export size**                                                                                                   | The largest export, in megabytes: 50 at first                                                                 |
 
 ## The rest
 
@@ -105,12 +124,13 @@ Karim's team meets with 14 people, and their group chat is full at 10. Karim, an
 
 ## It doesn't work
 
-| You see                                                | Why, and what to do                                                             |
-| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
-| **Turned off on this instance**                        | Ask an instance administrator. Their contact is on this page, if they wrote it. |
-| **Not in your plan**                                   | The instance doesn't give it to this workspace. Ask an instance administrator.  |
-| "A whole number from 3 to 50."                         | Write a number between the two.                                                 |
-| The page shows the settings, but you can't change them | The workspace is read-only for now.                                             |
+| You see                                                | Why, and what to do                                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| **Turned off on this instance**                        | Ask an instance administrator. Their contact is on this page, if they wrote it.                   |
+| **Not in your plan**                                   | The instance doesn't give it to this workspace. Ask an instance administrator.                    |
+| "An exempt member is no longer in the workspace…"      | Someone left the workspace. Remove them from **Exempt members**, save, then save the hours again. |
+| "A whole number from 3 to 50."                         | Write a number between the two.                                                                   |
+| The page shows the settings, but you can't change them | The workspace is read-only for now.                                                               |
 
 ## Where to go next
 

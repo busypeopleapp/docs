@@ -16,7 +16,7 @@ The search looks in the **names** and in the **text** of all the pages you can v
 
 - **The start of a word is enough:** `prog` finds "Program".
 - **Several words** narrow the search: `lunch garden` finds the pages with both.
-- **Accents count:** `cafe` doesn't find "café".
+- **Capitals and accents don't count:** `cafe` finds "Café".
 
 To search tasks, people and messages too, use the [search of the whole workspace](../../start/find-anything/).
 
@@ -75,12 +75,12 @@ The search finds it again. Delete it for good this time, if you like.
 
 ## It doesn't work
 
-| You see                          | Why, and what to do                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------- |
-| "No page holds these words…"     | Try fewer words, check the accents, or ask whether the page is shared with you. |
-| No **Move to trash** in the menu | You don't have **Can manage**, or it's a project's folder.                      |
-| The page isn't in your trash     | You don't manage it: ask its owner or an administrator. Or its time was over.   |
-| "It is no longer in the trash."  | Someone has just restored it, or deleted it for good.                           |
+| You see                          | Why, and what to do                                                           |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| "No page holds these words…"     | Try fewer words, or ask whether the page is shared with you.                  |
+| No **Move to trash** in the menu | You don't have **Can manage**, or it's a project's folder.                    |
+| The page isn't in your trash     | You don't manage it: ask its owner or an administrator. Or its time was over. |
+| "It is no longer in the trash."  | Someone has just restored it, or deleted it for good.                         |
 
 ## Where to go next
 

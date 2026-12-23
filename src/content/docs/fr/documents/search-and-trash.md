@@ -2,7 +2,7 @@
 title: Chercher dans les pages, et utiliser la corbeille
 description: Trouver une page par ses mots, supprimer une page ou un dossier, et les reprendre dans la corbeille.
 sidebar: { order: 10 }
-translationOf: '9724f9afc614'
+translationOf: 'd087baf26dd6'
 ---
 
 Trouvez une page dont vous ne vous rappelez qu’un mot, et reprenez ce qui a été supprimé par erreur.
@@ -17,7 +17,7 @@ La recherche regarde dans les **noms** et dans le **texte** de toutes les pages 
 
 - **Le début d’un mot suffit** : `prog` trouve « Programme ».
 - **Plusieurs mots** précisent la recherche : `déjeuner jardin` trouve les pages qui contiennent les deux.
-- **Les accents comptent** : `dejeuner` ne trouve pas « déjeuner ».
+- **Les majuscules et les accents ne comptent pas** : `dejeuner` trouve « Déjeuner ».
 
 Pour chercher aussi des tâches, des personnes et des messages, utilisez la [recherche de tout l’espace de travail](../../start/find-anything/).
 
@@ -78,7 +78,7 @@ La recherche la retrouve. Supprimez-la définitivement cette fois, si vous voule
 
 | Vous voyez                                    | Pourquoi, et que faire                                                                             |
 | --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| « Aucune page ne contient ces mots… »         | Essayez moins de mots, vérifiez les accents, ou demandez si la page est partagée avec vous.        |
+| « Aucune page ne contient ces mots… »         | Essayez moins de mots, ou demandez si la page est partagée avec vous.                              |
 | Pas de **Mettre à la corbeille** dans le menu | Vous n’avez pas **Peut gérer**, ou c’est le dossier d’un projet.                                   |
 | La page n’est pas dans votre corbeille        | Vous ne la gérez pas : demandez à son propriétaire ou à un administrateur. Ou son délai est passé. |
 | « Ce n’est plus dans la corbeille. »          | Quelqu’un vient de la restaurer, ou de la supprimer définitivement.                                |
