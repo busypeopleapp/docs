@@ -8,6 +8,7 @@ const organization = 'https://github.com/busypeopleapp';
 export default defineConfig({
     site: process.env.SITE_URL ?? 'https://docs.busypeople.app',
     redirects: { '/': '/en/' },
+    trailingSlash: 'always',
     integrations: [
         // Before Starlight, which would take the diagrams for code blocks.
         mermaid({ autoTheme: true, enableLog: false }),
