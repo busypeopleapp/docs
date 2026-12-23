@@ -1,0 +1,115 @@
+---
+title: Create, move or delete an event
+description: Write a meeting in your calendar, change its time, and choose what the others see of it.
+sidebar: { order: 2 }
+---
+
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Pencil from '@lucide/astro/icons/pencil';
+import Plus from '@lucide/astro/icons/plus';
+import Trash from '@lucide/astro/icons/trash';
+
+A title and a time are enough. You can add the rest now, or later.
+
+## What is an event?
+
+An **event** is something that happens at a given time: a meeting, a visit, a dentist's appointment, a week of holidays. It's a line in your diary, which can also hold a place, notes, people and a call.
+
+## Before you start
+
+You can add events to your own calendars. In a [shared calendar](../shared-calendars/), it depends on its settings.
+
+## Create an event
+
+1. Open the calendar, and click **New event** <Plus />.
+2. Type a **Title**.
+3. Choose when it **Starts** and when it **Ends**.
+4. Click **Save**.
+
+![The window New event, with a title, a start, an end and a place.](../../../../assets/screenshots/en/calendar/new-event-light.webp)
+![The window New event, with a title, a start, an end and a place.](../../../../assets/screenshots/en/calendar/new-event-dark.webp)
+
+The event appears in the grid.
+
+**Faster, with the mouse:** in the view **Day** or **Week**, press on the start time, slide down to the end time, and release. The window opens with these times. A simple click isn't enough. In the view **Month**, click a day.
+
+## What each field is for
+
+| Field                              | What to put in it                                                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Title**                          | A few words that everyone understands: "Caterer meeting" rather than "Meeting"                       |
+| **All day**                        | Turn it on for a day off, a holiday or a trade fair: there are no hours any more, only days          |
+| **Repeat**                         | For what comes back, such as a weekly meeting. See [Repeat an event](../repeat-an-event/)            |
+| **Calendar**                       | Which one it goes in. Choose it now: it can't be changed afterwards                                  |
+| **Location**                       | A room, an address, or the web address of a meeting                                                  |
+| **Add a call**                     | A call that opens with the event. See [Plan a call in the calendar](../../calls/call-from-an-event/) |
+| **Description**                    | The agenda, what to bring, the useful links                                                          |
+| **Attendees**, **Invite by email** | Who comes. See [Invite people and find a time](../invite-people/)                                    |
+| **Show as busy**                   | On: you are taken at that time. Off: it's only for information, and you are still free               |
+| **Private**                        | The others see a busy slot, without its title or details, even in a calendar they can read           |
+| **Status**                         | **Confirmed**, **Tentative** when it isn't certain, **Cancelled** when it won't happen               |
+
+## Move or change an event
+
+- **Another time:** in the grid, take the event and drop it at its new time.
+- **Longer or shorter:** in the view **Day** or **Week**, pull its top or bottom edge.
+- **Anything else:** click the event, then **Edit** <Pencil />. Change what you want, and click **Save**.
+
+![The event Caterer meeting, with its time, its call, its attendees, and the buttons Delete and Edit.](../../../../assets/screenshots/en/calendar/event-light.webp)
+![The event Caterer meeting, with its time, its call, its attendees, and the buttons Delete and Edit.](../../../../assets/screenshots/en/calendar/event-dark.webp)
+
+If people are invited, BusyPeople asks **Change the time?** before moving it: they will have to answer again.
+
+## Cancel or delete an event
+
+| You want           | Do this                                             | What the people invited see                             |
+| ------------------ | --------------------------------------------------- | ------------------------------------------------------- |
+| Keep a trace of it | **Edit** <Pencil />, then **Status**: **Cancelled** | It leaves their calendar. It stays crossed out in yours |
+| Remove it          | Click it, then **Delete** <Trash />, and confirm    | It leaves their calendar, and yours                     |
+
+> [!CAUTION]
+> A deleted event can't be brought back. If you may need it again, cancel it instead.
+
+## An example
+
+Alice must visit the hall on Tuesday. In the view **Week**, she slides from 14:00 to 15:30 on Tuesday, types "Visit the hall", and writes "Town hall, second floor" in **Location**. The town hall calls back: it will be on Wednesday. She drags the event to Wednesday. It keeps its length and its place.
+
+On Friday she sees the dentist. She turns on **Private**: her colleagues will see that she is busy, and nothing else.
+
+## Try it yourself
+
+1. In your own calendar, create an event "Test" for tomorrow at 9:00.
+2. Drag it to 11:00.
+3. Click it, then **Edit** <Pencil />. Add a place, and save.
+4. Click it again, then **Delete** <Trash />.
+
+Your calendar is as it was before, and nobody was told anything.
+
+## Go further
+
+- **By default,** **New event** <Plus /> offers the next hour, for one hour.
+- **The end follows:** when you change the start in the window, the end moves with it, and the length stays the same.
+- **Steps of 15 minutes** when you use the mouse. In the window, type any time.
+- **An all-day event** isn't busy unless you turn on **Show as busy**, and can't have a call. To create one with the mouse, click the row above the hours, or slide over several days.
+- **The menu of an event:** a right click on it, or its <Ellipsis />, offers **See**, **Edit** and **Delete**.
+- **A web address** in the place or the description becomes the link of the event.
+- **Private and not busy:** the others don't see the event at all.
+- **Limits:** 200 characters for the title, 500 for the place, 10,000 for the description, and 50,000 events in a calendar.
+- **Changing the calendar** of an event isn't possible: create it again in the right one, then delete the first.
+
+## It doesn't work
+
+| You see                                                                       | Why, and what to do                                                                                                    |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| **Drag over a time range to create an event.**                                | You clicked. Press, slide to the end time, then release. Or use **New event** <Plus />.                                |
+| **This event is outside your workspace’s working hours and will be refused…** | Your workspace only takes events in its working hours. Choose another time, or turn on **All day**.                    |
+| A message about a "conflict", or "a busy event at that time"                  | The calendar refuses two events at once, like a [meeting room](../shared-calendars/#book-a-room). Choose another time. |
+| **Save** does nothing                                                         | Go back to the top of the window: the reason is written there, or under a field.                                       |
+| **Repeat** is empty                                                           | The event doesn't repeat. That's normal.                                                                               |
+| No **Edit**, and the event doesn't move                                       | It isn't yours, or the calendar is read-only for you. Ask its organizer.                                               |
+
+## Where to go next
+
+- [Repeat an event](../repeat-an-event/)
+- [Invite people and find a time](../invite-people/)
+- [Plan a call in the calendar](../../calls/call-from-an-event/)

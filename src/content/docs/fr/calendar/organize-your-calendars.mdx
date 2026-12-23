@@ -1,0 +1,107 @@
+---
+title: Organiser vos agendas
+description: Séparer le travail et la vie privée, choisir qui voit vos événements, et regarder l’agenda d’une autre personne.
+sidebar: { order: 6 }
+translationOf: 'a2f5d9ed553e'
+---
+
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Lock from '@lucide/astro/icons/lock';
+import Plus from '@lucide/astro/icons/plus';
+import UserPlus from '@lucide/astro/icons/user-plus';
+
+Un seul agenda suffit pour commencer. Un deuxième aide quand certains événements doivent rester à part, ou être montrés aux autres.
+
+## Pourquoi plusieurs agendas ?
+
+Pensez à des classeurs : chacun contient un genre d’événements, a sa couleur, et sa propre règle sur qui peut le lire. Alice en a deux : celui à son nom, pour le travail, et « Personnel », pour son club de course.
+
+Les membres de votre espace de travail peuvent toujours voir **quand** vous êtes occupé(e), pour trouver un moment avec vous. Ce qui change, c’est s’ils voient aussi **à quoi** :
+
+| Qui voit ses événements                   | Ce que voient les autres membres                                                  |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| **Seulement les créneaux, comme occupés** | « Occupé » de 14 h à 15 h 30. Pas de titre, pas de lieu. C’est le choix de départ |
+| **Tout l’espace de travail**              | « Visite de la salle », son lieu, sa description, qui vient                       |
+
+## Créer un agenda
+
+1. Dans le menu de l’agenda, sous **Mes agendas**, cliquez sur **Nouvel agenda** <Plus />.
+2. Donnez-lui un **Nom**, et une **Couleur** si vous voulez.
+3. Sous **Qui voit ses événements**, choisissez.
+4. Cliquez sur **Enregistrer**.
+
+Pour y mettre un événement, ouvrez cet agenda et cliquez sur **Nouvel événement**, ou choisissez-le dans le champ **Agenda** de l’événement.
+
+## Modifier un agenda
+
+Dans le menu, cliquez sur le <Ellipsis /> à côté du nom d’un agenda :
+
+| Choix                                  | Ce qu’il fait                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------------- |
+| **Paramètres**                         | Changer le nom, la description, la couleur, et qui voit ses événements                  |
+| **Ajouter à une application d’agenda** | Le voir [sur votre téléphone ou dans une autre application](../connect-a-calendar-app/) |
+| **Supprimer**                          | Le supprimer avec tous ses événements. Impossible pour votre agenda par défaut          |
+
+> [!CAUTION]
+> Un agenda supprimé ne peut pas être récupéré, et ses événements disparaissent aussi pour les personnes invitées.
+
+## Cacher un seul événement
+
+Vous pouvez partager un agenda, et garder un événement pour vous : activez **Privé** dans l’événement. Les autres voient « Occupé » à la place de son titre.
+
+| L’événement est          | Dans un agenda ouvert à tous | Dans un agenda qui ne montre que ses créneaux |
+| ------------------------ | ---------------------------- | --------------------------------------------- |
+| Ordinaire                | On voit tout                 | On voit « Occupé »                            |
+| **Privé**                | On voit « Occupé »           | On voit « Occupé »                            |
+| Pas occupé               | On voit tout                 | On ne voit rien                               |
+| **Privé**, et pas occupé | On ne voit rien              | On ne voit rien                               |
+
+Les personnes que vous invitez voient toujours tout l’événement.
+
+## Voir l’agenda d’une autre personne
+
+1. Sous **Autres personnes**, cliquez sur **Ajouter l’agenda d’un membre** <UserPlus />.
+2. Dans **L’agenda de qui**, écrivez un nom, et choisissez la personne.
+3. Cliquez sur **Ajouter** à côté de l’agenda que vous voulez.
+
+Il est maintenant dans votre menu. Avec un <Lock />, vous voyez seulement quand la personne est occupée. Elle n’en est pas avertie, et vous ne pouvez rien y changer.
+
+Pour l’enlever, cliquez sur son <Ellipsis />, puis sur **Se désabonner**. **Ma couleur**, au même endroit, lui donne une autre couleur, pour vous seulement.
+
+## Un exemple
+
+Alice veut que son équipe sache où elle est, mais pas tout. Elle ouvre les **Paramètres** de son agenda « Alice Martin », et choisit **Tout l’espace de travail**. Le dentiste, vendredi, y reste avec **Privé** activé. Son club de course est dans « Personnel », qui ne montre que ses créneaux.
+
+Zoé ajoute les deux à sa liste. Elle lit « Visite de la salle » mardi, et « Occupé » vendredi à 17 h et mardi soir.
+
+## Essayez vous-même
+
+1. Créez un agenda « Test », de la couleur de votre choix, avec **Seulement les créneaux, comme occupés**.
+2. Créez un événement dedans.
+3. Ouvrez l’agenda à votre nom : l’événement n’y est pas. Chaque agenda s’affiche à part.
+4. Cliquez sur le <Ellipsis /> à côté de « Test », puis sur **Supprimer**.
+
+## Aller plus loin
+
+- **Combien :** jusqu’à 10 agendas à vous.
+- **Votre agenda par défaut** porte votre nom. Il reçoit vos invitations. Vous pouvez le renommer, pas le supprimer.
+- **Un événement ne peut pas changer d’agenda** une fois créé.
+- **Les administrateurs** n’en voient pas plus que les autres dans vos agendas.
+- **Limites :** 100 caractères pour un nom, 1 000 pour une description.
+- **Quand vous ajoutez l’agenda d’une autre personne,** ses événements s’affichent aussi dans **Prochains événements**, sur l’accueil de l’agenda. Ils ne comptent pas dans vos chiffres.
+
+## Ça ne marche pas
+
+| Vous voyez                              | Pourquoi, et que faire                                                                                  |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Occupé**, et pas de titre             | L’agenda ou l’événement est privé. Demandez à la personne.                                              |
+| Pas de **Supprimer**                    | C’est votre agenda par défaut, ou il n’est pas à vous.                                                  |
+| Pas de **Nouvel agenda**                | Votre espace de travail est en lecture seule pour le moment. Demandez à un administrateur.              |
+| Une personne ne voit pas vos événements | L’agenda ne montre que ses créneaux, ou l’événement est **Privé**. Ou elle n’a pas ajouté votre agenda. |
+| Vous ne pouvez pas en créer un de plus  | Vous en avez déjà 10. Supprimez-en un que vous n’utilisez plus.                                         |
+
+## Et ensuite ?
+
+- [Les agendas partagés, et réserver une salle](../shared-calendars/)
+- [Inviter des personnes et trouver un moment](../invite-people/)
+- [Connecter une application d’agenda](../connect-a-calendar-app/)

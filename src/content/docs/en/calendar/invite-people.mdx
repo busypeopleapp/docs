@@ -1,0 +1,126 @@
+---
+title: Invite people and find a time
+description: Find when a colleague is free, invite members or external people, and see who comes.
+sidebar: { order: 4 }
+---
+
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import Check from '@lucide/astro/icons/check';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+import Clock from '@lucide/astro/icons/clock';
+import Crown from '@lucide/astro/icons/crown';
+import Pencil from '@lucide/astro/icons/pencil';
+import X from '@lucide/astro/icons/x';
+
+Add people to an event: it goes in their calendar, and you see who comes.
+
+## What is an invitation?
+
+An **invitation** asks someone to come to an event. They answer yes, maybe or no.
+
+- The **organizer** <Crown /> is the person who created the event. Only they choose who is invited.
+- The **attendees** are the people invited.
+
+There is one event, not one copy each: when you change it, it changes for everyone.
+
+## Before you start
+
+- To invite **members**, you only need an event of yours.
+- To invite **people outside the workspace**, your instance must be able to send emails. Nobody needs an account.
+
+## Find a time that suits you both
+
+No need to ask "When are you free?":
+
+1. Hover over the name of a colleague, in a chat or a task for example. Their card opens.
+2. Under **Next free slot for you both**, choose how long you need: **30 min**, **1 hr**, **2 hr**, or **Custom…**.
+3. Click **Schedule** <CalendarPlus />.
+
+![Karim's card: the next free slot for both, and the button Schedule.](../../../../assets/screenshots/en/calendar/free-slot-light.webp)
+![Karim's card: the next free slot for both, and the button Schedule.](../../../../assets/screenshots/en/calendar/free-slot-dark.webp)
+
+A new event opens at that time, with your colleague already invited. Type a title, and save. You don't see what they are doing the rest of the time, only this slot.
+
+For three people or more, [add their calendars](../organize-your-calendars/#see-a-colleagues-calendar) to your list, and look at when each is busy.
+
+## Invite members
+
+1. Create an event, or open one of yours and click **Edit** <Pencil />.
+2. Under **Attendees**, type a name in **Invite a member**, and choose the person.
+3. Repeat for each person, then click **Save**.
+
+They get a notification, and an email if your instance sends them. The event shows in their calendar, in italics as long as they haven't answered.
+
+## Invite someone external
+
+1. Under **Invite by email**, type their address, and click **Add**.
+2. If the event has a call, leave **Can join the call** ticked for those who should come. Five people at most.
+3. Click **Save**.
+
+![Attendees: Karim accepted, Zoé answered Maybe, and the address of Léa is marked External.](../../../../assets/screenshots/en/calendar/attendees-light.webp)
+![Attendees: Karim accepted, Zoé answered Maybe, and the address of Léa is marked External.](../../../../assets/screenshots/en/calendar/attendees-dark.webp)
+
+They receive an email with the title, the time, the place and your name. It holds links to answer, and a file that adds the event to their own calendar. They see neither the description nor the other people invited.
+
+## See who comes
+
+Click the event. Beside each name:
+
+| Icon                   | Answer            |
+| ---------------------- | ----------------- |
+| <Check />              | **Accepted**      |
+| <CircleQuestionMark /> | **Maybe**         |
+| <X />                  | **Declined**      |
+| <Clock />              | **No answer yet** |
+
+Their comment, if any, is below. You are also notified when a member answers.
+
+## Change the event, or remove someone
+
+| You change                                        | What happens to the answers |
+| ------------------------------------------------- | --------------------------- |
+| The day, the time or the repeat                   | Everyone is asked again     |
+| The title, the place, the description, the status | They stay                   |
+
+To remove someone, open the event, click **Edit** <Pencil />, then the <X /> beside their name, and save. The event leaves their calendar, and they receive an email if your instance sends them.
+
+## An example
+
+Alice needs 30 minutes with Karim. She hovers over his name: they are both free today at 13:45. She clicks **Schedule**, types "Posters", and saves. Karim accepts a minute later.
+
+For "Caterer meeting", she invites Karim and Zoé under **Attendees**, and `lea@example.com` under **Invite by email**. Karim accepts, Zoé answers **Maybe** and writes "I may be late". Léa clicks **Yes** in her email.
+
+## Try it yourself
+
+1. Tell a colleague that you are trying the invitations.
+2. Hover over their name, and click **Schedule** <CalendarPlus />.
+3. Type "Test", and save.
+4. Ask them to answer, then click the event: their answer is beside their name.
+5. Delete the event. It leaves their calendar too.
+
+## Go further
+
+- **How many:** up to 100 people in an event, members and external people together.
+- **Emails to external people** are limited each day: usually 100 for each member and 500 for the workspace.
+- **A free slot** is inside the working hours, over the next 30 days. Every event counts as taken, even one that isn't busy, and an invitation without an answer too. **Custom…** goes from 5 minutes to 24 hours.
+- **Another country:** the card also says how many hours your colleague is ahead of you or behind you.
+- **A series:** you invite people to all its dates. A member can answer date by date; someone external answers once for all. If you move only one date, they are told, and not asked again.
+- **A private calendar** hides nothing from the people invited: they see the whole event. The others only see that you are busy.
+- **Who can change the event:** you, and whoever can edit the calendar it's in. The list of people stays yours.
+
+## It doesn't work
+
+| You see                                           | Why, and what to do                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| "… is a member of this workspace."                | This address belongs to a colleague. Click **Invite as a member**.                       |
+| **No slot free for you both in the next 30 days** | Choose a shorter length, or write to them.                                               |
+| No **Invite by email**                            | Your instance doesn't send emails. Send the details yourself.                            |
+| An address is refused                             | It has a mistake, or the limit of the day is reached. Correct it, or try again tomorrow. |
+| You can't change the list of people               | Only the organizer can. Ask the person with the <Crown />.                               |
+| Someone external received nothing                 | Check the address, and ask them to look in their spam.                                   |
+
+## Where to go next
+
+- [Answer an invitation](../answer-an-invitation/)
+- [Plan a call in the calendar](../../calls/call-from-an-event/)
+- [Organize your calendars](../organize-your-calendars/)

@@ -25,7 +25,7 @@ You don't have to do it all at once: the list waits for you on Home.
 | **Turn on encryption on this device**     | Read and write direct messages and private groups                                                                                      |
 | **Find anything with ⌘K** (or **Ctrl+K**) | Try [the search](../find-anything/) that takes you anywhere                                                                            |
 | **Set up your camera and microphone**     | Check how you look and sound before your first call. _Optional_                                                                        |
-| **Add your calendar to your phone**       | See your BusyPeople events in your usual calendar app. _Optional_                                                                      |
+| **Add your calendar to your phone**       | See your BusyPeople events in your [usual calendar app](../../calendar/connect-a-calendar-app/). _Optional_                            |
 
 > [!TIP]
 > Short of time? Do **Set your name**, **Choose your time zone** and **Turn on encryption on this device**. Without encryption, you can't read the direct messages people send you.
@@ -52,7 +52,7 @@ Home also helps you meet your team:
 
 - **Where to start**: the pages your team wants newcomers to read first. It shows only if your team picked some.
 - **Meet your team**: the people of your groups and projects.
-- **Your calendar**: make your first event, and subscribe to the team's calendars.
+- **Your calendar**: make your first event, and [subscribe to the team's calendars](../../calendar/shared-calendars/).
 - **Stay in touch**: the public channels you can join.
 
 ## Hide the list, or start it over

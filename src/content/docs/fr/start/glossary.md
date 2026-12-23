@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: '5bdfd194d2c9'
+translationOf: '7133568e8647'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -95,13 +95,23 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 ## Agenda
 
-**Événement** : quelque chose à une date et une heure, avec des invités si vous voulez. _Exemple : « Réunion de la semaine », le jeudi à 10 h._
+**Agenda** : une grille de jours et d’heures qui contient des événements. Vous en avez un dès le début, et pouvez en créer d’autres. Voyez [Se repérer dans l’agenda](../../calendar/find-your-way/).
 
-**Agenda partagé** : un agenda auquel l’équipe peut s’abonner. _Exemple : la salle de réunion, ou les congés._
+**Événement** : quelque chose à une date et une heure, avec des invités si vous voulez. _Exemple : « Réunion hebdomadaire », le lundi à 10 h._ Voyez [Créer, déplacer ou supprimer un événement](../../calendar/create-an-event/).
+
+**Événement périodique** : un événement qui revient selon une règle, comme tous les lundis. Ses dates forment une **série**. Voyez [Répéter un événement](../../calendar/repeat-an-event/).
+
+**Invitation** : la question « Viendrez-vous ? », posée avec un événement. Voyez [Répondre à une invitation](../../calendar/answer-an-invitation/).
+
+**Organisateur** et **participants** : la personne qui a créé un événement, et celles qui y sont invitées. Voyez [Inviter des personnes et trouver un moment](../../calendar/invite-people/).
+
+**Agenda partagé** : un agenda auquel l’équipe peut s’abonner. _Exemple : la salle de réunion, ou les absences._ Voyez [Les agendas partagés, et réserver une salle](../../calendar/shared-calendars/).
 
 **S’abonner** : ajouter un agenda partagé à votre propre liste, pour voir ses événements à côté des vôtres.
 
-**Occupé** : ce que les autres voient d’un événement privé : son horaire, sans son titre.
+**Occupé** : ce que les autres voient d’un événement privé : son horaire, sans son titre. Voyez [Organiser vos agendas](../../calendar/organize-your-calendars/).
+
+**CalDAV** : la langue que les applications d’agenda utilisent pour lire un agenda. Voyez [Connecter une application d’agenda](../../calendar/connect-a-calendar-app/).
 
 ## Votre compte
 

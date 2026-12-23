@@ -1,0 +1,117 @@
+---
+title: Se repérer dans l’agenda
+description: Lire votre semaine, passer d’un jour à l’autre, et voir ce qui vous attend.
+sidebar: { order: 1 }
+translationOf: '0597e574c97a'
+---
+
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import House from '@lucide/astro/icons/house';
+import Lock from '@lucide/astro/icons/lock';
+import Shrink from '@lucide/astro/icons/shrink';
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import ZoomOut from '@lucide/astro/icons/zoom-out';
+
+Vos réunions, vos rendez-vous et les dates de votre équipe sont dans l’agenda. Ouvrez-le avec l’icône **Agenda** <CalendarRange />.
+
+## Qu’est-ce qu’un agenda ?
+
+Un **agenda** est une grille de jours et d’heures, dans laquelle vous écrivez ce qui se passe, et quand. Chaque chose écrite dedans est un **événement** : une réunion, une visite, un jour de congé.
+
+Vous pouvez en avoir plusieurs, comme plusieurs carnets sur un bureau :
+
+| Dans le menu         | Ce que vous y trouvez                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Mes agendas**      | Les vôtres. Le premier porte votre nom : c’est votre **agenda par défaut**, déjà créé pour vous                            |
+| **Partagés**         | Ceux de toute l’équipe, comme la salle de réunion ou les absences                                                          |
+| **Autres personnes** | Les agendas de collègues que vous avez ajoutés. Un <Lock /> indique que vous voyez seulement quand la personne est occupée |
+| **Projets**          | Les dates de vos projets, que vous pouvez afficher par-dessus un agenda                                                    |
+
+L’agenda sert à ce qui se passe **à un moment donné**. Pour un travail à faire **avant une date**, préférez une [tâche](../../projects/create-a-task/).
+
+## Voir votre semaine
+
+1. Cliquez sur **Agenda** <CalendarRange />.
+2. Dans le menu, cliquez sur votre nom, sous **Mes agendas**.
+
+![La semaine d’Alice : ses événements dans la grille, et à côté un petit mois et ses prochains événements.](../../../../assets/screenshots/fr/calendar/week-light.webp)
+![La semaine d’Alice : ses événements dans la grille, et à côté un petit mois et ses prochains événements.](../../../../assets/screenshots/fr/calendar/week-dark.webp)
+
+Chaque colonne est un jour, et chaque bloc un événement : plus il est haut, plus il dure. Le trait rouge marque l’heure qu’il est. Les événements qui durent toute la journée sont dans la ligne **Journée**, en haut. Les heures grises sont en dehors des heures de travail de votre espace de travail.
+
+**Cliquez sur un événement** pour voir son lieu, sa description et qui vient.
+
+## Se déplacer dans le temps
+
+| Pour                                         | Cliquez sur                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Voir la semaine d’avant ou d’après           | <ChevronLeft /> ou <ChevronRight />                                                      |
+| Revenir à aujourd’hui                        | **Aujourd’hui**                                                                          |
+| Aller à un jour précis                       | Ce jour dans le petit mois à côté de la grille, sur une fenêtre large                    |
+| Voir un seul jour, ou tout le mois           | **Jour** ou **Mois**. **Semaine** vous ramène                                            |
+| Voir les heures en plus grand, ou plus petit | **Zoomer** <ZoomIn /> ou **Dézoomer** <ZoomOut />, dans les vues **Jour** et **Semaine** |
+| Retrouver la taille normale                  | **Ajuster aux heures de travail** <Shrink />, qui apparaît quand vous avez zoomé         |
+
+## Reconnaître un événement d’un coup d’œil
+
+| Il est                                  | Cela veut dire                                                                              |
+| --------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Uni                                     | Il est confirmé, ou vous avez accepté l’invitation                                          |
+| En italique, avec un bord en pointillés | Vous êtes invité(e), et vous n’avez pas [répondu](../answer-an-invitation/)                 |
+| Rayé                                    | Vous avez répondu **Peut-être**                                                             |
+| Avec un bord en pointillés              | Il est **Provisoire** : pas encore certain                                                  |
+| Pâle et barré                           | Il est annulé, ou vous l’avez refusé                                                        |
+| **Occupé**, sans titre                  | La personne est occupée, mais [vous ne pouvez pas voir à quoi](../organize-your-calendars/) |
+
+## Voir tout ce qui arrive
+
+Une page d’agenda montre un seul agenda à la fois. Pour voir ce qui arrive dans tous, cliquez sur **Accueil** <House /> en haut du menu de l’agenda.
+
+![L’accueil de l’agenda : une invitation à laquelle répondre, les prochains événements, et les agendas.](../../../../assets/screenshots/fr/calendar/home-light.webp)
+![L’accueil de l’agenda : une invitation à laquelle répondre, les prochains événements, et les agendas.](../../../../assets/screenshots/fr/calendar/home-dark.webp)
+
+- **Invitations :** celles qui attendent votre réponse.
+- **Prochains événements :** les dix prochains, sur 30 jours, de tous les agendas de votre liste.
+- **Agendas :** la liste, pour en ouvrir un.
+- **Cette semaine**, **Ce mois-ci**, **Cette année** : combien d’événements vous avez, et combien d’heures ils prennent.
+
+Un point sur l’icône **Agenda** <CalendarRange /> indique qu’une invitation vous attend.
+
+## Un exemple
+
+Mardi matin, Alice ouvre l’agenda. Dans **Accueil**, elle voit « Visite de la salle » à 14 h, et une invitation de Karim. Elle ouvre son propre agenda : mercredi après-midi est vide. Elle clique sur **Mois** pour regarder la semaine des portes ouvertes, puis sur **Aujourd’hui** pour revenir.
+
+## Essayez vous-même
+
+1. Ouvrez votre agenda, et cliquez sur **Mois**.
+2. Cliquez deux fois sur <ChevronRight /> : vous êtes deux mois plus tard.
+3. Cliquez sur **Aujourd’hui**, puis sur **Semaine**.
+
+Vous êtes revenu(e) à cette semaine, et rien n’a changé : regarder ne déplace jamais un événement.
+
+## Aller plus loin
+
+- **Il se souvient :** l’agenda s’ouvre sur le dernier que vous avez regardé, dans la dernière vue choisie, sur ce navigateur.
+- **Les heures** s’affichent dans votre fuseau horaire. Une personne dans un autre pays voit le même événement à son heure locale.
+- **Le premier jour de la semaine**, lundi ou dimanche, dépend de votre langue.
+- **Les chiffres** comptent vos propres agendas, et les invitations auxquelles vous avez répondu **Accepter** ou **Peut-être**. Les heures ne comptent que les événements marqués comme occupés, et deux événements en même temps comptent une fois.
+- **Pas d’alerte :** BusyPeople ne vous prévient pas avant le début d’un événement. [Connectez votre application d’agenda habituelle](../connect-a-calendar-app/), et laissez-la faire.
+- **Les heures refusées :** dans certains espaces de travail, les événements ne sont acceptés que pendant les heures de travail. Les autres heures sont alors rouges au lieu de grises.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                         | Pourquoi, et que faire                                                                                                                               |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                                                                 | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Pas d’**Agenda** <CalendarRange />, ou **Les agendas sont désactivés dans cet espace de travail.** | Un administrateur a désactivé les agendas. Demandez-lui. Rien n’est supprimé.                                                                        |
+| Il manque un événement                                                                             | Il est dans un autre agenda : regardez dans **Accueil** <House />. Ou vous l’avez refusé : cliquez sur **Refusées** au-dessus de la grille.          |
+| Les événements sont à la mauvaise heure                                                            | Vérifiez le fuseau horaire dans vos paramètres.                                                                                                      |
+| **Cet agenda n’existe pas, ou n’est pas partagé avec vous.**                                       | Il a été supprimé, ou le lien est faux. Choisissez-en un autre dans le menu.                                                                         |
+
+## Et ensuite ?
+
+- [Créer, déplacer ou supprimer un événement](../create-an-event/)
+- [Répondre à une invitation](../answer-an-invitation/)
+- [Organiser vos agendas](../organize-your-calendars/)

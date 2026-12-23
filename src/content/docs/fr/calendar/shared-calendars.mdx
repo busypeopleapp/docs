@@ -1,0 +1,107 @@
+---
+title: Les agendas partagés, et réserver une salle
+description: Suivre les absences, réserver la salle de réunion, et créer un agenda pour toute l’équipe.
+sidebar: { order: 7 }
+translationOf: '8647ed78978f'
+---
+
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Plus from '@lucide/astro/icons/plus';
+import Search from '@lucide/astro/icons/search';
+
+Certaines dates concernent tout le monde. Elles ont leur propre agenda, que chacun peut ajouter à sa liste.
+
+## Qu’est-ce qu’un agenda partagé ?
+
+Un **agenda partagé** appartient à l’équipe, pas à une personne. C’est comme le calendrier accroché dans la cuisine. En voici trois courants :
+
+| Agenda                 | À quoi il sert                               | Qui écrit dedans    |
+| ---------------------- | -------------------------------------------- | ------------------- |
+| **Salle de réunion**   | Savoir si la salle est libre, et la réserver | Tout le monde       |
+| **Absences**           | Savoir qui n’est pas là                      | Tout le monde       |
+| **Vacances scolaires** | Des dates à connaître quand on prévoit       | Les administrateurs |
+
+**S’abonner** à un agenda, c’est l’ajouter à votre menu. Cela n’engage à rien : personne n’est prévenu, et vous pouvez vous désabonner à tout moment.
+
+## Avant de commencer
+
+Tout le monde peut s’abonner. Seuls les administrateurs de l’espace de travail peuvent créer un agenda partagé ou changer ses réglages.
+
+## S’abonner à un agenda partagé
+
+1. Dans le menu de l’agenda, sous **Partagés**, cliquez sur **Parcourir les agendas partagés** <Search />.
+2. Trouvez l’agenda dans la liste, ou écrivez son nom dans **Rechercher par nom**.
+3. Cliquez sur **S’abonner**.
+
+![La page Agendas partagés : Absences, Salle de réunion et Vacances scolaires, avec les boutons S’abonner et Se désabonner.](../../../../assets/screenshots/fr/calendar/shared-calendars-light.webp)
+![La page Agendas partagés : Absences, Salle de réunion et Vacances scolaires, avec les boutons S’abonner et Se désabonner.](../../../../assets/screenshots/fr/calendar/shared-calendars-dark.webp)
+
+Il est maintenant sous **Partagés**, et ses événements s’affichent dans **Prochains événements**. **Se désabonner** l’enlève de votre menu. L’agenda lui-même reste.
+
+## Réserver une salle
+
+1. Sous **Partagés**, cliquez sur l’agenda de la salle.
+2. Cherchez un moment vide, et créez-y un événement, comme dans [votre propre agenda](../create-an-event/).
+3. Écrivez dans le titre qui réserve et pourquoi, comme « Réunion du comité », et invitez les personnes qui viennent.
+4. Cliquez sur **Enregistrer**.
+
+Si quelqu’un a déjà réservé ce moment, l’événement est refusé : la salle ne peut pas être prise deux fois. Vous n’en avez plus besoin ? Supprimez l’événement, pour libérer la salle.
+
+## Créer un agenda partagé
+
+Pour les administrateurs de l’espace de travail :
+
+1. Sous **Partagés**, cliquez sur **Nouvel agenda partagé** <Plus />.
+2. Donnez-lui un **Nom** et une **Description**. Pour une salle, dites où elle est et combien de personnes elle contient.
+3. Réglez les options ci-dessous, puis cliquez sur **Enregistrer**.
+
+![La fenêtre Nouvel agenda partagé, pour une salle de réunion : Les membres peuvent modifier et Pas de double réservation sont activés.](../../../../assets/screenshots/fr/calendar/calendar-settings-light.webp)
+![La fenêtre Nouvel agenda partagé, pour une salle de réunion : Les membres peuvent modifier et Pas de double réservation sont activés.](../../../../assets/screenshots/fr/calendar/calendar-settings-dark.webp)
+
+| Option                           | Ce qu’elle fait                                                                                | Pour une salle | Pour les absences | Pour des vacances |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- | -------------- | ----------------- | ----------------- |
+| **Qui voit ses événements**      | Tout le monde les lit, ou voit seulement quand il est occupé                                   | Tous           | Tous              | Tous              |
+| **Les membres peuvent modifier** | Chaque membre peut ajouter, changer **et supprimer** tous ses événements, même ceux des autres | Activé         | Activé            | Désactivé         |
+| **Pas de double réservation**    | Refuse deux événements occupés en même temps                                                   | Activé         | Désactivé         | Désactivé         |
+
+Prévenez ensuite l’équipe : un nouvel agenda ne s’ajoute pas tout seul au menu de chacun.
+
+## Un exemple
+
+Alice est administratrice. Elle crée « Salle de réunion », avec **Les membres peuvent modifier** et **Pas de double réservation**. Karim s’abonne, et réserve jeudi de 9 h 30 à 11 h pour « Réunion du comité ». Zoé essaie de réserver à 10 h : l’agenda refuse. Elle voit l’événement de Karim, et prend 11 h.
+
+Zoé sera aussi absente mercredi. Dans « Absences », elle crée « Zoé : congé », avec **Journée** activé.
+
+## Essayez vous-même
+
+1. Cliquez sur **Parcourir les agendas partagés** <Search />, et abonnez-vous à l’un d’eux.
+2. Ouvrez-le depuis le menu, et regardez ce mois-ci.
+3. Revenez à la liste, et cliquez sur **Se désabonner**.
+
+Il n’est plus dans votre menu, et rien n’a changé pour les autres.
+
+## Aller plus loin
+
+- **La réservation** n’est vérifiée que pour les événements marqués comme occupés. Un événement sur la journée ne l’est pas, sauf si vous activez **Afficher comme occupé** : faites-le pour réserver une salle toute une journée.
+- **Votre propre couleur :** cliquez sur le <Ellipsis /> à côté de l’agenda, puis sur **Ma couleur**.
+- **Plus de cinq** agendas partagés : le menu replie ceux que vous ouvrez le moins. Cliquez sur **Afficher … de plus**.
+- **Les administrateurs** voient tous les agendas partagés dans leur menu, abonnés ou non.
+- **Ce qui vous occupe :** un événement dans un agenda partagé ne vous rend pas occupé(e), sauf si vous y êtes invité(e) et que vous acceptez.
+- **Combien :** jusqu’à 100 agendas partagés dans un espace de travail.
+- **Supprimer** un agenda partagé supprime tous ses événements, pour tout le monde.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                | Pourquoi, et que faire                                                                                     |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Un message en anglais avec « conflict », ou « a busy event at that time » | Le moment est pris. Remontez en haut de la fenêtre si vous ne voyez rien, puis choisissez une autre heure. |
+| Vous ne pouvez pas ajouter d’événement                                    | **Les membres peuvent modifier** est désactivé pour cet agenda. Demandez à un administrateur.              |
+| Pas de **Nouvel agenda partagé**                                          | Vous n’êtes pas administrateur de l’espace de travail. Demandez à l’un d’eux de le créer.                  |
+| Deux réservations en même temps                                           | **Pas de double réservation** est désactivé, ou un des événements n’est pas marqué comme occupé.           |
+| Votre réservation a disparu                                               | Un autre membre peut la supprimer. Demandez à l’équipe.                                                    |
+
+## Et ensuite ?
+
+- [Créer, déplacer ou supprimer un événement](../create-an-event/)
+- [Organiser vos agendas](../organize-your-calendars/)
+- [Connecter une application d’agenda](../connect-a-calendar-app/)

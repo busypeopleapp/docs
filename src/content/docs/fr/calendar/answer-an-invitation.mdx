@@ -1,0 +1,104 @@
+---
+title: Répondre à une invitation
+description: Dire oui, peut-être ou non à un événement, pour une date ou toute une série, avec ou sans compte.
+sidebar: { order: 5 }
+translationOf: '9d0e9d0b66e0'
+---
+
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import Check from '@lucide/astro/icons/check';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+import House from '@lucide/astro/icons/house';
+import X from '@lucide/astro/icons/x';
+
+Quelqu’un vous invite à un événement. Répondre prend un clic, et l’organisateur sait combien de personnes attendre.
+
+## Qu’est-ce qu’une invitation ?
+
+Une **invitation** est un événement que quelqu’un d’autre a créé, et dans lequel cette personne a mis votre nom. Il s’affiche tout de suite dans votre agenda par défaut, en italique, jusqu’à votre réponse.
+
+| Votre réponse                        | Ce qu’elle fait                                                                |
+| ------------------------------------ | ------------------------------------------------------------------------------ |
+| **Accepter** <Check />               | Vous venez. Les autres vous voient occupé(e) à ce moment-là                    |
+| **Peut-être** <CircleQuestionMark /> | Vous n’êtes pas sûr(e). Vous êtes quand même occupé(e), pour garder le créneau |
+| **Refuser** <X />                    | Vous ne venez pas. Vous restez libre                                           |
+
+## Répondre depuis l’agenda
+
+Un point sur **Agenda** <CalendarRange /> indique qu’une invitation vous attend.
+
+1. Dans le menu de l’agenda, cliquez sur **Accueil** <House />. Le nombre à côté est celui des invitations.
+2. Sous **Invitations**, cliquez sur **Accepter**, **Peut-être** ou **Refuser**.
+
+## Répondre avec un commentaire
+
+1. Dans votre agenda, cliquez sur l’événement, puis sur **Répondre**.
+2. Dans **Commentaire**, écrivez ce que l’organisateur doit savoir. C’est facultatif.
+3. Cliquez sur **Accepter**, **Peut-être** ou **Refuser**.
+
+![L’invitation Vérifier les affiches : un commentaire, et les boutons Accepter, Peut-être, Refuser et Retirer de mon agenda.](../../../../assets/screenshots/fr/calendar/answer-light.webp)
+![L’invitation Vérifier les affiches : un commentaire, et les boutons Accepter, Peut-être, Refuser et Retirer de mon agenda.](../../../../assets/screenshots/fr/calendar/answer-dark.webp)
+
+L’organisateur reçoit une notification. Les autres personnes invitées voient aussi votre réponse et votre commentaire.
+
+**Vous avez changé d’avis ?** Ouvrez à nouveau l’événement, et cliquez sur une autre réponse.
+
+## Si l’événement se répète
+
+BusyPeople demande pour quoi vous répondez, sous **Répondre pour** :
+
+- **Cet événement :** cette date seulement. Par exemple, vous venez tous les lundis sauf le prochain.
+- **Tous les événements :** toute la série.
+
+## Répondre sans compte
+
+Vous avez reçu l’invitation par e-mail, d’un espace de travail dont vous n’êtes pas membre :
+
+1. Dans l’e-mail, cliquez sur **Oui**, **Peut-être** ou **Non**. Une page s’ouvre. Rien n’est encore envoyé.
+2. Ajoutez un commentaire si vous voulez.
+3. Cliquez sur **Confirmer ma réponse**.
+
+![La page d’une personne externe : l’événement Point avec le traiteur, les réponses Oui, Peut-être et Non, et un commentaire.](../../../../assets/screenshots/fr/calendar/guest-answer-light.webp)
+![La page d’une personne externe : l’événement Point avec le traiteur, les réponses Oui, Peut-être et Non, et un commentaire.](../../../../assets/screenshots/fr/calendar/guest-answer-dark.webp)
+
+Pour changer de réponse plus tard, rouvrez le même e-mail. Le fichier qui l’accompagne, `invite.ics`, ajoute l’événement à votre propre agenda.
+
+> [!NOTE]
+> Ces liens sont à vous. Toute personne qui a l’e-mail peut répondre en votre nom : ne le transférez pas.
+
+## Un exemple
+
+Karim invite Alice à « Vérifier les affiches », jeudi à 14 h. Elle voit un point sur l’agenda, ouvre **Accueil**, et hésite : le traiteur peut avoir du retard. Elle clique sur l’événement, écrit « Je viens si le traiteur est à l’heure », et répond **Peut-être**. Karim le voit aussitôt, et garde le créneau.
+
+## Essayez vous-même
+
+1. Demandez à une personne de votre équipe de vous inviter à un événement « Test ».
+2. Ouvrez **Accueil** <House /> dans l’agenda, et cliquez sur **Peut-être**.
+3. Dans votre agenda, cliquez sur l’événement, puis sur **Répondre**. Écrivez un commentaire, et cliquez sur **Accepter**.
+
+L’événement n’est plus en italique, et l’autre personne voit votre commentaire. Demandez-lui de supprimer l’événement.
+
+## Aller plus loin
+
+- **Masquer ceux que vous avez refusés :** s’il y en a, le bouton **Refusées** au-dessus de la grille les affiche ou les masque.
+- **Retirer de mon agenda** refuse l’événement et l’enlève de votre agenda, même parmi les refusés. Pour le revoir, il faut y répondre à nouveau, depuis la notification ou l’e-mail.
+- **L’heure a changé :** votre réponse est effacée, et on vous redemande. Un nouveau titre ou un nouveau lieu la garde.
+- **Aucune autre heure** ne peut être proposée avec la réponse. Écrivez-la dans le commentaire.
+- **Le commentaire** accepte jusqu’à 500 caractères.
+- **Pour une série,** une personne externe répond une fois, pour toutes les dates.
+- **Ensuite :** quand l’événement est terminé ou annulé, les liens de l’e-mail n’acceptent plus de réponse.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                             | Pourquoi, et que faire                                                                               |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Pas d’événement dans votre agenda                                                      | Les invitations vont dans votre agenda par défaut, le premier sous **Mes agendas**. Ouvrez celui-là. |
+| **Cet événement a changé depuis votre réponse. Vérifiez-le, puis répondez à nouveau.** | L’organisateur l’a changé entre-temps. Lisez la nouvelle heure, puis répondez.                       |
+| **Cet événement a été annulé.**                                                        | Il n’aura pas lieu, ou vous n’êtes plus invité(e). Il n’y a rien à faire.                            |
+| **Cet événement est terminé.**                                                         | Il est trop tard pour répondre.                                                                      |
+| Vous répondez depuis l’e-mail, et l’organisateur ne voit rien                          | Il faut cliquer sur **Confirmer ma réponse** sur la page.                                            |
+
+## Et ensuite ?
+
+- [Se repérer dans l’agenda](../find-your-way/)
+- [Prévoir un appel dans l’agenda](../../calls/call-from-an-event/)

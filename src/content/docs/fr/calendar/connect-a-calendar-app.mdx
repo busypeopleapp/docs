@@ -1,0 +1,116 @@
+---
+title: Connecter une application d’agenda
+description: Voir vos événements BusyPeople sur votre téléphone, ou dans Google Agenda, Outlook, le Calendrier d’Apple ou Thunderbird.
+sidebar: { order: 9 }
+translationOf: '238fa3d71077'
+---
+
+import Copy from '@lucide/astro/icons/copy';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Smartphone from '@lucide/astro/icons/smartphone';
+
+Vous regardez déjà un agenda sur votre téléphone ? Vos événements BusyPeople peuvent y apparaître, à côté des autres.
+
+## Que fait cette connexion ?
+
+Une **application d’agenda** est le programme qui montre vos rendez-vous sur un téléphone ou un ordinateur. Une fois connectée, elle vient lire régulièrement vos événements BusyPeople. Elle peut aussi vous prévenir avant une réunion, ce que BusyPeople ne fait pas.
+
+Elle ne fait que **lire**. Pour créer ou changer un événement, revenez dans BusyPeople.
+
+Il y a deux façons, et c’est votre application qui décide laquelle :
+
+| Votre application                                                                       | Façon                                  | Ce que vous obtenez        |
+| --------------------------------------------------------------------------------------- | -------------------------------------- | -------------------------- |
+| Calendrier sur **iPhone**, **iPad** ou **Mac**, **Thunderbird**, **Android** avec DAVx5 | [Un compte](#connecter-avec-un-compte) | Tous vos agendas d’un coup |
+| **Google Agenda**, **Outlook**                                                          | [Un lien](#connecter-avec-un-lien)     | Un agenda par lien         |
+
+## Connecter avec un compte
+
+Cela s’appelle un **compte CalDAV** : CalDAV est la langue que ces applications parlent avec un agenda.
+
+### 1. Obtenir les trois informations
+
+1. Dans le menu de l’agenda, cliquez sur **Connecter une application d’agenda** <Smartphone />.
+2. Cliquez sur **Nouveau mot de passe d’application**.
+3. Dans **Application ou appareil**, écrivez à quoi il sert, comme « iPhone », et cliquez sur **Créer le mot de passe**.
+
+![La fenêtre Connecter une application d’agenda : le serveur, le nom d’utilisateur, le mot de passe, et l’avertissement Copiez le mot de passe maintenant.](../../../../assets/screenshots/fr/calendar/app-password-light.webp)
+![La fenêtre Connecter une application d’agenda : le serveur, le nom d’utilisateur, le mot de passe, et l’avertissement Copiez le mot de passe maintenant.](../../../../assets/screenshots/fr/calendar/app-password-dark.webp)
+
+Vous avez un **Serveur**, un **Nom d’utilisateur** et un **Mot de passe**, chacun avec un bouton **Copier** <Copy />. Un **mot de passe d’application** n’ouvre que vos agendas, et seulement pour les lire : ce n’est pas celui avec lequel vous vous connectez.
+
+> [!IMPORTANT]
+> Le mot de passe n’est affiché qu’une fois. Gardez la fenêtre ouverte jusqu’à ce que votre application soit connectée.
+
+### 2. Les donner à votre application
+
+| Application    | Où aller                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| iPhone ou iPad | **Réglages** → **Calendrier** → **Comptes** → **Ajouter un compte** → **Autre** → **Ajouter un compte CalDAV**   |
+| Mac            | **Calendrier** → **Réglages** → **Comptes** → **+** → **Autre compte CalDAV**, avec le type de compte **Manuel** |
+| Thunderbird    | **Nouvel agenda** → **Sur le réseau**, avec le nom d’utilisateur, puis l’adresse du serveur comme emplacement    |
+| Android        | Installez l’application DAVx5, puis **Ajouter un compte** → **Connexion avec une URL et un nom d’utilisateur**   |
+
+Collez les trois informations. Les noms peuvent varier un peu selon la version de votre application. La fenêtre montre les mêmes étapes, sous **Comment le configurer**.
+
+## Connecter avec un lien
+
+1. Dans le menu de l’agenda, cliquez sur le <Ellipsis /> à côté d’un agenda, puis sur **Ajouter à une application d’agenda**.
+2. Sous **Ajouter par lien**, cliquez sur **Créer le lien**.
+3. Copiez le lien : il n’est affiché qu’une fois.
+4. Donnez-le à votre application :
+    - **Google Agenda**, sur un ordinateur : **Autres agendas** → **+** → **À partir de l’URL**, puis collez le lien.
+    - **Une autre application** sur cet appareil : cliquez sur **Ouvrir dans mon application d’agenda**.
+    - **Outlook** : cherchez comment s’abonner à un calendrier à partir du web, et collez le lien.
+
+> [!WARNING]
+> Toute personne qui a ce lien peut lire cet agenda, sans se connecter. Ne l’envoyez à personne.
+
+## Déconnecter une application
+
+| Façon     | Que faire                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Un compte | **Connecter une application d’agenda** <Smartphone />, puis **Révoquer** à côté du nom de l’application ou de l’appareil |
+| Un lien   | Le <Ellipsis /> de l’agenda, **Ajouter à une application d’agenda**, puis **Révoquer le lien**                           |
+
+Faites-le dès que vous perdez un téléphone, ou si quelqu’un d’autre a vu un lien. L’application ne reçoit alors plus vos événements.
+
+## Un exemple
+
+Alice a un iPhone. Sur son ordinateur, elle crée un mot de passe nommé « iPhone ». Sur le téléphone, elle ajoute un compte CalDAV avec. « Alice Martin », « Personnel », « Salle de réunion » et le projet « Portes ouvertes » apparaissent dans son application Calendrier, et elle choisit d’être prévenue 10 minutes avant.
+
+Karim utilise Google Agenda. Il crée un lien pour son agenda, et le colle. Un seul lui suffit.
+
+## Essayez vous-même
+
+1. Créez un lien pour un de vos agendas, et ajoutez-le à votre application.
+2. Cherchez un de vos événements : il y est. Certaines applications prennent quelques minutes, ou plus.
+3. Vous n’en voulez plus ? Cliquez sur **Révoquer le lien**, et retirez l’agenda de votre application.
+
+## Aller plus loin
+
+- **Quand c’est mis à jour :** votre application décide, souvent toutes les heures environ. Google Agenda peut prendre plus de temps. Pour un changement de dernière minute, regardez dans BusyPeople.
+- **Ce que contient le compte :** vos propres agendas, les agendas partagés de votre liste dont vous pouvez lire les événements, et vos projets. Pas les agendas des autres personnes.
+- **Ce que peut contenir un lien :** un agenda à vous, un agenda partagé dont vous pouvez lire les événements, ou un projet : cliquez sur le <Ellipsis /> à côté de lui, sous **Projets**.
+- **Quels événements :** d’il y a un an à cinq ans plus tard. Vos invitations sont dans votre agenda par défaut.
+- **Ce qui est caché :** les événements privés des autres s’affichent comme « Occupé ». Les participants sont nommés sans leur adresse e-mail, et les personnes externes n’apparaissent pas.
+- **Les projets :** ce qui est terminé a un ✓, et rien ne vous rend occupé.
+- **Combien :** jusqu’à 20 mots de passe d’application. Faites-en un par appareil, pour pouvoir en révoquer un sans toucher aux autres.
+- **Un seul lien par agenda :** **Créer un nouveau lien** remplace le précédent, qui ne fonctionne plus.
+- **Chaque espace de travail** se connecte séparément.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                                                    | Pourquoi, et que faire                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Votre application refuse le mot de passe                                                                                      | Utilisez le mot de passe d’application, pas celui de votre connexion, et votre adresse e-mail comme nom d’utilisateur. Copiez-les, ne les tapez pas. |
+| Vous avez fermé la fenêtre trop tôt                                                                                           | Le mot de passe ne peut plus être affiché. Révoquez-le, et créez-en un autre.                                                                        |
+| Un nouvel événement n’est pas dans l’application                                                                              | Elle ne l’a pas encore lu. Attendez une heure, ou actualisez-la si elle a un bouton pour cela.                                                       |
+| Vous ne pouvez pas changer un événement dans l’application                                                                    | Elle est en lecture seule. Changez-le dans BusyPeople.                                                                                               |
+| **Les administrateurs de cet espace de travail ont désactivé la synchronisation des agendas avec les applications d’agenda.** | Demandez à un administrateur. Ce que vous aviez connecté est en pause, et revient quand la synchronisation est réactivée.                            |
+| **Vous avez atteint le nombre maximal de mots de passe d’application. Révoquez-en un que vous n’utilisez plus.**              | Révoquez un des 20, puis créez le nouveau.                                                                                                           |
+
+## Et ensuite ?
+
+- [Se repérer dans l’agenda](../find-your-way/)
+- [Organiser vos agendas](../organize-your-calendars/)

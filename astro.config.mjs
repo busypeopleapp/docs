@@ -62,6 +62,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'calls' } }],
                 },
                 {
+                    label: 'Calendar',
+                    translations: { fr: 'Agenda' },
+                    items: [{ autogenerate: { directory: 'calendar' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

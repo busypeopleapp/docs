@@ -2,7 +2,7 @@
 title: Terminer la liste « Pour bien démarrer »
 description: Les huit étapes qui vous attendent sur l’accueil la première fois, à quoi sert chacune, et lesquelles comptent le plus.
 sidebar: { order: 7 }
-translationOf: '05f97710c3ac'
+translationOf: '698f7ed962dd'
 ---
 
 La première fois que vous ouvrez un espace de travail, l’accueil montre une liste appelée **Pour bien démarrer**. Elle a jusqu’à huit étapes courtes. Une fois qu’elles sont faites, votre équipe sait qui vous êtes, et votre appareil est prêt pour les discussions et les appels.
@@ -26,7 +26,7 @@ Vous n’avez pas à tout faire d’un coup : la liste vous attend sur l’accue
 | **Activer le chiffrement sur cet appareil** | Lire et écrire des messages directs et dans les groupes privés                                                                                                                                |
 | **Tout trouver avec ⌘K** (ou **Ctrl+K**)    | Essayer [la recherche](../find-anything/) qui vous emmène partout                                                                                                                             |
 | **Configurer votre caméra et votre micro**  | Vérifier votre image et votre son avant votre premier appel. _Facultatif_                                                                                                                     |
-| **Ajouter votre agenda à votre téléphone**  | Voir vos événements BusyPeople dans votre application d’agenda habituelle. _Facultatif_                                                                                                       |
+| **Ajouter votre agenda à votre téléphone**  | Voir vos événements BusyPeople dans votre [application d’agenda habituelle](../../calendar/connect-a-calendar-app/). _Facultatif_                                                             |
 
 > [!TIP]
 > Peu de temps ? Faites **Indiquer votre nom**, **Choisir votre fuseau horaire** et **Activer le chiffrement sur cet appareil**. Sans chiffrement, vous ne pouvez pas lire les messages directs qu’on vous envoie.
@@ -53,7 +53,7 @@ L’accueil vous aide aussi à rencontrer votre équipe :
 
 - **Par où commencer** : les pages que votre équipe veut faire lire d’abord aux nouveaux. Ce bloc n’apparaît que si votre équipe en a choisi.
 - **Découvrez votre équipe** : les personnes de vos groupes et de vos projets.
-- **Votre calendrier** : créez votre premier événement, et abonnez-vous aux agendas de l’équipe.
+- **Votre calendrier** : créez votre premier événement, et [abonnez-vous aux agendas de l’équipe](../../calendar/shared-calendars/).
 - **Restez en contact** : les canaux publics que vous pouvez rejoindre.
 
 ## Masquer la liste, ou la recommencer

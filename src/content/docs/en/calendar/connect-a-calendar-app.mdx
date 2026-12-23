@@ -1,0 +1,115 @@
+---
+title: Connect a calendar app
+description: See your BusyPeople events on your phone, or in Google Calendar, Outlook, Apple Calendar or Thunderbird.
+sidebar: { order: 9 }
+---
+
+import Copy from '@lucide/astro/icons/copy';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Smartphone from '@lucide/astro/icons/smartphone';
+
+You already look at a calendar on your phone? Your BusyPeople events can appear there, beside the others.
+
+## What does connecting do?
+
+A **calendar app** is the program that shows your appointments on a phone or a computer. Once connected, it comes and reads your BusyPeople events regularly. It can also alert you before a meeting, which BusyPeople doesn't do.
+
+It only **reads**. To create or change an event, come back to BusyPeople.
+
+There are two ways, and your app decides which one:
+
+| Your app                                                                             | Way                                    | What you get               |
+| ------------------------------------------------------------------------------------ | -------------------------------------- | -------------------------- |
+| Calendar on **iPhone**, **iPad** or **Mac**, **Thunderbird**, **Android** with DAVx5 | [An account](#connect-with-an-account) | All your calendars at once |
+| **Google Calendar**, **Outlook**                                                     | [A link](#connect-with-a-link)         | One calendar for each link |
+
+## Connect with an account
+
+It's called a **CalDAV account**: CalDAV is the language that these apps speak with a calendar.
+
+### 1. Get the three pieces of information
+
+1. In the calendar menu, click **Connect a calendar app** <Smartphone />.
+2. Click **New app password**.
+3. In **App or device**, write what it's for, such as "iPhone", and click **Create password**.
+
+![The window Connect a calendar app: the server, the user name, the password, and the warning Copy the password now.](../../../../assets/screenshots/en/calendar/app-password-light.webp)
+![The window Connect a calendar app: the server, the user name, the password, and the warning Copy the password now.](../../../../assets/screenshots/en/calendar/app-password-dark.webp)
+
+You have a **Server**, a **User name** and a **Password**, each with a button **Copy** <Copy />. An **app password** only opens your calendars, and only for reading: it isn't the one you sign in with.
+
+> [!IMPORTANT]
+> The password is shown only once. Keep the window open until your app is connected.
+
+### 2. Give them to your app
+
+| App            | Where to go                                                                                                     |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| iPhone or iPad | **Settings** → **Calendar** → **Accounts** → **Add account** → **Other** → **Add CalDAV account**               |
+| Mac            | **Calendar** → **Settings** → **Accounts** → **+** → **Other CalDAV account**, with the account type **Manual** |
+| Thunderbird    | **New calendar** → **On the network**, with the user name, then the server's address as the location            |
+| Android        | Install the app DAVx5, then **Add account** → **Login with URL and user name**                                  |
+
+Paste the three pieces of information. The names can vary a little with the version of your app. The window shows the same steps, under **How to set it up**.
+
+## Connect with a link
+
+1. In the calendar menu, click the <Ellipsis /> beside a calendar, then **Add to a calendar app**.
+2. Under **Add by link**, click **Create link**.
+3. Copy the link: it's shown only once.
+4. Give it to your app:
+    - **Google Calendar**, on a computer: **Other calendars** → **+** → **From URL**, then paste the link.
+    - **Another app** on this device: click **Open in my calendar app**.
+    - **Outlook**: look for the way to subscribe to a calendar from the web, and paste the link.
+
+> [!WARNING]
+> Whoever has this link can read this calendar, without signing in. Don't send it to anyone.
+
+## Disconnect an app
+
+| Way        | What to do                                                                                      |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| An account | **Connect a calendar app** <Smartphone />, then **Revoke** beside the name of the app or device |
+| A link     | The <Ellipsis /> of the calendar, **Add to a calendar app**, then **Revoke link**               |
+
+Do it as soon as you lose a phone, or if a link has been seen by someone else. The app then stops receiving your events.
+
+## An example
+
+Alice has an iPhone. On her computer, she creates a password named "iPhone". On the phone, she adds a CalDAV account with it. "Alice Martin", "Personal", "Meeting room" and the project "Open day" appear in her Calendar app, and she chooses to be alerted 10 minutes before.
+
+Karim uses Google Calendar. He creates a link for his calendar, and pastes it. One is enough for him.
+
+## Try it yourself
+
+1. Create a link for one of your calendars, and add it to your app.
+2. Look for one of your events: it's there. Some apps take a few minutes, or more.
+3. You don't want it any more? Click **Revoke link**, and remove the calendar from your app.
+
+## Go further
+
+- **When it's updated:** your app decides, often about every hour. Google Calendar can take longer. For a last-minute change, look in BusyPeople.
+- **What the account holds:** your own calendars, the shared ones of your list whose events you can read, and your projects. Not your colleagues' calendars.
+- **What a link can hold:** a calendar of yours, a shared one whose events you can read, or a project: click the <Ellipsis /> beside it, under **Projects**.
+- **Which events:** from one year ago to five years ahead. Your invitations are in your default calendar.
+- **What is hidden:** the private events of others show as "Busy". Attendees are named without their email address, and external people don't appear.
+- **Projects:** what is done has a ✓, and nothing makes you busy.
+- **How many:** up to 20 app passwords. Make one for each device, so that you can revoke one without touching the others.
+- **One link for each calendar:** **Create a new link** replaces the previous one, which stops working.
+- **Each workspace** is connected separately.
+
+## It doesn't work
+
+| You see                                                                      | Why, and what to do                                                                                                      |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Your app refuses the password                                                | Use the app password, not the one you sign in with, and your email address as the user name. Copy them, don't type them. |
+| You closed the window too soon                                               | The password can't be shown again. Revoke it, and create another one.                                                    |
+| A new event isn't in the app                                                 | It hasn't read them yet. Wait an hour, or refresh it if it has a button for that.                                        |
+| You can't change an event in the app                                         | It's read-only. Change it in BusyPeople.                                                                                 |
+| **This workspace’s admins turned off syncing calendars with calendar apps.** | Ask an administrator. What you had connected is paused, and comes back when they turn it on again.                       |
+| **You have the most app passwords allowed. Revoke one you no longer use.**   | Revoke one of the 20, then create the new one.                                                                           |
+
+## Where to go next
+
+- [Find your way in the calendar](../find-your-way/)
+- [Organize your calendars](../organize-your-calendars/)

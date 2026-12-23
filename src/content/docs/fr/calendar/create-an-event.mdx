@@ -1,0 +1,116 @@
+---
+title: Créer, déplacer ou supprimer un événement
+description: Noter une réunion dans votre agenda, changer son heure, et choisir ce que les autres en voient.
+sidebar: { order: 2 }
+translationOf: 'dbade8e4d407'
+---
+
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Pencil from '@lucide/astro/icons/pencil';
+import Plus from '@lucide/astro/icons/plus';
+import Trash from '@lucide/astro/icons/trash';
+
+Un titre et une heure suffisent. Vous pouvez ajouter le reste maintenant, ou plus tard.
+
+## Qu’est-ce qu’un événement ?
+
+Un **événement** est quelque chose qui se passe à un moment donné : une réunion, une visite, un rendez-vous chez le dentiste, une semaine de vacances. C’est une ligne de votre carnet, qui peut aussi contenir un lieu, des notes, des personnes et un appel.
+
+## Avant de commencer
+
+Vous pouvez ajouter des événements à vos propres agendas. Dans un [agenda partagé](../shared-calendars/), cela dépend de ses réglages.
+
+## Créer un événement
+
+1. Ouvrez l’agenda, et cliquez sur **Nouvel événement** <Plus />.
+2. Écrivez un **Titre**.
+3. Choisissez le **Début** et la **Fin**.
+4. Cliquez sur **Enregistrer**.
+
+![La fenêtre Nouvel événement, avec un titre, un début, une fin et un lieu.](../../../../assets/screenshots/fr/calendar/new-event-light.webp)
+![La fenêtre Nouvel événement, avec un titre, un début, une fin et un lieu.](../../../../assets/screenshots/fr/calendar/new-event-dark.webp)
+
+L’événement apparaît dans la grille.
+
+**Plus vite, avec la souris :** dans la vue **Jour** ou **Semaine**, appuyez sur l’heure de début, glissez jusqu’à l’heure de fin, et relâchez. La fenêtre s’ouvre avec ces heures. Un simple clic ne suffit pas. Dans la vue **Mois**, cliquez sur un jour.
+
+## À quoi sert chaque champ
+
+| Champ                                    | Que mettre dedans                                                                                              |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Titre**                                | Quelques mots que tout le monde comprend : « Point avec le traiteur » plutôt que « Réunion »                   |
+| **Journée**                              | Activez-le pour un congé, un jour férié ou un salon : il n’y a plus d’heures, seulement des jours              |
+| **Répétition**                           | Pour ce qui revient, comme une réunion chaque semaine. Voyez [Répéter un événement](../repeat-an-event/)       |
+| **Agenda**                               | Celui où il va. Choisissez-le maintenant : on ne peut plus le changer ensuite                                  |
+| **Lieu**                                 | Une salle, une adresse, ou l’adresse web d’une réunion                                                         |
+| **Ajouter un appel**                     | Un appel qui s’ouvre avec l’événement. Voyez [Prévoir un appel dans l’agenda](../../calls/call-from-an-event/) |
+| **Description**                          | L’ordre du jour, ce qu’il faut apporter, les liens utiles                                                      |
+| **Participants**, **Inviter par e-mail** | Qui vient. Voyez [Inviter des personnes et trouver un moment](../invite-people/)                               |
+| **Afficher comme occupé**                | Activé : vous êtes pris(e) à ce moment-là. Désactivé : c’est pour information, et vous restez libre            |
+| **Privé**                                | Les autres voient un créneau occupé, sans son titre ni ses détails, même dans un agenda qu’ils peuvent lire    |
+| **Statut**                               | **Confirmé**, **Provisoire** quand ce n’est pas certain, **Annulé** quand ça n’aura pas lieu                   |
+
+## Déplacer ou modifier un événement
+
+- **À une autre heure :** dans la grille, prenez l’événement et déposez-le à sa nouvelle heure.
+- **Plus long ou plus court :** dans la vue **Jour** ou **Semaine**, tirez son bord du haut ou du bas.
+- **Tout le reste :** cliquez sur l’événement, puis sur **Modifier** <Pencil />. Changez ce que vous voulez, et cliquez sur **Enregistrer**.
+
+![L’événement Point avec le traiteur, avec son heure, son appel, ses participants, et les boutons Supprimer et Modifier.](../../../../assets/screenshots/fr/calendar/event-light.webp)
+![L’événement Point avec le traiteur, avec son heure, son appel, ses participants, et les boutons Supprimer et Modifier.](../../../../assets/screenshots/fr/calendar/event-dark.webp)
+
+Si des personnes sont invitées, BusyPeople demande **Changer l’horaire ?** avant de le déplacer : elles devront répondre à nouveau.
+
+## Annuler ou supprimer un événement
+
+| Vous voulez          | Faites ceci                                                    | Ce que voient les personnes invitées                |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| En garder une trace  | **Modifier** <Pencil />, puis **Statut** : **Annulé**          | Il quitte leur agenda. Il reste barré dans le vôtre |
+| Le faire disparaître | Cliquez dessus, puis sur **Supprimer** <Trash />, et confirmez | Il quitte leur agenda, et le vôtre                  |
+
+> [!CAUTION]
+> Un événement supprimé ne peut pas être récupéré. Si vous risquez d’en avoir besoin, annulez-le plutôt.
+
+## Un exemple
+
+Alice doit visiter la salle mardi. Dans la vue **Semaine**, elle glisse de 14 h à 15 h 30 le mardi, écrit « Visite de la salle », et note « Mairie, deuxième étage » dans **Lieu**. La mairie rappelle : ce sera mercredi. Elle fait glisser l’événement sur mercredi. Il garde sa durée et son lieu.
+
+Vendredi, elle va chez le dentiste. Elle active **Privé** : ses collègues verront qu’elle est occupée, et rien d’autre.
+
+## Essayez vous-même
+
+1. Dans votre propre agenda, créez un événement « Test » demain à 9 h.
+2. Faites-le glisser à 11 h.
+3. Cliquez dessus, puis sur **Modifier** <Pencil />. Ajoutez un lieu, et enregistrez.
+4. Cliquez encore dessus, puis sur **Supprimer** <Trash />.
+
+Votre agenda est comme avant, et personne n’a été prévenu.
+
+## Aller plus loin
+
+- **Par défaut,** **Nouvel événement** <Plus /> propose la prochaine heure, pour une heure.
+- **La fin suit :** quand vous changez le début dans la fenêtre, la fin se déplace aussi, et la durée reste la même.
+- **Des pas de 15 minutes** avec la souris. Dans la fenêtre, écrivez l’heure que vous voulez.
+- **Un événement sur la journée** ne vous rend pas occupé, sauf si vous activez **Afficher comme occupé**, et ne peut pas avoir d’appel. Pour en créer un avec la souris, cliquez dans la ligne au-dessus des heures, ou glissez sur plusieurs jours.
+- **Le menu d’un événement :** un clic droit dessus, ou son <Ellipsis />, propose **Voir**, **Modifier** et **Supprimer**.
+- **Une adresse web** dans le lieu ou la description devient le lien de l’événement.
+- **Privé et pas occupé :** les autres ne voient pas du tout l’événement.
+- **Limites :** 200 caractères pour le titre, 500 pour le lieu, 10 000 pour la description, et 50 000 événements dans un agenda.
+- **Changer un événement d’agenda** n’est pas possible : créez-le à nouveau dans le bon, puis supprimez le premier.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                                       | Pourquoi, et que faire                                                                                                                            |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Faites glisser sur une plage horaire pour créer un événement.**                                | Vous avez cliqué. Appuyez, glissez jusqu’à l’heure de fin, puis relâchez. Ou utilisez **Nouvel événement** <Plus />.                              |
+| **Cet événement est en dehors des heures de travail de votre espace de travail et sera refusé…** | Votre espace de travail n’accepte les événements que pendant ses heures de travail. Choisissez une autre heure, ou activez **Journée**.           |
+| Un message en anglais avec « conflict », ou « a busy event at that time »                        | L’agenda refuse deux événements en même temps, comme une [salle de réunion](../shared-calendars/#réserver-une-salle). Choisissez une autre heure. |
+| **Enregistrer** ne fait rien                                                                     | Remontez en haut de la fenêtre : la raison y est écrite, ou sous un champ.                                                                        |
+| **Répétition** est vide                                                                          | L’événement ne se répète pas. C’est normal.                                                                                                       |
+| Pas de **Modifier**, et l’événement ne bouge pas                                                 | Il n’est pas à vous, ou l’agenda est en lecture seule pour vous. Demandez à son organisateur.                                                     |
+
+## Et ensuite ?
+
+- [Répéter un événement](../repeat-an-event/)
+- [Inviter des personnes et trouver un moment](../invite-people/)
+- [Prévoir un appel dans l’agenda](../../calls/call-from-an-event/)

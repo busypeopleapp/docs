@@ -94,13 +94,23 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 ## Calendar
 
-**Event**: something at a date and time, with people invited if you like. _Example: "Weekly meeting", on Thursday at 10:00._
+**Calendar**: a grid of days and hours that holds events. You have one from the start, and can create others. See [Find your way in the calendar](../../calendar/find-your-way/).
 
-**Shared calendar**: a calendar the team can subscribe to. _Example: the meeting room, or days off._
+**Event**: something at a date and time, with people invited if you like. _Example: "Weekly meeting", on Monday at 10:00._ See [Create, move or delete an event](../../calendar/create-an-event/).
+
+**Repeating event**: one event that comes back by a rule, such as every Monday. Its dates make a **series**. See [Repeat an event](../../calendar/repeat-an-event/).
+
+**Invitation**: the question "Will you come?", asked with an event. See [Answer an invitation](../../calendar/answer-an-invitation/).
+
+**Organizer** and **attendees**: the person who created an event, and the people invited to it. See [Invite people and find a time](../../calendar/invite-people/).
+
+**Shared calendar**: a calendar the team can subscribe to. _Example: the meeting room, or days off._ See [Shared calendars, and booking a room](../../calendar/shared-calendars/).
 
 **Subscribe**: add a shared calendar to your own list, to see its events next to yours.
 
-**Busy**: what the others see of a private event: its time, without its title.
+**Busy**: what the others see of a private event: its time, without its title. See [Organize your calendars](../../calendar/organize-your-calendars/).
+
+**CalDAV**: the language that calendar apps use to read a calendar. See [Connect a calendar app](../../calendar/connect-a-calendar-app/).
 
 ## Your account
 

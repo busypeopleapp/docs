@@ -1,0 +1,97 @@
+---
+title: Répéter un événement
+description: Créer une seule fois une réunion qui revient, et changer une date sans toucher aux autres.
+sidebar: { order: 3 }
+translationOf: '692616df5d8b'
+---
+
+import Pencil from '@lucide/astro/icons/pencil';
+import Trash from '@lucide/astro/icons/trash';
+
+Une réunion tous les lundis ne s’écrit qu’une fois. L’agenda remplit les autres lundis.
+
+## Qu’est-ce qu’un événement périodique ?
+
+Un **événement périodique** est un seul événement avec une règle : « tous les lundis », « le 5 de chaque mois ». Toutes ses dates forment une **série**. Pensez à un abonnement à un magazine : vous vous abonnez une fois, et les numéros arrivent tout seuls.
+
+Il sert à ce qui revient vraiment à un rythme régulier. Pour trois réunions à des dates sans lien entre elles, créez trois événements.
+
+## Faire répéter un événement
+
+1. Créez un événement à sa **première** date, ou ouvrez-en un et cliquez sur **Modifier** <Pencil />.
+2. Dans **Répétition**, choisissez le rythme. Les choix suivent la date de l’événement.
+3. Cliquez sur **Enregistrer**.
+
+| Choix                                                | Pour un événement le lundi 11 janvier |
+| ---------------------------------------------------- | ------------------------------------- |
+| **Tous les jours**                                   | Chaque jour, week-ends compris        |
+| **Chaque semaine le** lundi                          | Tous les lundis                       |
+| **Tous les jours de semaine (du lundi au vendredi)** | Du lundi au vendredi                  |
+| **Chaque mois…**                                     | Le 11 de chaque mois                  |
+| **Chaque année le…**                                 | Chaque 11 janvier                     |
+| **Personnaliser…**                                   | Votre propre règle                    |
+
+## Faire votre propre règle
+
+1. Dans **Répétition**, choisissez **Personnaliser…**.
+2. Dans **Tous les** et **Période**, indiquez le rythme : « 2 » et **semaines** veut dire une semaine sur deux.
+3. Pour des semaines, choisissez les jours sous **Les**. Pour des mois, choisissez la date, ou **le même jour de la semaine**, comme le deuxième lundi.
+4. Sous **Fin**, choisissez **Jamais**, **À une date**, ou **Après un nombre de fois**.
+5. Cliquez sur **Terminé**, puis sur **Enregistrer**.
+
+![La fenêtre Répétition personnalisée : toutes les 2 semaines le lundi, 10 fois.](../../../../assets/screenshots/fr/calendar/custom-repeat-light.webp)
+![La fenêtre Répétition personnalisée : toutes les 2 semaines le lundi, 10 fois.](../../../../assets/screenshots/fr/calendar/custom-repeat-dark.webp)
+
+## Changer ou supprimer une partie d’une série
+
+Changez, déplacez ou supprimez une des dates comme n’importe quel [autre événement](../create-an-event/). BusyPeople demande alors lesquelles vous visez :
+
+![La question Modifier un événement périodique : Cet événement, Cet événement et les suivants, ou Tous les événements.](../../../../assets/screenshots/fr/calendar/which-events-light.webp)
+![La question Modifier un événement périodique : Cet événement, Cet événement et les suivants, ou Tous les événements.](../../../../assets/screenshots/fr/calendar/which-events-dark.webp)
+
+| Choix                             | Ce qui change                           | Quand l’utiliser                                 |
+| --------------------------------- | --------------------------------------- | ------------------------------------------------ |
+| **Cet événement**                 | Cette date seulement                    | Lundi prochain est férié : la réunion se déplace |
+| **Cet événement et les suivants** | Cette date et toutes celles d’après     | À partir de mars, vous vous voyez à 11 h         |
+| **Tous les événements**           | Toute la série, dates passées comprises | Le titre était faux depuis le début              |
+
+> [!WARNING]
+> Changer l’heure ou la répétition de **tous** les événements annule les changements faits à des dates isolées.
+
+## Un exemple
+
+L’équipe se réunit tous les lundis à 10 h jusqu’aux portes ouvertes. Alice crée « Réunion hebdomadaire » le lundi 11 janvier, choisit **Personnaliser…**, toutes les semaines, et **Après un nombre de fois** : 10. Le 25 janvier, Karim est absent. Elle fait glisser cette réunion sur le mardi et choisit **Cet événement**. Les autres lundis ne bougent pas.
+
+## Essayez vous-même
+
+1. Dans votre propre agenda, créez « Test » demain à 9 h.
+2. Dans **Répétition**, choisissez **Tous les jours**, et enregistrez. Allez à la semaine suivante : il y est chaque jour.
+3. Cliquez sur l’un d’eux, puis sur **Supprimer** <Trash />, et choisissez **Cet événement**. Seul ce jour est vide.
+4. Cliquez sur un autre, puis sur **Supprimer** <Trash />, et choisissez **Tous les événements**.
+
+Il n’y a plus de « Test » dans votre agenda.
+
+## Aller plus loin
+
+- **Le rythme :** de tous les jours à tous les 999 jours, semaines, mois ou ans.
+- **Le nombre de fois :** de 1 à 1 000. **À une date** propose d’abord trois mois plus tard.
+- **Le 29, le 30 et le 31 :** un mois qui n’a pas ce jour est sauté. Un événement le 31 janvier revient le 31 mars, pas à la fin de février.
+- **Heure d’été et heure d’hiver :** une réunion à 9 h reste à 9 h toute l’année.
+- **Les personnes et l’appel** vont avec toute la série. Pour ajouter quelqu’un, enregistrez pour **Tous les événements**.
+- **Les personnes invitées** peuvent répondre pour une date, ou pour toute la série.
+- **Heures de travail :** là où elles sont imposées, seule la première date est vérifiée.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                          | Pourquoi, et que faire                                                                                      |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Pas les jours que vous vouliez                                                      | La règle part de la date de l’événement. Vérifiez sa première date, puis **Répétition**.                    |
+| Un mois n’a pas d’événement                                                         | Il n’a pas de 29, de 30 ou de 31. Choisissez plutôt **le même jour de la semaine** dans **Personnaliser…**. |
+| **Répétition** est vide                                                             | L’événement ne se répète pas.                                                                               |
+| **Les changements de participants s’appliquent à tous les événements de la série.** | On ne peut pas inviter quelqu’un à une seule date. Créez pour cela un événement à part.                     |
+| Une date que vous aviez déplacée est revenue                                        | L’heure ou la répétition de **Tous les événements** a été changée. Déplacez à nouveau cette date.           |
+
+## Et ensuite ?
+
+- [Inviter des personnes et trouver un moment](../invite-people/)
+- [Créer, déplacer ou supprimer un événement](../create-an-event/)

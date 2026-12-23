@@ -1,0 +1,116 @@
+---
+title: Find your way in the calendar
+description: Read your week, move from one day to another, and see what comes next.
+sidebar: { order: 1 }
+---
+
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import ChevronLeft from '@lucide/astro/icons/chevron-left';
+import ChevronRight from '@lucide/astro/icons/chevron-right';
+import House from '@lucide/astro/icons/house';
+import Lock from '@lucide/astro/icons/lock';
+import Shrink from '@lucide/astro/icons/shrink';
+import ZoomIn from '@lucide/astro/icons/zoom-in';
+import ZoomOut from '@lucide/astro/icons/zoom-out';
+
+Your meetings, your appointments and your team's dates are in the calendar. Open it with the icon **Calendar** <CalendarRange />.
+
+## What is a calendar?
+
+A **calendar** is a diary: a grid of days and hours, in which you write what happens and when. Each thing written in it is an **event**: a meeting, a visit, a day off.
+
+You can have several, like several diaries on a desk:
+
+| In the menu      | What you find there                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------ |
+| **My calendars** | Yours. The first one bears your name: it's your **default calendar**, already made for you       |
+| **Shared**       | Those of the whole team, such as the meeting room or the days off                                |
+| **Other people** | Your colleagues' calendars that you added. A <Lock /> means that you only see when they are busy |
+| **Projects**     | The dates of your projects, that you can show over a calendar                                    |
+
+A calendar is for what happens **at a given time**. For work to do **before a date**, prefer a [task](../../projects/create-a-task/).
+
+## See your week
+
+1. Click **Calendar** <CalendarRange />.
+2. In the menu, click your name, under **My calendars**.
+
+![Alice's week: her events in the grid, a small month and her next events beside it.](../../../../assets/screenshots/en/calendar/week-light.webp)
+![Alice's week: her events in the grid, a small month and her next events beside it.](../../../../assets/screenshots/en/calendar/week-dark.webp)
+
+Each column is a day, and each block an event: the taller it is, the longer it lasts. The red line is the time it is now. Events that last all day are in the row **All day**, at the top. The grey hours are outside your workspace's working hours.
+
+**Click an event** to see its place, its description and who comes.
+
+## Move in time
+
+| To                               | Click                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------- |
+| See the week before or after     | <ChevronLeft /> or <ChevronRight />                                                   |
+| Come back to today               | **Today**                                                                             |
+| Go to a precise day              | That day in the small month beside the grid, on a wide window                         |
+| See one day, or the whole month  | **Day** or **Month**. **Week** brings you back                                        |
+| See the hours bigger, or smaller | **Zoom in** <ZoomIn /> or **Zoom out** <ZoomOut />, in the views **Day** and **Week** |
+| Go back to the normal size       | **Fit the working hours** <Shrink />, which appears once you have zoomed              |
+
+## Recognize an event at a glance
+
+| It looks                         | It means                                                                    |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| Plain                            | It is confirmed, or you accepted the invitation                             |
+| In italics, with a dashed border | You are invited, and haven't [answered](../answer-an-invitation/)           |
+| With stripes                     | You answered **Maybe**                                                      |
+| With a dashed border             | It is **Tentative**: not certain yet                                        |
+| Pale and crossed out             | It is cancelled, or you declined it                                         |
+| **Busy**, without a title        | Someone is busy, but [you can't see with what](../organize-your-calendars/) |
+
+## See everything that is coming
+
+A calendar page shows one calendar at a time. To see what is coming in all of them, click **Home** <House /> at the top of the calendar menu.
+
+![The calendar's Home: an invitation to answer, the next events, and the calendars.](../../../../assets/screenshots/en/calendar/home-light.webp)
+![The calendar's Home: an invitation to answer, the next events, and the calendars.](../../../../assets/screenshots/en/calendar/home-dark.webp)
+
+- **Invitations:** those that wait for your answer.
+- **Next events:** the next ten, over 30 days, from all the calendars of your list.
+- **Calendars:** the list, to open one.
+- **This week**, **This month**, **This year**: how many events you have, and how many hours they take.
+
+A dot on the icon **Calendar** <CalendarRange /> means that an invitation waits for you.
+
+## An example
+
+On Tuesday morning, Alice opens the calendar. In **Home**, she sees "Visit the hall" at 14:00, and an invitation from Karim. She opens her own calendar: Wednesday afternoon is empty. She clicks **Month** to check the week of the open day, then **Today** to come back.
+
+## Try it yourself
+
+1. Open your calendar, and click **Month**.
+2. Click <ChevronRight /> twice: you are two months later.
+3. Click **Today**, then **Week**.
+
+You are back on this week, and nothing has changed: looking never moves an event.
+
+## Go further
+
+- **It remembers:** the calendar opens on the last one you looked at, in the last view you chose, on this browser.
+- **The hours** are shown in your own time zone. A colleague in another country sees the same event at their local time.
+- **The first day of the week**, Sunday or Monday, follows your language.
+- **The figures** count your own calendars, and the invitations you answered **Accept** or **Maybe**. Hours only count the events shown as busy, and two events at the same time count once.
+- **No alert:** BusyPeople doesn't warn you before an event starts. [Connect your usual calendar app](../connect-a-calendar-app/), and let it do so.
+- **Refused hours:** in some workspaces, events are only accepted in the working hours. The other hours are then red instead of grey.
+
+## It doesn't work
+
+| You see                                                                               | Why, and what to do                                                                                                                         |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not the menu or the button named here                                                 | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| No **Calendar** <CalendarRange />, or **Calendars are turned off in this workspace.** | An administrator turned calendars off. Ask them. Nothing is deleted.                                                                        |
+| An event is missing                                                                   | It's in another calendar: look in **Home** <House />. Or you declined it: click **Declined** above the grid.                                |
+| Events at the wrong time                                                              | Check the time zone in your settings.                                                                                                       |
+| **This calendar doesn’t exist, or isn’t shared with you.**                            | It was deleted, or the link is wrong. Choose another one in the menu.                                                                       |
+
+## Where to go next
+
+- [Create, move or delete an event](../create-an-event/)
+- [Answer an invitation](../answer-an-invitation/)
+- [Organize your calendars](../organize-your-calendars/)

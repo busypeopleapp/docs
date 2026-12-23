@@ -1,0 +1,127 @@
+---
+title: Inviter des personnes et trouver un moment
+description: Savoir quand une personne est libre, inviter des membres ou des personnes externes, et voir qui vient.
+sidebar: { order: 4 }
+translationOf: '75ab3e8b223d'
+---
+
+import CalendarPlus from '@lucide/astro/icons/calendar-plus';
+import Check from '@lucide/astro/icons/check';
+import CircleQuestionMark from '@lucide/astro/icons/circle-question-mark';
+import Clock from '@lucide/astro/icons/clock';
+import Crown from '@lucide/astro/icons/crown';
+import Pencil from '@lucide/astro/icons/pencil';
+import X from '@lucide/astro/icons/x';
+
+Ajoutez des personnes à un événement : il se place dans leur agenda, et vous voyez qui vient.
+
+## Qu’est-ce qu’une invitation ?
+
+Une **invitation** demande à quelqu’un de venir à un événement. La personne répond oui, peut-être ou non.
+
+- L’**organisateur** <Crown /> est la personne qui a créé l’événement. Elle seule choisit qui est invité.
+- Les **participants** sont les personnes invitées.
+
+Il y a un seul événement, pas une copie chacun : quand vous le changez, il change pour tout le monde.
+
+## Avant de commencer
+
+- Pour inviter des **membres**, il vous suffit d’un événement à vous.
+- Pour inviter des **personnes hors de l’espace de travail**, votre instance doit pouvoir envoyer des e-mails. Personne n’a besoin d’un compte.
+
+## Trouver un moment qui vous convient à tous les deux
+
+Inutile de demander « Quand es-tu libre ? » :
+
+1. Passez la souris sur le nom d’une personne, dans une discussion ou une tâche par exemple. Sa fiche s’ouvre.
+2. Sous **Prochain créneau libre pour vous deux**, choisissez la durée : **30 min**, **1 h**, **2 h**, ou **Personnaliser…**.
+3. Cliquez sur **Planifier** <CalendarPlus />.
+
+![La fiche de Karim : le prochain créneau libre pour les deux, et le bouton Planifier.](../../../../assets/screenshots/fr/calendar/free-slot-light.webp)
+![La fiche de Karim : le prochain créneau libre pour les deux, et le bouton Planifier.](../../../../assets/screenshots/fr/calendar/free-slot-dark.webp)
+
+Un nouvel événement s’ouvre à ce moment, avec la personne déjà invitée. Écrivez un titre, et enregistrez. Vous ne voyez pas ce qu’elle fait le reste du temps, seulement ce créneau.
+
+À trois ou plus, [ajoutez leurs agendas](../organize-your-calendars/#voir-lagenda-dune-autre-personne) à votre liste, et regardez quand chaque personne est occupée.
+
+## Inviter des membres
+
+1. Créez un événement, ou ouvrez-en un à vous et cliquez sur **Modifier** <Pencil />.
+2. Sous **Participants**, écrivez un nom dans **Inviter un membre**, et choisissez la personne.
+3. Recommencez pour chaque personne, puis cliquez sur **Enregistrer**.
+
+Ces personnes reçoivent une notification, et un e-mail si votre instance en envoie. L’événement s’affiche dans leur agenda, en italique tant qu’elles n’ont pas répondu.
+
+## Inviter une personne externe
+
+1. Sous **Inviter par e-mail**, écrivez son adresse, et cliquez sur **Ajouter**.
+2. Si l’événement a un appel, laissez **Peut rejoindre l’appel** coché pour les personnes qui doivent venir. Cinq au plus.
+3. Cliquez sur **Enregistrer**.
+
+![Les participants : Karim a accepté, Zoé a répondu Peut-être, et l’adresse de Léa est marquée Externe.](../../../../assets/screenshots/fr/calendar/attendees-light.webp)
+![Les participants : Karim a accepté, Zoé a répondu Peut-être, et l’adresse de Léa est marquée Externe.](../../../../assets/screenshots/fr/calendar/attendees-dark.webp)
+
+La personne reçoit un e-mail avec le titre, l’heure, le lieu et votre nom. Il contient des liens pour répondre, et un fichier qui ajoute l’événement à son propre agenda. Elle ne voit ni la description, ni les autres personnes invitées.
+
+## Voir qui vient
+
+Cliquez sur l’événement. À côté de chaque nom :
+
+| Icône                  | Réponse                   |
+| ---------------------- | ------------------------- |
+| <Check />              | **Accepté**               |
+| <CircleQuestionMark /> | **Peut-être**             |
+| <X />                  | **Refusé**                |
+| <Clock />              | **Pas encore de réponse** |
+
+Son commentaire éventuel est en dessous. Vous recevez aussi une notification à chaque réponse.
+
+## Changer l’événement, ou retirer quelqu’un
+
+| Vous changez                                 | Ce que deviennent les réponses |
+| -------------------------------------------- | ------------------------------ |
+| Le jour, l’heure ou la répétition            | On redemande à tout le monde   |
+| Le titre, le lieu, la description, le statut | Elles restent                  |
+
+Pour retirer quelqu’un, ouvrez l’événement, cliquez sur **Modifier** <Pencil />, puis sur le <X /> à côté de son nom, et enregistrez. L’événement quitte son agenda, et la personne reçoit un e-mail si votre instance en envoie.
+
+## Un exemple
+
+Alice a besoin de 30 minutes avec Karim. Elle passe la souris sur son nom : ils sont libres tous les deux aujourd’hui à 13 h 45. Elle clique sur **Planifier**, écrit « Affiches », et enregistre. Karim accepte une minute plus tard.
+
+Pour « Point avec le traiteur », elle invite Karim et Zoé sous **Participants**, et `lea@example.com` sous **Inviter par e-mail**. Karim accepte, Zoé répond **Peut-être** et écrit qu’elle sera peut-être en retard. Léa clique sur **Oui** dans son e-mail.
+
+## Essayez vous-même
+
+1. Prévenez une personne de votre équipe que vous essayez les invitations.
+2. Passez la souris sur son nom, et cliquez sur **Planifier** <CalendarPlus />.
+3. Écrivez « Test », et enregistrez.
+4. Demandez-lui de répondre, puis cliquez sur l’événement : sa réponse est à côté de son nom.
+5. Supprimez l’événement. Il quitte aussi son agenda.
+
+## Aller plus loin
+
+- **Combien :** jusqu’à 100 personnes dans un événement, membres et personnes externes ensemble.
+- **Les e-mails aux personnes externes** sont limités chaque jour : d’habitude 100 par membre et 500 pour l’espace de travail.
+- **Un créneau libre** est dans les heures de travail, sur les 30 prochains jours. Tout événement compte comme pris, même s’il n’est pas marqué occupé, et une invitation sans réponse aussi. **Personnaliser…** va de 5 minutes à 24 heures.
+- **Un autre pays :** la fiche indique aussi combien d’heures la personne a de plus ou de moins que vous.
+- **Une série :** vous invitez à toutes ses dates. Un membre peut répondre date par date ; une personne externe répond une fois pour toutes. Si vous ne déplacez qu’une date, elle en est informée, sans qu’on lui redemande.
+- **Un agenda privé** ne cache rien aux personnes invitées : elles voient tout l’événement. Les autres voient seulement que vous êtes occupé(e).
+- **Qui peut changer l’événement :** vous, et toute personne qui peut modifier l’agenda où il se trouve. La liste des personnes reste à vous.
+
+## Ça ne marche pas
+
+| Vous voyez                                                         | Pourquoi, et que faire                                                                        |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| « … est membre de cet espace de travail. »                         | Cette adresse est celle d’un membre. Cliquez sur **Inviter comme membre**.                    |
+| **Aucun créneau libre pour vous deux dans les 30 prochains jours** | Choisissez une durée plus courte, ou écrivez à la personne.                                   |
+| Pas d’**Inviter par e-mail**                                       | Votre instance n’envoie pas d’e-mails. Envoyez vous-même les informations.                    |
+| Une adresse est refusée                                            | Elle contient une faute, ou la limite du jour est atteinte. Corrigez-la, ou réessayez demain. |
+| Vous ne pouvez pas changer la liste des personnes                  | Seul l’organisateur le peut. Demandez à la personne avec la <Crown />.                        |
+| La personne externe n’a rien reçu                                  | Vérifiez l’adresse, et demandez-lui de regarder dans ses courriers indésirables.              |
+
+## Et ensuite ?
+
+- [Répondre à une invitation](../answer-an-invitation/)
+- [Prévoir un appel dans l’agenda](../../calls/call-from-an-event/)
+- [Organiser vos agendas](../organize-your-calendars/)

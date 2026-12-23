@@ -1,0 +1,106 @@
+---
+title: Shared calendars, and booking a room
+description: Follow the days off, book the meeting room, and create a calendar for the whole team.
+sidebar: { order: 7 }
+---
+
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Plus from '@lucide/astro/icons/plus';
+import Search from '@lucide/astro/icons/search';
+
+Some dates concern everyone. They have their own calendar, that each person can add to their list.
+
+## What is a shared calendar?
+
+A **shared calendar** belongs to the team, not to one person. It's like the calendar on the kitchen wall. Three common ones:
+
+| Calendar            | What it's for                               | Who writes in it   |
+| ------------------- | ------------------------------------------- | ------------------ |
+| **Meeting room**    | Knowing if the room is free, and booking it | Everyone           |
+| **Days off**        | Knowing who is away                         | Everyone           |
+| **School holidays** | Dates to know when you plan                 | The administrators |
+
+To **subscribe** to one is to add it to your menu. It isn't a commitment: nobody is told, and you can leave at any time.
+
+## Before you start
+
+Everyone can subscribe. Only the administrators of the workspace can create a shared calendar or change its settings.
+
+## Subscribe to a shared calendar
+
+1. In the calendar menu, under **Shared**, click **Browse shared calendars** <Search />.
+2. Find the calendar in the list, or type its name in **Search by name**.
+3. Click **Subscribe**.
+
+![The page Shared calendars: Days off, Meeting room and School holidays, with the buttons Subscribe and Unsubscribe.](../../../../assets/screenshots/en/calendar/shared-calendars-light.webp)
+![The page Shared calendars: Days off, Meeting room and School holidays, with the buttons Subscribe and Unsubscribe.](../../../../assets/screenshots/en/calendar/shared-calendars-dark.webp)
+
+It's now under **Shared**, and its events show in **Next events**. **Unsubscribe** takes it away. The calendar itself stays.
+
+## Book a room
+
+1. Under **Shared**, click the calendar of the room.
+2. Look for an empty time, and create an event there, as in [your own calendar](../create-an-event/).
+3. Write who books and why in the title, such as "Committee meeting", and invite the people who come.
+4. Click **Save**.
+
+If someone has already booked that time, the event is refused, and the room can't be taken twice. Do you no longer need it? Delete the event, to free the room.
+
+## Create a shared calendar
+
+For administrators of the workspace:
+
+1. Under **Shared**, click **New shared calendar** <Plus />.
+2. Give it a **Name** and a **Description**. For a room, say where it is and how many people it holds.
+3. Set the options below, then click **Save**.
+
+![The window New shared calendar, for a meeting room: Members can edit and No double booking are on.](../../../../assets/screenshots/en/calendar/calendar-settings-light.webp)
+![The window New shared calendar, for a meeting room: Members can edit and No double booking are on.](../../../../assets/screenshots/en/calendar/calendar-settings-dark.webp)
+
+| Option                  | What it does                                                                     | For a room | For days off | For holidays |
+| ----------------------- | -------------------------------------------------------------------------------- | ---------- | ------------ | ------------ |
+| **Who sees its events** | Everyone reads them, or only sees when it is busy                                | Everyone   | Everyone     | Everyone     |
+| **Members can edit**    | Every member can add, change **and delete** all its events, even those of others | On         | On           | Off          |
+| **No double booking**   | Refuses two busy events at the same time                                         | On         | Off          | Off          |
+
+Then tell the team: a new calendar doesn't add itself to their menu.
+
+## An example
+
+Alice is an administrator. She creates "Meeting room", with **Members can edit** and **No double booking**. Karim subscribes, and books Thursday from 9:30 to 11:00 for "Committee meeting". Zoé tries to book it at 10:00: the calendar refuses. She sees Karim's event, and takes 11:00.
+
+Zoé will also be away on Wednesday. In "Days off", she creates "Zoé: day off", with **All day** turned on.
+
+## Try it yourself
+
+1. Click **Browse shared calendars** <Search />, and subscribe to one.
+2. Open it from the menu, and look at this month.
+3. Go back to the list, and click **Unsubscribe**.
+
+It's no longer in your menu, and nothing has changed for the others.
+
+## Go further
+
+- **The booking** is only checked for events shown as busy. An all-day event isn't busy unless you turn on **Show as busy**: do it to book a room for a whole day.
+- **Your own colour:** click the <Ellipsis /> beside the calendar, then **My colour**.
+- **More than five** shared calendars: the menu folds those you open least. Click **Show … more**.
+- **Administrators** see all the shared calendars in their menu, subscribed or not.
+- **Reminder of what is yours:** an event in a shared calendar doesn't make you busy, unless you are invited to it and accept.
+- **How many:** up to 100 shared calendars in a workspace.
+- **Deleting** a shared calendar deletes all its events, for everyone.
+
+## It doesn't work
+
+| You see                                                      | Why, and what to do                                                                              |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| A message about a "conflict", or "a busy event at that time" | The time is taken. Scroll to the top of the window if you see nothing, then choose another time. |
+| You can't add an event                                       | **Members can edit** is off for this calendar. Ask an administrator.                             |
+| No **New shared calendar**                                   | You aren't an administrator of the workspace. Ask one to create it.                              |
+| Two bookings at the same time                                | **No double booking** is off, or one of the events isn't shown as busy.                          |
+| Your booking has disappeared                                 | Another member can delete it. Ask the team.                                                      |
+
+## Where to go next
+
+- [Create, move or delete an event](../create-an-event/)
+- [Organize your calendars](../organize-your-calendars/)
+- [Connect a calendar app](../connect-a-calendar-app/)

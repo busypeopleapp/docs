@@ -14,6 +14,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | `documents/`  | Pages, folders, sharing, reviews, versions, trash    |
 | `chats/`      | Messages, channels, encryption, notifications        |
 | `calls/`      | Calls, screen sharing, devices, external people      |
+| `calendar/`   | Events, invitations, shared calendars, calendar apps |
 | `apps/`       | Installing and using each app                        |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |
