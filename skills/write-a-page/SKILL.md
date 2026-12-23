@@ -7,12 +7,13 @@ description: How to write a page of the documentation site and where it goes. Co
 
 ## Where
 
-| Folder        | For                                              |
-| ------------- | ------------------------------------------------ |
-| `start/`      | Understanding BusyPeople, first steps, glossary  |
-| `apps/`       | Installing and using each app                    |
-| `server/`     | Deploying, configuring and operating an instance |
-| `developers/` | Bots, AI apps, API clients                       |
+| Folder        | For                                                  |
+| ------------- | ---------------------------------------------------- |
+| `start/`      | Understanding BusyPeople, first steps, glossary      |
+| `projects/`   | Projects, tasks, boards, labels, milestones, sprints |
+| `apps/`       | Installing and using each app                        |
+| `server/`     | Deploying, configuring and operating an instance     |
+| `developers/` | Bots, AI apps, API clients                           |
 
 Look for a README first: if one covers the topic, synchronize it (see the `sync-readmes` skill) rather than copy it.
 

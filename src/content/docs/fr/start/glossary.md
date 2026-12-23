@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: '6afd2d62878d'
+translationOf: 'e3004d17690f'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -25,29 +25,29 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 ## Projets et tâches
 
-**Projet** : un travail qui a un but, avec ses tâches et ses membres. _Exemple : « Portes ouvertes »._
+**Projet** : un travail qui a un but, avec ses tâches et ses membres. _Exemple : « Portes ouvertes »._ Voyez [Créer un projet et ajouter ses membres](../../projects/create-a-project/).
 
-**Groupe de projets** : des projets rangés ensemble, par équipe, client ou thème. Ils peuvent partager des membres, des étiquettes et des statuts.
+**Groupe de projets** : des projets rangés ensemble, par équipe, client ou thème. Ils peuvent partager des membres, des étiquettes et des statuts. Voyez [Ranger des projets dans un groupe](../../projects/project-groups/).
 
-**Tâche** : une chose à faire, que quelqu’un peut finir et cocher. Elle a un nom, et si vous voulez un responsable, une échéance et une description. _Exemple : « Imprimer les affiches », pour Karim, à faire pour vendredi._ Si vous ne pouvez pas dire quand elle est finie, c’est sans doute un projet.
+**Tâche** : une chose à faire, que quelqu’un peut finir et cocher. Elle a un nom, et si vous voulez un responsable, une échéance et une description. _Exemple : « Imprimer les affiches », pour Karim, à faire pour vendredi._ Si vous ne pouvez pas dire quand elle est finie, c’est sans doute un projet. Voyez [Créer une tâche et des sous-tâches](../../projects/create-a-task/).
 
 **Sous-tâche** : une étape plus petite dans une tâche. _Exemple : « Choisir le papier », dans « Imprimer les affiches »._
 
 **Responsable** : la personne chargée de la tâche.
 
-**Statut** : où en est une tâche entre le début et la fin. Une nouvelle tâche est **À faire**, une tâche finie est **Terminée**. Chaque projet peut ajouter ses propres étapes entre les deux. _Exemple : À faire, En cours, À vérifier, Terminée._
+**Statut** : où en est une tâche entre le début et la fin. Une nouvelle tâche est **À faire**, une tâche finie est **Terminée**. Chaque projet peut ajouter ses propres étapes entre les deux. _Exemple : À faire, En cours, À vérifier, Terminée._ Voyez [Choisir les étapes du travail](../../projects/task-statuses/).
 
 **Terminée**, **fermée**, **archivée** : une tâche terminée a été faite. Une tâche fermée est close sans avoir été faite, par exemple parce qu’elle n’est plus utile. Une tâche archivée est rangée, et n’apparaît plus sur le tableau ni dans la liste.
 
-**Kanban** : une façon de voir les tâches comme des cartes en colonnes, une colonne par statut. Vous déplacez une carte vers la droite à mesure que le travail avance, comme des notes collées sur un mur. D’un coup d’œil, on voit ce qui attend, ce qui est en cours et ce qui est fait.
+**Kanban** : une façon de voir les tâches comme des cartes en colonnes, une colonne par statut. Vous déplacez une carte vers la droite à mesure que le travail avance, comme des notes collées sur un mur. D’un coup d’œil, on voit ce qui attend, ce qui est en cours et ce qui est fait. Voyez [Voir le travail sur un kanban](../../projects/kanban-and-boards/).
 
 **Tableau** : un kanban avec ses propres colonnes et ses propres filtres. _Exemple : un tableau avec seulement les tâches de Zoé._
 
-**Étiquette** : une marque sur une tâche ou une page, pour la trier et la retrouver. Dans BusyPeople, elle a une catégorie et une valeur, écrites `catégorie::valeur`. _Exemple : `priorite::haute`._
+**Étiquette** : une marque sur une tâche ou une page, pour la trier et la retrouver. Dans BusyPeople, elle a une catégorie et une valeur, écrites `catégorie::valeur`. _Exemple : `priorité::haute`._ Voyez [Trier les tâches avec des étiquettes](../../projects/labels/).
 
-**Jalon** : une étape importante d’un projet, avec les tâches qu’il faut pour l’atteindre, et une date si vous voulez. _Exemple : « Programme publié », le 15 mai._
+**Jalon** : une étape importante d’un projet, avec les tâches qu’il faut pour l’atteindre, et une date si vous voulez. _Exemple : « Programme publié », le 15 mai._ Voyez [Viser un jalon](../../projects/milestones/).
 
-**Sprint** : une courte période de durée fixe, deux semaines par exemple, pour laquelle une équipe choisit ce qu’elle va faire. Quand l’équipe le clôt, les tâches encore ouvertes passent au suivant. Les équipes s’en servent pour prévoir peu à la fois. Vous n’en avez pas besoin pour utiliser les projets.
+**Sprint** : une courte période de durée fixe, deux semaines par exemple, pour laquelle une équipe choisit ce qu’elle va faire. Quand l’équipe le clôture, les tâches encore ouvertes passent au suivant. Les équipes s’en servent pour prévoir peu à la fois. Vous n’en avez pas besoin pour utiliser les projets. Voyez [Travailler par sprints](../../projects/sprints/).
 
 ## Documents
 

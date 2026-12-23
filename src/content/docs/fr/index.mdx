@@ -11,7 +11,7 @@ hero:
         - text: Je n’arrive pas à me connecter
           link: ./start/sign-in/#vous-narrivez-pas-à-vous-connecter
           variant: secondary
-translationOf: '9983fc1130cd'
+translationOf: '902241d0e112'
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -58,6 +58,41 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
         title="Que veut dire ce mot ?"
         description="Tâche, kanban, sprint, canal : le glossaire."
         href="./start/glossary/"
+    />
+</CardGrid>
+
+## Projets et tâches
+
+<CardGrid>
+    <LinkCard
+        title="Créer un projet"
+        description="Ajouter ses membres, et choisir qui le gère."
+        href="./projects/create-a-project/"
+    />
+    <LinkCard
+        title="Créer une tâche"
+        description="La confier à quelqu’un, fixer une date, la découper."
+        href="./projects/create-a-task/"
+    />
+    <LinkCard
+        title="Suivre une tâche"
+        description="La commenter, la terminer, la fermer ou l’archiver."
+        href="./projects/follow-a-task/"
+    />
+    <LinkCard
+        title="Trouver des tâches"
+        description="Filtrer la liste, et en modifier plusieurs à la fois."
+        href="./projects/filter-tasks/"
+    />
+    <LinkCard
+        title="Utiliser un kanban"
+        description="Voir le travail en colonnes, et faire votre tableau."
+        href="./projects/kanban-and-boards/"
+    />
+    <LinkCard
+        title="Prévoir le travail"
+        description="Travailler par sprints, ou viser des jalons."
+        href="./projects/sprints/"
     />
 </CardGrid>
 

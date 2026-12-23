@@ -24,29 +24,29 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 ## Projects and tasks
 
-**Project**: a piece of work with a goal, its tasks and its members. _Example: "Open day"._
+**Project**: a piece of work with a goal, its tasks and its members. _Example: "Open day"._ See [Create a project and add its members](../../projects/create-a-project/).
 
-**Project group**: projects kept together, by team, client or theme. They can share members, labels and statuses.
+**Project group**: projects kept together, by team, client or theme. They can share members, labels and statuses. See [Keep projects together in a group](../../projects/project-groups/).
 
-**Task**: one thing to do, that someone can finish and tick. It has a name, and if you like a person in charge, a due date and a description. _Example: "Print the posters", for Karim, due Friday._ If you can't say when it's done, it's probably a project.
+**Task**: one thing to do, that someone can finish and tick. It has a name, and if you like a person in charge, a due date and a description. _Example: "Print the posters", for Karim, due Friday._ If you can't say when it's done, it's probably a project. See [Create a task and subtasks](../../projects/create-a-task/).
 
 **Subtask**: a smaller step inside a task. _Example: "Choose the paper", in "Print the posters"._
 
 **Assignee**: the person in charge of the task.
 
-**Status**: where a task is on its way from start to end. A new task is in **Todo**, a finished one is **Completed**. Each project can add its own steps in between. _Example: Todo, In progress, To check, Completed._
+**Status**: where a task is on its way from start to end. A new task is in **Todo**, a finished one is **Completed**. Each project can add its own steps in between. _Example: Todo, In progress, To check, Completed._ See [Choose the steps of the work](../../projects/task-statuses/).
 
 **Completed**, **closed**, **archived**: a completed task was done. A closed one is over without having been done, for example because it's no longer useful. An archived one is put away, and no longer shows on the board or in the list.
 
-**Kanban**: a way to see tasks as cards in columns, one column per status. You move a card to the right as the work goes on, like sticky notes on a wall. One look tells what is waiting, what is under way and what is done.
+**Kanban**: a way to see tasks as cards in columns, one column per status. You move a card to the right as the work goes on, like sticky notes on a wall. One look tells what is waiting, what is under way and what is done. See [See the work on a kanban](../../projects/kanban-and-boards/).
 
 **Board**: a kanban with its own columns and filters. _Example: a board with only Zoé's tasks._
 
-**Label**: a tag on a task or a page, to sort and find it. In BusyPeople, it has a category and a value, written `category::value`. _Example: `priority::high`._
+**Label**: a tag on a task or a page, to sort and find it. In BusyPeople, it has a category and a value, written `category::value`. _Example: `priority::high`._ See [Sort tasks with labels](../../projects/labels/).
 
-**Milestone**: an important step of a project, with the tasks it takes to get there, and a date if you like. _Example: "Program published", on May 15._
+**Milestone**: an important step of a project, with the tasks it takes to get there, and a date if you like. _Example: "Program published", on May 15._ See [Aim for a milestone](../../projects/milestones/).
 
-**Sprint**: a short period of fixed length, such as two weeks, for which a team chooses what it will do. When the team closes it, the tasks still open move to the next one. Teams use sprints to plan a little at a time. You don't need them to use projects.
+**Sprint**: a short period of fixed length, such as two weeks, for which a team chooses what it will do. When the team closes it, the tasks still open move to the next one. Teams use sprints to plan a little at a time. You don't need them to use projects. See [Work in sprints](../../projects/sprints/).
 
 ## Documents
 

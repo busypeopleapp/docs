@@ -39,6 +39,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'start' } }],
                 },
                 {
+                    label: 'Projects and tasks',
+                    translations: { fr: 'Projets et tâches' },
+                    items: [{ autogenerate: { directory: 'projects' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,
