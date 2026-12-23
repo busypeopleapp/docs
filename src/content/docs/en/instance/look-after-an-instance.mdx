@@ -1,0 +1,106 @@
+---
+title: Look after an instance
+description: What an instance administrator does, where the tools are, and what to do first on a new instance.
+sidebar: { order: 1 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import Store from '@lucide/astro/icons/store';
+import Sliders from '@lucide/astro/icons/sliders-vertical';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import LogIn from '@lucide/astro/icons/log-in';
+import Database from '@lucide/astro/icons/database';
+import Building from '@lucide/astro/icons/building-complex';
+import Users from '@lucide/astro/icons/users';
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+BusyPeople is installed, and you have the keys to the whole building. Here is what each key opens, and which door to start with.
+
+## What is an instance?
+
+An **instance** is one installation of BusyPeople, on one domain such as `example.com`. Think of a building: the instance is the building, and each **workspace** is a floor, with its own door and its own people.
+
+An **instance administrator** looks after the building. They create the floors and choose what works in them. A **workspace admin** looks after one floor: see [Look after a workspace](../../workspace/look-after-a-workspace/). The same person can be both.
+
+| You can                                                  | You can't                                                                     |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Create, lock, delete and restore workspaces              | Read [encrypted](../../chats/encryption/) chats you aren't in                 |
+| Create accounts, close them, name other administrators   | See someone's password: you can only set a new one                            |
+| Turn on emails, guests, integrations and sign-in buttons | Work in a workspace you don't belong to: being an administrator isn't a badge |
+| Choose where files are kept, and set limits              | Install, update or back up BusyPeople from here: that's done on the server    |
+
+This section is about the screens. To install BusyPeople, start with [How the server works](../../server/overview/).
+
+## Before you start
+
+You need an account that is an instance administrator. The first one is created with the installation, by the command `server init`. The next ones are named by those who already are: see [Name an administrator](../users/#name-an-administrator).
+
+## Open the administration
+
+1. In your browser, open `admin.` followed by your domain, such as `https://admin.example.com`.
+2. The page says **Instance administration**, and warns you: "You are signing in as instance administrator, please make sure that is what you intended to do." It's normal.
+3. Sign in with your email and your password.
+
+You arrive on the list of workspaces.
+
+## Where the tools are
+
+The icon bar has two icons, and the menu changes with them.
+
+| Icon                    | Menu                        | What for                                                                                   |
+| ----------------------- | --------------------------- | ------------------------------------------------------------------------------------------ |
+| **Tenants** <Store />   | **Workspaces** <Building /> | The workspaces. See [Create and manage workspaces](../workspaces/)                         |
+| **Tenants** <Store />   | **Users** <Users />         | The accounts, in all the workspaces. See [Manage the accounts](../users/)                  |
+| **Instance** <Server /> | **Settings** <Sliders />    | Emails, guests, security, limits. See [Change the settings of the instance](../settings/)  |
+| **Instance** <Server /> | **Plans** <CreditCard />    | What a workspace can use. See [Limit what a workspace can use](../limits/)                 |
+| **Instance** <Server /> | **Sign-in** <LogIn />       | The buttons Google, Microsoft and others. See [Add sign-in buttons](../sign-in-providers/) |
+| **Instance** <Server /> | **Storages** <Database />   | Where the files are. See [Choose where files are kept](../storages/)                       |
+
+**Backup** and **Plugins** are in the menu too, but there is nothing behind them yet: they open the list of workspaces.
+
+At the bottom, **Settings** <Settings /> is about you: your preferences and the security of your account.
+
+> [!CAUTION]
+> Each page says "Applies to every workspace on this server." Take it seriously: a change made here reaches everyone at once.
+
+## A new instance: what to do first
+
+1. **Protect your account.** Click **Settings** <Settings />, then **Security** <LockKeyhole />, and add a second factor. See [Protect your account](../../account/protect-your-account/).
+2. **Turn on emails.** Without them, nobody gets an invitation, or a link for a lost password. See [Turn on emails](../settings/#turn-on-emails).
+3. **Check that there is a storage.** Without one, nobody can add a file. See [Choose where files are kept](../storages/).
+4. **Say how to reach you.** Fill in **Instance administrator contact** in the settings: workspace admins see it on their settings page.
+5. **Create the workspaces**, each with its admin. See [Create and manage workspaces](../workspaces/).
+6. **Name a second administrator.** If you lose your access, someone can give it back.
+7. **Plan the backups**, on the server. Nothing in these screens does them for you: see [Deploy the server](../../server/deploy/docker-compose/).
+
+## An example
+
+Alice's association has its own server. A friend installed BusyPeople on it, and gave Alice the administrator account. She adds a second factor, turns on emails, and writes her address in the contact. Then she creates a workspace for the choir, and makes Inès its admin. From then on, Inès manages the choir alone. Alice comes back once a month.
+
+## Try it yourself
+
+1. Open `admin.` followed by your domain, and sign in.
+2. Click **Tenants** <Store />, then **Users** <Users />. How many lines say **Admin**? If there is only one, think of a second person.
+3. Click **Instance** <Server />, then **Settings** <Sliders />, and tick **Modified only**. That's all that was changed since the installation.
+
+Looking changes nothing. Each change waits for a button such as **Save**, or for you to confirm.
+
+## Go further
+
+- **The admin log.** What administrators do is recorded, for 90 days unless your installation says otherwise. No screen shows it.
+- **You also work in a workspace?** Open its own address for that, such as `https://acme.example.com`. The administration has no tasks, pages or chats.
+- **Is the server healthy?** The address `https://<your API domain>/monitoring/readiness` answers for the monitoring tools: see [Deploy the server](../../server/deploy/docker-compose/).
+
+## It doesn't work
+
+| You see                                         | Why, and what to do                                                                                                                         |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Your workspaces**, and no administration menu | Your account isn't an instance administrator. Ask someone who is one.                                                                       |
+| Not the menu or the button named here           | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| **Backup** or **Plugins** opens the workspaces  | There is nothing there yet.                                                                                                                 |
+
+## Where to go next
+
+- [Change the settings of the instance](../settings/)
+- [Create and manage workspaces](../workspaces/)

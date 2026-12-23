@@ -19,6 +19,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | `account/`    | Profile, look, security, sessions, AI apps, own data |
 | `workspace/`  | For workspace admins: members, settings, sign-in     |
 | `fix/`        | What to do when something goes wrong, by symptom     |
+| `instance/`   | For instance admins: workspaces, accounts, settings  |
 | `apps/`       | Installing and using each app                        |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |

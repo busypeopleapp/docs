@@ -32,3 +32,5 @@ flowchart LR
 2. [Deploy the web app](../deploy/web-app/), with its domains and certificates.
 3. For more calls, [run the SFU on its own](../deploy/calls/#running-the-sfu).
 4. If some members can't join calls, [add a TURN server](../deploy/turn/).
+
+The server runs? The rest is done in the browser: see [Look after an instance](../../instance/look-after-an-instance/).

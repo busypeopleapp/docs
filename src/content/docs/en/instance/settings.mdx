@@ -1,0 +1,128 @@
+---
+title: Change the settings of the instance
+description: Turn on emails, guests and integrations, protect the instance, and choose the limits for everyone.
+sidebar: { order: 4 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import Sliders from '@lucide/astro/icons/sliders-vertical';
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+There are more than a hundred settings, and you need about ten. Here are those, and how to find the others.
+
+A **setting of the instance** applies to all the workspaces. Each workspace also has [its own settings](../../workspace/settings/), but it can never go beyond yours. Think of the building's main switch: when it's off, no floor has light.
+
+You must be an instance administrator. Everything is in **Instance** <Server />, **Settings** <Sliders />.
+
+## How it works
+
+1. Type a word in the search box, such as "mailing". It looks in the names, the keys and the descriptions.
+2. Click a setting. On the right, you see its value, its first value and when it changed.
+3. Change it, and click **Save**.
+
+![The page Settings: a search for mailing, the list of the settings found, and Mailing enabled open on the right.](../../../../assets/screenshots/en/instance/settings-light.webp)
+![The page Settings: a search for mailing, the list of the settings found, and Mailing enabled open on the right.](../../../../assets/screenshots/en/instance/settings-dark.webp)
+
+It applies at once, to everyone. A dot marks what isn't at its first value: **Modified only** shows only those, and **Use the default** goes back.
+
+Each setting has a **key**, such as `mailing.enabled`. It's the same in every language: use it to search, or to tell a colleague which one you mean.
+
+## Turn on emails
+
+Without emails, nobody gets an invitation, a reminder or a link for a lost password. BusyPeople doesn't deliver mail itself: it hands it to a mail server, as you hand a letter to the post office. That server speaks **SMTP**, and your email provider gives you its address, its port, a username and a password.
+
+Search "mailing", and fill in these, in this order:
+
+| Setting                  | Write                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| **SMTP server address**  | The address your provider gives: `smtp.example.com`                                             |
+| **SMTP server port**     | 587 at first. If your provider says 465, write it and turn on **SMTP force SSL**                |
+| **SMTP username**        | The username                                                                                    |
+| **SMTP password**        | The password. It's hidden afterwards                                                            |
+| **Sender email address** | The address the emails come from: `noreply@example.com`. Your provider must allow you to use it |
+| **Sender display name**  | The name people see: "BusyPeople", or your association's                                        |
+| **Mailing enabled**      | Turn it on **last**                                                                             |
+
+**Check that it works:** open the address of one of your workspaces in a private window, and click **I lost my credentials**. Give your own address. The email must arrive within a minute or two. Look in the spam folder too.
+
+## Turn on guests and integrations
+
+Both are off on a new instance. Turning them on lets each workspace decide for itself.
+
+| Setting                | What it opens                                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Allow guest access** | Members can invite people without an account to a page or a call. See [Follow the people invited from outside](../../workspace/external-people/) |
+| **Allow integrations** | Workspace admins can add services that work through a bot. See [Add an integration](../../workspace/integrations/)                               |
+| **Gotenberg URL**      | Exporting a page as a PDF. It takes a small program next to the server: see [Deploy the server](../../server/deploy/docker-compose/)             |
+
+For guests, two settings avoid abuse: **Daily invitations per member**, 100 at first, and **Daily invitations per workspace**, 500 at first. **External people's data retention (days)** says how long their addresses are kept afterwards: 90 days at first.
+
+## Say how to reach you
+
+Fill in **Instance administrator contact**: an email address, a phone number, or a page. Workspace admins see it on their settings page. Without it, they don't know whom to call when something is locked by the instance.
+
+## Protect the instance
+
+| Setting                                                | At first | What it does                                                                                                                        |
+| ------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **Second factor for instance administrators**          | Off      | Nobody opens the administration with a password alone. **Turn it on.** Add a second factor of your own first, or BusyPeople refuses |
+| **Authenticator apps**, **Security keys and passkeys** | On       | The kinds of second factor people can add                                                                                           |
+| **Trusted browsers, at most**                          | 30       | For how many days, at most, a workspace can let a browser skip the second factor. 0: never                                          |
+| **Password minimum entropy**                           | 50       | How hard to guess a password must be. Higher is stronger                                                                            |
+| **Allow common passwords**                             | Off      | Leave it off: "password123" is the first thing a thief tries                                                                        |
+| **Long sessions duration**                             | 31 days  | How long someone who chose to stay signed in stays so                                                                               |
+| **Short sessions duration**                            | 1 hour   | The same, for those who didn't                                                                                                      |
+
+To add your own second factor: **Settings** <Settings />, **Security** <LockKeyhole />.
+
+## Choose the highest limits
+
+A workspace admin chooses limits for their team. These settings say how far they can go:
+
+| Setting                                    | At first                          |
+| ------------------------------------------ | --------------------------------- |
+| **Largest call**                           | 100 people                        |
+| **Largest group size**                     | 50 people                         |
+| **Longest message**                        | 16,000 characters                 |
+| **Most attachments per message**           | 50 files                          |
+| **Longest trash retention**                | 365 days                          |
+| **Most versions kept**                     | 10,000 versions                   |
+| **Largest export**                         | 100 MiB                           |
+| **Maximum upload size**, for a single file | 104857600 bytes, which is 100 MiB |
+
+For a limit on one workspace only, see [Limit what a workspace can use](../limits/).
+
+## An example
+
+Hugo invites a caterer to a call, and the button isn't there. Alice searches "guest", and sees that **Allow guest access** is off. She turns it on, clicks **Save**, and writes to the workspace admins: "You can now invite people from outside, if you turn it on in your workspace." The library turns it on. The choir doesn't.
+
+## Try it yourself
+
+1. Tick **Modified only**. For each line, do you know why it was changed?
+2. Search "contact", and click **Instance administrator contact**. Is it filled in, with an address someone reads?
+3. Search "second factor". Is it required for administrators?
+
+## Go further
+
+- **Change several at once:** choose **Code** at the top. Each line is a key and its value, such as `mailing.smtp.port = 587`. Change what you want, then click **Apply**. A setting you leave out stays as it is.
+- **An email that fails isn't sent again**, unless you raise **Outbox max retries**: it's 0 at first. BusyPeople then tries again that many times, about every ten seconds.
+- **Secrets**, such as the SMTP password, show as dots. Click **Reveal to change** to see or replace one. Don't do it while you share your screen.
+- **Public** means that the apps can read the setting before anyone signs in. **Visible to** says who can.
+- **Sign-in with your organization's accounts** (LDAP, OpenID Connect, SAML) is allowed at first: each workspace admin [connects theirs](../../workspace/single-sign-on/). Turn off **Workspace LDAP sign-in**, **Workspace OpenID Connect sign-in** or **Workspace SAML sign-in** to forbid one.
+- **Don't touch what you don't recognize.** The addresses and secrets of calls, the domain, the tokens and the health checks belong to the installation: see [How the server works](../../server/overview/). A wrong value there can stop BusyPeople for everyone.
+
+## It doesn't work
+
+| You see                                       | Why, and what to do                                                                                                         |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Mailing enabled** refuses to turn on        | Fill in **SMTP server address** first.                                                                                      |
+| Emails are on, but don't arrive               | Check the spam folder, then the port, the username and the password. Your provider may refuse the **Sender email address**. |
+| "Add a second factor of your own first…"      | Add yours in **Settings** <Settings />, **Security** <LockKeyhole />, and come back.                                        |
+| "A value from … to …"                         | The setting has bounds. Choose a value between the two.                                                                     |
+| It's on here, but a workspace doesn't have it | Its admin must turn it on too, or its [plan](../limits/) leaves it out.                                                     |
+
+## Where to go next
+
+- [Add sign-in buttons](../sign-in-providers/)
+- [Limit what a workspace can use](../limits/)

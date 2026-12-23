@@ -1,0 +1,113 @@
+---
+title: Create and manage workspaces
+description: Open a workspace for a team, give it an admin, lock it, delete it, or bring it back.
+sidebar: { order: 2 }
+---
+
+import Store from '@lucide/astro/icons/store';
+import Building from '@lucide/astro/icons/building-complex';
+import Users from '@lucide/astro/icons/users';
+import Plus from '@lucide/astro/icons/plus';
+import Trash from '@lucide/astro/icons/trash';
+
+A new team wants to start? Give it a place of its own, and someone to look after it.
+
+A **workspace** is a team's own space, with its members, projects, documents, chats and calendars. Think of a floor in a building: nobody sees through the ceiling. Create a second one when two groups must not see each other's work. For two teams that work together, one workspace with several [projects](../../projects/create-a-project/) is better.
+
+You must be an instance administrator. Everything is in **Tenants** <Store />, **Workspaces** <Building />.
+
+## Create a workspace
+
+1. Click **Create** <Plus />.
+2. Write its **Name**, 30 characters at most: "Choir".
+3. Leave **Slug** empty, or choose it. The **slug** is the short name in the address: with `choir`, people open `https://choir.example.com`.
+4. Leave **Plan** on **No plan**, unless you [set limits](../limits/).
+5. Leave **Storage** as it is: the files go to the default [storage](../storages/). This choice is **permanent**.
+6. Click **Create**.
+
+The workspace is ready, but **nobody is in it**, not even you. Give it an admin now.
+
+![The page Workspaces: the list on the left, with a deleted workspace crossed out, and the details of Choir on the right.](../../../../assets/screenshots/en/instance/workspaces-light.webp)
+![The page Workspaces: the list on the left, with a deleted workspace crossed out, and the details of Choir on the right.](../../../../assets/screenshots/en/instance/workspaces-dark.webp)
+
+## Give it an admin
+
+**The person already has an account:**
+
+1. Click **Users** <Users />, and click their address.
+2. Under **Workspaces**, in **Add to workspace**, choose the workspace. Write their first name and last name, unless they already have names for the instance.
+3. Click **Add to workspace**.
+4. On the line of that workspace, click **Grant admin**, and confirm.
+
+They get an email for each step. They can now add the others: see [Add and manage members](../../workspace/members/).
+
+**The person has no account yet:** do the same with your own account first. Then open the workspace's address, and add them from **Members**: they get an invitation, and you can make them an admin there. An account created in these screens gets no invitation: see [Let someone new in](../users/#let-someone-new-in).
+
+## Lock it, or make it read-only
+
+Click the workspace, and go down to **State**. You confirm before it applies.
+
+| State         | What the members can do                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **Active**    | Everything                                                                                                                              |
+| **Read-only** | Read and export. No message, comment, task, page, event or call                                                                         |
+| **Locked**    | Nothing: they see a page that says it's locked, where they can only reach their own data. Their connected AI and calendar apps stop too |
+
+Nothing is deleted. Choose **Active** again when you want.
+
+Use **Read-only** to close a finished project and keep its memory. Use **Locked** when something serious happens, and you need time to understand.
+
+## Delete a workspace
+
+1. Click the workspace, go down, and click **Delete workspace** <Trash />.
+2. Read what the window says. Type the slug to confirm.
+3. Click **Delete workspace**.
+
+Its members lose access at once. For 30 days, unless your instance has another delay, you can bring it back. After that, **everything in it is deleted for good**: projects, pages, chats, calendars and files. The accounts of its members stay.
+
+> [!TIP]
+> Not sure? Make it read-only for a month. Nobody has ever regretted that.
+
+## Bring it back
+
+1. Above the list, choose **Deleted**. Each line says when it will be purged.
+2. Click the workspace, then **Restore workspace**, and confirm.
+
+The members find it as it was. They only have to reload the page.
+
+## An example
+
+The choir's concert is over, and its organizers are moving to the main workspace. Alice makes the workspace "Concert 2025" read-only and tells everyone: "Copy what you need before June." In June, she deletes it. A week later, Hugo remembers the photos. Alice restores it, Hugo takes the photos, and she deletes it again.
+
+## Try it yourself
+
+A complete tour, in a workspace that bothers nobody:
+
+1. Create a workspace named "Test". Leave everything else as it is.
+2. Click it in the list, and make it **Read-only**. Then **Active** again.
+3. Delete it: type `test` to confirm.
+4. Choose **Deleted** above the list. "Test" is there, with its date.
+
+If you see that date, you know how to delete and how to bring back. Leave it there: it goes away on its own.
+
+## Go further
+
+- **Changing the slug** changes the address, and breaks the links people saved or sent. Do it early, or never. A workspace's **name** can change at any time.
+- **A deleted workspace keeps its slug** until its purge: you can't give it to another one.
+- **The delay before the purge** is the setting **Purge of deleted workspaces (days)**: from 1 to 3,650 days, 30 at first. See [Change the settings of the instance](../settings/).
+- **The storage can't be changed** once chosen. Moving the files to another one takes a migration tool, on the server.
+- **What's inside:** these screens show no message, no page and no task of the workspace.
+
+## It doesn't work
+
+| You see                                     | Why, and what to do                                                          |
+| ------------------------------------------- | ---------------------------------------------------------------------------- |
+| **This slug is already in use.**            | Another workspace has it, maybe a deleted one. Choose another slug.          |
+| **This is not the slug of this workspace.** | Type the slug, not the name. It's in small letters on the right of the list. |
+| Files are refused in the new workspace      | It has no storage. Click it, and choose one under **Storage**.               |
+| You can't open the workspace                | You aren't a member of it. Add your own account, in **Users**.               |
+
+## Where to go next
+
+- [Manage the accounts](../users/)
+- [Look after a workspace](../../workspace/look-after-a-workspace/), for its new admin

@@ -11,7 +11,7 @@ hero:
         - text: Je n’arrive pas à me connecter
           link: ./start/sign-in/#vous-narrivez-pas-à-vous-connecter
           variant: secondary
-translationOf: 'd6bfe1f35aa8'
+translationOf: '85bff0bfc389'
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
@@ -397,6 +397,48 @@ Quelque chose ne marche pas ? Partez de ce que vous voyez.
         title="Demander de l’aide"
         description="À qui demander, et quoi dire."
         href="./fix/ask-for-help/"
+    />
+</CardGrid>
+
+## Administrer une instance
+
+Vous vous occupez de toute l’installation, avec tous ses espaces.
+
+<CardGrid>
+    <LinkCard
+        title="S’occuper d’une instance"
+        description="Où sont les outils, et par quoi commencer."
+        href="./instance/look-after-an-instance/"
+    />
+    <LinkCard
+        title="Créer et gérer les espaces de travail"
+        description="En ouvrir un, le verrouiller, le récupérer."
+        href="./instance/workspaces/"
+    />
+    <LinkCard
+        title="Gérer les comptes"
+        description="Faire entrer quelqu’un, ou l’aider à revenir."
+        href="./instance/users/"
+    />
+    <LinkCard
+        title="Changer les réglages de l’instance"
+        description="E-mails, invités, sécurité."
+        href="./instance/settings/"
+    />
+    <LinkCard
+        title="Ajouter des boutons de connexion"
+        description="Google, Apple, Microsoft et les autres."
+        href="./instance/sign-in-providers/"
+    />
+    <LinkCard
+        title="Choisir où sont gardés les fichiers"
+        description="Sur le serveur, S3 ou Azure."
+        href="./instance/storages/"
+    />
+    <LinkCard
+        title="Limiter ce qu’un espace peut utiliser"
+        description="Membres, fichiers, heures d’appel."
+        href="./instance/limits/"
     />
 </CardGrid>
 

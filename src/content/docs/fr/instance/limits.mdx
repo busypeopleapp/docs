@@ -1,0 +1,85 @@
+---
+title: Limiter ce qu’un espace peut utiliser
+description: Fixer un maximum de membres, de fichiers ou d’heures d’appel pour un espace, ou lui retirer une fonctionnalité.
+sidebar: { order: 7 }
+translationOf: '3e5b3ee651b8'
+---
+
+import Server from '@lucide/astro/icons/server';
+import Store from '@lucide/astro/icons/store';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import Building from '@lucide/astro/icons/building-complex';
+import Plus from '@lucide/astro/icons/plus';
+
+Un espace remplit le disque, et les autres n’ont plus de place ? Donnez-lui une limite.
+
+## Qu’est-ce qu’un forfait ?
+
+Un **forfait** est une liste de limites qui porte un nom, et que vous donnez à un ou plusieurs espaces de travail. Pensez au règlement d’une cuisine partagée : « une étagère chacun ». Vous écrivez la règle une fois, et elle vaut pour tous ceux à qui vous la donnez.
+
+**Vous n’en avez sans doute pas besoin.** Sans forfait, un espace a toutes les fonctionnalités et aucune limite, et c’est très bien pour la plupart des instances. Faites-en un seulement quand un espace doit avoir moins que les autres.
+
+## Faire un forfait
+
+Vous devez être administrateur de l’instance.
+
+1. Cliquez sur **Instance** <Server />, puis sur **Forfaits** <CreditCard />.
+2. Cliquez sur **Créer** <Plus />, et donnez un **Nom** au forfait : « Petite équipe ».
+3. Sous **Limites**, désactivez **Illimité** là où vous voulez un maximum, et écrivez-le.
+4. Sous **Fonctionnalités incluses**, cochez **tout ce que l’espace a le droit d’utiliser**.
+5. Cliquez sur **Créer**.
+
+> [!CAUTION]
+> Sur un nouveau forfait, aucune fonctionnalité n’est cochée. Ce que vous laissez de côté est **désactivé** pour l’espace : sans coche, plus de documents, de discussions ni d’agendas, par exemple. Pour ne limiter que les nombres, cochez-les toutes.
+
+| Limite                       | Ce qu’elle compte                                                                                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Utilisateurs**             | Les membres                                                                                                                                             |
+| **Stockage**                 | Les fichiers, en Go                                                                                                                                     |
+| **Messages**                 | Les messages des discussions                                                                                                                            |
+| **Projets**                  | Les projets                                                                                                                                             |
+| **Documents**                | Les pages                                                                                                                                               |
+| **Personnes max. par appel** | Les personnes dans un même appel : 2 au moins                                                                                                           |
+| **Heures d’appel par mois**  | La durée des appels, quel que soit le nombre de personnes. Une fois épuisées, les appels se terminent, et aucun ne peut commencer avant le mois suivant |
+
+**Limites des réglages**, plus bas, sont les valeurs les plus hautes que son administrateur peut choisir dans les réglages de l’espace. Laissez-les vides pour garder celles de l’instance.
+
+## Le donner à un espace
+
+1. Cliquez sur **Annuaire** <Store />, puis sur **Espaces de travail** <Building />, et sur l’espace.
+2. Sous **Forfait**, choisissez le forfait.
+3. Cliquez sur **Enregistrer**.
+
+Il s’applique en moins d’une minute. **Prévenez son administrateur avant**, pas après. Pour enlever les limites, choisissez **Aucun forfait**.
+
+## Un exemple
+
+Le club de jardinage envoie toutes ses vidéos, et prend la moitié du disque. Alice fait un forfait « 20 Go de fichiers ». Elle laisse tout le reste sur **Illimité**, coche toutes les fonctionnalités, et le donne au club. Elle écrit d’abord à son administrateur : « Vous avez 20 Go. Voulez-vous de l’aide pour trier les vidéos ? »
+
+## Essayez vous-même
+
+1. Ouvrez **Forfaits** <CreditCard />. Sur la plupart des instances, la liste est vide, et c’est très bien.
+2. Cliquez sur **Créer** <Plus />, et lisez les limites et les fonctionnalités. Ne cliquez pas sur **Créer** en bas : rien n’est gardé.
+3. Ouvrez **Espaces de travail** <Building />, et cliquez sur l’un d’eux. **Forfait** dit-il **Aucun forfait** ? Alors rien ne le limite.
+
+## Aller plus loin
+
+- **Une fonctionnalité laissée de côté** se désactive aussitôt, mais son contenu n’est pas supprimé. Cochez-la de nouveau, et il revient.
+- **Changer un forfait** le change pour tous les espaces qui l’ont. La page dit combien ils sont.
+- **Supprimer un forfait :** choisissez d’abord un autre forfait, ou **Aucun forfait**, dans chaque espace qui l’a. Tant que l’un d’eux s’en sert, il ne peut pas être supprimé.
+- **Ce que voit l’administrateur :** les réglages de l’espace montrent ce qui est utilisé et le maximum. Ce que vous avez laissé de côté dit **Hors de votre forfait**, avec un cadenas.
+- **Pour tous les espaces d’un coup**, servez-vous des réglages de l’instance : voyez [Choisir les limites les plus hautes](../settings/#choisir-les-limites-les-plus-hautes).
+
+## Ça ne marche pas
+
+| Vous voyez                                                | Pourquoi, et que faire                                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Documents, discussions ou agendas ont disparu d’un espace | Son forfait n’inclut pas la fonctionnalité. Cochez-la sous **Fonctionnalités incluses**, ou choisissez **Aucun forfait**. |
+| « La limite de membres de votre forfait est atteinte… »   | L’espace a autant de membres que son forfait le permet. Augmentez **Utilisateurs**, ou faites retirer quelqu’un.          |
+| **Le forfait n’a pas pu être supprimé.**                  | Un espace l’a encore. Enlevez-le d’abord à cet espace.                                                                    |
+| **Un forfait porte déjà ce nom.**                         | Choisissez un autre nom.                                                                                                  |
+
+## Et ensuite ?
+
+- [Créer et gérer les espaces de travail](../workspaces/)
+- [Changer les réglages de l’instance](../settings/)

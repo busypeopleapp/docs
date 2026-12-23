@@ -1,0 +1,107 @@
+---
+title: S’occuper d’une instance
+description: Ce que fait un administrateur de l’instance, où sont ses outils, et par quoi commencer sur une nouvelle instance.
+sidebar: { order: 1 }
+translationOf: '11dfc8e135d9'
+---
+
+import Server from '@lucide/astro/icons/server';
+import Store from '@lucide/astro/icons/store';
+import Sliders from '@lucide/astro/icons/sliders-vertical';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import LogIn from '@lucide/astro/icons/log-in';
+import Database from '@lucide/astro/icons/database';
+import Building from '@lucide/astro/icons/building-complex';
+import Users from '@lucide/astro/icons/users';
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+BusyPeople est installé, et vous avez les clés de tout l’immeuble. Voici ce qu’ouvre chaque clé, et par quelle porte commencer.
+
+## Qu’est-ce qu’une instance ?
+
+Une **instance** est une installation de BusyPeople, sur un domaine comme `example.com`. Pensez à un immeuble : l’instance est l’immeuble, et chaque **espace de travail** est un étage, avec sa porte et ses habitants.
+
+Un **administrateur de l’instance** s’occupe de l’immeuble. Il crée les étages et choisit ce qui y fonctionne. Un **administrateur de l’espace de travail** s’occupe d’un étage : voyez [S’occuper d’un espace de travail](../../workspace/look-after-a-workspace/). La même personne peut être les deux.
+
+| Vous pouvez                                                                  | Vous ne pouvez pas                                                                             |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Créer, verrouiller, supprimer et restaurer des espaces de travail            | Lire les discussions [chiffrées](../../chats/encryption/) où vous n’êtes pas                   |
+| Créer des comptes, les fermer, nommer d’autres administrateurs               | Voir le mot de passe de quelqu’un : vous pouvez seulement en mettre un nouveau                 |
+| Activer les e-mails, les invités, les intégrations, les boutons de connexion | Travailler dans un espace dont vous n’êtes pas membre : être administrateur n’est pas un badge |
+| Choisir où sont gardés les fichiers, et fixer des limites                    | Installer, mettre à jour ou sauvegarder BusyPeople d’ici : cela se fait sur le serveur         |
+
+Cette partie parle des écrans. Pour installer BusyPeople, commencez par [Comment fonctionne le serveur](../../server/overview/).
+
+## Avant de commencer
+
+Il vous faut un compte administrateur de l’instance. Le premier est créé pendant l’installation, par la commande `server init`. Les suivants sont nommés par ceux qui le sont déjà : voyez [Nommer un administrateur](../users/#nommer-un-administrateur).
+
+## Ouvrir l’administration
+
+1. Dans votre navigateur, ouvrez `admin.` suivi de votre domaine, comme `https://admin.example.com`.
+2. La page dit **Administration de l’instance**, et vous avertit : « Vous êtes sur le point de vous connecter en tant qu’administrateur d’instance. Veuillez vérifier que cela correspond bien à votre intention. » C’est normal.
+3. Connectez-vous avec votre adresse et votre mot de passe.
+
+Vous arrivez sur la liste des espaces de travail.
+
+## Où sont les outils
+
+La barre d’icônes a deux icônes, et le menu change avec elles.
+
+| Icône                   | Menu                                | Pour quoi faire                                                                                              |
+| ----------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Annuaire** <Store />  | **Espaces de travail** <Building /> | Les espaces. Voyez [Créer et gérer les espaces de travail](../workspaces/)                                   |
+| **Annuaire** <Store />  | **Utilisateurs** <Users />          | Les comptes, dans tous les espaces. Voyez [Gérer les comptes](../users/)                                     |
+| **Instance** <Server /> | **Paramètres** <Sliders />          | E-mails, invités, sécurité, limites. Voyez [Changer les réglages de l’instance](../settings/)                |
+| **Instance** <Server /> | **Forfaits** <CreditCard />         | Ce qu’un espace peut utiliser. Voyez [Limiter ce qu’un espace peut utiliser](../limits/)                     |
+| **Instance** <Server /> | **Connexion** <LogIn />             | Les boutons Google, Microsoft et les autres. Voyez [Ajouter des boutons de connexion](../sign-in-providers/) |
+| **Instance** <Server /> | **Stockages** <Database />          | Où sont les fichiers. Voyez [Choisir où sont gardés les fichiers](../storages/)                              |
+
+**Sauvegardes** et **Plugins** sont aussi dans le menu, mais il n’y a encore rien derrière : ils ouvrent la liste des espaces de travail.
+
+En bas, **Paramètres** <Settings /> parle de vous : vos préférences et la sécurité de votre compte.
+
+> [!CAUTION]
+> Chaque page dit « S’applique à tous les espaces de travail de ce serveur. » Prenez-le au sérieux : un changement fait ici touche tout le monde d’un coup.
+
+## Une nouvelle instance : par quoi commencer
+
+1. **Protégez votre compte.** Cliquez sur **Paramètres** <Settings />, puis sur **Sécurité** <LockKeyhole />, et ajoutez un second facteur. Voyez [Protéger votre compte](../../account/protect-your-account/).
+2. **Activez les e-mails.** Sans eux, personne ne reçoit d’invitation, ni de lien pour un mot de passe perdu. Voyez [Activer les e-mails](../settings/#activer-les-e-mails).
+3. **Vérifiez qu’il y a un stockage.** Sans lui, personne ne peut ajouter de fichier. Voyez [Choisir où sont gardés les fichiers](../storages/).
+4. **Dites comment vous joindre.** Remplissez **Contact des administrateurs de l’instance** dans les réglages : les administrateurs des espaces le voient sur leur page de réglages.
+5. **Créez les espaces de travail**, chacun avec son administrateur. Voyez [Créer et gérer les espaces de travail](../workspaces/).
+6. **Nommez un deuxième administrateur.** Si vous perdez votre accès, quelqu’un pourra vous le rendre.
+7. **Prévoyez les sauvegardes**, sur le serveur. Rien dans ces écrans ne les fait pour vous : voyez [Déployer le serveur](../../server/deploy/docker-compose/).
+
+## Un exemple
+
+L’association d’Alice a son propre serveur. Un ami y a installé BusyPeople, et a donné à Alice le compte administrateur. Elle ajoute un second facteur, active les e-mails, et écrit son adresse dans le contact. Puis elle crée un espace pour la chorale, et en nomme Inès administratrice. Dès lors, Inès gère la chorale seule. Alice revient une fois par mois.
+
+## Essayez vous-même
+
+1. Ouvrez `admin.` suivi de votre domaine, et connectez-vous.
+2. Cliquez sur **Annuaire** <Store />, puis sur **Utilisateurs** <Users />. Combien de lignes disent **Admin** ? S’il n’y en a qu’une, pensez à une deuxième personne.
+3. Cliquez sur **Instance** <Server />, puis sur **Paramètres** <Sliders />, et cochez **Modifiés uniquement**. C’est tout ce qui a changé depuis l’installation.
+
+Regarder ne change rien. Chaque changement attend un bouton comme **Enregistrer**, ou votre confirmation.
+
+## Aller plus loin
+
+- **Le journal d’administration.** Ce que font les administrateurs est noté, pendant 90 jours sauf si votre installation dit autre chose. Aucun écran ne le montre.
+- **Vous travaillez aussi dans un espace ?** Ouvrez pour cela son adresse à lui, comme `https://acme.example.com`. L’administration n’a ni tâches, ni pages, ni discussions.
+- **Le serveur va-t-il bien ?** L’adresse `https://<votre domaine d’API>/monitoring/readiness` répond aux outils de surveillance : voyez [Déployer le serveur](../../server/deploy/docker-compose/).
+
+## Ça ne marche pas
+
+| Vous voyez                                                  | Pourquoi, et que faire                                                                                                                               |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Vos espaces de travail**, et pas de menu d’administration | Votre compte n’est pas administrateur de l’instance. Demandez à une personne qui l’est.                                                              |
+| Pas le menu ou le bouton nommé ici                          | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| **Sauvegardes** ou **Plugins** ouvre les espaces de travail | Il n’y a encore rien à cet endroit.                                                                                                                  |
+
+## Et ensuite ?
+
+- [Changer les réglages de l’instance](../settings/)
+- [Créer et gérer les espaces de travail](../workspaces/)

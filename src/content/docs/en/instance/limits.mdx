@@ -1,0 +1,84 @@
+---
+title: Limit what a workspace can use
+description: Set a maximum of members, files or call hours for a workspace, or leave a feature out.
+sidebar: { order: 7 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import Store from '@lucide/astro/icons/store';
+import CreditCard from '@lucide/astro/icons/credit-card';
+import Building from '@lucide/astro/icons/building-complex';
+import Plus from '@lucide/astro/icons/plus';
+
+One workspace fills the disk, and the others have no room left? Give it a limit.
+
+## What is a plan?
+
+A **plan** is a list of limits with a name, that you give to one or more workspaces. Think of the rules of a shared kitchen: "one shelf each". You write the rule once, and it applies to everyone you give it to.
+
+**You probably don't need one.** Without a plan, a workspace has every feature and no limit, and that's right for most instances. Make one only when a workspace must have less than the others.
+
+## Make a plan
+
+You must be an instance administrator.
+
+1. Click **Instance** <Server />, then **Plans** <CreditCard />.
+2. Click **Create** <Plus />, and give the plan a **Name**: "Small team".
+3. Under **Limits**, turn off **Unlimited** where you want a maximum, and write it.
+4. Under **Included features**, tick **everything the workspace may use**.
+5. Click **Create**.
+
+> [!CAUTION]
+> On a new plan, no feature is ticked. What you leave out is **off** for the workspace: without a tick, no documents, no chats and no calendars, for example. To limit only the numbers, tick them all.
+
+| Limit                    | What it counts                                                                                                         |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Users**                | The members                                                                                                            |
+| **Storage**              | The files, in GB                                                                                                       |
+| **Messages**             | The messages in chats                                                                                                  |
+| **Projects**             | The projects                                                                                                           |
+| **Documents**            | The pages                                                                                                              |
+| **Max people in a call** | The people in the same call: 2 at least                                                                                |
+| **Call hours per month** | The length of the calls, however many people are in them. Once used up, calls end, and none can start until next month |
+
+**Setting limits**, lower down, are the highest values its admin can choose in the workspace's settings. Leave them empty to keep those of the instance.
+
+## Give it to a workspace
+
+1. Click **Tenants** <Store />, then **Workspaces** <Building />, and the workspace.
+2. Under **Plan**, choose the plan.
+3. Click **Save**.
+
+It applies within a minute. **Tell its admin before**, not after. To take the limits away, choose **No plan**.
+
+## An example
+
+The garden club uploads all its videos, and takes half of the disk. Alice makes a plan "20 GB of files". She leaves everything else on **Unlimited**, ticks all the features, and gives it to the garden club. She writes to its admin first: "You have 20 GB. Do you want help to sort the videos?"
+
+## Try it yourself
+
+1. Open **Plans** <CreditCard />. On most instances, the list is empty, and that's fine.
+2. Click **Create** <Plus />, and read the limits and the features. Don't click **Create** at the bottom: nothing is kept.
+3. Open **Workspaces** <Building />, and click one. Does **Plan** say **No plan**? Then nothing limits it.
+
+## Go further
+
+- **A feature you leave out** turns off at once, but its content isn't deleted. Tick it again, and it comes back.
+- **Changing a plan** changes it for all the workspaces that have it. The page says how many there are.
+- **Deleting a plan:** first choose another plan, or **No plan**, in each workspace that has it. While one still uses it, it can't be deleted.
+- **What the admin sees:** the settings of the workspace show what is used and the maximum. What you left out says **Not in your plan**, with a padlock.
+- **For all the workspaces at once**, use the settings of the instance: see [Choose the highest limits](../settings/#choose-the-highest-limits).
+
+## It doesn't work
+
+| You see                                                    | Why, and what to do                                                                                      |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Documents, chats or calendars disappeared from a workspace | Its plan leaves the feature out. Tick it under **Included features**, or choose **No plan**.             |
+| "Your plan’s member limit is reached…"                     | The workspace has as many members as its plan allows. Raise **Users**, or have its admin remove someone. |
+| **The plan could not be deleted.**                         | A workspace still has it. Take it off that workspace first.                                              |
+| **A plan with this name already exists.**                  | Choose another name.                                                                                     |
+
+## Where to go next
+
+- [Create and manage workspaces](../workspaces/)
+- [Change the settings of the instance](../settings/)

@@ -1,0 +1,114 @@
+---
+title: Créer et gérer les espaces de travail
+description: Ouvrir un espace pour une équipe, lui donner un administrateur, le verrouiller, le supprimer ou le récupérer.
+sidebar: { order: 2 }
+translationOf: '9d134a952277'
+---
+
+import Store from '@lucide/astro/icons/store';
+import Building from '@lucide/astro/icons/building-complex';
+import Users from '@lucide/astro/icons/users';
+import Plus from '@lucide/astro/icons/plus';
+import Trash from '@lucide/astro/icons/trash';
+
+Une nouvelle équipe veut commencer ? Donnez-lui un endroit à elle, et quelqu’un pour s’en occuper.
+
+Un **espace de travail** est l’endroit propre à une équipe, avec ses membres, ses projets, ses documents, ses discussions et ses agendas. Pensez à un étage d’immeuble : personne ne voit à travers le plafond. Créez-en un deuxième quand deux groupes ne doivent pas voir le travail l’un de l’autre. Pour deux équipes qui travaillent ensemble, un seul espace avec plusieurs [projets](../../projects/create-a-project/) vaut mieux.
+
+Vous devez être administrateur de l’instance. Tout est dans **Annuaire** <Store />, **Espaces de travail** <Building />.
+
+## Créer un espace de travail
+
+1. Cliquez sur **Créer** <Plus />.
+2. Écrivez son **Nom**, 30 caractères au plus : « Chorale ».
+3. Laissez **Slug** vide, ou choisissez-le. Le **slug** est le nom court dans l’adresse : avec `chorale`, on ouvre `https://chorale.example.com`.
+4. Laissez **Forfait** sur **Aucun forfait**, sauf si vous [fixez des limites](../limits/).
+5. Laissez **Stockage** tel quel : les fichiers vont dans le [stockage](../storages/) par défaut. Ce choix est **définitif**.
+6. Cliquez sur **Créer**.
+
+L’espace est prêt, mais **il n’y a personne dedans**, pas même vous. Donnez-lui maintenant un administrateur.
+
+![La page Espaces de travail : la liste à gauche, avec un espace supprimé qui est barré, et le détail de Chorale à droite.](../../../../assets/screenshots/fr/instance/workspaces-light.webp)
+![La page Espaces de travail : la liste à gauche, avec un espace supprimé qui est barré, et le détail de Chorale à droite.](../../../../assets/screenshots/fr/instance/workspaces-dark.webp)
+
+## Lui donner un administrateur
+
+**La personne a déjà un compte :**
+
+1. Cliquez sur **Utilisateurs** <Users />, puis sur son adresse.
+2. Sous **Espaces de travail**, dans **Ajouter à l’espace de travail**, choisissez l’espace. Écrivez son prénom et son nom, sauf si elle a déjà des noms pour l’instance.
+3. Cliquez sur **Ajouter à l’espace de travail**.
+4. Sur la ligne de cet espace, cliquez sur **Accorder admin**, et confirmez.
+
+Elle reçoit un e-mail à chaque étape. Elle peut maintenant ajouter les autres : voyez [Ajouter et gérer les membres](../../workspace/members/).
+
+**La personne n’a pas encore de compte :** faites d’abord la même chose avec votre propre compte. Ouvrez ensuite l’adresse de l’espace, et ajoutez-la depuis **Membres** : elle reçoit une invitation, et c’est là que vous pouvez la nommer administratrice. Un compte créé dans ces écrans-ci ne reçoit pas d’invitation : voyez [Faire entrer quelqu’un](../users/#faire-entrer-quelquun).
+
+## Le verrouiller, ou le passer en lecture seule
+
+Cliquez sur l’espace, et descendez jusqu’à **État**. On vous demande de confirmer.
+
+| État              | Ce que peuvent faire les membres                                                                                                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actif**         | Tout                                                                                                                                                                                     |
+| **Lecture seule** | Lire et exporter. Ni message, ni commentaire, ni tâche, ni page, ni événement, ni appel                                                                                                  |
+| **Verrouillé**    | Rien : ils voient une page qui dit que l’espace est verrouillé, d’où ils ne peuvent atteindre que leurs propres données. Leurs applications d’IA et d’agenda connectées s’arrêtent aussi |
+
+Rien n’est supprimé. Choisissez de nouveau **Actif** quand vous voulez.
+
+Prenez **Lecture seule** pour fermer un projet terminé et en garder la mémoire. Prenez **Verrouillé** quand il se passe quelque chose de grave, et qu’il vous faut du temps pour comprendre.
+
+## Supprimer un espace de travail
+
+1. Cliquez sur l’espace, descendez, et cliquez sur **Supprimer l’espace de travail** <Trash />.
+2. Lisez ce que dit la fenêtre. Tapez le slug pour confirmer.
+3. Cliquez sur **Supprimer l’espace de travail**.
+
+Ses membres perdent l’accès aussitôt. Pendant 30 jours, sauf si votre instance a un autre délai, vous pouvez le récupérer. Ensuite, **tout ce qu’il contient est supprimé pour de bon** : projets, pages, discussions, agendas et fichiers. Les comptes de ses membres restent.
+
+> [!TIP]
+> Vous hésitez ? Passez-le en lecture seule pendant un mois. Personne ne l’a jamais regretté.
+
+## Le récupérer
+
+1. Au-dessus de la liste, choisissez **Supprimés**. Chaque ligne dit quand l’espace sera purgé.
+2. Cliquez sur l’espace, puis sur **Restaurer l’espace de travail**, et confirmez.
+
+Les membres le retrouvent comme il était. Ils ont seulement à recharger la page.
+
+## Un exemple
+
+Le concert de la chorale est passé, et l’équipe qui l’organisait rejoint l’espace principal. Alice passe l’espace « Concert 2025 » en lecture seule et prévient tout le monde : « Copiez ce qu’il vous faut avant juin. » En juin, elle le supprime. Une semaine plus tard, Hugo repense aux photos. Alice restaure l’espace, Hugo prend les photos, et elle le supprime de nouveau.
+
+## Essayez vous-même
+
+Un tour complet, dans un espace qui ne gêne personne :
+
+1. Créez un espace nommé « Test ». Laissez tout le reste tel quel.
+2. Cliquez dessus dans la liste, et passez-le en **Lecture seule**. Puis de nouveau en **Actif**.
+3. Supprimez-le : tapez `test` pour confirmer.
+4. Choisissez **Supprimés** au-dessus de la liste. « Test » y est, avec sa date.
+
+Si vous voyez cette date, vous savez supprimer et récupérer. Laissez-le là : il s’en ira tout seul.
+
+## Aller plus loin
+
+- **Changer le slug** change l’adresse, et casse les liens que les gens ont gardés ou envoyés. Faites-le tôt, ou jamais. Le **nom** d’un espace peut changer à tout moment.
+- **Un espace supprimé garde son slug** jusqu’à sa purge : vous ne pouvez pas le donner à un autre.
+- **Le délai avant la purge** est le réglage **Purge des espaces de travail supprimés (jours)** : de 1 à 3 650 jours, 30 au départ. Voyez [Changer les réglages de l’instance](../settings/).
+- **Le stockage ne peut pas changer** une fois choisi. Déplacer les fichiers vers un autre demande un outil de migration, sur le serveur.
+- **Ce qu’il y a dedans :** ces écrans ne montrent aucun message, aucune page et aucune tâche de l’espace.
+
+## Ça ne marche pas
+
+| Vous voyez                                               | Pourquoi, et que faire                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| **Ce slug est déjà utilisé.**                            | Un autre espace l’a, peut-être un espace supprimé. Choisissez un autre slug.   |
+| **Ce n’est pas l’identifiant de cet espace de travail.** | Tapez le slug, pas le nom. Il est en petites lettres à droite dans la liste.   |
+| Les fichiers sont refusés dans le nouvel espace          | Il n’a pas de stockage. Cliquez dessus, et choisissez-en un sous **Stockage**. |
+| Vous ne pouvez pas ouvrir l’espace                       | Vous n’en êtes pas membre. Ajoutez votre propre compte, dans **Utilisateurs**. |
+
+## Et ensuite ?
+
+- [Gérer les comptes](../users/)
+- [S’occuper d’un espace de travail](../../workspace/look-after-a-workspace/), pour la personne qui vient d’en recevoir les clés

@@ -1,0 +1,86 @@
+---
+title: Choose where files are kept
+description: Add a storage for the files of the workspaces, test it, and make it the default.
+sidebar: { order: 6 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import Database from '@lucide/astro/icons/database';
+import Plus from '@lucide/astro/icons/plus';
+import Flask from '@lucide/astro/icons/flask-conical';
+import Star from '@lucide/astro/icons/star';
+
+Each picture, each attached document has to be put somewhere. You choose where.
+
+## What is a storage?
+
+A **storage** is the place where BusyPeople keeps the files people add. Think of the cellar of the building: each floor has its shelves there. Texts, tasks and messages aren't in it: they are in the database.
+
+One storage is enough for most instances. Add a second one when the first is getting full, or when a team's files must stay somewhere else.
+
+## Which type?
+
+| Type                      | What it is                                                             | Choose it when                                |
+| ------------------------- | ---------------------------------------------------------------------- | --------------------------------------------- |
+| **Local filesystem**      | A folder on the server                                                 | The instance is small, and runs on one server |
+| **S3 (or S3-compatible)** | A storage service that many hosts offer, and that you can also install | You want room to grow, or several servers     |
+| **Azure Blob**            | The storage service of Microsoft Azure                                 | Your organization already uses Azure          |
+
+You can't change the type of a storage afterwards.
+
+## Add a storage
+
+You must be an instance administrator. For S3 and Azure, create the bucket or the container at the provider first: it's the box the files go into.
+
+1. Click **Instance** <Server />, then **Storages** <Database />.
+2. Click **Create** <Plus />, and choose the **Storage type**.
+3. Give it a **Name** you will recognize: "Files 2026".
+4. Fill in its settings: see below.
+5. Click **Test settings** <Flask />. BusyPeople must say **Settings are valid**.
+6. Click **Create**.
+
+![The page Storages: two storages in the list, the first one marked as the default, and its details on the right.](../../../../assets/screenshots/en/instance/storages-light.webp)
+![The page Storages: two storages in the list, the first one marked as the default, and its details on the right.](../../../../assets/screenshots/en/instance/storages-dark.webp)
+
+| Type                      | What to fill in                                                                                                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Local filesystem**      | **Root path**: the full path of the folder. **File mode**: the rights of the files, such as 644                                                                                   |
+| **S3 (or S3-compatible)** | **Bucket**, **Region**, **Endpoint** (the full address), **Access key** and **Secret key**. If your provider asks for it, turn on **Path-style URLs**                             |
+| **Azure Blob**            | **Account URL** and **Container**, which must exist. Leave **Account key** empty: the server signs in with its own identity, which needs the role "Storage Blob Data Contributor" |
+
+## Make it the default
+
+The **default storage** is the one a new workspace gets. The first storage you create is the default.
+
+To change it, click another storage, then **Set as default** <Star />, and confirm. Existing workspaces keep theirs: only the next ones are concerned.
+
+## An example
+
+The library scans old posters, and the server's disk is filling up. Alice opens a bucket at a host, adds it as an S3 storage, tests it, and makes it the default. The files already there don't move. She creates a workspace "Archives" for the posters: its files go to the new storage.
+
+## Try it yourself
+
+1. Open **Storages** <Database />. Which one has the mark **Default** <Star />?
+2. Look at the size on each line: that's what the files take.
+3. Click a storage, and look at **Used**. Come back in a month: how fast does it grow?
+
+## Go further
+
+- **A workspace keeps its storage for good.** Moving its files to another one takes a migration tool, on the server.
+- **The secret key is hidden.** To test or change an S3 storage, type it again.
+- **Backups:** the files aren't in the database. If you back up only the database, you lose the files. See [Deploy the server](../../server/deploy/docker-compose/).
+- **The largest file** is the setting **Maximum upload size**: see [Choose the highest limits](../settings/#choose-the-highest-limits).
+- **The Code view** shows the storages as text, to change several at once. A storage left out of the text stays as it is.
+
+## It doesn't work
+
+| You see                               | Why, and what to do                                                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Settings are invalid**              | A typing mistake, or a wrong key. With Azure, the role is often missing. Check each field, and test again. |
+| **The storage could not be deleted.** | A workspace uses it, even a deleted one that isn't purged yet. A storage in use can't be deleted.          |
+| Nobody can add a file in a workspace  | It has no storage. Choose one: see [Create and manage workspaces](../workspaces/).                         |
+
+## Where to go next
+
+- [Create and manage workspaces](../workspaces/)
+- [How the server works](../../server/overview/)

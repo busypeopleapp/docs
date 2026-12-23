@@ -1,0 +1,87 @@
+---
+title: Choisir où sont gardés les fichiers
+description: Ajouter un stockage pour les fichiers des espaces de travail, le vérifier, et en faire celui par défaut.
+sidebar: { order: 6 }
+translationOf: '5199d7b3e1c7'
+---
+
+import Server from '@lucide/astro/icons/server';
+import Database from '@lucide/astro/icons/database';
+import Plus from '@lucide/astro/icons/plus';
+import Flask from '@lucide/astro/icons/flask-conical';
+import Star from '@lucide/astro/icons/star';
+
+Chaque image, chaque document joint doit bien être rangé quelque part. C’est vous qui choisissez où.
+
+## Qu’est-ce qu’un stockage ?
+
+Un **stockage** est l’endroit où BusyPeople garde les fichiers que l’on ajoute. Pensez à la cave de l’immeuble : chaque étage y a ses étagères. Les textes, les tâches et les messages n’y sont pas : ils sont dans la base de données.
+
+Un seul stockage suffit à la plupart des instances. Ajoutez-en un deuxième quand le premier se remplit, ou quand les fichiers d’une équipe doivent rester ailleurs.
+
+## Quel type ?
+
+| Type                          | Ce que c’est                                                                           | À choisir quand                                             |
+| ----------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **Système de fichiers local** | Un dossier sur le serveur                                                              | L’instance est petite, et tient sur un seul serveur         |
+| **S3 (ou compatible S3)**     | Un service de stockage que proposent beaucoup d’hébergeurs, et que l’on peut installer | Vous voulez de la place pour grandir, ou plusieurs serveurs |
+| **Azure Blob**                | Le service de stockage de Microsoft Azure                                              | Votre organisation utilise déjà Azure                       |
+
+Le type d’un stockage ne peut plus changer ensuite.
+
+## Ajouter un stockage
+
+Vous devez être administrateur de l’instance. Pour S3 et Azure, créez d’abord le « bucket » ou le « conteneur » chez le fournisseur : c’est la boîte où vont les fichiers.
+
+1. Cliquez sur **Instance** <Server />, puis sur **Stockages** <Database />.
+2. Cliquez sur **Créer** <Plus />, et choisissez le **Type de stockage**.
+3. Donnez-lui un **Nom** que vous reconnaîtrez : « Fichiers 2026 ».
+4. Remplissez ses réglages : voyez plus bas.
+5. Cliquez sur **Vérifier les réglages** <Flask />. BusyPeople doit dire **Paramètres valides**.
+6. Cliquez sur **Créer**.
+
+![La page Stockages : deux stockages dans la liste, le premier marqué par défaut, et son détail à droite.](../../../../assets/screenshots/fr/instance/storages-light.webp)
+![La page Stockages : deux stockages dans la liste, le premier marqué par défaut, et son détail à droite.](../../../../assets/screenshots/fr/instance/storages-dark.webp)
+
+| Type                          | Ce qu’il faut remplir                                                                                                                                                                               |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Système de fichiers local** | **Chemin racine** : le chemin complet du dossier. **Mode des fichiers** : les droits des fichiers, comme 644                                                                                        |
+| **S3 (ou compatible S3)**     | **Bucket**, **Région**, **Endpoint** (l’adresse complète), **Clé d’accès** et **Clé secrète**. Si votre fournisseur le demande, activez **URL au format chemin**                                    |
+| **Azure Blob**                | **URL du compte** et **Conteneur**, qui doit déjà exister. Laissez **Clé de compte** vide : le serveur se connecte avec sa propre identité, à qui il faut le rôle « Storage Blob Data Contributor » |
+
+## En faire celui par défaut
+
+Le **stockage par défaut** est celui que reçoit un nouvel espace de travail. Le premier stockage que vous créez l’est d’office.
+
+Pour en changer, cliquez sur un autre stockage, puis sur **Définir par défaut** <Star />, et confirmez. Les espaces qui existent gardent le leur : seuls les prochains sont concernés.
+
+## Un exemple
+
+La bibliothèque numérise d’anciennes affiches, et le disque du serveur se remplit. Alice ouvre un « bucket » chez un hébergeur, l’ajoute comme stockage S3, le vérifie, et le met par défaut. Les fichiers déjà là ne bougent pas. Elle crée un espace « Archives » pour les affiches : ses fichiers vont dans le nouveau stockage.
+
+## Essayez vous-même
+
+1. Ouvrez **Stockages** <Database />. Lequel porte la marque **Par défaut** <Star /> ?
+2. Regardez la taille sur chaque ligne : c’est la place que prennent les fichiers.
+3. Cliquez sur un stockage, et regardez **Utilisé**. Revenez dans un mois : à quelle vitesse grandit-il ?
+
+## Aller plus loin
+
+- **Un espace garde son stockage pour de bon.** Déplacer ses fichiers vers un autre demande un outil de migration, sur le serveur.
+- **La clé secrète est cachée.** Pour vérifier ou changer un stockage S3, tapez-la de nouveau.
+- **Les sauvegardes :** les fichiers ne sont pas dans la base de données. Si vous ne sauvegardez qu’elle, vous perdez les fichiers. Voyez [Déployer le serveur](../../server/deploy/docker-compose/).
+- **Le plus gros fichier** est le réglage **Taille maximale d’envoi** : voyez [Choisir les limites les plus hautes](../settings/#choisir-les-limites-les-plus-hautes).
+- **La vue Code** montre les stockages sous forme de texte, pour en changer plusieurs d’un coup. Un stockage absent du texte reste comme il est.
+
+## Ça ne marche pas
+
+| Vous voyez                                         | Pourquoi, et que faire                                                                                                         |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **Les paramètres ne sont pas valides**             | Une faute de frappe, ou une mauvaise clé. Avec Azure, c’est souvent le rôle qui manque. Vérifiez chaque champ, et recommencez. |
+| **Le stockage n’a pas pu être supprimé.**          | Un espace s’en sert, même un espace supprimé qui n’est pas encore purgé. Un stockage utilisé ne peut pas être supprimé.        |
+| Personne ne peut ajouter de fichier dans un espace | Il n’a pas de stockage. Choisissez-en un : voyez [Créer et gérer les espaces de travail](../workspaces/).                      |
+
+## Et ensuite ?
+
+- [Créer et gérer les espaces de travail](../workspaces/)
+- [Comment fonctionne le serveur](../../server/overview/)

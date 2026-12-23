@@ -1,0 +1,122 @@
+---
+title: Manage the accounts
+description: Let someone in, name an administrator, help a person who is locked out, and close an account.
+sidebar: { order: 3 }
+---
+
+import Store from '@lucide/astro/icons/store';
+import Users from '@lucide/astro/icons/users';
+import Wrench from '@lucide/astro/icons/wrench';
+import UsersRound from '@lucide/astro/icons/users-round';
+import Plus from '@lucide/astro/icons/plus';
+import Mail from '@lucide/astro/icons/mail';
+import Search from '@lucide/astro/icons/search';
+
+Someone can't get in, someone leaves, someone lost their phone. Most calls you get end on this page.
+
+## What is an account?
+
+An **account** is an email address with a password: it proves who someone is, on the whole instance. A **member** is an account that was added to a workspace. Think of an identity card and a badge: you have one card, and a badge for each floor where you work.
+
+You must be an instance administrator. Everything is in **Tenants** <Store />, **Users** <Users />.
+
+![The page Users: the list of accounts on the left, two of them inactive, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-light.webp)
+![The page Users: the list of accounts on the left, two of them inactive, and the details of Nadia on the right.](../../../../assets/screenshots/en/instance/users-dark.webp)
+
+To find someone, type their address and click <Search />, or choose a workspace in the list that says **All workspaces**.
+
+## Let someone new in
+
+**The best way is from the workspace**, not from here. A workspace admin adds the person in **Workspace** <Wrench />, **Members** <UsersRound />, and BusyPeople sends an invitation. See [Add and manage members](../../workspace/members/).
+
+You can also create the account here, for example when your instance doesn't send emails:
+
+1. Click **Create** <Plus />.
+2. Write their **Email**.
+3. Under **Workspaces to join**, tick their workspaces. Write their **First name** and **Last name**.
+4. Click **Create**.
+
+> [!IMPORTANT]
+> The person gets **no email**, and the account is **Inactive**: they can't come in yet. "I lost my credentials" sends them nothing either. Do one of the two things below.
+
+| You want                                  | Do this                                                                                                                                                         |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An email that lets them choose a password | Ask an admin of the workspace to click their name in **Members**, then **Resend invitation** <Mail />                                                           |
+| To give them a password yourself          | Click their address, write a **New password**, turn on **Active**, and click **Save**. Tell them the password by voice, and ask them to change it the first day |
+
+## Name an administrator
+
+1. Click the person's address.
+2. Under **Administrator**, click **Grant admin**, and confirm.
+
+They can now do everything you do, in the whole instance. Name people you would give your keys to, and only two or three.
+
+**Revoke admin** takes it back. You can't do it to yourself: another administrator must.
+
+> [!NOTE]
+> Lower on the page, under **Workspaces**, there is another **Grant admin** on the line of each workspace. That one is only for that workspace.
+
+## Help someone who can't sign in
+
+Before anything else, **make sure it's really them**. Call them on a number you know. Pretending to be locked out is the oldest trick there is.
+
+| What they lost                        | Do this                                                                                                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Their password                        | Send them to [Recover your password](../../start/recover-your-password/). No emails on your instance? Write a **New password** and click **Save** |
+| Their phone, and their recovery codes | Click **Reset second factors**, and confirm. They sign in with their password alone, then add a second factor again                               |
+| A computer or a phone, maybe stolen   | Click **Sign out everywhere**, and confirm. All their devices must sign in again, and they get an email                                           |
+
+## Close an account
+
+Someone leaves for good, or an account looks stolen:
+
+1. Click the person's address.
+2. Turn off **Active**, and click **Save**.
+
+They are signed out everywhere, and can't sign in anymore. **Nothing they wrote is deleted**, and you can turn it on again.
+
+They only leave one team? Don't close the account: click **Remove** on the line of that workspace.
+
+## When someone asks for their data
+
+People can [get a copy of their data, or delete it](../../account/your-data/) themselves. If they can't, and **they asked you in writing**, you can do it for them. Under **Workspaces**, on the line of the workspace:
+
+- **Export data** prepares an archive. It arrives in _your_ **My exports**, with an email. You then hand it to the person. You can do it once an hour.
+- **Erase data** makes them leave the workspace, now and for good. Their messages and comments are replaced by "Message deleted" and "Comment deleted". Their private pages, their own calendar and the files they sent in chats are deleted. The team's shared work stays, without their name.
+
+> [!CAUTION]
+> **Erase data** can't be undone. Both actions are written to the admin log.
+
+## An example
+
+Nadia calls on a Sunday: her bag was stolen, with her phone and her laptop. Alice knows her voice, but calls back on her home number all the same. She clicks **Sign out everywhere**: the thief's screen goes back to the sign-in page. Then she clicks **Reset second factors**, since Nadia's codes were in the phone. On Monday, on a new computer, Nadia signs in with her password, changes it, and adds a second factor.
+
+## Try it yourself
+
+1. Click your own address. Look at **Workspaces**: these are all the workspaces you belong to.
+2. Look at **Second factors**. Does it say **Set up**? If it says **None set up**, [add one now](../../account/protect-your-account/).
+3. In the list, look for the lines that say **Inactive**. Is each one someone who left, or who still waits for an invitation?
+
+## Go further
+
+- **Names:** a person can have names for the instance, and other names in each workspace. Those of the workspace are the ones its members see.
+- **Locale** is the language of the account. The person can change it.
+- **Bots** are in their own list. A bot belongs to an [integration](../../workspace/integrations/), which manages it: it can't be closed or made an administrator here.
+- **An administrator without a second factor** is a risk for everyone. You can require one: see [Protect the instance](../settings/#protect-the-instance).
+- **A new password** doesn't give you their private chats: these are [encrypted](../../chats/encryption/), with keys you don't have.
+
+## It doesn't work
+
+| You see                                                  | Why, and what to do                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **A user with this email already exists.**               | The account is there already. Search for it, and add it to the workspace.    |
+| "The user was created, but could not be added to…"       | The account exists. Click it, and use **Add to workspace**.                  |
+| **You cannot deactivate your own account.**              | Ask another administrator.                                                   |
+| "This member is the last admin of the workspace…"        | Before you erase their data, make someone else an admin of the workspace.    |
+| "This member’s data was exported less than an hour ago." | Look in your **My exports**, or wait.                                        |
+| The new person never got an email                        | You created the account here: see [Let someone new in](#let-someone-new-in). |
+
+## Where to go next
+
+- [Create and manage workspaces](../workspaces/)
+- [You can't sign in](../../fix/cannot-sign-in/), to send to someone who is stuck

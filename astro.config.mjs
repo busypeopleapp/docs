@@ -101,6 +101,12 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'fix' } }],
                 },
                 {
+                    label: 'Administer an instance',
+                    translations: { fr: 'Administrer une instance' },
+                    collapsed: true,
+                    items: [{ autogenerate: { directory: 'instance' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,

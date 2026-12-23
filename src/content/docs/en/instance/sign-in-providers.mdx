@@ -1,0 +1,87 @@
+---
+title: Add sign-in buttons
+description: Let people sign in with the account they already have at Google, Apple, Microsoft, LinkedIn or GitHub.
+sidebar: { order: 5 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import LogIn from '@lucide/astro/icons/log-in';
+import Copy from '@lucide/astro/icons/copy';
+
+One password less to remember: people click **Google**, and they are in.
+
+## What is a sign-in provider?
+
+A **sign-in provider** is a company that says who someone is, in place of a password. It's like showing your identity card at a hotel: the hotel didn't make the card, but trusts the one who did. BusyPeople knows five: Google, Apple, Microsoft, LinkedIn and GitHub.
+
+It opens no door by itself: people must still be [added to the workspace](../../workspace/members/).
+
+Your organization has its own accounts, with its own server? That's something else, and each workspace admin does it: see [Use your organization's accounts](../../workspace/single-sign-on/).
+
+## Before you start
+
+- You must be an instance administrator.
+- You need an account at the provider, with the right to declare an application there.
+- Your instance must have a real address on the internet, with `https`. Apple requires it.
+
+## Add a button
+
+You make the two sides know each other. The provider needs an address of yours, and gives you a name and a secret in return.
+
+1. Click **Instance** <Server />, then **Sign-in** <LogIn />. Each provider has its block, with what to do and a link to its site.
+2. Next to **Redirect URL**, click **Copy** <Copy />. It's the address where the provider sends people back.
+3. Follow the link of the block. On the provider's site, declare an application, and paste the redirect URL where the block tells you.
+4. The provider gives you a **Client ID** and a **Client secret**. Copy them into the block, and click **Save the credentials**.
+5. The block now says **Credentials set**. Turn on the switch, at the top of the block.
+
+![The page Sign-in providers: the block of Google, with its redirect URL, the client ID and the client secret to fill in.](../../../../assets/screenshots/en/instance/sign-in-light.webp)
+![The page Sign-in providers: the block of Google, with its redirect URL, the client ID and the client secret to fill in.](../../../../assets/screenshots/en/instance/sign-in-dark.webp)
+
+**Check that it works:** open one of your workspaces in a private window. The button is there. Click it, and sign in.
+
+## What each provider calls it
+
+| Provider      | What to create there                                                                 | Where the redirect URL goes   |
+| ------------- | ------------------------------------------------------------------------------------ | ----------------------------- |
+| **Google**    | An OAuth client ID, of type "Web application"                                        | "Authorized redirect URIs"    |
+| **Apple**     | A Services ID, then a key for "Sign in with Apple"                                   | "Return URLs"                 |
+| **Microsoft** | An app registration, a client secret, and the ID token claims `email` and `xms_edov` | "Redirect URL", of type "Web" |
+| **LinkedIn**  | An app, with the product "Sign In with LinkedIn using OpenID Connect"                | "Authorized redirect URLs"    |
+| **GitHub**    | An OAuth App, then a client secret                                                   | "Authorization callback URL"  |
+
+Apple asks for more: BusyPeople needs the **Services ID**, the **Team ID**, the **Key ID** and the **Private key (.p8)**, a file you download from Apple.
+
+These companies change their sites often. If a name differs, look for the closest one.
+
+## An example
+
+Most of the association's volunteers have a Google account, and forget their password every month. Alice declares BusyPeople in the Google Cloud console, pastes the redirect URL, brings back the two values, and turns on Google. On the sign-in page of "Acme", a button appears. The choir prefers passwords: Inès turns the button off in her workspace.
+
+## Try it yourself
+
+1. Open **Sign-in** <LogIn />, and read the block of a provider you already use.
+2. Look at its **Redirect URL**. It starts with your own domain: that's how the provider knows where to send people back.
+3. Open the sign-in page of a workspace in a private window, and count the buttons. They are the ones that are on here, and on in the workspace.
+
+Nothing changes until you save.
+
+## Go further
+
+- **Each workspace chooses.** You offer the button. Its admin can turn it off: see [Choose how members sign in](../../workspace/sign-in/#choose-the-buttons-of-the-sign-in-page).
+- **The secret stays secret.** You can replace it, but don't send it by message. If it leaks, make a new one at the provider, and type it here.
+- **Turning a button off** leaves those who only used it without a way in. Tell them before, so that they can [get a password](../../start/recover-your-password/).
+- **Secrets expire** at some providers. Note the date in your calendar when you create one.
+
+## It doesn't work
+
+| You see                                             | Why, and what to do                                                                                          |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| The provider complains about the redirect address   | It isn't exactly the same on both sides. Copy it again with the button, without a space or a `/` at the end. |
+| **No credentials**, and you typed them              | Click **Save the credentials**.                                                                              |
+| The button isn't on the sign-in page of a workspace | Its admin turned it off, or its plan leaves it out.                                                          |
+| It worked for months, and stopped                   | The secret has probably expired. Make a new one at the provider.                                             |
+
+## Where to go next
+
+- [Choose how members sign in](../../workspace/sign-in/)
+- [Change the settings of the instance](../settings/)

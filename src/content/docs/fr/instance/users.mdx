@@ -1,0 +1,123 @@
+---
+title: Gérer les comptes
+description: Faire entrer quelqu’un, nommer un administrateur, aider une personne bloquée dehors, et fermer un compte.
+sidebar: { order: 3 }
+translationOf: '9d123c562570'
+---
+
+import Store from '@lucide/astro/icons/store';
+import Users from '@lucide/astro/icons/users';
+import Wrench from '@lucide/astro/icons/wrench';
+import UsersRound from '@lucide/astro/icons/users-round';
+import Plus from '@lucide/astro/icons/plus';
+import Mail from '@lucide/astro/icons/mail';
+import Search from '@lucide/astro/icons/search';
+
+Une personne n’arrive pas à entrer, une autre s’en va, une troisième a perdu son téléphone. La plupart des appels que vous recevez finissent sur cette page.
+
+## Qu’est-ce qu’un compte ?
+
+Un **compte**, c’est une adresse e-mail et un mot de passe : il prouve qui l’on est, sur toute l’instance. Un **membre**, c’est un compte qui a été ajouté à un espace de travail. Pensez à une carte d’identité et à un badge : on a une seule carte, et un badge par étage où l’on travaille.
+
+Vous devez être administrateur de l’instance. Tout est dans **Annuaire** <Store />, **Utilisateurs** <Users />.
+
+![La page Utilisateurs : la liste des comptes à gauche, dont deux inactifs, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-light.webp)
+![La page Utilisateurs : la liste des comptes à gauche, dont deux inactifs, et le détail de Nadia à droite.](../../../../assets/screenshots/fr/instance/users-dark.webp)
+
+Pour trouver quelqu’un, tapez son adresse et cliquez sur <Search />, ou choisissez un espace dans la liste qui dit **Tous les espaces de travail**.
+
+## Faire entrer quelqu’un
+
+**Le mieux est de passer par l’espace de travail**, pas par ici. Un administrateur de l’espace ajoute la personne dans **Espace de travail** <Wrench />, **Membres** <UsersRound />, et BusyPeople envoie une invitation. Voyez [Ajouter et gérer les membres](../../workspace/members/).
+
+Vous pouvez aussi créer le compte ici, par exemple quand votre instance n’envoie pas d’e-mails :
+
+1. Cliquez sur **Créer** <Plus />.
+2. Écrivez son **Adresse email**.
+3. Sous **Espaces de travail à rejoindre**, cochez ses espaces. Écrivez son **Prénom** et son **Nom**.
+4. Cliquez sur **Créer**.
+
+> [!IMPORTANT]
+> La personne ne reçoit **aucun e-mail**, et le compte est **Inactif** : elle ne peut pas encore entrer. « J’ai perdu mes identifiants » ne lui envoie rien non plus. Faites l’une des deux choses ci-dessous.
+
+| Vous voulez                                          | Faites ceci                                                                                                                                                                               |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Un e-mail qui lui permet de choisir son mot de passe | Demandez à un administrateur de l’espace de cliquer sur son nom dans **Membres**, puis sur **Renvoyer l’invitation** <Mail />                                                             |
+| Lui donner vous-même un mot de passe                 | Cliquez sur son adresse, écrivez un **Nouveau mot de passe**, activez **Actif**, et cliquez sur **Enregistrer**. Dites-le-lui de vive voix, et demandez-lui de le changer le premier jour |
+
+## Nommer un administrateur
+
+1. Cliquez sur l’adresse de la personne.
+2. Sous **Administrateur**, cliquez sur **Accorder admin**, et confirmez.
+
+Elle peut maintenant faire tout ce que vous faites, dans toute l’instance. Nommez des personnes à qui vous donneriez vos clés, et deux ou trois seulement.
+
+**Révoquer admin** le reprend. Vous ne pouvez pas le faire pour vous-même : un autre administrateur doit s’en charger.
+
+> [!NOTE]
+> Plus bas dans la page, sous **Espaces de travail**, il y a un autre **Accorder admin** sur la ligne de chaque espace. Celui-là ne vaut que pour cet espace.
+
+## Aider une personne qui n’arrive pas à se connecter
+
+Avant tout, **vérifiez que c’est bien elle**. Appelez-la à un numéro que vous connaissez. Faire semblant d’être bloqué dehors est la plus vieille ruse du monde.
+
+| Ce qu’elle a perdu                            | Faites ceci                                                                                                                                                                                    |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Son mot de passe                              | Envoyez-la vers [Récupérer votre mot de passe](../../start/recover-your-password/). Votre instance n’envoie pas d’e-mails ? Écrivez un **Nouveau mot de passe** et cliquez sur **Enregistrer** |
+| Son téléphone, et ses codes de récupération   | Cliquez sur **Réinitialiser les seconds facteurs**, et confirmez. Elle se connecte avec son seul mot de passe, puis ajoute un nouveau second facteur                                           |
+| Un ordinateur ou un téléphone, peut-être volé | Cliquez sur **Déconnecter partout**, et confirmez. Tous ses appareils doivent se reconnecter, et elle reçoit un e-mail                                                                         |
+
+## Fermer un compte
+
+Une personne s’en va pour de bon, ou un compte semble volé :
+
+1. Cliquez sur l’adresse de la personne.
+2. Désactivez **Actif**, et cliquez sur **Enregistrer**.
+
+Elle est déconnectée partout, et ne peut plus se connecter. **Rien de ce qu’elle a écrit n’est supprimé**, et vous pouvez réactiver le compte.
+
+Elle quitte seulement une équipe ? Ne fermez pas le compte : cliquez sur **Retirer** sur la ligne de cet espace.
+
+## Quand quelqu’un demande ses données
+
+Chacun peut [obtenir une copie de ses données, ou les supprimer](../../account/your-data/) soi-même. Si la personne ne peut pas, et **si elle vous l’a demandé par écrit**, vous pouvez le faire pour elle. Sous **Espaces de travail**, sur la ligne de l’espace :
+
+- **Exporter les données** prépare une archive. Elle arrive dans _vos_ **Mes exports**, avec un e-mail. À vous de la remettre à la personne. C’est possible une fois par heure.
+- **Effacer les données** lui fait quitter l’espace, tout de suite et pour de bon. Ses messages et ses commentaires sont remplacés par « Message supprimé » et « Commentaire supprimé ». Ses pages privées, son propre agenda et les fichiers envoyés dans les discussions sont supprimés. Le travail partagé de l’équipe reste, sans son nom.
+
+> [!CAUTION]
+> **Effacer les données** ne peut pas être annulé. Les deux actions sont inscrites dans le journal d’administration.
+
+## Un exemple
+
+Nadia appelle un dimanche : on lui a volé son sac, avec son téléphone et son ordinateur. Alice reconnaît sa voix, mais la rappelle tout de même chez elle. Elle clique sur **Déconnecter partout** : l’écran du voleur revient à la page de connexion. Puis elle clique sur **Réinitialiser les seconds facteurs**, puisque les codes de Nadia étaient dans le téléphone. Lundi, sur un nouvel ordinateur, Nadia se connecte avec son mot de passe, le change, et ajoute un second facteur.
+
+## Essayez vous-même
+
+1. Cliquez sur votre propre adresse. Regardez **Espaces de travail** : ce sont tous les espaces dont vous êtes membre.
+2. Regardez **Seconds facteurs**. S’il est écrit **Aucun configuré**, [ajoutez-en un maintenant](../../account/protect-your-account/).
+3. Dans la liste, cherchez les lignes qui disent **Inactif**. Est-ce chaque fois une personne partie, ou qui attend encore son invitation ?
+
+## Aller plus loin
+
+- **Les noms :** une personne peut avoir des noms pour l’instance, et d’autres dans chaque espace. Ce sont ceux de l’espace que ses membres voient.
+- **Paramètres régionaux** est la langue du compte. La personne peut la changer.
+- **Les bots** ont leur propre liste. Un bot appartient à une [intégration](../../workspace/integrations/), qui le gère : on ne peut ici ni le fermer, ni le nommer administrateur.
+- **Un administrateur sans second facteur** est un risque pour tout le monde. Vous pouvez en exiger un : voyez [Protéger l’instance](../settings/#protéger-linstance).
+- **Un nouveau mot de passe** ne vous donne pas les discussions privées de la personne : elles sont [chiffrées](../../chats/encryption/), avec des clés que vous n’avez pas.
+
+## Ça ne marche pas
+
+| Vous voyez                                                               | Pourquoi, et que faire                                                                 |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| **Un utilisateur avec cette adresse email existe déjà.**                 | Le compte est déjà là. Cherchez-le, et ajoutez-le à l’espace.                          |
+| « L’utilisateur a été créé, mais n’a pas pu être ajouté à… »             | Le compte existe. Cliquez dessus, et servez-vous d’**Ajouter à l’espace de travail**.  |
+| **Vous ne pouvez pas désactiver votre propre compte.**                   | Demandez à un autre administrateur.                                                    |
+| « Ce membre est le dernier administrateur de l’espace de travail… »      | Avant d’effacer ses données, nommez quelqu’un d’autre administrateur de l’espace.      |
+| « Les données de ce membre ont été exportées il y a moins d’une heure. » | Regardez dans **Mes exports**, ou attendez.                                            |
+| La nouvelle personne n’a jamais reçu d’e-mail                            | Vous avez créé le compte ici : voyez [Faire entrer quelqu’un](#faire-entrer-quelquun). |
+
+## Et ensuite ?
+
+- [Créer et gérer les espaces de travail](../workspaces/)
+- [Vous n’arrivez pas à vous connecter](../../fix/cannot-sign-in/), à envoyer à une personne bloquée

@@ -2,7 +2,7 @@
 title: Espaces de travail et adresses
 description: Ce qu’est un espace de travail, comment trouver l’adresse du vôtre, et qui y fait quoi.
 sidebar: { order: 2 }
-translationOf: '09f4815c575b'
+translationOf: '28f20f58b025'
 ---
 
 Un **espace de travail** est le lieu propre à votre équipe dans BusyPeople. Il a ses membres, ses projets, ses documents, ses discussions et ses agendas. Ce qui se passe dans un espace de travail y reste : les membres d’un autre ne le voient pas.
@@ -80,7 +80,7 @@ Une même personne peut avoir plusieurs de ces rôles : un administrateur de l�
 
 **À qui demander ?** Pour rejoindre un projet, demandez à l’un de ses administrateurs. Pour tout ce qui touche à votre accès ou à un menu absent, demandez à un administrateur de l’espace de travail.
 
-Vous en êtes un vous-même ? Voyez [S’occuper d’un espace de travail](../../workspace/look-after-a-workspace/).
+Vous en êtes un vous-même ? Voyez [S’occuper d’un espace de travail](../../workspace/look-after-a-workspace/), ou [S’occuper d’une instance](../../instance/look-after-an-instance/).
 
 ## Essayez vous-même
 

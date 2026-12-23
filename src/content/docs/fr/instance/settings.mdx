@@ -1,0 +1,129 @@
+---
+title: Changer les réglages de l’instance
+description: Activer les e-mails, les invités et les intégrations, protéger l’instance, et choisir les limites pour tous.
+sidebar: { order: 4 }
+translationOf: 'e1a448023a6b'
+---
+
+import Server from '@lucide/astro/icons/server';
+import Sliders from '@lucide/astro/icons/sliders-vertical';
+import Settings from '@lucide/astro/icons/settings';
+import LockKeyhole from '@lucide/astro/icons/lock-keyhole';
+
+Il y a plus de cent réglages, et il vous en faut une dizaine. Les voici, et comment trouver les autres.
+
+Un **réglage de l’instance** vaut pour tous les espaces de travail. Chaque espace a aussi [ses propres réglages](../../workspace/settings/), mais il ne peut jamais aller au-delà des vôtres. Pensez au disjoncteur de l’immeuble : quand il est coupé, aucun étage n’a de lumière.
+
+Vous devez être administrateur de l’instance. Tout est dans **Instance** <Server />, **Paramètres** <Sliders />.
+
+## Comment ça marche
+
+1. Tapez un mot dans la recherche, comme « mailing ». Elle regarde dans les noms, les clés et les descriptions.
+2. Cliquez sur un réglage. À droite, vous voyez sa valeur, sa première valeur et la date de son dernier changement.
+3. Changez-le, et cliquez sur **Enregistrer**.
+
+![La page Paramètres : une recherche de mailing, la liste des réglages trouvés, et Messagerie activée ouvert à droite.](../../../../assets/screenshots/fr/instance/settings-light.webp)
+![La page Paramètres : une recherche de mailing, la liste des réglages trouvés, et Messagerie activée ouvert à droite.](../../../../assets/screenshots/fr/instance/settings-dark.webp)
+
+Le changement vaut tout de suite, pour tout le monde. Un point marque ce qui n’est pas à sa première valeur : **Modifiés uniquement** ne montre que cela, et **Utiliser la valeur par défaut** revient en arrière.
+
+Chaque réglage a une **clé**, comme `mailing.enabled`. Elle est la même dans toutes les langues : servez-vous-en pour chercher, ou pour dire à quelqu’un de quel réglage vous parlez.
+
+## Activer les e-mails
+
+Sans e-mails, personne ne reçoit d’invitation, de rappel ni de lien pour un mot de passe perdu. BusyPeople ne distribue pas le courrier lui-même : il le remet à un serveur de messagerie, comme vous remettez une lettre à la poste. Ce serveur parle **SMTP**, et votre fournisseur d’e-mails vous donne son adresse, son port, un nom d’utilisateur et un mot de passe.
+
+Cherchez « mailing », et remplissez ceci, dans cet ordre :
+
+| Réglage                             | Écrivez                                                                                                        |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **Adresse du serveur SMTP**         | L’adresse que donne votre fournisseur : `smtp.example.com`                                                     |
+| **Port du serveur SMTP**            | 587 au départ. Si votre fournisseur dit 465, écrivez-le et activez **Forcer SSL pour SMTP**                    |
+| **Nom d’utilisateur SMTP**          | Le nom d’utilisateur                                                                                           |
+| **Mot de passe SMTP**               | Le mot de passe. Il est caché ensuite                                                                          |
+| **Adresse e-mail de l’expéditeur**  | L’adresse d’où partent les e-mails : `noreply@example.com`. Votre fournisseur doit vous autoriser à l’utiliser |
+| **Nom d’affichage de l’expéditeur** | Le nom que l’on voit : « BusyPeople », ou celui de votre association                                           |
+| **Messagerie activée**              | À activer **en dernier**                                                                                       |
+
+**Vérifiez que ça marche :** ouvrez l’adresse d’un de vos espaces dans une fenêtre privée, et cliquez sur **J’ai perdu mes identifiants**. Donnez votre propre adresse. L’e-mail doit arriver en une minute ou deux. Regardez aussi dans les indésirables.
+
+## Activer les invités et les intégrations
+
+Les deux sont désactivés sur une nouvelle instance. Les activer permet à chaque espace de décider pour lui-même.
+
+| Réglage                        | Ce qu’il ouvre                                                                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Autoriser l’accès invité**   | Les membres peuvent inviter des personnes sans compte à une page ou à un appel. Voyez [Suivre les personnes invitées de l’extérieur](../../workspace/external-people/) |
+| **Autoriser les intégrations** | Les administrateurs des espaces peuvent ajouter des services qui travaillent par un bot. Voyez [Ajouter une intégration](../../workspace/integrations/)                |
+| **URL de Gotenberg**           | L’export d’une page en PDF. Il faut un petit programme à côté du serveur : voyez [Déployer le serveur](../../server/deploy/docker-compose/)                            |
+
+Pour les invités, deux réglages évitent les abus : **Invitations quotidiennes par membre**, 100 au départ, et **Invitations quotidiennes par espace de travail**, 500 au départ. **Conservation des données des personnes externes (jours)** dit combien de temps leurs adresses sont gardées ensuite : 90 jours au départ.
+
+## Dire comment vous joindre
+
+Remplissez **Contact des administrateurs de l’instance** : une adresse e-mail, un numéro de téléphone ou une page. Les administrateurs des espaces le voient sur leur page de réglages. Sans lui, ils ne savent pas qui appeler quand quelque chose est bloqué par l’instance.
+
+## Protéger l’instance
+
+| Réglage                                                                   | Au départ | Ce qu’il fait                                                                                                                                            |
+| ------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Second facteur pour les administrateurs de l’instance**                 | Désactivé | Personne n’ouvre l’administration avec un simple mot de passe. **Activez-le.** Ajoutez d’abord un second facteur à votre compte, sinon BusyPeople refuse |
+| **Applications d’authentification**, **Clés de sécurité et clés d’accès** | Activés   | Les sortes de second facteur que l’on peut ajouter                                                                                                       |
+| **Navigateurs de confiance, au plus**                                     | 30        | Pendant combien de jours, au plus, un espace peut laisser un navigateur passer le second facteur. 0 : jamais                                             |
+| **Entropie minimum du mot de passe**                                      | 50        | À quel point un mot de passe doit être difficile à deviner. Plus c’est haut, plus c’est solide                                                           |
+| **Autoriser les mots de passe courants**                                  | Désactivé | Laissez-le désactivé : « password123 » est la première chose qu’essaie un voleur                                                                         |
+| **Durée des sessions longues**                                            | 31 jours  | Combien de temps reste connectée une personne qui l’a demandé                                                                                            |
+| **Durée des sessions courtes**                                            | 1 heure   | La même chose, pour les autres                                                                                                                           |
+
+Pour ajouter votre propre second facteur : **Paramètres** <Settings />, **Sécurité** <LockKeyhole />.
+
+## Choisir les limites les plus hautes
+
+L’administrateur d’un espace choisit des limites pour son équipe. Ces réglages disent jusqu’où il peut aller :
+
+| Réglage                                           | Au départ                              |
+| ------------------------------------------------- | -------------------------------------- |
+| **Plus grand appel**                              | 100 personnes                          |
+| **Taille de groupe maximale**                     | 50 personnes                           |
+| **Message le plus long**                          | 16 000 caractères                      |
+| **Pièces jointes maximales par message**          | 50 fichiers                            |
+| **Conservation maximale de la corbeille**         | 365 jours                              |
+| **Versions conservées au maximum**                | 10 000 versions                        |
+| **Plus grand export**                             | 100 Mio                                |
+| **Taille maximale d’envoi**, pour un seul fichier | 104857600 octets, c’est-à-dire 100 Mio |
+
+Pour limiter un seul espace, voyez [Limiter ce qu’un espace peut utiliser](../limits/).
+
+## Un exemple
+
+Hugo invite un traiteur à un appel, et le bouton n’est pas là. Alice cherche « invité », et voit qu’**Autoriser l’accès invité** est désactivé. Elle l’active, clique sur **Enregistrer**, et écrit aux administrateurs des espaces : « Vous pouvez maintenant inviter des personnes de l’extérieur, si vous l’activez dans votre espace. » La bibliothèque l’active. La chorale, non.
+
+## Essayez vous-même
+
+1. Cochez **Modifiés uniquement**. Pour chaque ligne, savez-vous pourquoi elle a changé ?
+2. Cherchez « contact », et cliquez sur **Contact des administrateurs de l’instance**. Est-il rempli, avec une adresse que quelqu’un lit ?
+3. Cherchez « second facteur ». Est-il exigé des administrateurs ?
+
+## Aller plus loin
+
+- **En changer plusieurs d’un coup :** choisissez **Code** en haut. Chaque ligne est une clé et sa valeur, comme `mailing.smtp.port = 587`. Changez ce que vous voulez, puis cliquez sur **Appliquer**. Un réglage que vous enlevez reste comme il est.
+- **Un e-mail qui échoue n’est pas renvoyé**, sauf si vous augmentez **Nombre maximum de tentatives de la boîte d’envoi** : 0 au départ. BusyPeople réessaie alors autant de fois, toutes les dix secondes environ.
+- **Les secrets**, comme le mot de passe SMTP, s’affichent sous forme de points. Cliquez sur **Afficher pour modifier** pour en voir ou en remplacer un. Pas pendant que vous partagez votre écran.
+- **Public** veut dire que les applications peuvent lire le réglage avant toute connexion. **Visible par** dit qui le peut.
+- **Se connecter avec les comptes de votre organisation** (LDAP, OpenID Connect, SAML) est autorisé au départ : chaque administrateur d’espace [relie les siens](../../workspace/single-sign-on/). Désactivez **Connexion LDAP de l’espace de travail**, **Connexion OpenID Connect de l’espace de travail** ou **Connexion SAML de l’espace de travail** pour en interdire un.
+- **Ne touchez pas à ce que vous ne reconnaissez pas.** Les adresses et les secrets des appels, le domaine, les jetons et les vérifications de santé appartiennent à l’installation : voyez [Comment fonctionne le serveur](../../server/overview/). Une mauvaise valeur à cet endroit peut arrêter BusyPeople pour tout le monde.
+
+## Ça ne marche pas
+
+| Vous voyez                                       | Pourquoi, et que faire                                                                                                                                                   |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Messagerie activée** refuse de s’activer       | Remplissez d’abord **Adresse du serveur SMTP**.                                                                                                                          |
+| Les e-mails sont activés, mais n’arrivent pas    | Regardez dans les indésirables, puis vérifiez le port, le nom d’utilisateur et le mot de passe. Votre fournisseur refuse peut-être l’**Adresse e-mail de l’expéditeur**. |
+| « Ajoutez d’abord votre propre second facteur… » | Ajoutez le vôtre dans **Paramètres** <Settings />, **Sécurité** <LockKeyhole />, et revenez.                                                                             |
+| « Une valeur de … à … »                          | Le réglage a des bornes. Choisissez une valeur entre les deux.                                                                                                           |
+| C’est activé ici, mais un espace ne l’a pas      | Son administrateur doit l’activer aussi, ou son [forfait](../limits/) ne l’inclut pas.                                                                                   |
+
+## Et ensuite ?
+
+- [Ajouter des boutons de connexion](../sign-in-providers/)
+- [Limiter ce qu’un espace peut utiliser](../limits/)

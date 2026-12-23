@@ -1,0 +1,90 @@
+---
+title: Ajouter des boutons de connexion
+description: Permettre de se connecter avec le compte que l’on a déjà chez Google, Apple, Microsoft, LinkedIn ou GitHub.
+sidebar: { order: 5 }
+translationOf: '6cd969e51c9a'
+---
+
+import Server from '@lucide/astro/icons/server';
+import LogIn from '@lucide/astro/icons/log-in';
+import Copy from '@lucide/astro/icons/copy';
+
+Un mot de passe de moins à retenir : on clique sur **Google**, et on est entré.
+
+## Qu’est-ce qu’un fournisseur de connexion ?
+
+Un **fournisseur de connexion** est une entreprise qui dit qui l’on est, à la place d’un mot de passe. C’est comme montrer sa carte d’identité à l’hôtel : l’hôtel n’a pas fabriqué la carte, mais il fait confiance à celui qui l’a faite. BusyPeople en connaît cinq : Google, Apple, Microsoft, LinkedIn et GitHub.
+
+Il n’ouvre aucune porte à lui seul : il faut toujours [ajouter la personne à l’espace de travail](../../workspace/members/).
+
+Votre organisation a ses propres comptes, avec son propre serveur ? C’est autre chose, et chaque administrateur d’espace s’en occupe : voyez [Utiliser les comptes de votre organisation](../../workspace/single-sign-on/).
+
+## Avant de commencer
+
+- Vous devez être administrateur de l’instance.
+- Il vous faut un compte chez le fournisseur, avec le droit d’y déclarer une application.
+- Votre instance doit avoir une vraie adresse sur internet, en `https`. Apple l’exige.
+
+## Ajouter un bouton
+
+Il s’agit de présenter les deux côtés l’un à l’autre. Le fournisseur a besoin d’une adresse de chez vous, et vous donne en retour un nom et un secret.
+
+1. Cliquez sur **Instance** <Server />, puis sur **Connexion** <LogIn />. Chaque fournisseur a son bloc, avec ce qu’il faut faire et un lien vers son site.
+2. À côté de **URL de redirection**, cliquez sur **Copier** <Copy />. C’est l’adresse où le fournisseur renvoie les gens.
+3. Suivez le lien du bloc. Sur le site du fournisseur, déclarez une application, et collez l’URL de redirection là où le bloc vous le dit.
+4. Le fournisseur vous donne un **ID client** et un **Secret client**. Copiez-les dans le bloc, et cliquez sur **Enregistrer les identifiants**.
+5. Le bloc dit maintenant **Identifiants configurés**. Activez l’interrupteur, en haut du bloc.
+
+![La page Fournisseurs de connexion : le bloc de Google, avec son URL de redirection, l’ID client et le secret client à remplir.](../../../../assets/screenshots/fr/instance/sign-in-light.webp)
+![La page Fournisseurs de connexion : le bloc de Google, avec son URL de redirection, l’ID client et le secret client à remplir.](../../../../assets/screenshots/fr/instance/sign-in-dark.webp)
+
+**Vérifiez que ça marche :** ouvrez un de vos espaces dans une fenêtre privée. Le bouton est là. Cliquez dessus, et connectez-vous.
+
+## Comment chaque fournisseur l’appelle
+
+Les noms sont ceux des sites en anglais ; le vôtre s’affiche peut-être en français :
+
+| Fournisseur   | Ce qu’il faut y créer                                                                                   | Où va l’URL de redirection        |
+| ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| **Google**    | Un « OAuth client ID », de type « Web application »                                                     | « Authorized redirect URIs »      |
+| **Apple**     | Un « Services ID », puis une clé pour « Sign in with Apple »                                            | « Return URLs »                   |
+| **Microsoft** | Une « app registration », un « client secret », et les claims `email` et `xms_edov` dans l’« ID token » | « Redirect URL », de type « Web » |
+| **LinkedIn**  | Une app, avec le produit « Sign In with LinkedIn using OpenID Connect »                                 | « Authorized redirect URLs »      |
+| **GitHub**    | Une « OAuth App », puis un « client secret »                                                            | « Authorization callback URL »    |
+
+Apple en demande plus : BusyPeople a besoin du **Services ID**, du **Team ID**, du **Key ID** et de la **Clé privée (.p8)**, un fichier que vous téléchargez chez Apple.
+
+Ces entreprises changent souvent leurs sites. Si un nom diffère, cherchez le plus proche.
+
+## Un exemple
+
+La plupart des bénévoles de l’association ont un compte Google, et oublient leur mot de passe tous les mois. Alice déclare BusyPeople dans la console Google Cloud, y colle l’URL de redirection, rapporte les deux valeurs, et active Google. Sur la page de connexion d’« Acme », un bouton apparaît. La chorale préfère les mots de passe : Inès désactive le bouton dans son espace.
+
+## Essayez vous-même
+
+1. Ouvrez **Connexion** <LogIn />, et lisez le bloc d’un fournisseur que vous utilisez déjà.
+2. Regardez son **URL de redirection**. Elle contient votre propre domaine : c’est ainsi que le fournisseur sait où renvoyer les gens.
+3. Ouvrez la page de connexion d’un espace dans une fenêtre privée, et comptez les boutons. Ce sont ceux qui sont activés ici, et activés dans l’espace.
+
+Rien ne change tant que vous n’enregistrez pas.
+
+## Aller plus loin
+
+- **Chaque espace choisit.** Vous proposez le bouton. Son administrateur peut le désactiver : voyez [Choisir comment les membres se connectent](../../workspace/sign-in/#choisir-les-boutons-de-la-page-de-connexion).
+- **Le secret reste secret.** Vous pouvez le remplacer, mais ne l’envoyez pas par message. S’il fuit, faites-en un nouveau chez le fournisseur, et tapez-le ici.
+- **Désactiver un bouton** laisse dehors les personnes qui n’utilisaient que lui. Prévenez-les avant, pour qu’elles puissent [obtenir un mot de passe](../../start/recover-your-password/).
+- **Les secrets expirent** chez certains fournisseurs. Notez la date dans votre agenda quand vous en créez un.
+
+## Ça ne marche pas
+
+| Vous voyez                                               | Pourquoi, et que faire                                                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Le fournisseur se plaint de l’adresse de redirection     | Elle n’est pas exactement la même des deux côtés. Copiez-la de nouveau avec le bouton, sans espace ni `/` à la fin. |
+| **Aucun identifiant**, et vous les avez tapés            | Cliquez sur **Enregistrer les identifiants**.                                                                       |
+| Le bouton n’est pas sur la page de connexion d’un espace | Son administrateur l’a désactivé, ou son forfait ne l’inclut pas.                                                   |
+| Ça marchait depuis des mois, et ça s’est arrêté          | Le secret a sans doute expiré. Faites-en un nouveau chez le fournisseur.                                            |
+
+## Et ensuite ?
+
+- [Choisir comment les membres se connectent](../../workspace/sign-in/)
+- [Changer les réglages de l’instance](../settings/)
