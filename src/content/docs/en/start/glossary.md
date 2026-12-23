@@ -16,9 +16,11 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Admin**: a member who also manages something. A workspace admin manages the workspace, a project admin manages one project.
 
-**External person**, or **guest**: someone without an account, invited by email to a page, a call or an event. _Example: the caterer, invited to one call._
+**External person**, or **guest**: someone without an account, invited by email to a page, a call or an event. _Example: the caterer, invited to one call._ See [Invite someone external to a page](../../documents/invite-someone-external/).
 
-**Group**: members gathered under one name, to give them all access to documents at once, or to mention them together. _Example: "Volunteers"._ Don't confuse it with a group chat, or with a project group.
+**Group**: members gathered under one name, to give them all access to documents at once. _Example: "Volunteers"._ Don't confuse it with a group chat, or with a project group.
+
+**Icon bar**, **menu**, **header**: the narrow bar of icons on the edge, the list next to it, and the top of a page with its title and buttons. The menu can be folded, and the header compact. See [A tour of the screen](../tour/).
 
 **Home**: your day on one page. **Pulse**: what changed lately in the team.
 
@@ -50,17 +52,19 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 ## Documents
 
-**Page**: a text you write in BusyPeople, alone or with others, with titles, lists, images and tables. _Example: "Program of the day"._
+**Page**: a text you write in BusyPeople, alone or with others, with titles, lists, images and tables. _Example: "Program of the day"._ See [Write a page](../../documents/write-a-page/).
 
-**Folder**: a place to keep pages together, as on a computer.
+**Folder**: a place to keep pages together, as on a computer. See [Organize pages in folders](../../documents/organize-pages/).
 
-**Template**: a page that new pages can start from. _Example: "Meeting notes", with its headings ready._
+**Access**: what someone may do with a page or a folder: view, comment, edit or manage. _Example: Karim can view the budget, and Alice can edit it._ See [Share a page or a folder](../../documents/share-a-page/).
 
-**Version**: the page as it was at each save. You can read an old one, and restore it.
+**Template**: a page that new pages can start from. _Example: "Meeting notes", with its headings ready._ See [Start from a template](../../documents/templates/).
 
-**Review** and **approval**: a reviewer reads a page, then approves it or asks for changes. _Example: Alice approves the program before it's printed._
+**Version**: the page as it was at each save. You can read an old one, and restore it. See [See what changed, and go back](../../documents/versions/).
 
-**Trash**: where deleted pages wait before they are deleted for good. Until then, you can restore them.
+**Review** and **approval**: a reviewer reads a page, then approves it or asks for changes. _Example: Alice approves the program before it's printed._ See [Have a page reviewed and approved](../../documents/review-and-approve/).
+
+**Trash**: where deleted pages wait before they are deleted for good. Until then, you can restore them. See [Search the pages, and use the trash](../../documents/search-and-trash/).
 
 ## Chats and calls
 
@@ -74,7 +78,7 @@ Every word you meet in BusyPeople, explained for someone who has never used such
 
 **Thread**: the replies to one message, kept together beside the conversation.
 
-**Mention**: writing `@` and a name in a message or a page, so that the person is notified. _Example: "@Karim, are the posters ready?"_
+**Mention**: writing `@` and a name in a chat message, so that the person is notified. _Example: "@Karim, are the posters ready?"_
 
 **Reaction**: an emoji put on a message, to answer without writing.
 

@@ -2,7 +2,7 @@
 title: 'Glossaire : les mots de BusyPeople'
 description: Ce qu’est une tâche, un kanban, un sprint, un canal ou un espace de travail, en mots simples et avec un exemple.
 sidebar: { order: 9 }
-translationOf: 'e3004d17690f'
+translationOf: '24b3116ab6fe'
 ---
 
 Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne qui n’a jamais utilisé ce genre d’outil. Les exemples suivent Alice, Karim et Zoé, qui organisent une journée portes ouvertes.
@@ -17,9 +17,11 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Administrateur** : un membre qui gère aussi quelque chose. Un administrateur de l’espace de travail gère l’espace de travail, un administrateur de projet gère un projet.
 
-**Personne externe**, ou **invité** : une personne sans compte, invitée par e-mail à une page, un appel ou un événement. _Exemple : le traiteur, invité à un appel._
+**Personne externe**, ou **invité** : une personne sans compte, invitée par e-mail à une page, un appel ou un événement. _Exemple : le traiteur, invité à un appel._ Voyez [Inviter une personne externe sur une page](../../documents/invite-someone-external/).
 
-**Groupe** : des membres réunis sous un nom, pour leur donner à tous accès à des documents d’un coup, ou les mentionner ensemble. _Exemple : « Bénévoles »._ À ne pas confondre avec un groupe de discussion, ni avec un groupe de projets.
+**Groupe** : des membres réunis sous un nom, pour leur donner à tous accès à des documents d’un coup. _Exemple : « Bénévoles »._ À ne pas confondre avec un groupe de discussion, ni avec un groupe de projets.
+
+**Barre d’icônes**, **menu**, **en-tête** : la bande étroite d’icônes sur le bord, la liste à côté, et le haut d’une page avec son titre et ses boutons. Le menu peut être replié, et l’en-tête compact. Voyez [Le tour de l’écran](../tour/).
 
 **Accueil** : votre journée sur une page. **Pulse** : ce qui a changé récemment dans l’équipe.
 
@@ -51,17 +53,19 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 ## Documents
 
-**Page** : un texte que vous écrivez dans BusyPeople, seul ou à plusieurs, avec des titres, des listes, des images et des tableaux. _Exemple : « Programme de la journée »._
+**Page** : un texte que vous écrivez dans BusyPeople, seul ou à plusieurs, avec des titres, des listes, des images et des tableaux. _Exemple : « Programme de la journée »._ Voyez [Écrire une page](../../documents/write-a-page/).
 
-**Dossier** : un endroit où ranger des pages ensemble, comme sur un ordinateur.
+**Dossier** : un endroit où ranger des pages ensemble, comme sur un ordinateur. Voyez [Ranger les pages dans des dossiers](../../documents/organize-pages/).
 
-**Modèle** : une page à partir de laquelle on peut en créer d’autres. _Exemple : « Compte rendu de réunion », avec ses titres déjà prêts._
+**Accès** : ce qu’une personne peut faire d’une page ou d’un dossier : voir, commenter, modifier ou gérer. _Exemple : Karim peut voir le budget, et Alice peut le modifier._ Voyez [Partager une page ou un dossier](../../documents/share-a-page/).
 
-**Version** : la page telle qu’elle était à chaque enregistrement. Vous pouvez en lire une ancienne, et la restaurer.
+**Modèle** : une page à partir de laquelle on peut en créer d’autres. _Exemple : « Compte rendu de réunion », avec ses titres déjà prêts._ Voyez [Partir d’un modèle](../../documents/templates/).
 
-**Relecture** et **approbation** : un relecteur lit une page, puis l’approuve ou demande des changements. _Exemple : Alice approuve le programme avant l’impression._
+**Version** : la page telle qu’elle était à chaque enregistrement. Vous pouvez en lire une ancienne, et la restaurer. Voyez [Voir ce qui a changé, et revenir en arrière](../../documents/versions/).
 
-**Corbeille** : là où les pages supprimées attendent avant de l’être pour de bon. D’ici là, vous pouvez les restaurer.
+**Relecture** et **approbation** : un relecteur lit une page, puis l’approuve ou demande des changements. _Exemple : Alice approuve le programme avant l’impression._ Voyez [Faire relire et approuver une page](../../documents/review-and-approve/).
+
+**Corbeille** : là où les pages supprimées attendent avant de l’être pour de bon. D’ici là, vous pouvez les restaurer. Voyez [Chercher dans les pages, et utiliser la corbeille](../../documents/search-and-trash/).
 
 ## Discussions et appels
 
@@ -75,7 +79,7 @@ Tous les mots que vous rencontrez dans BusyPeople, expliqués pour une personne 
 
 **Fil** : les réponses à un message, gardées ensemble à côté de la conversation.
 
-**Mention** : écrire `@` et un nom dans un message ou une page, pour que la personne reçoive une notification. _Exemple : « @Karim, les affiches sont prêtes ? »_
+**Mention** : écrire `@` et un nom dans un message de discussion, pour que la personne reçoive une notification. _Exemple : « @Karim, les affiches sont prêtes ? »_
 
 **Réaction** : un emoji posé sur un message, pour répondre sans écrire.
 

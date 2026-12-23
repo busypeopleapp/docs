@@ -11,6 +11,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | ------------- | ---------------------------------------------------- |
 | `start/`      | Understanding BusyPeople, first steps, glossary      |
 | `projects/`   | Projects, tasks, boards, labels, milestones, sprints |
+| `documents/`  | Pages, folders, sharing, reviews, versions, trash    |
 | `apps/`       | Installing and using each app                        |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |

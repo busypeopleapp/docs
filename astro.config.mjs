@@ -47,6 +47,11 @@ export default defineConfig({
                     items: [{ autogenerate: { directory: 'projects' } }],
                 },
                 {
+                    label: 'Documents',
+                    translations: { fr: 'Documents' },
+                    items: [{ autogenerate: { directory: 'documents' } }],
+                },
+                {
                     label: 'Apps',
                     translations: { fr: 'Applications' },
                     collapsed: true,
