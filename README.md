@@ -32,6 +32,28 @@ The search only works on the built site: `pnpm build && pnpm preview`.
 
 The sections of the menu are in [`astro.config.mjs`](astro.config.mjs). A new page in an existing folder shows up by itself.
 
+## The list of help pages
+
+Each build also writes `/en/help-pages.json` and `/fr/help-pages.json`, for the apps to search the help and open a page:
+
+```json
+{
+    "version": 1,
+    "lang": "en",
+    "pages": [
+        {
+            "title": "Add and manage members",
+            "description": "…",
+            "chapter": "Manage a workspace",
+            "url": "https://docs.busypeople.app/en/workspace/members/",
+            "headings": [{ "text": "Resend an invitation", "url": "…" }]
+        }
+    ]
+}
+```
+
+They hold every page but those of `server/` and `developers/`, only when it is written in that language. Headings that many pages have, such as "An example", are left out. `version` changes when an app that reads the file would have to change too.
+
 ## Commands
 
 | Command                                | Does                                                                                      |
@@ -41,7 +63,7 @@ The sections of the menu are in [`astro.config.mjs`](astro.config.mjs). A new pa
 | `pnpm translations`                    | Lists the pages to translate, and the translations whose English text changed             |
 | `pnpm translations fr/server/overview` | Marks a translation as up to date                                                         |
 | `pnpm dev`                             | Runs the site, without search                                                             |
-| `pnpm build`                           | Builds it in `dist/` and checks its links                                                 |
+| `pnpm build`                           | Builds it in `dist/` and checks its addresses                                             |
 | `pnpm lint`, `pnpm lint:fix`           | Checks or fixes the format                                                                |
 | `pnpm type-check`, `pnpm test`         | Checks the scripts                                                                        |
 
