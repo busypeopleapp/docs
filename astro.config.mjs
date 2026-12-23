@@ -20,6 +20,9 @@ export default defineConfig({
                 '@fontsource-variable/rubik',
                 './src/styles/theme.css',
             ],
+            components: {
+                MarkdownContent: './src/components/MarkdownContent.astro',
+            },
             // Shiki has no grammar for Caddyfiles; nginx's is close.
             expressiveCode: { shiki: { langAlias: { caddyfile: 'nginx' } } },
             defaultLocale: 'en',

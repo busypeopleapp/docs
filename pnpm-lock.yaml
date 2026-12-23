@@ -184,6 +184,9 @@ importers:
       '@fontsource-variable/rubik':
         specifier: ^5.3.1
         version: 5.3.1
+      '@lucide/astro':
+        specifier: ^1.95.0
+        version: 1.95.0(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
@@ -809,6 +812,11 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.6.0':
     resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
+
+  '@lucide/astro@1.95.0':
+    resolution: {integrity: sha512-1f0c1ahcePEulcEqw3N9zBJl3EuvhqF6sh+LgFhRbuqufy25iN28P2t9JAflg1mtNelmyURUpymj2Pw4Ujkz4A==}
+    peerDependencies:
+      astro: ^4 || ^5 || ^6 || ^7
 
   '@mermaid-js/parser@2.0.1':
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
@@ -3134,6 +3142,10 @@ snapshots:
     optional: true
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
+
+  '@lucide/astro@1.95.0(astro@7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))':
+    dependencies:
+      astro: 7.5.3(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
 
   '@mermaid-js/parser@2.0.1':
     dependencies:

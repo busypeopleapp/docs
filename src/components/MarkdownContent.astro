@@ -1,0 +1,82 @@
+---
+// The content of a page, as Starlight shows it, whose images open larger.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const { lang } = Astro.locals.starlightRoute;
+const texts = lang.startsWith('fr')
+    ? { close: 'Fermer', colon: ' : ', enlarge: 'Agrandir l’image', image: 'Image agrandie' }
+    : { close: 'Close', colon: ': ', enlarge: 'Enlarge the image', image: 'Enlarged image' };
+---
+
+<Default><slot /></Default>
+
+<template id="image-zoom-button">
+    <button
+        class="image-zoom"
+        type="button"
+        title={texts.enlarge}
+        data-label={`${texts.enlarge}${texts.colon}`}
+    >
+        <span class="image-zoom-icon"><Icon name="magnifier" size="1.25rem" /></span>
+    </button>
+</template>
+
+<dialog id="image-zoom" class="image-zoom-dialog" closedby="any" aria-label={texts.image}>
+    <form method="dialog">
+        <button type="submit" aria-label={texts.close} title={texts.close}>
+            <Icon name="close" size="1.5rem" />
+        </button>
+    </form>
+    <div class="image-zoom-content"></div>
+</dialog>
+
+<script>
+    const dialog = document.querySelector<HTMLDialogElement>('#image-zoom');
+    const content = dialog?.querySelector('.image-zoom-content');
+    const button = document
+        .querySelector<HTMLTemplateElement>('#image-zoom-button')
+        ?.content.querySelector('button');
+
+    if (dialog && content && button) {
+        // An image in a link keeps its link; without JavaScript, all stay images.
+        const images = document.querySelectorAll<HTMLImageElement>(
+            '.sl-markdown-content img:not(a img)',
+        );
+        for (const image of images) {
+            const zoom = button.cloneNode(true) as HTMLButtonElement;
+            zoom.setAttribute(
+                'aria-label',
+                image.alt ? `${zoom.dataset['label']}${image.alt}` : zoom.title,
+            );
+            image.replaceWith(zoom);
+            zoom.prepend(image);
+            zoom.addEventListener('click', () => {
+                const large = image.cloneNode() as HTMLImageElement;
+                large.loading = 'eager';
+                content.replaceChildren(large);
+                dialog.showModal();
+            });
+        }
+
+        // Safari has no `closedby` yet: a press and release outside closes it.
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const outside = (event: PointerEvent) => {
+                const box = dialog.getBoundingClientRect();
+                return (
+                    event.clientX < box.left ||
+                    event.clientX > box.right ||
+                    event.clientY < box.top ||
+                    event.clientY > box.bottom
+                );
+            };
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (event) => {
+                pressedOutside = outside(event);
+            });
+            dialog.addEventListener('pointerup', (event) => {
+                if (pressedOutside && outside(event)) dialog.close();
+            });
+        }
+    }
+</script>

@@ -35,4 +35,6 @@ sidebar: { order: 3 }
 - Links between pages are relative and end with `/`: `../workspaces/`.
 - Callouts are GitHub's: `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`. Diagrams are Mermaid blocks.
 - Images go in `src/assets/`, with a text that describes them, and without real people's data.
+- Screenshots come from an instance with invented data, in `src/assets/screenshots/<language>/<section>/`, as `<name>-light.webp` and `<name>-dark.webp`. Write both images one after the other, with the same text: the site shows the one of the reader's theme.
+- Show an icon of the app with its drawing, not only its name: in a `.mdx` page, `import Bell from '@lucide/astro/icons/bell';`, then `<Bell />`. The app uses the same set, Lucide.
 - Then translate it (see the `translate` skill), or leave it: the other languages show the English page with a notice.

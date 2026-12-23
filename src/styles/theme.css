@@ -19,3 +19,125 @@ h4,
 .site-title {
     font-family: 'Rubik Variable', var(--sl-font), sans-serif;
 }
+
+/* A screenshot comes twice, `-light` then `-dark`: show the one of the theme. */
+:root[data-theme='light'] .sl-markdown-content img[src*='-dark.'],
+:root[data-theme='light'] .image-zoom:has(> img[src*='-dark.']),
+:root[data-theme='dark'] .sl-markdown-content img[src*='-light.'],
+:root[data-theme='dark'] .image-zoom:has(> img[src*='-light.']) {
+    display: none;
+}
+
+.sl-markdown-content img[src*='-light.'],
+.sl-markdown-content img[src*='-dark.'] {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+}
+
+/* An image that opens larger (src/components/MarkdownContent.astro). */
+.image-zoom {
+    background: none;
+    border: 0;
+    cursor: zoom-in;
+    display: block;
+    max-width: 100%;
+    padding: 0;
+    position: relative;
+}
+
+.image-zoom-icon {
+    background: var(--sl-color-black);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    color: var(--sl-color-white);
+    display: flex;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    opacity: 0;
+    padding: 0.5rem;
+    position: absolute;
+    transition: opacity 0.15s;
+}
+
+.image-zoom:is(:hover, :focus-visible) .image-zoom-icon {
+    opacity: 1;
+}
+
+/* No hover on a touch screen: the icon stays. */
+@media (hover: none) {
+    .image-zoom-icon {
+        opacity: 1;
+    }
+}
+
+.image-zoom-dialog {
+    background: var(--sl-color-black);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    color: var(--sl-color-white);
+    margin: auto;
+    max-height: 96dvh;
+    max-width: 96vw;
+    overflow: hidden;
+    padding: 0;
+}
+
+.image-zoom-dialog:modal,
+.image-zoom-dialog::backdrop {
+    overscroll-behavior: contain;
+}
+
+.image-zoom-dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    overflow: hidden;
+}
+
+.image-zoom-dialog form {
+    display: flex;
+    justify-content: end;
+    padding: 0.25rem;
+}
+
+.image-zoom-dialog form button {
+    background: none;
+    border: 0;
+    border-radius: 0.5rem;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    padding: 0.5rem;
+}
+
+.image-zoom-dialog form button:hover {
+    background: var(--sl-color-gray-6);
+}
+
+.image-zoom-content {
+    max-height: calc(96dvh - 3.25rem);
+    overflow: auto;
+}
+
+.image-zoom-content img {
+    display: block;
+    height: auto;
+    max-height: calc(96dvh - 3.25rem);
+    max-width: 100%;
+    width: auto;
+}
+
+/* On a phone, fitted to the screen it would be no larger: slide it instead. */
+@media (max-width: 50rem) {
+    .image-zoom-content img {
+        max-height: none;
+        max-width: 60rem;
+    }
+}
+
+/* An icon of the app, in a sentence or a table (@lucide/astro). */
+.sl-markdown-content .lucide {
+    display: inline-block;
+    height: 1.25em;
+    margin: 0;
+    vertical-align: -0.25em;
+    width: 1.25em;
+}
