@@ -42,6 +42,9 @@ A task without a sprint is an idea for later. In the list, **Only tasks without 
 
 In **Overview**, the **Current sprint** card shows two bars: the time gone by ("Day 6 of 14") and the tasks done ("5 of 12 tasks done"). If the first is well ahead of the second, there is too much in the sprint: talk about it together.
 
+![The Current sprint card: Sprint 3, day 10 of 14, 3 of 9 tasks done.](../../../../assets/screenshots/en/projects/sprint-light.webp)
+![The Current sprint card: Sprint 3, day 10 of 14, 3 of 9 tasks done.](../../../../assets/screenshots/en/projects/sprint-dark.webp)
+
 **Show the tasks of this sprint** opens the list. For the kanban, make a [board](../kanban-and-boards/) with **Current sprint**: it will follow from one sprint to the next.
 
 ## Close the sprint

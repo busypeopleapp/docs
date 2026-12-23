@@ -2,7 +2,7 @@
 title: Suivre une tâche jusqu’au bout
 description: Changer qui la fait et pour quand, la commenter, la terminer ou la fermer, et lire son historique.
 sidebar: { order: 3 }
-translationOf: '595ba383eb16'
+translationOf: '7a65982bf773'
 ---
 
 Voyez où en est une tâche, dites ce que vous avez fait et finissez-la proprement : plus personne n’a à demander « ça avance ? ».
@@ -16,6 +16,9 @@ Ouvrez une tâche depuis la liste, l’accueil ou la recherche. Sa page contient
 - son **Historique**, replié au départ ;
 - sur le côté, ses propriétés : **Statut**, **Assigné à**, **Échéance**, **Jalon**, **Sprint** et **Étiquettes**.
 
+![La page de la tâche « Imprimer les affiches » : description, sous-tâches et commentaires, avec ses propriétés sur le côté.](../../../../assets/screenshots/fr/projects/task-light.webp)
+![La page de la tâche « Imprimer les affiches » : description, sous-tâches et commentaires, avec ses propriétés sur le côté.](../../../../assets/screenshots/fr/projects/task-dark.webp)
+
 Chaque propriété est enregistrée dès que vous la changez. Il n’y a pas de bouton à cliquer.
 
 ## Avant de commencer
@@ -24,7 +27,7 @@ Pour modifier une tâche ou la commenter, il faut être **membre du projet** ou 
 
 ## Dire qui la fait, et pour quand
 
-- **Assigné à** : cherchez un membre du projet, et choisissez-le. Il prend la place de la personne précédente. La petite croix laisse la tâche sans personne.
+- **Assigné à** : cherchez un membre du projet, et choisissez-le. Il prend la place de la personne précédente. La nouvelle personne reçoit une notification, sauf si c’est vous. La petite croix laisse la tâche sans personne.
 - **Échéance** : choisissez le dernier jour. La tâche est en retard une fois ce jour passé. Elle apparaît alors en rouge sur le tableau, avec son retard dans la liste, et parmi **Ce qui vous attend** sur l’accueil de son responsable.
 
 ## Dire où elle en est
@@ -48,8 +51,7 @@ Si des sous-tâches sont encore ouvertes, BusyPeople demande quoi faire : seulem
 ## Commenter
 
 1. Sous **Commentaires**, écrivez dans **Ajouter un commentaire…**.
-2. Pour vous adresser à quelqu’un, tapez `@` et son nom.
-3. Cliquez sur **Commenter**.
+2. Cliquez sur **Commenter**.
 
 Sous un commentaire, **Répondre** garde les réponses ensemble, et un emoji suffit pour dire « vu ». Vous pouvez modifier ou supprimer vos propres commentaires. Les administrateurs du projet peuvent supprimer ceux de tous.
 
@@ -57,12 +59,13 @@ Quand vous changez le statut, terminez ou archivez une tâche, le champ de comme
 
 ### Qui est prévenu ?
 
-- les personnes que vous **mentionnez** ;
 - le **responsable** de la tâche ;
 - la personne qui l’a **créée** ;
 - celles qui ont déjà écrit dans le même **fil**, c’est-à-dire un commentaire et ses réponses.
 
-Elles le trouvent dans leur **Boîte de réception**. Changer le responsable, la date ou le statut n’envoie pas de notification.
+Elles le trouvent dans leur **Boîte de réception**. Taper `@` et un nom dans un commentaire ne prévient personne : les mentions fonctionnent dans les discussions. Pour joindre quelqu’un d’autre, utilisez **Discuter**.
+
+Un nouveau **responsable** est prévenu aussi, quand quelqu’un d’autre lui confie la tâche. Si vous confiez plusieurs tâches d’un coup, il reçoit une seule notification. Changer la date ou le statut n’en envoie pas.
 
 ### Commenter, ou Discuter ?
 
@@ -74,7 +77,7 @@ Elles le trouvent dans leur **Boîte de réception**. Changer le responsable, la
 
 ## Un exemple
 
-Karim commence « Imprimer les affiches » et la passe à « En cours ». L’imprimeur demande quel papier utiliser : Karim commente « @Alice, mat ou brillant ? ». Alice trouve la mention dans sa boîte de réception et répond « Mat ». Vendredi, Karim a les affiches. Il clique sur **Terminer**, et écrit sous **Dites pourquoi…** : « 50 exemplaires, dans le placard de l’entrée. »
+Karim commence « Imprimer les affiches » et la passe à « En cours ». L’imprimeur demande quel papier utiliser : Karim commente « Mat ou brillant ? ». Zoé, qui a créé la tâche, trouve la question dans sa boîte de réception et répond « Mat ». Vendredi, Karim a les affiches. Il clique sur **Terminer**, et écrit sous **Dites pourquoi…** : « 50 exemplaires, dans le placard de l’entrée. »
 
 ## Essayez vous-même
 

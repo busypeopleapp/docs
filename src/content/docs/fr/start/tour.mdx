@@ -1,0 +1,148 @@
+---
+title: Le tour de l’écran
+description: Où se trouve chaque chose dans BusyPeople, sur un ordinateur et sur un téléphone.
+sidebar: { order: 6 }
+translationOf: 'd9736c0ded39'
+---
+
+import Bell from '@lucide/astro/icons/bell';
+import CalendarRange from '@lucide/astro/icons/calendar-range';
+import Ellipsis from '@lucide/astro/icons/ellipsis';
+import Folders from '@lucide/astro/icons/folders';
+import LayoutDashboard from '@lucide/astro/icons/layout-dashboard';
+import LibraryBig from '@lucide/astro/icons/library-big';
+import MessageCircle from '@lucide/astro/icons/message-circle';
+import PanelLeft from '@lucide/astro/icons/panel-left';
+import PanelTopClose from '@lucide/astro/icons/panel-top-close';
+import PanelTopOpen from '@lucide/astro/icons/panel-top-open';
+import Settings from '@lucide/astro/icons/settings';
+import Wrench from '@lucide/astro/icons/wrench';
+
+Toutes les pages de BusyPeople ont la même disposition. Une fois que vous la connaissez, vous vous repérez partout.
+
+## Les trois parties de l’écran
+
+Sur un ordinateur, de gauche à droite :
+
+1. **La barre d’icônes**, étroite, sur le bord. Chaque icône est une partie de BusyPeople. Laissez la souris sur l’une d’elles pour lire son nom.
+2. **Le menu** de la partie où vous êtes : vos projets, vos discussions, vos agendas… Tout en haut, le champ **Rechercher ou aller à…** [trouve tout](../find-anything/).
+3. **La page** elle-même, avec son titre et ses boutons en haut.
+
+![Le projet « Portes ouvertes » sur un ordinateur : la barre d’icônes sur le bord, le menu des projets à côté, puis la page avec son titre et ses boutons.](../../../../assets/screenshots/fr/start/screen-light.webp)
+![Le projet « Portes ouvertes » sur un ordinateur : la barre d’icônes sur le bord, le menu des projets à côté, puis la page avec son titre et ses boutons.](../../../../assets/screenshots/fr/start/screen-dark.webp)
+
+**Vous ne voyez pas tout cela ?** Le menu et les boutons peuvent être repliés, par choix ou parce que l’écran est petit. Voyez [Si le menu ou un bouton est caché](#si-le-menu-ou-un-bouton-est-caché).
+
+## Les icônes, de haut en bas
+
+| Icône               | Nom                | Ce que vous y trouvez                                                                                                                  |
+| ------------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| <LayoutDashboard /> | **Vue d’ensemble** | **Accueil**, **Pulse** (ce qui a changé récemment dans votre équipe), votre **Boîte de réception** de notifications et **Mes rappels** |
+| <Folders />         | **Projets**        | Vos projets, puis **Tous les projets** et **Groupes de projets**                                                                       |
+| <LibraryBig />      | **Documents**      | Les dossiers et les pages que vous pouvez voir, vos favoris et la corbeille                                                            |
+| <MessageCircle />   | **Discussions**    | Vos canaux, vos groupes et vos messages directs                                                                                        |
+| <CalendarRange />   | **Agenda**         | Vos agendas, et ceux qu’on partage avec vous                                                                                           |
+
+En bas de la barre :
+
+| Icône        | Nom                   | Ce que vous y trouvez                                                                                  |
+| ------------ | --------------------- | ------------------------------------------------------------------------------------------------------ |
+| <Bell />     | **Notifications**     | Vos dernières notifications                                                                            |
+| <Wrench />   | **Espace de travail** | Les outils des administrateurs de l’espace de travail : eux seuls le voient                            |
+| <Settings /> | **Paramètres**        | Ce qui vous concerne : vos préférences, la sécurité, le chiffrement, les appels, et **Se déconnecter** |
+
+> [!NOTE]
+> Il manque une icône ? Les administrateurs peuvent désactiver les discussions ou les agendas. **Projets** reste aussi caché tant que vous n’êtes dans aucun projet.
+
+## Si le menu ou un bouton est caché
+
+Cette aide décrit un écran large, où tout est ouvert. Le vôtre peut être différent, et rien n’est perdu.
+
+### Le menu est replié
+
+Vous voyez les icônes, mais pas de menu à côté. Vous, ou une personne qui a utilisé ce navigateur, l’avez replié pour laisser plus de place à la page.
+
+- **Pour le faire revenir**, cliquez sur <PanelLeft />, au-dessus des icônes.
+- **Pour le replier**, cliquez sur la même icône, en haut du menu.
+- **Au clavier**, <kbd>⌘</kbd> <kbd>B</kbd> sur un Mac, <kbd>Ctrl</kbd> <kbd>B</kbd> ailleurs, fait les deux.
+
+BusyPeople retient votre choix dans ce navigateur.
+
+### Les boutons n’ont pas de nom : l’en-tête compact
+
+L’**en-tête** est le haut d’une page, avec son titre et ses boutons. Il a deux tailles :
+
+- **En-tête complet** : le titre, la description, et des boutons avec leur nom ;
+- **En-tête compact** : une seule ligne, pour laisser plus de place. Les boutons sont là, mais seulement en icônes. Laissez la souris sur l’une d’elles pour lire son nom.
+
+Pour changer, cliquez sur le dernier bouton de l’en-tête : <PanelTopClose /> **En-tête compact**, ou <PanelTopOpen /> **En-tête complet**. Le même choix est dans **Paramètres**, **Préférences**, sous **Apparence**. Il vaut pour toutes les pages qui ont ce bouton, sur cet appareil seulement. **Documents** a toujours un en-tête réduit.
+
+![Le même projet avec le menu replié et l’en-tête compact : il ne reste que la barre d’icônes, et les boutons sont des icônes sur une ligne.](../../../../assets/screenshots/fr/start/folded-light.webp)
+![Le même projet avec le menu replié et l’en-tête compact : il ne reste que la barre d’icônes, et les boutons sont des icônes sur une ligne.](../../../../assets/screenshots/fr/start/folded-dark.webp)
+
+### Les boutons sont dans un menu
+
+Quand la fenêtre n’est pas très large, l’en-tête complet range ses boutons dans un menu : cliquez sur <Ellipsis />, à côté du titre.
+
+### Sur un téléphone, une tablette ou dans une petite fenêtre
+
+La barre d’icônes passe **en bas de l’écran**, et le menu est caché.
+
+- **Touchez une icône** en bas : son menu monte, et vous choisissez où aller.
+- **Touchez <PanelLeft />**, en haut à gauche, pour voir les icônes avec leur nom. La cloche y est aussi.
+- **Les boutons** de la page sont derrière <Ellipsis />, ou sont des icônes avec l’en-tête compact.
+
+![Trois vues d’un téléphone : un projet avec les icônes en bas, le menu des projets qui est monté, et la liste des icônes avec leur nom.](../../../../assets/screenshots/fr/start/phone-light.webp)
+![Trois vues d’un téléphone : un projet avec les icônes en bas, le menu des projets qui est monté, et la liste des icônes avec leur nom.](../../../../assets/screenshots/fr/start/phone-dark.webp)
+
+## L’accueil, votre point de départ
+
+L’accueil vous reçoit avec votre journée :
+
+- **Ce qui vous attend** : invitations auxquelles répondre, pages à relire, tâches en retard, mentions, rappels ;
+- **Aujourd’hui** : vos événements ;
+- **Mes tâches** : celles qui vous sont confiées, dans tous vos projets ;
+- **Non lus** : les discussions où il y a du nouveau ;
+- **Vos pages récentes** et vos **Rappels**.
+
+Les boutons du haut créent une **Nouvelle page**, un **Nouvel événement** ou une **Nouvelle tâche**.
+
+La première fois, l’accueil montre à la place la [liste « Pour bien démarrer »](../get-set-up/). Votre journée prend sa place quand vous terminez la liste, ou la masquez.
+
+## Ce que veulent dire les signes
+
+- **Un nombre** à côté d’une ligne du menu compte ce que vous n’avez pas lu, ou ce qui est en retard.
+- **Un point** sur une icône signifie qu’il y a du nouveau à l’intérieur.
+- **Une cloche barrée** marque une discussion que vous avez mise en sourdine.
+
+## Essayez vous-même
+
+Une promenade de deux minutes, qui ne change rien :
+
+1. Cliquez sur **Vue d’ensemble**, puis sur **Accueil**. Quels événements avez-vous aujourd’hui ?
+2. Cliquez sur **Documents**. Regardez les dossiers que vous pouvez voir.
+3. Sur un ordinateur, repliez le menu avec <kbd>⌘</kbd> <kbd>B</kbd> ou <kbd>Ctrl</kbd> <kbd>B</kbd>, puis faites-le revenir.
+4. Cliquez sur **Paramètres**, puis sur **Préférences**. Sous **Apparence**, choisissez **Foncé**, puis le thème que vous préférez.
+
+Si vous avez fait les quatre, vous savez aller partout : une icône, puis une ligne de son menu.
+
+## Dire si vous êtes disponible
+
+Dans **Paramètres**, sous **Statut**, choisissez **En ligne**, **Absent** ou **Ne pas déranger**. Les autres membres le voient.
+
+BusyPeople vous montre aussi absent de lui-même quand vous n’y avez pas touché depuis un moment, et vous ramène dès que vous revenez.
+
+## Aller plus loin
+
+- **La barre d’adresse fonctionne.** Chaque projet, tâche, page et discussion a sa propre adresse. Copiez-la pour l’envoyer à un collègue : il l’ouvre s’il y a accès.
+- **Les projets du menu.** Pour chaque groupe de projets, le menu montre vos favoris et ceux où il s’est passé quelque chose récemment, pas tous. **Tous les projets** donne la liste complète.
+- **Le nombre à côté de Mes rappels** compte ceux qui sont en retard.
+
+## Une nouvelle version
+
+De temps en temps, un message dit « Une nouvelle version de BusyPeople est disponible. » Terminez ce que vous écrivez, puis cliquez sur **Recharger**.
+
+## Et ensuite ?
+
+- [Terminer la liste « Pour bien démarrer »](../get-set-up/)
+- [Tout trouver avec la recherche](../find-anything/)

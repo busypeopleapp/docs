@@ -35,6 +35,9 @@ Open the project, then its **Tasks** tab.
 
 Each filter shows above the list, with a small cross to remove it. Several filters add up: a task must pass them all.
 
+![The list of tasks of "Open day", filtered to keep only those with the label subject::communication.](../../../../assets/screenshots/en/projects/tasks-light.webp)
+![The list of tasks of "Open day", filtered to keep only those with the label subject::communication.](../../../../assets/screenshots/en/projects/tasks-dark.webp)
+
 ### On a phone
 
 Tasks are cards. Tap **Filters**: everything is there, with **Sort by** and **Display**, to choose what each card shows.

@@ -49,6 +49,11 @@ To change a status, edit its line, then click **Save**. Each line is saved on it
 
 ## With the drawing
 
+The drawing goes from **Todo**, on the left, to **Archived/Closed**, on the right. These two are always there.
+
+![The drawing of the statuses: Todo, In progress, To check, Ready, then Archived/Closed, linked by arrows.](../../../../assets/screenshots/en/projects/statuses-light.webp)
+![The drawing of the statuses: Todo, In progress, To check, Ready, then Archived/Closed, linked by arrows.](../../../../assets/screenshots/en/projects/statuses-dark.webp)
+
 - Drag **Drag to add status** into the drawing, to add one.
 - Click a status to change its **Name** and **Color**, or to delete it.
 - Drag from the edge of a status to another one: the arrow means "can be followed by".

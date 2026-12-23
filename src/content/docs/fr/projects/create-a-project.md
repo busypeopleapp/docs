@@ -2,7 +2,7 @@
 title: Créer un projet et ajouter ses membres
 description: Ce qu’est un projet, comment en créer un, qui peut le voir, et comment y ajouter des personnes et choisir qui le gère.
 sidebar: { order: 1 }
-translationOf: 'd7999a564946'
+translationOf: 'ac7485ccf906'
 ---
 
 Réunissez au même endroit tout ce qu’il faut pour mener un travail : ce qu’il y a à faire, qui le fait, pour quand, et les documents qui vont avec.
@@ -116,14 +116,15 @@ Sinon, ouvrez un projet dont vous faites partie. Regardez ses onglets, puis la c
 
 ## Ça ne marche pas
 
-| Vous voyez                                                              | Pourquoi, et que faire                                                                                                                     |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Pas de **Créer un projet** dans le menu                                 | Vous ne pouvez pas créer de projets, ou votre espace de travail est en lecture seule. Demandez à un administrateur de l’espace de travail. |
-| « Un projet portant ce nom existe déjà. »                               | Choisissez un autre nom. L’autre projet est peut-être privé ou archivé, si bien que vous ne le voyez pas.                                  |
-| « La limite de projets de votre forfait est atteinte. »                 | Votre espace de travail a autant de projets qu’il peut en avoir. Un administrateur de l’instance peut relever la limite.                   |
-| « Un utilisateur ne peut pas être à la fois administrateur et membre. » | Retirez la personne de l’une des deux listes. Un administrateur a déjà tous les droits d’un membre.                                        |
-| « Cette adhésion vient du groupe de projets »                           | La personne est dans le projet par son groupe. Retirez-la dans le groupe : le message y mène.                                              |
-| Vous pouvez lire le projet, mais pas ajouter de tâche                   | Vous n’en êtes pas membre, ou il est archivé. Demandez à l’un de ses administrateurs.                                                      |
+| Vous voyez                                                              | Pourquoi, et que faire                                                                                                                               |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                                      | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Pas de **Créer un projet** dans le menu                                 | Vous ne pouvez pas créer de projets, ou votre espace de travail est en lecture seule. Demandez à un administrateur de l’espace de travail.           |
+| « Un projet portant ce nom existe déjà. »                               | Choisissez un autre nom. L’autre projet est peut-être privé ou archivé, si bien que vous ne le voyez pas.                                            |
+| « La limite de projets de votre forfait est atteinte. »                 | Votre espace de travail a autant de projets qu’il peut en avoir. Un administrateur de l’instance peut relever la limite.                             |
+| « Un utilisateur ne peut pas être à la fois administrateur et membre. » | Retirez la personne de l’une des deux listes. Un administrateur a déjà tous les droits d’un membre.                                                  |
+| « Cette adhésion vient du groupe de projets »                           | La personne est dans le projet par son groupe. Retirez-la dans le groupe : le message y mène.                                                        |
+| Vous pouvez lire le projet, mais pas ajouter de tâche                   | Vous n’en êtes pas membre, ou il est archivé. Demandez à l’un de ses administrateurs.                                                                |
 
 ## Et ensuite ?
 

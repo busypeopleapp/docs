@@ -35,6 +35,9 @@ Any member of the workspace can look at the boards of a project that isn't priva
 
 Dropping a card in **Completed** completes the task. Taking it out reopens it.
 
+![The kanban of the project "Open day": columns Todo, In progress, To check and Ready, with a card for each task.](../../../../assets/screenshots/en/projects/kanban-light.webp)
+![The kanban of the project "Open day": columns Todo, In progress, To check and Ready, with a card for each task.](../../../../assets/screenshots/en/projects/kanban-dark.webp)
+
 **On a phone or a tablet**, dragging is off, because a swipe scrolls the board. Tap the card, and change its **Status**.
 
 ## Read a card, and open it

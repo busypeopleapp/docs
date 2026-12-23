@@ -2,7 +2,7 @@
 title: Travailler par sprints
 description: Ce qu’est un sprint, comment activer les sprints, y prévoir des tâches, suivre celui en cours et le clôturer.
 sidebar: { order: 9 }
-translationOf: 'e975d2581ed3'
+translationOf: 'dbbf2528646e'
 ---
 
 Avancez par petites étapes : choisissez un peu de travail, faites-le, regardez le résultat, recommencez.
@@ -42,6 +42,9 @@ Une tâche sans sprint est une idée pour plus tard. Dans la liste, **Uniquement
 ## Suivre le sprint en cours
 
 Dans **Vue d’ensemble**, la carte **Sprint en cours** montre deux barres : le temps passé (« Jour 6 sur 14 ») et les tâches faites (« 5 tâches terminées sur 12 »). Si la première est bien en avance sur la seconde, il y a trop de choses dans le sprint : parlez-en ensemble.
+
+![La carte Sprint en cours : Sprint 3, jour 10 sur 14, 3 tâches terminées sur 9.](../../../../assets/screenshots/fr/projects/sprint-light.webp)
+![La carte Sprint en cours : Sprint 3, jour 10 sur 14, 3 tâches terminées sur 9.](../../../../assets/screenshots/fr/projects/sprint-dark.webp)
 
 **Voir les tâches de ce sprint** ouvre la liste. Pour le kanban, faites un [tableau](../kanban-and-boards/) avec **Sprint en cours** : il suivra d’un sprint au suivant.
 

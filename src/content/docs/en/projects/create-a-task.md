@@ -87,17 +87,18 @@ The task now shows `1/2`. To tidy up, open it and click **Archive**: its subtask
 - **Milestone and sprint:** a subtask follows its task's. Change them on the task.
 - **Sprint:** a new task goes to the next sprint by default, not to the current one.
 - **Where it lands:** a new task goes on top of the **Todo** column of the board.
-- **Being assigned sends no notification.** The task appears under **My tasks**, on the person's Home. To tell them at once, mention them with `@` in the description or in a comment.
+- **Being assigned sends a notification.** The person finds it in their **Inbox**, and the task under **My tasks**, on their Home. Assigning a task to yourself notifies nobody.
 
 ## It doesn't work
 
-| You see                                               | Why, and what to do                                                                    |
-| ----------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| No **Create task** button                             | You aren't on the **Tasks** tab, you aren't a member of the project, or it's archived. |
-| "A task with this name already exists."               | Choose a name that says what's different: "Print the posters, second batch".           |
-| "A label no longer exists. The labels were reloaded." | Someone deleted a label meanwhile. Check your labels, and click **Create** again.      |
-| The person isn't in the **Assignee** list             | They aren't a member of the project. One of its admins has to add them first.          |
-| The new task isn't in the list                        | A filter hides it. Remove the [filters](../filter-tasks/) shown above the list.        |
+| You see                                               | Why, and what to do                                                                                                                         |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not the menu or the button named here                 | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| No **Create task** button                             | You aren't on the **Tasks** tab, you aren't a member of the project, or it's archived.                                                      |
+| "A task with this name already exists."               | Choose a name that says what's different: "Print the posters, second batch".                                                                |
+| "A label no longer exists. The labels were reloaded." | Someone deleted a label meanwhile. Check your labels, and click **Create** again.                                                           |
+| The person isn't in the **Assignee** list             | They aren't a member of the project. One of its admins has to add them first.                                                               |
+| The new task isn't in the list                        | A filter hides it. Remove the [filters](../filter-tasks/) shown above the list.                                                             |
 
 ## Where to go next
 

@@ -115,14 +115,15 @@ If you can't, open a project you are in. Look at its tabs, then at the **Members
 
 ## It doesn't work
 
-| You see                                        | Why, and what to do                                                                                     |
-| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| No **Create project** in the menu              | You can't create projects, or your workspace is read-only. Ask an administrator of the workspace.       |
-| "A project with this name already exists."     | Choose another name. The other project may be private or archived, so that you don't see it.            |
-| "Your plan’s project limit is reached."        | Your workspace has as many projects as it may. An administrator of the instance can raise the limit.    |
-| "A user cannot be both an admin and a member." | Remove the person from one of the two lists. An admin already has all the rights of a member.           |
-| "This membership comes from the project group" | The person is in the project through its group. Remove them in the group: the message has a link to it. |
-| You can read the project, but not add a task   | You aren't a member of it, or it's archived. Ask one of its admins.                                     |
+| You see                                        | Why, and what to do                                                                                                                         |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not the menu or the button named here          | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| No **Create project** in the menu              | You can't create projects, or your workspace is read-only. Ask an administrator of the workspace.                                           |
+| "A project with this name already exists."     | Choose another name. The other project may be private or archived, so that you don't see it.                                                |
+| "Your plan’s project limit is reached."        | Your workspace has as many projects as it may. An administrator of the instance can raise the limit.                                        |
+| "A user cannot be both an admin and a member." | Remove the person from one of the two lists. An admin already has all the rights of a member.                                               |
+| "This membership comes from the project group" | The person is in the project through its group. Remove them in the group: the message has a link to it.                                     |
+| You can read the project, but not add a task   | You aren't a member of it, or it's archived. Ask one of its admins.                                                                         |
 
 ## Where to go next
 

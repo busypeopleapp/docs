@@ -15,6 +15,9 @@ Open a task from the list, from Home or from the search. Its page holds:
 - its **History**, folded at first;
 - on the side, its properties: **Status**, **Assignee**, **Due date**, **Milestone**, **Sprint** and **Labels**.
 
+![The page of the task "Print the posters": description, subtasks and comments, with its properties on the side.](../../../../assets/screenshots/en/projects/task-light.webp)
+![The page of the task "Print the posters": description, subtasks and comments, with its properties on the side.](../../../../assets/screenshots/en/projects/task-dark.webp)
+
 Each property is saved as soon as you change it. There is no button to click.
 
 ## Before you start
@@ -23,7 +26,7 @@ To change a task or comment on it, you must be a **member of the project** or an
 
 ## Say who does it, and when
 
-- **Assignee**: look for a member of the project, and choose them. They take the place of the person before. The small cross leaves the task with nobody.
+- **Assignee**: look for a member of the project, and choose them. They take the place of the person before. The new person is notified, unless it's you. The small cross leaves the task with nobody.
 - **Due date**: choose the last day. The task is late once that day is over. It then shows in red on the board, with how late it is in the list, and among **What needs you** on the Home of its assignee.
 
 ## Say how far it is
@@ -47,8 +50,7 @@ If some subtasks are still open, BusyPeople asks what to do: only the task, or t
 ## Comment
 
 1. Under **Comments**, write in **Add a comment…**.
-2. To speak to someone, type `@` and their name.
-3. Click **Comment**.
+2. Click **Comment**.
 
 Under a comment, **Reply** keeps the answers together, and an emoji is enough to say "seen". You can change or delete your own comments. The project's admins can delete anyone's.
 
@@ -56,12 +58,13 @@ When you change the status, complete or archive a task, the comment box says **S
 
 ### Who is told?
 
-- the people you **mention**;
 - the **assignee** of the task;
 - the person who **created** it;
 - those who already wrote in the same **thread**, that is, a comment and its replies.
 
-They find it in their **Inbox**. Changing the assignee, the date or the status sends no notification.
+They find it in their **Inbox**. Typing `@` and a name in a comment notifies nobody: mentions work in chats. To reach someone else, use **Discuss**.
+
+A new **assignee** is notified too, when someone else gives them the task. If you give several tasks at once, they get a single notification. Changing the date or the status sends none.
 
 ### Comment, or Discuss?
 
@@ -73,7 +76,7 @@ Next to **History**, click **Show the history**. Each line says who did what, an
 
 ## An example
 
-Karim starts on "Print the posters" and moves it to "In progress". The printer asks which paper to use: Karim comments "@Alice, matt or glossy?". Alice finds the mention in her Inbox and replies "Matt". On Friday, Karim has the posters. He clicks **Complete**, and writes under **Say why…**: "50 copies, in the cupboard by the entrance."
+Karim starts on "Print the posters" and moves it to "In progress". The printer asks which paper to use: Karim comments "Matt or glossy?". Zoé, who created the task, finds the question in her Inbox and replies "Matt". On Friday, Karim has the posters. He clicks **Complete**, and writes under **Say why…**: "50 copies, in the cupboard by the entrance."
 
 ## Try it yourself
 

@@ -2,7 +2,7 @@
 title: Trouver des tâches, et en modifier plusieurs à la fois
 description: Trier et filtrer la liste des tâches d’un projet, choisir ses colonnes, et modifier beaucoup de tâches d’un coup.
 sidebar: { order: 4 }
-translationOf: 'b3f84c10e0b7'
+translationOf: 'ccef143eb26b'
 ---
 
 Un projet a vite des dizaines de tâches. N’affichez que celles qu’il vous faut, comme les vôtres pour cette semaine, et modifiez-les ensemble.
@@ -35,6 +35,9 @@ Ouvrez le projet, puis son onglet **Tâches**.
 - le **filtre d’étiquettes**, si le projet a des [étiquettes](../labels/).
 
 Chaque filtre s’affiche au-dessus de la liste, avec une petite croix pour le retirer. Plusieurs filtres s’additionnent : une tâche doit tous les passer.
+
+![La liste des tâches de « Portes ouvertes », filtrée pour ne garder que celles qui ont l’étiquette sujet::communication.](../../../../assets/screenshots/fr/projects/tasks-light.webp)
+![La liste des tâches de « Portes ouvertes », filtrée pour ne garder que celles qui ont l’étiquette sujet::communication.](../../../../assets/screenshots/fr/projects/tasks-dark.webp)
 
 ### Sur un téléphone
 

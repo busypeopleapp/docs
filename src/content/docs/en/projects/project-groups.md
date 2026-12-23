@@ -16,7 +16,7 @@ A **project group** is a drawer with several projects in it: those of a team, of
 - its **task statuses** are those of each project, unless the project prefers its own.
 
 > [!NOTE]
-> A project group holds **projects**. A **group** of the workspace gathers **people**, to give them access to documents or mention them together. A **group chat** is a conversation. They are three different things.
+> A project group holds **projects**. A **group** of the workspace gathers **people**, to give them access to documents. A **group chat** is a conversation. They are three different things.
 
 ## Before you start
 
@@ -79,12 +79,13 @@ If you aren't, click **Project groups** in the menu, and open one: which project
 
 ## It doesn't work
 
-| You see                                          | Why, and what to do                                                                         |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| No **Create project group** button               | You aren't an administrator of the workspace.                                               |
-| "This admin right comes from the project group"  | Change it in the members of the group: the message has a link to them.                      |
-| A project of the group isn't in the list         | It's private and you aren't a member of it, or it's archived: choose **Archived projects**. |
-| "A project group with this name already exists." | Choose another name. The other group may be private, so that you don't see it.              |
+| You see                                          | Why, and what to do                                                                                                                         |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Not the menu or the button named here            | The menu is folded, or the buttons are icons: see [If the menu or a button is hidden](../../start/tour/#if-the-menu-or-a-button-is-hidden). |
+| No **Create project group** button               | You aren't an administrator of the workspace.                                                                                               |
+| "This admin right comes from the project group"  | Change it in the members of the group: the message has a link to them.                                                                      |
+| A project of the group isn't in the list         | It's private and you aren't a member of it, or it's archived: choose **Archived projects**.                                                 |
+| "A project group with this name already exists." | Choose another name. The other group may be private, so that you don't see it.                                                              |
 
 ## Where to go next
 

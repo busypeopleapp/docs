@@ -2,7 +2,7 @@
 title: Ranger des projets dans un groupe
 description: Ce qu’est un groupe de projets, comment en créer un, et ce que ses projets partagent, des membres aux étiquettes et aux statuts.
 sidebar: { order: 10 }
-translationOf: '1a2bbcafc037'
+translationOf: '301559acea07'
 ---
 
 Ajoutez une personne à dix projets d’un coup, et donnez-leur à tous les mêmes étiquettes et les mêmes étapes.
@@ -17,7 +17,7 @@ Un **groupe de projets** est un tiroir qui contient plusieurs projets : ceux d�
 - ses **statuts des tâches** sont ceux de chaque projet, sauf si le projet préfère les siens.
 
 > [!NOTE]
-> Un groupe de projets contient des **projets**. Un **groupe** de l’espace de travail réunit des **personnes**, pour leur donner accès à des documents ou les mentionner ensemble. Un **groupe de discussion** est une conversation. Ce sont trois choses différentes.
+> Un groupe de projets contient des **projets**. Un **groupe** de l’espace de travail réunit des **personnes**, pour leur donner accès à des documents. Un **groupe de discussion** est une conversation. Ce sont trois choses différentes.
 
 ## Avant de commencer
 
@@ -80,12 +80,13 @@ Sinon, cliquez sur **Groupes de projets** dans le menu, et ouvrez-en un : quels 
 
 ## Ça ne marche pas
 
-| Vous voyez                                        | Pourquoi, et que faire                                                                          |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Pas de bouton **Créer un groupe de projets**      | Vous n’êtes pas administrateur de l’espace de travail.                                          |
-| « Ce droit d’admin vient du groupe de projets »   | Changez-le dans les membres du groupe : le message y mène.                                      |
-| Un projet du groupe n’est pas dans la liste       | Il est privé et vous n’en êtes pas membre, ou il est archivé : choisissez **Projets archivés**. |
-| « Un groupe de projets avec ce nom existe déjà. » | Choisissez un autre nom. L’autre groupe est peut-être privé, si bien que vous ne le voyez pas.  |
+| Vous voyez                                        | Pourquoi, et que faire                                                                                                                               |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Pas de bouton **Créer un groupe de projets**      | Vous n’êtes pas administrateur de l’espace de travail.                                                                                               |
+| « Ce droit d’admin vient du groupe de projets »   | Changez-le dans les membres du groupe : le message y mène.                                                                                           |
+| Un projet du groupe n’est pas dans la liste       | Il est privé et vous n’en êtes pas membre, ou il est archivé : choisissez **Projets archivés**.                                                      |
+| « Un groupe de projets avec ce nom existe déjà. » | Choisissez un autre nom. L’autre groupe est peut-être privé, si bien que vous ne le voyez pas.                                                       |
 
 ## Et ensuite ?
 

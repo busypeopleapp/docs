@@ -2,7 +2,7 @@
 title: Choisir les étapes du travail
 description: Ce qu’est le statut d’une tâche, comment ajouter les vôtres, et comment décider quelle étape peut en suivre une autre.
 sidebar: { order: 6 }
-translationOf: '03e9112f89d9'
+translationOf: '042549c6345a'
 ---
 
 Faites correspondre les colonnes du kanban à la façon dont votre équipe travaille vraiment.
@@ -49,6 +49,11 @@ Un statut doit avoir au moins une entrée. Sinon, BusyPeople le dit : « Ce stat
 Pour modifier un statut, changez sa ligne, puis cliquez sur **Enregistrer**. Chaque ligne s’enregistre à part.
 
 ## Avec le dessin
+
+Le dessin va d’**À faire**, à gauche, à **Archivé/Fermé**, à droite. Ces deux-là sont toujours là, et s’affichent en anglais : « Todo » et « Archived/Closed ».
+
+![Le dessin des statuts : Todo, En cours, À vérifier, Prêt, puis Archived/Closed, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-light.webp)
+![Le dessin des statuts : Todo, En cours, À vérifier, Prêt, puis Archived/Closed, reliés par des flèches.](../../../../assets/screenshots/fr/projects/statuses-dark.webp)
 
 - Faites glisser **Glissez pour ajouter un statut** dans le dessin, pour en ajouter un.
 - Cliquez sur un statut pour changer son **Nom** et sa **Couleur**, ou pour le supprimer.

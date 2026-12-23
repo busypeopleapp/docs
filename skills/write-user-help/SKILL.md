@@ -30,6 +30,10 @@ Take the sections that apply, in this order:
 | `## It doesn't work`  | The message on the screen, what it means, what to do                              |
 | `## Where to go next` | Two or three links                                                                |
 
+## Screens differ
+
+The menu can be folded, by choice or on a small screen, and the header can be compact: its buttons are then icons without a name. So name the button or the icon to click, never only its place ("on the left"). In the first page of a section, link to `start/tour/#if-the-menu-or-a-button-is-hidden` under `## It doesn't work`.
+
 ## Examples and exercises
 
 - Keep the same invented team everywhere: Alice, Karim and Zoé organize an open day, in the workspace "Acme", at `acme.example.com`.

@@ -2,7 +2,7 @@
 title: Voir le travail sur un kanban
 description: Ce qu’est un kanban, comment déplacer des cartes, et comment faire votre propre tableau avec ses colonnes et ses filtres.
 sidebar: { order: 5 }
-translationOf: '031c75fa8159'
+translationOf: '191c6656021e'
 ---
 
 Voyez d’un coup d’œil ce qui attend, ce qui est en cours et ce qui est fait.
@@ -35,6 +35,9 @@ Tout membre de l’espace de travail peut regarder les tableaux d’un projet qu
 3. Lâchez-la où vous voulez dans la colonne. Le statut de la tâche a changé, pour tout le monde.
 
 Lâcher une carte dans **Terminée** termine la tâche. L’en sortir la rouvre.
+
+![Le kanban du projet « Portes ouvertes » : les colonnes À faire, En cours, À vérifier et Prêt, avec une carte par tâche.](../../../../assets/screenshots/fr/projects/kanban-light.webp)
+![Le kanban du projet « Portes ouvertes » : les colonnes À faire, En cours, À vérifier et Prêt, avec une carte par tâche.](../../../../assets/screenshots/fr/projects/kanban-dark.webp)
 
 **Sur un téléphone ou une tablette**, le glisser-déposer est désactivé, car un balayage fait défiler le tableau. Touchez la carte, et changez son **Statut**.
 

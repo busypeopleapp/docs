@@ -2,7 +2,7 @@
 title: Créer une tâche et des sous-tâches
 description: Ce qu’est une tâche, comment en écrire une bonne, la confier à quelqu’un, fixer une date et la découper en sous-tâches.
 sidebar: { order: 2 }
-translationOf: '3888517a7a0c'
+translationOf: '392498db7506'
 ---
 
 Notez ce qu’il y a à faire : personne n’a plus à s’en souvenir, et chacun sait qui s’en charge.
@@ -88,17 +88,18 @@ La tâche affiche maintenant `1/2`. Pour ranger, ouvrez-la et cliquez sur **Arch
 - **Jalon et sprint** : une sous-tâche suit ceux de sa tâche. Changez-les sur la tâche.
 - **Sprint** : une nouvelle tâche va dans le sprint suivant par défaut, et non dans le sprint en cours.
 - **Où elle arrive** : une nouvelle tâche se place en haut de la colonne **À faire** du tableau.
-- **Confier une tâche n’envoie pas de notification.** La tâche apparaît sous **Mes tâches**, sur l’accueil de la personne. Pour la prévenir aussitôt, mentionnez-la avec `@` dans la description ou dans un commentaire.
+- **Confier une tâche envoie une notification.** La personne la trouve dans sa **Boîte de réception**, et la tâche sous **Mes tâches**, sur son accueil. Vous confier une tâche à vous-même ne prévient personne.
 
 ## Ça ne marche pas
 
-| Vous voyez                                                          | Pourquoi, et que faire                                                                                    |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Pas de bouton **Créer une tâche**                                   | Vous n’êtes pas sur l’onglet **Tâches**, vous n’êtes pas membre du projet, ou il est archivé.             |
-| « Une tâche portant ce nom existe déjà. »                           | Choisissez un nom qui dit ce qui diffère : « Imprimer les affiches, second tirage ».                      |
-| « Une étiquette n’existe plus. Les étiquettes ont été rechargées. » | Quelqu’un a supprimé une étiquette entre-temps. Vérifiez les vôtres, et cliquez de nouveau sur **Créer**. |
-| La personne n’est pas dans la liste **Assigné à**                   | Elle n’est pas membre du projet. L’un de ses administrateurs doit d’abord l’ajouter.                      |
-| La nouvelle tâche n’est pas dans la liste                           | Un filtre la cache. Retirez les [filtres](../filter-tasks/) affichés au-dessus de la liste.               |
+| Vous voyez                                                          | Pourquoi, et que faire                                                                                                                               |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pas le menu ou le bouton nommé ici                                  | Le menu est replié, ou les boutons sont des icônes : voyez [Si le menu ou un bouton est caché](../../start/tour/#si-le-menu-ou-un-bouton-est-caché). |
+| Pas de bouton **Créer une tâche**                                   | Vous n’êtes pas sur l’onglet **Tâches**, vous n’êtes pas membre du projet, ou il est archivé.                                                        |
+| « Une tâche portant ce nom existe déjà. »                           | Choisissez un nom qui dit ce qui diffère : « Imprimer les affiches, second tirage ».                                                                 |
+| « Une étiquette n’existe plus. Les étiquettes ont été rechargées. » | Quelqu’un a supprimé une étiquette entre-temps. Vérifiez les vôtres, et cliquez de nouveau sur **Créer**.                                            |
+| La personne n’est pas dans la liste **Assigné à**                   | Elle n’est pas membre du projet. L’un de ses administrateurs doit d’abord l’ajouter.                                                                 |
+| La nouvelle tâche n’est pas dans la liste                           | Un filtre la cache. Retirez les [filtres](../filter-tasks/) affichés au-dessus de la liste.                                                          |
 
 ## Et ensuite ?
 
