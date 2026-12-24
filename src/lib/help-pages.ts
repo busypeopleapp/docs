@@ -33,7 +33,7 @@ const technical = new Set(['server', 'developers']);
 /** The help of each command of bp: too many pages, for a search in the apps. */
 const COMMANDS = 'cli/reference';
 
-/** From this many pages on, a heading such as "An example" tells nothing. */
+/** From this many pages of the list on, a heading such as "An example" tells nothing. */
 const COMMON_HEADING = 4;
 
 /** The folders an entry of the menu shows pages of. */
@@ -59,14 +59,7 @@ export function helpPages(
     lang: string,
     site: URL,
 ): HelpPage[] {
-    const used = new Map<string, number>();
-    for (const { headings } of pages) {
-        for (const text of new Set(headings.map((heading) => heading.text))) {
-            used.set(text, (used.get(text) ?? 0) + 1);
-        }
-    }
-
-    return menu.flatMap((chapter) => {
+    const listed = menu.flatMap((chapter) => {
         if (typeof chapter === 'string') return [];
         const folders = new Set(foldersOf(chapter));
         const name = chapter.translations?.[lang] ?? chapter.label ?? '';
@@ -82,24 +75,34 @@ export function helpPages(
                 );
             })
             .sort((a, b) => (a.path < b.path ? -1 : 1))
-            .map(({ path, title, description, headings }) => {
-                const url = new URL(`/${lang}/${path}/`, site).href;
-                return {
-                    title,
-                    description: description ?? '',
-                    chapter: name,
-                    url,
-                    headings: headings
-                        .filter(
-                            ({ depth, text }) =>
-                                (depth === 2 || depth === 3) &&
-                                (used.get(text) ?? 0) < COMMON_HEADING,
-                        )
-                        .map(({ slug, text }) => ({
-                            text,
-                            url: new URL(`#${slug}`, url).href,
-                        })),
-                };
-            });
+            .map((page) => ({ ...page, chapter: name }));
+    });
+
+    // Only in the pages of the list: the others must not hide a heading.
+    const used = new Map<string, number>();
+    for (const { headings } of listed) {
+        for (const text of new Set(headings.map((heading) => heading.text))) {
+            used.set(text, (used.get(text) ?? 0) + 1);
+        }
+    }
+
+    return listed.map(({ path, title, description, chapter, headings }) => {
+        const url = new URL(`/${lang}/${path}/`, site).href;
+        return {
+            title,
+            description: description ?? '',
+            chapter,
+            url,
+            headings: headings
+                .filter(
+                    ({ depth, text }) =>
+                        (depth === 2 || depth === 3) &&
+                        (used.get(text) ?? 0) < COMMON_HEADING,
+                )
+                .map(({ slug, text }) => ({
+                    text,
+                    url: new URL(`#${slug}`, url).href,
+                })),
+        };
     });
 }

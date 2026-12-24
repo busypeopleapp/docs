@@ -97,3 +97,20 @@ test('leaves out the headings that many pages have, and the deep ones', () => {
         [['Only a'], ['Only b'], ['Only c'], ['Only d']],
     );
 });
+
+test('counts a heading only in the pages of the list', () => {
+    const pages = [
+        'projects/a',
+        'projects/b',
+        'server/a',
+        'server/b',
+        'cli/reference/tasks',
+        'index',
+    ].map((path) => page(path, 'Settings'));
+    assert.deepEqual(
+        helpPages(pages, menu, 'en', site).map((p) =>
+            p.headings.map(({ text }) => text),
+        ),
+        [['Settings'], ['Settings']],
+    );
+});
