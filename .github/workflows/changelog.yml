@@ -1,0 +1,42 @@
+# After each merge on next (the branch of the next release): regenerates
+# CHANGELOG.md (git-cliff) and commits it on next through GitHub's API with the
+# release bot's token (signed by GitHub, allowed past the ruleset of next).
+# The commit message carries [skip ci], so it starts no workflow. One run at a
+# time: a run started while another one commits waits for it.
+name: Changelog
+
+on:
+    push:
+        branches: [next]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: changelog
+    cancel-in-progress: false
+
+jobs:
+    changelog:
+        runs-on: ubuntu-24.04
+        steps:
+            - id: bot
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                  client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+                  private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: next
+                  fetch-depth: 0
+            - uses: ./.github/actions/pnpm
+            - run: pnpm changelog
+            - env:
+                  GH_TOKEN: ${{ steps.bot.outputs.token }}
+              run: |
+                  if [ -z "$(git status --porcelain -- CHANGELOG.md)" ]; then
+                    echo "CHANGELOG.md is up to date"
+                    exit 0
+                  fi
+                  .github/scripts/signed-commit.sh next "docs(tooling): update changelog [skip ci]" CHANGELOG.md

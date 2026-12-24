@@ -17,7 +17,9 @@ pnpm lint && pnpm test && pnpm sync && pnpm type-check && pnpm build
 git commit -m "docs(content): explain guest invitations"
 ```
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), with these scopes: `content` (pages), `sync` (the READMEs and their synchronization), `site` (Astro, menu, theme) and `tooling`. A merged pull request is published with the next release.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/), with these scopes: `content` (pages), `sync` (the READMEs and their synchronization), `site` (Astro, menu, theme) and `tooling`. A pull request lands on `next` as one commit, titled after it: its title appears in the changelog. It is published with the next release.
+
+Never edit [`CHANGELOG.md`](CHANGELOG.md): the `Changelog` workflow regenerates it from the commit messages after each merge.
 
 How to write a page, add a README or translate is in [`skills/`](skills/), for humans and AI agents alike.
 

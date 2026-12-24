@@ -21,12 +21,12 @@ git switch -c my-change --no-track origin/next
 
 ## What a merge does
 
-A pull request lands on `next` as one squashed commit. Nothing is built or published.
+A pull request lands on `next` as one squashed commit. The `Changelog` workflow then updates `CHANGELOG.md`: never edit it. Nothing is built or published.
 
 ## Releases and hotfixes
 
 Maintainers only: never create a tag or run these on your own.
 
 - **Before a release:** `pnpm sync:update`, in a pull request, takes the READMEs released since.
-- **Release:** `gh workflow run release.yml -f version=v1.2.3` moves `main` to `next` and tags it. The `Publish` workflow then publishes the image of the site.
-- **Hotfix:** merged into `main`, then released with `-f from=main`. The workflow merges `main` back into `next`. While `next` lacks a commit of `main`, it can't be released.
+- **Release:** `gh workflow run release.yml -f version=v1.2.3` writes the changelog, moves `main` to that commit and tags it. The `Publish` workflow then publishes the image of the site.
+- **Hotfix:** merged into `main`, then released with `-f from=main`. The workflow merges `main` back into `next`, which keeps its own `CHANGELOG.md`. A run that stopped halfway is run again with the same inputs; after a conflict, merge by hand, as a merge commit. While `next` lacks a commit of `main`, it can't be released.

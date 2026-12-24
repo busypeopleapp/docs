@@ -3,4 +3,8 @@ if { [ "$branch" = "main" ] || [ "$branch" = "next" ]; } && git rev-parse -q --v
     echo "⚠️  Committing on $branch is not allowed: work on a branch." >&2
     exit 1
 fi
+if ! git diff --cached --quiet -- CHANGELOG.md; then
+    echo "⚠️  Don't commit CHANGELOG.md: the Changelog workflow regenerates it after each merge." >&2
+    exit 1
+fi
 pnpm exec lint-staged

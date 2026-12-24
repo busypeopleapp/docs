@@ -13,6 +13,6 @@
 
 ## Checklist
 
-- [ ] The title is a conventional commit (`docs(content): …`): it becomes the commit on `next`.
+- [ ] The title is a conventional commit (`docs(content): …`): it becomes the commit on `next` and the changelog entry.
 - [ ] `pnpm lint`, `pnpm test`, `pnpm type-check` and `pnpm build` pass locally.
 - [ ] I read and understand every line of this change, AI-written or not, and can contribute it under the MIT license.
