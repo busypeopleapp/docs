@@ -1,5 +1,5 @@
 # Pull request checks: format, types, tests, then the whole site with the
-# released READMEs of the other repositories, and its links.
+# READMEs of the other repositories, its links, and its image (docker/).
 name: Checks
 
 on:
@@ -29,6 +29,9 @@ jobs:
                   GITHUB_TOKEN: ${{ github.token }}
             - run: pnpm type-check
             - run: pnpm build
+            - run: |
+                  docker build --file docker/Dockerfile --tag docs:checks .
+                  .github/scripts/check-image.sh docs:checks https://docs.busypeople.app
             # For information: neither fails the pull request.
             - run: pnpm explore
               continue-on-error: true

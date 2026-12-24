@@ -22,11 +22,12 @@ description: Explore the other BusyPeople repositories to find READMEs to publis
 - `omit` leaves out the level 2 sections meant for maintainers (builds, dependencies, internals).
 - A README that needs many omissions, or only makes sense with the code open, should be a page written here instead, linking to it.
 - Run `pnpm sync:local && pnpm build` and read the page.
+- When the README was released after the commit in `readmes.lock.json`, run `pnpm sync:update` and commit that file.
 
 ## Fix a README
 
-When a README is wrong, unclear or outdated, check the behavior in the code, then fix it **in its repository**, on a branch from its `next`, following its `AGENTS.md`. Never fix it in the `*.synced.md` copy. The site shows the fix once it is released.
+When a README is wrong, unclear or outdated, check the behavior in the code, then fix it **in its repository**, on a branch from its `next`, following its `AGENTS.md`. Never fix it in the `*.synced.md` copy. Once it is released there, `pnpm sync:update` takes it, and the site shows it from its next release.
 
 ## Add a repository
 
-It must be public: the site reads it without credentials. Add it to `repositories`, run `pnpm explore`, sort its files.
+It must be public: the site reads it without credentials. Add it to `repositories`, run `pnpm explore`, sort its files, then `pnpm sync:update`.

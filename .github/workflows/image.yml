@@ -1,0 +1,79 @@
+# Reusable: builds the site of a commit for one address, puts it in a Caddy
+# image (docker/), checks what it serves, then publishes it as
+# ghcr.io/busypeopleapp/docs. Called by the publish workflow (a release) and
+# the staging image workflow (a commit of next).
+name: Image
+
+on:
+    workflow_call:
+        inputs:
+            commit:
+                description: The commit to build
+                required: true
+                type: string
+            version:
+                description: The version built in
+                required: true
+                type: string
+            tags:
+                description: The image tags, separated by spaces
+                required: true
+                type: string
+            site-url:
+                description: The address built in, without a trailing slash
+                required: true
+                type: string
+
+permissions:
+    contents: read
+
+env:
+    HUSKY: '0'
+    ASTRO_TELEMETRY_DISABLED: '1'
+    REF: ghcr.io/busypeopleapp/docs
+    COMMIT: ${{ inputs.commit }}
+    SITE_URL: ${{ inputs.site-url }}
+
+jobs:
+    image:
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: read
+            packages: write
+        steps:
+            - name: Check the address
+              run: |
+                  if ! [[ $SITE_URL =~ ^https://[a-z0-9.-]+$ ]]; then
+                    echo "the address must be like https://docs.example.com, not \"$SITE_URL\""; exit 1
+                  fi
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  ref: ${{ inputs.commit }}
+            - uses: ./.github/actions/pnpm
+            # The READMEs of the commits in readmes.lock.json: the same each time.
+            - run: pnpm sync
+              env:
+                  GITHUB_TOKEN: ${{ github.token }}
+            - run: pnpm build
+            - name: Build
+              env:
+                  VERSION: ${{ inputs.version }}
+              run: |
+                  docker build --platform linux/amd64 --file docker/Dockerfile \
+                    --build-arg VERSION="$VERSION" --build-arg REVISION="$COMMIT" \
+                    --tag "$REF:$COMMIT" .
+            - name: Check the image
+              run: .github/scripts/check-image.sh "$REF:$COMMIT" "$SITE_URL"
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ github.token }}
+            - name: Tag and push
+              env:
+                  TAGS: ${{ inputs.tags }}
+              run: |
+                  for tag in $TAGS; do
+                    docker tag "$REF:$COMMIT" "$REF:$tag"
+                    docker push "$REF:$tag"
+                  done

@@ -1,0 +1,4 @@
+# The image only takes the built site and the Caddy config.
+*
+!dist/
+!docker/Caddyfile

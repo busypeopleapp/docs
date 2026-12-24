@@ -29,7 +29,7 @@ The search only works on the built site: `pnpm build && pnpm preview`.
 | Commands of `bp`      | `src/content/docs/{en,fr}/cli/reference/`, from `bp --help`                               | Edit the help in the `cli` repository, then `pnpm commands` |
 | Translations          | `src/content/docs/fr/`, same paths                                                        | Edit the file; a page without one shows the English text    |
 
-`pnpm sync` reads the `main` branch of each repository, so the site describes released code. It removes the README's title, leaves out the sections `omit` names, and rewrites the links: to the page of the site when there is one, to GitHub otherwise.
+`pnpm sync` reads each repository at the commit [`readmes.lock.json`](readmes.lock.json) names, on its `main` branch: the site describes released code, and a commit of this repository always builds the same site. `pnpm sync:update` moves those commits to the latest of `main`: commit the file it changes. The sync removes the README's title, leaves out the sections `omit` names, and rewrites the links: to the page of the site when there is one, to GitHub otherwise.
 
 The sections of the menu are in [`astro.config.mjs`](astro.config.mjs). A new page in an existing folder shows up by itself.
 
@@ -64,6 +64,7 @@ They hold every page but those of `server/`, `developers/` and `cli/reference/`,
 | Command                                | Does                                                                                      |
 | -------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `pnpm sync`, `pnpm sync:local`         | Writes the synchronized pages, from GitHub or from the clones next to this folder         |
+| `pnpm sync:update`                     | Takes the latest released READMEs                                                         |
 | `pnpm explore`, `pnpm explore:local`   | Lists the READMEs that are neither a page nor ignored, and the pages whose README is gone |
 | `pnpm commands [bp]`                   | Writes the reference of `bp` in both languages, from the `bp` given or the one installed  |
 | `pnpm translations`                    | Lists the pages to translate, and the translations whose English text changed             |
@@ -75,7 +76,18 @@ They hold every page but those of `server/`, `developers/` and `cli/reference/`,
 
 ## Publication
 
-The `Deploy` workflow publishes `main` on GitHub Pages after each merge, and every night to take newly released READMEs. The public address comes from the `SITE_URL` variable of the repository, `https://docs.busypeople.app` by default.
+`next`, the default branch, gathers the next release, and `main` only holds released code: see the [`next-branch` skill](skills/next-branch/SKILL.md). A merge publishes nothing.
+
+A maintainer runs the `Release` workflow (`gh workflow run release.yml -f version=v1.2.3`): it moves `main` to `next` and tags it. The `Publish` workflow then builds the site for `https://docs.busypeople.app`, puts it in a Caddy image ([`docker/`](docker/)), checks what the image serves and publishes it as `ghcr.io/busypeopleapp/docs`, tagged `v1.2.3` and `latest`. Before a release, take the latest READMEs with `pnpm sync:update`.
+
+The container listens on port 8080 (plain HTTP, non-root, works read-only with a `/tmp`) and answers `/healthz`. TLS and HSTS are the front proxy's job. The address is built in, so build your own image for another one:
+
+```sh
+pnpm sync
+SITE_URL=https://docs.example.com pnpm build
+docker build -f docker/Dockerfile -t busypeople-docs .
+docker run --rm -p 8080:8080 busypeople-docs
+```
 
 ## Contributing
 
