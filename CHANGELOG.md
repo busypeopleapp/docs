@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Chore
+
+#### sync
+- take the READMEs of server v1.10.0 and web v1.15.0 (#4) ([8a98b2d](https://github.com/busypeopleapp/docs/commit/8a98b2da10b588e418743901c97c0713101f1bf1))
+
 ### Ci
 
 #### tooling
