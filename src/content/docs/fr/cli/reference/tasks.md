@@ -4,7 +4,7 @@ title: 'bp tasks'
 description: 'Gérer les tâches des projets.'
 editUrl: false
 sidebar: { order: 16 }
-translationOf: 'c728e473e02a'
+translationOf: '6453bec6ada9'
 ---
 
 Gérer les tâches des projets.
@@ -54,25 +54,25 @@ bp tasks list [options]
 
 Les tâches ouvertes, les plus récentes d’abord, sauf avec `--completed` ou `--archived`. Les filtres s’ajoutent : une tâche répond à chacun, et à l’une des valeurs d’une option répétée (mais à chaque `--label`).
 
-| Option                    | Rôle                                                                                                |
-| ------------------------- | --------------------------------------------------------------------------------------------------- |
-| `--project <projet>`      | le projet : son slug ou son id ; sinon la préférence default-project                                |
-| `--assignee, -a <membre>` | les tâches assignées à ce membre (à répéter) : me, un e-mail, un nom ou un id ; none pour personne  |
-| `--status, -s <statut>`   | les tâches avec ce statut (à répéter) : un nom ou un id ; todo pour aucun                           |
-| `--milestone, -m <jalon>` | les tâches de ce jalon (à répéter) : un nom ou un id ; none pour aucun                              |
-| `--sprint <sprint>`       | les tâches prévues dans ce sprint (à répéter) : un numéro ou current ; none pour aucun              |
-| `--label, -l <étiquette>` | les tâches avec cette étiquette (à répéter : chacune) : catégorie::valeur, une valeur ou un id      |
-| `--labels <filtre>`       | un filtre d’étiquettes : priority::high and not area::\[api, web\], catégorie::\* pour toute valeur |
-| `--due-before <jour>`     | les tâches dont l’échéance est ce jour ou avant                                                     |
-| `--due-after <jour>`      | les tâches dont l’échéance est ce jour ou après                                                     |
-| `--parent <tâche>`        | les sous-tâches de cette tâche                                                                      |
-| `--top-level`             | laisse de côté les sous-tâches                                                                      |
-| `--completed, -c`         | montre aussi les tâches finies : terminées et closes                                                |
-| `--archived`              | montre aussi les tâches archivées                                                                   |
-| `--limit, -L <nombre>`    | affiche au plus ce nombre d’éléments (par défaut : 30)                                              |
-| `--all`                   | affiche tous les éléments, en récupérant toutes les pages                                           |
-| `--sort <champ>`          | trie selon ce champ : created, name, assignee, due_date, done_at, position                          |
-| `--desc`                  | trie dans l’ordre décroissant                                                                       |
+| Option                    | Rôle                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `--project <projet>`      | le projet : son slug ou son id ; sinon la préférence default-project                                                      |
+| `--assignee, -a <membre>` | les tâches assignées à ce membre (à répéter) : me, un e-mail, un nom ou un id ; none pour personne, seul ou avec d’autres |
+| `--status, -s <statut>`   | les tâches avec ce statut (à répéter) : un nom ou un id ; todo pour aucun, seul ou avec d’autres                          |
+| `--milestone, -m <jalon>` | les tâches de ce jalon (à répéter) : un nom ou un id ; none pour aucun, seul ou avec d’autres                             |
+| `--sprint <sprint>`       | les tâches prévues dans ce sprint (à répéter) : un numéro ou current ; none pour aucun, seul ou avec d’autres             |
+| `--label, -l <étiquette>` | les tâches avec cette étiquette (à répéter : chacune) : catégorie::valeur, une valeur ou un id                            |
+| `--labels <filtre>`       | un filtre d’étiquettes : priority::high and not area::\[api, web\], catégorie::\* pour toute valeur                       |
+| `--due-before <jour>`     | les tâches dont l’échéance est ce jour ou avant                                                                           |
+| `--due-after <jour>`      | les tâches dont l’échéance est ce jour ou après                                                                           |
+| `--parent <tâche>`        | les sous-tâches de cette tâche                                                                                            |
+| `--top-level`             | laisse de côté les sous-tâches                                                                                            |
+| `--completed, -c`         | montre aussi les tâches finies : terminées et closes                                                                      |
+| `--archived`              | montre aussi les tâches archivées                                                                                         |
+| `--limit, -L <nombre>`    | affiche au plus ce nombre d’éléments (par défaut : 30)                                                                    |
+| `--all`                   | affiche tous les éléments, en récupérant toutes les pages                                                                 |
+| `--sort <champ>`          | trie selon ce champ : created, name, assignee, due_date, done_at, position                                                |
+| `--desc`                  | trie dans l’ordre décroissant                                                                                             |
 
 ## bp tasks mine
 

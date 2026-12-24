@@ -53,25 +53,25 @@ bp tasks list [options]
 
 Open tasks, newest first, unless `--completed` or `--archived`. The filters add up: a task matches each of them, and one of the values of a repeated flag (but every `--label`).
 
-| Flag                          | Does                                                                                      |
-| ----------------------------- | ----------------------------------------------------------------------------------------- |
-| `--project <project>`         | the project: its slug or id; the default-project preference otherwise                     |
-| `--assignee, -a <member>`     | tasks assigned to this member (repeat it): me, an email, a name or an id; none for nobody |
-| `--status, -s <status>`       | tasks with this status (repeat it): a name or an id; todo for none                        |
-| `--milestone, -m <milestone>` | tasks of this milestone (repeat it): a name or an id; none for none                       |
-| `--sprint <sprint>`           | tasks planned in this sprint (repeat it): a number or current; none for none              |
-| `--label, -l <label>`         | tasks with this label (repeat it: every one): category::value, a value or an id           |
-| `--labels <filter>`           | a label filter: priority::high and not area::\[api, web\], category::\* for any value     |
-| `--due-before <day>`          | tasks due on or before this day                                                           |
-| `--due-after <day>`           | tasks due on or after this day                                                            |
-| `--parent <task>`             | the sub-tasks of this task                                                                |
-| `--top-level`                 | leaves the sub-tasks out                                                                  |
-| `--completed, -c`             | shows the done tasks too: completed and closed                                            |
-| `--archived`                  | shows the archived tasks too                                                              |
-| `--limit, -L <number>`        | shows at most this number of items (default: 30)                                          |
-| `--all`                       | shows every item, fetching all the pages                                                  |
-| `--sort <field>`              | sorts by this field: created, name, assignee, due_date, done_at, position                 |
-| `--desc`                      | sorts in descending order                                                                 |
+| Flag                          | Does                                                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `--project <project>`         | the project: its slug or id; the default-project preference otherwise                                           |
+| `--assignee, -a <member>`     | tasks assigned to this member (repeat it): me, an email, a name or an id; none for nobody, alone or with others |
+| `--status, -s <status>`       | tasks with this status (repeat it): a name or an id; todo for none, alone or with others                        |
+| `--milestone, -m <milestone>` | tasks of this milestone (repeat it): a name or an id; none for none, alone or with others                       |
+| `--sprint <sprint>`           | tasks planned in this sprint (repeat it): a number or current; none for none, alone or with others              |
+| `--label, -l <label>`         | tasks with this label (repeat it: every one): category::value, a value or an id                                 |
+| `--labels <filter>`           | a label filter: priority::high and not area::\[api, web\], category::\* for any value                           |
+| `--due-before <day>`          | tasks due on or before this day                                                                                 |
+| `--due-after <day>`           | tasks due on or after this day                                                                                  |
+| `--parent <task>`             | the sub-tasks of this task                                                                                      |
+| `--top-level`                 | leaves the sub-tasks out                                                                                        |
+| `--completed, -c`             | shows the done tasks too: completed and closed                                                                  |
+| `--archived`                  | shows the archived tasks too                                                                                    |
+| `--limit, -L <number>`        | shows at most this number of items (default: 30)                                                                |
+| `--all`                       | shows every item, fetching all the pages                                                                        |
+| `--sort <field>`              | sorts by this field: created, name, assignee, due_date, done_at, position                                       |
+| `--desc`                      | sorts in descending order                                                                                       |
 
 ## bp tasks mine
 
