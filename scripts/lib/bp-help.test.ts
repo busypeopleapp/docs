@@ -21,6 +21,9 @@ OPTIONS :
 
 OPTIONS GLOBALES :
    --json  sortie JSON
+
+PLUS D'AIDE :
+   Guides et exemples : https://docs.example.com/fr/
 `;
 
 const words: Words = {

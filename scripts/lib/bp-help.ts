@@ -32,7 +32,8 @@ export interface Words {
     flags: string;
 }
 
-const HEADINGS: Record<string, keyof CommandHelp> = {
+/** `null` for the link to this site, that its pages leave out. */
+const HEADINGS: Record<string, keyof CommandHelp | null> = {
     'NAME:': 'name',
     'USAGE:': 'usage',
     'DESCRIPTION:': 'description',
@@ -45,6 +46,8 @@ const HEADINGS: Record<string, keyof CommandHelp> = {
     'OPTIONS :': 'flags',
     'OPTIONS GLOBALES :': 'globalFlags',
     'DESCRIPTION :': 'description',
+    'MORE HELP:': null,
+    "PLUS D'AIDE :": null,
 };
 
 /** The lines of a section in two columns, `--help` left out. */
@@ -71,9 +74,10 @@ export function parseHelp(output: string, aliases: string[] = []): CommandHelp {
     for (const line of output.split('\n')) {
         if (/^\S/.test(line)) {
             const section = HEADINGS[line.trim()];
-            if (!section) throw new Error(`unknown heading of bp: ${line}`);
+            if (section === undefined)
+                throw new Error(`unknown heading of bp: ${line}`);
             current = [];
-            sections.set(section, current);
+            if (section) sections.set(section, current);
         } else {
             current?.push(line.replace(/^ {3}/, ''));
         }
