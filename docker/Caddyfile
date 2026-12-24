@@ -1,0 +1,65 @@
+# Serves the built site (/srv) over plain HTTP on :8080. TLS, HSTS and the
+# domain are the front proxy's job.
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		# The front proxy runs on the same host or network.
+		trusted_proxies static private_ranges
+	}
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Cross-Origin-Opener-Policy same-origin
+		# Only who may frame the site: scripts and styles are not restricted.
+		Content-Security-Policy "frame-ancestors 'self'"
+		X-Frame-Options SAMEORIGIN
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		-Server
+	}
+
+	# For the container's health check and the front proxy.
+	handle /healthz {
+		respond "ok" 200
+	}
+
+	# Hashed file names: a new build has new names.
+	handle /_astro/* {
+		header Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	# The lists of help pages (README.md), which the apps read from their
+	# own addresses.
+	@lists path /en/help-pages.json /fr/help-pages.json
+	handle @lists {
+		header Access-Control-Allow-Origin *
+		header Cache-Control no-cache
+		file_server
+	}
+
+	# Pages, and the search with its index, are never cached without checking:
+	# a release shows at once, and the search never asks for an index that is
+	# gone. Images and the rest for an hour. A directory without its trailing
+	# slash is redirected to it (trailingSlash: 'always').
+	handle {
+		@fresh path */ *.html /pagefind/*
+		header @fresh Cache-Control no-cache
+		@asset not path */ *.html /pagefind/*
+		header @asset Cache-Control "public, max-age=3600"
+		file_server
+	}
+
+	handle_errors 404 {
+		rewrite * /404.html
+		header Cache-Control no-cache
+		file_server
+	}
+}

@@ -34,7 +34,7 @@ export default defineConfig({
                 fr: { label: 'Français', lang: 'fr' },
             },
             social: [{ icon: 'github', label: 'GitHub', href: organization }],
-            editLink: { baseUrl: `${organization}/docs/edit/main/` },
+            editLink: { baseUrl: `${organization}/docs/edit/next/` },
             plugins: [githubAlerts()],
             // A new page of a folder shows up by itself; its place is the
             // `sidebar.order` of its frontmatter. Each chapter is `collapsed`: only

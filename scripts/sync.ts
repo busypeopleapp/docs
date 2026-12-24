@@ -2,30 +2,49 @@
  * Writes the pages that come from the READMEs of the other repositories
  * (readmes.config.ts), as `*.synced.md` files git ignores.
  *
- *     pnpm sync         released READMEs, from GitHub
+ *     pnpm sync         from GitHub, at the commits of readmes.lock.json
+ *     pnpm sync:update  the same, moved first to the latest released READMEs
  *     pnpm sync:local   READMEs of the clones next to this one
  */
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
 
 import config from '../readmes.config.ts';
 import { converter } from './lib/markdown.ts';
-import { localDirectory, openSource } from './lib/source.ts';
+import { latestCommit, openSource } from './lib/source.ts';
 
 const DOCS = 'src/content/docs';
 const IMAGES = 'public/synced';
 
-const local = localDirectory();
+const LOCK = 'readmes.lock.json';
+
+const {
+    values: { local, update },
+} = parseArgs({
+    options: { local: { type: 'string' }, update: { type: 'boolean' } },
+});
+
+// The commit each repository is read at: the same site is built each time from
+// the same commit of this one.
+const commits: Record<string, string> = JSON.parse(
+    await readFile(LOCK, 'utf8'),
+) as Record<string, string>;
+if (update) {
+    for (const [name, { branch }] of Object.entries(config.repositories)) {
+        commits[name] = await latestCommit(config.organization, name, branch);
+    }
+}
+
 const outputs = new Map<string, string | Buffer>();
 
 for (const [name, repository] of Object.entries(config.repositories)) {
     const url = `https://github.com/${config.organization}/${name}`;
-    const source = openSource(
-        config.organization,
-        name,
-        repository.branch,
-        local,
-    );
+    const commit = commits[name];
+    if (!commit && local === undefined) {
+        throw new Error(`${LOCK} lacks ${name}: run pnpm sync:update`);
+    }
+    const source = openSource(config.organization, name, commit ?? '', local);
     const files = new Map(
         await Promise.all(
             repository.pages.map(
@@ -55,7 +74,9 @@ for (const [name, repository] of Object.entries(config.repositories)) {
             );
         }
     }
-    console.log(`${name}: ${repository.pages.length} pages`);
+    console.log(
+        `${name}: ${repository.pages.length} pages, ${local === undefined ? commit?.slice(0, 7) : 'local clone'}`,
+    );
 }
 
 // Everything was read: only now replace the previous pages.
@@ -67,3 +88,4 @@ for (const [file, content] of outputs) {
     await mkdir(path.dirname(file), { recursive: true });
     await writeFile(file, content);
 }
+if (update) await writeFile(LOCK, `${JSON.stringify(commits, null, 4)}\n`);

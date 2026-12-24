@@ -7,6 +7,7 @@
         "prepare": "husky",
         "sync": "node scripts/sync.ts",
         "sync:local": "node scripts/sync.ts --local ..",
+        "sync:update": "node scripts/sync.ts --update",
         "dev": "astro dev",
         "build": "astro build && node scripts/check-links.ts",
         "preview": "astro preview",
