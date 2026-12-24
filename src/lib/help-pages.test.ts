@@ -20,6 +20,13 @@ const menu: MenuItem[] = [
             },
         ],
     },
+    {
+        label: 'Command line',
+        items: [
+            'cli/install',
+            { items: [{ autogenerate: { directory: 'cli/reference' } }] },
+        ],
+    },
     { label: 'Server', items: ['server/overview'] },
 ];
 const page = (path: string, ...headings: string[]): SourcePage => ({
@@ -52,6 +59,19 @@ test('leaves out the home page and the technical pages', () => {
     assert.deepEqual(
         helpPages([page('index'), page('server/overview')], menu, 'en', site),
         [],
+    );
+});
+
+test('leaves out the reference of the commands', () => {
+    const pages = ['cli/install', 'cli/reference', 'cli/reference/tasks'];
+    assert.deepEqual(
+        helpPages(
+            pages.map((path) => page(path)),
+            menu,
+            'en',
+            site,
+        ).map(({ title }) => title),
+        ['cli/install'],
     );
 });
 

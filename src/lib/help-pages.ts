@@ -30,6 +30,9 @@ export interface HelpPage {
 /** For the people who host or develop BusyPeople, not those who use it. */
 const technical = new Set(['server', 'developers']);
 
+/** The help of each command of bp: too many pages, for a search in the apps. */
+const COMMANDS = 'cli/reference';
+
 /** From this many pages on, a heading such as "An example" tells nothing. */
 const COMMON_HEADING = 4;
 
@@ -71,7 +74,12 @@ export function helpPages(
         return pages
             .filter(({ path }) => {
                 const folder = path.split('/')[0] ?? '';
-                return folders.has(folder) && !technical.has(folder);
+                return (
+                    folders.has(folder) &&
+                    !technical.has(folder) &&
+                    path !== COMMANDS &&
+                    !path.startsWith(`${COMMANDS}/`)
+                );
             })
             .sort((a, b) => (a.path < b.path ? -1 : 1))
             .map(({ path, title, description, headings }) => {

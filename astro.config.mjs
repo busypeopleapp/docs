@@ -120,7 +120,44 @@ export default defineConfig({
                                 { autogenerate: { directory: 'apps/mobile' } },
                             ],
                         },
-                        'apps/command-line',
+                        {
+                            label: 'Command line (bp)',
+                            translations: { fr: 'Ligne de commande (bp)' },
+                            collapsed: true,
+                            items: [
+                                'cli/what-is-bp',
+                                'cli/install',
+                                'cli/sign-in',
+                                'cli/first-steps',
+                                'cli/your-day',
+                                'cli/projects-and-tasks',
+                                'cli/pages-and-files',
+                                'cli/chats',
+                                'cli/private-chats',
+                                'cli/calendar',
+                                'cli/your-account',
+                                'cli/manage-a-workspace',
+                                'cli/administer-an-instance',
+                                'cli/scripts',
+                                'cli/preferences',
+                                'cli/coding-agents',
+                                'cli/fix-a-problem',
+                                {
+                                    label: 'All the commands',
+                                    translations: {
+                                        fr: 'Toutes les commandes',
+                                    },
+                                    collapsed: true,
+                                    items: [
+                                        {
+                                            autogenerate: {
+                                                directory: 'cli/reference',
+                                            },
+                                        },
+                                    ],
+                                },
+                            ],
+                        },
                     ],
                 },
                 {

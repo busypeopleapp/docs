@@ -6,6 +6,7 @@ Guidance for AI coding agents working in this repository: the documentation and 
 
 - **Workflow:** never commit or push on `main`. Work on a branch and open a pull request to `main`. Commit messages are `type(scope): subject`, with the scopes `content`, `site`, `sync` and `tooling`.
 - **Synchronized pages:** never edit a `*.synced.md` file: `pnpm sync` overwrites it. Fix the README in its own repository, following that repository's rules, on a branch from its `next`.
+- **Commands of `bp`:** never edit `cli/reference/`: `pnpm commands` overwrites it, from the help of `bp`.
 - **Other repositories:** exploring them is read-only. Change one only when asked to.
 - **Facts:** write only what the code, a README or the running app shows. Never present as available an app or a feature that isn't released.
 - **Languages:** English is the source, in `src/content/docs/en/`; the translation of a page has the same path under `fr/`. Changing an English page means updating its translation, then marking it (see the `translate` skill).

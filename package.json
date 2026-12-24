@@ -12,6 +12,7 @@
         "preview": "astro preview",
         "explore": "node scripts/explore.ts",
         "explore:local": "node scripts/explore.ts --local ..",
+        "commands": "node scripts/commands.ts",
         "translations": "node scripts/translations.ts",
         "type-check": "astro sync && tsc6 --noEmit",
         "lint": "prettier --check .",

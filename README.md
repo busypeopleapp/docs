@@ -22,11 +22,12 @@ The search only works on the built site: `pnpm build && pnpm preview`.
 
 ## Where pages come from
 
-| Pages                 | Where                                                                                     | To change one                                            |
-| --------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| Written here          | `src/content/docs/en/`                                                                    | Edit the file                                            |
-| READMEs, synchronized | [`readmes.config.ts`](readmes.config.ts) names them; written as `*.synced.md`, not in git | Edit the README in its repository                        |
-| Translations          | `src/content/docs/fr/`, same paths                                                        | Edit the file; a page without one shows the English text |
+| Pages                 | Where                                                                                     | To change one                                               |
+| --------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Written here          | `src/content/docs/en/`                                                                    | Edit the file                                               |
+| READMEs, synchronized | [`readmes.config.ts`](readmes.config.ts) names them; written as `*.synced.md`, not in git | Edit the README in its repository                           |
+| Commands of `bp`      | `src/content/docs/{en,fr}/cli/reference/`, from `bp --help`                               | Edit the help in the `cli` repository, then `pnpm commands` |
+| Translations          | `src/content/docs/fr/`, same paths                                                        | Edit the file; a page without one shows the English text    |
 
 `pnpm sync` reads the `main` branch of each repository, so the site describes released code. It removes the README's title, leaves out the sections `omit` names, and rewrites the links: to the page of the site when there is one, to GitHub otherwise.
 
@@ -52,7 +53,7 @@ Each build also writes `/en/help-pages.json` and `/fr/help-pages.json`, for the 
 }
 ```
 
-They hold every page but those of `server/` and `developers/`, only when it is written in that language. Headings that many pages have, such as "An example", are left out. `version` changes when an app that reads the file would have to change too.
+They hold every page but those of `server/`, `developers/` and `cli/reference/`, only when it is written in that language. Headings that many pages have, such as "An example", are left out. `version` changes when an app that reads the file would have to change too.
 
 ## Commands
 
@@ -60,6 +61,7 @@ They hold every page but those of `server/` and `developers/`, only when it is w
 | -------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `pnpm sync`, `pnpm sync:local`         | Writes the synchronized pages, from GitHub or from the clones next to this folder         |
 | `pnpm explore`, `pnpm explore:local`   | Lists the READMEs that are neither a page nor ignored, and the pages whose README is gone |
+| `pnpm commands [bp]`                   | Writes the reference of `bp` in both languages, from the `bp` given or the one installed  |
 | `pnpm translations`                    | Lists the pages to translate, and the translations whose English text changed             |
 | `pnpm translations fr/server/overview` | Marks a translation as up to date                                                         |
 | `pnpm dev`                             | Runs the site, without search                                                             |

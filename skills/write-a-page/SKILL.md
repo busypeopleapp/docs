@@ -21,6 +21,7 @@ description: How to write a page of the documentation site and where it goes. Co
 | `fix/`        | What to do when something goes wrong, by symptom     |
 | `instance/`   | For instance admins: workspaces, accounts, settings  |
 | `apps/`       | Installing and using each app                        |
+| `cli/`        | `bp` in the terminal; `cli/reference/` is generated  |
 | `server/`     | Deploying, configuring and operating an instance     |
 | `developers/` | Bots, AI apps, API clients                           |
 

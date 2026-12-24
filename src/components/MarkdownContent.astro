@@ -3,13 +3,15 @@
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { Icon } from '@astrojs/starlight/components';
 
-const { lang } = Astro.locals.starlightRoute;
+const { id, lang } = Astro.locals.starlightRoute;
+// The guides come before the reference of the commands in the search results.
+const weight = id.includes('/cli/reference') || id.startsWith('cli/reference') ? '0.3' : undefined;
 const texts = lang.startsWith('fr')
     ? { close: 'Fermer', colon: ' : ', enlarge: 'Agrandir l’image', image: 'Image agrandie' }
     : { close: 'Close', colon: ': ', enlarge: 'Enlarge the image', image: 'Enlarged image' };
 ---
 
-<Default><slot /></Default>
+<div data-pagefind-weight={weight}><Default><slot /></Default></div>
 
 <template id="image-zoom-button">
     <button
