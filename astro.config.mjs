@@ -7,7 +7,6 @@ const organization = 'https://github.com/busypeopleapp';
 
 export default defineConfig({
     site: process.env.SITE_URL ?? 'https://docs.busypeople.app',
-    redirects: { '/': '/en/' },
     trailingSlash: 'always',
     integrations: [
         // Before Starlight, which would take the diagrams for code blocks.
@@ -22,6 +21,7 @@ export default defineConfig({
                 './src/styles/theme.css',
             ],
             components: {
+                LanguageSelect: './src/components/LanguageSelect.astro',
                 MarkdownContent: './src/components/MarkdownContent.astro',
                 Search: './src/components/Search.astro',
                 Sidebar: './src/components/Sidebar.astro',

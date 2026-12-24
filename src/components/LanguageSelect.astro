@@ -1,0 +1,23 @@
+---
+// Starlight's choice of language, which is kept for the next visit.
+import Default from '@astrojs/starlight/components/LanguageSelect.astro';
+---
+
+<Default />
+
+<script>
+    import { keepLanguage } from '../lib/language.ts';
+
+    // Captured: before Starlight leaves for the page in the other language, whose
+    // address is the value of the option.
+    document.addEventListener(
+        'change',
+        ({ target }) => {
+            if (!(target instanceof HTMLSelectElement)) return;
+            if (!target.closest('starlight-lang-select')) return;
+            const lang = target.value.split('/')[1];
+            if (lang) keepLanguage(lang);
+        },
+        { capture: true },
+    );
+</script>

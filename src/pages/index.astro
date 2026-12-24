@@ -1,0 +1,44 @@
+---
+// The address without a language: opens the site in the reader's. The pages keep
+// the language of their address, for links and search engines.
+import config from 'virtual:starlight/user-config';
+
+const locales = Object.entries(config.locales ?? {});
+const [first] = Object.keys(config.locales ?? {});
+---
+
+<!doctype html>
+<html lang={first} data-languages={locales.map(([code]) => code).join(' ')}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="color-scheme" content="light dark" />
+        <title>{config.title[first ?? '']}</title>
+        <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+        {
+            locales.map(([code]) => (
+                <link rel="alternate" hreflang={code} href={new URL(`/${code}/`, Astro.site)} />
+            ))
+        }
+        <script>
+            import { chosenLanguage, pickLanguage } from '../lib/language.ts';
+
+            const available = document.documentElement.dataset['languages']?.split(' ') ?? [];
+            const lang = pickLanguage(available, chosenLanguage(), navigator.languages);
+            // Not in the history: "back" leaves the site.
+            if (lang) location.replace(`/${lang}/`);
+        </script>
+        <noscript><meta http-equiv="refresh" content={`0;url=/${first}/`} /></noscript>
+    </head>
+    <body>
+        {
+            locales.map(([code, locale]) => (
+                <p>
+                    <a href={`/${code}/`} lang={code}>
+                        {locale?.label}
+                    </a>
+                </p>
+            ))
+        }
+    </body>
+</html>

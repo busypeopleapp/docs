@@ -33,6 +33,10 @@ The search only works on the built site: `pnpm build && pnpm preview`.
 
 The sections of the menu are in [`astro.config.mjs`](astro.config.mjs). A new page in an existing folder shows up by itself.
 
+## Language and theme
+
+`/` opens the site in the language chosen before, else in the first one of the browser that the site has, else in English. A page keeps the language of its address, so that a link shows the same page to everyone. The theme follows the system until the reader chooses one. Both choices stay in the browser's `localStorage` (`docs-language`, `starlight-theme`).
+
 ## The list of help pages
 
 Each build also writes `/en/help-pages.json` and `/fr/help-pages.json`, for the apps to search the help and open a page:

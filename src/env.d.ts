@@ -13,7 +13,8 @@ declare module 'virtual:starlight/pagefind-config' {
 /** The options given to Starlight in astro.config.mjs. */
 declare module 'virtual:starlight/user-config' {
     const config: {
-        locales?: Record<string, unknown>;
+        title: Record<string, string>;
+        locales?: Record<string, { label: string } | undefined>;
         sidebar?: import('./lib/help-pages.ts').MenuItem[];
     };
     export default config;
