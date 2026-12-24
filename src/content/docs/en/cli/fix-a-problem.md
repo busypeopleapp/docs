@@ -14,11 +14,11 @@ It checks your setup, and says how to fix what is wrong next to each line.
 
 ## Installation
 
-| You see                           | Why, and what to do                                                                                                        |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **command not found: bp**         | The terminal doesn't know where `bp` is. See [Install bp](../install/#build-it-from-its-source), then open a new terminal. |
-| Tab offers nothing                | Completion isn't loaded, or you aren't signed in. See [completion](../install/#let-tab-finish-your-commands).              |
-| A new task isn't offered with Tab | `bp` remembers the lists for a minute. Wait a little, or type the number.                                                  |
+| You see                           | Why, and what to do                                                                                                              |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **command not found: bp**         | The terminal doesn't know where `bp` is. Open a new terminal. If it still doesn't, see [Install bp](../install/#it-doesnt-work). |
+| Tab offers nothing                | Completion isn't loaded, or you aren't signed in. See [completion](../install/#let-tab-finish-your-commands).                    |
+| A new task isn't offered with Tab | `bp` remembers the lists for a minute. Wait a little, or type the number.                                                        |
 
 ## Sign-in
 

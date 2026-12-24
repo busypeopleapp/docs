@@ -2,7 +2,7 @@
 title: Résoudre un problème avec bp
 description: Ce que veulent dire les messages de bp, et que faire.
 sidebar: { order: 17 }
-translationOf: '78249beda77d'
+translationOf: '9c7a6edcaac9'
 ---
 
 Commencez par ceci, quel que soit le problème :
@@ -15,11 +15,11 @@ Il vérifie votre installation, et dit à côté de chaque ligne comment corrige
 
 ## Installation
 
-| Vous voyez                            | Pourquoi, et que faire                                                                                                                  |
-| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| **command not found: bp**             | Le terminal ne sait pas où est `bp`. Voyez [Installer bp](../install/#le-compiler-depuis-ses-sources), puis ouvrez un nouveau terminal. |
-| Tab ne propose rien                   | La complétion n’est pas chargée, ou vous n’êtes pas connecté. Voyez la [complétion](../install/#laisser-tab-finir-vos-commandes).       |
-| Tab ne propose pas une nouvelle tâche | `bp` retient les listes pendant une minute. Attendez un peu, ou tapez le numéro.                                                        |
+| Vous voyez                            | Pourquoi, et que faire                                                                                                                      |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **command not found: bp**             | Le terminal ne sait pas où est `bp`. Ouvrez un nouveau terminal. Si cela ne suffit pas, voyez [Installer bp](../install/#ça-ne-marche-pas). |
+| Tab ne propose rien                   | La complétion n’est pas chargée, ou vous n’êtes pas connecté. Voyez la [complétion](../install/#laisser-tab-finir-vos-commandes).           |
+| Tab ne propose pas une nouvelle tâche | `bp` retient les listes pendant une minute. Attendez un peu, ou tapez le numéro.                                                            |
 
 ## Connexion
 

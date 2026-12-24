@@ -2,7 +2,7 @@
 title: Qu’est-ce que BusyPeople ?
 description: Ce qu’est BusyPeople, ce que vous pouvez en faire et ce qu’il vous faut pour commencer, expliqué depuis le début.
 sidebar: { order: 1 }
-translationOf: 'ba13d3c145df'
+translationOf: '156df5c39c42'
 ---
 
 BusyPeople est un lieu sur le web où une équipe travaille ensemble. Ses projets, ses documents, ses conversations, ses appels et son agenda sont dans la même application, au lieu d’un outil pour chacun.
@@ -62,7 +62,7 @@ BusyPeople existe en français et en anglais : chacun choisit sa langue.
 
 ### Y a-t-il une application pour mon téléphone ou mon ordinateur ?
 
-Pas encore : elles sont en préparation. D’ici là, BusyPeople fonctionne dans le navigateur de votre téléphone, de votre tablette ou de votre ordinateur. Voyez [les applications](../../apps/overview/).
+Pas encore : elles sont en préparation. D’ici là, BusyPeople fonctionne dans le navigateur de votre téléphone, de votre tablette ou de votre ordinateur. Seul [`bp`](../../cli/what-is-bp/), l’application en ligne de commande pour ceux qui travaillent dans un terminal, est déjà disponible. Voyez [les applications](../../apps/overview/).
 
 ### Qui peut voir ce que j’écris ?
 
