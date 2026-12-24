@@ -67,6 +67,7 @@ They hold every page but those of `server/`, `developers/` and `cli/reference/`,
 | `pnpm sync:update`                     | Takes the latest released READMEs                                                         |
 | `pnpm explore`, `pnpm explore:local`   | Lists the READMEs that are neither a page nor ignored, and the pages whose README is gone |
 | `pnpm commands [bp]`                   | Writes the reference of `bp` in both languages, from the `bp` given or the one installed  |
+| `pnpm changelog`                       | Writes `CHANGELOG.md` from the commit messages: the workflows run it, never commit it     |
 | `pnpm translations`                    | Lists the pages to translate, and the translations whose English text changed             |
 | `pnpm translations fr/server/overview` | Marks a translation as up to date                                                         |
 | `pnpm dev`                             | Runs the site, without search                                                             |
@@ -76,9 +77,9 @@ They hold every page but those of `server/`, `developers/` and `cli/reference/`,
 
 ## Publication
 
-`next`, the default branch, gathers the next release, and `main` only holds released code: see the [`next-branch` skill](skills/next-branch/SKILL.md). A merge publishes nothing.
+`next`, the default branch, gathers the next release, and `main` only holds released code: see the [`next-branch` skill](skills/next-branch/SKILL.md). A merge publishes nothing: the `Changelog` workflow only regenerates [`CHANGELOG.md`](CHANGELOG.md) from the commit messages.
 
-A maintainer runs the `Release` workflow (`gh workflow run release.yml -f version=v1.2.3`): it moves `main` to `next` and tags it. The `Publish` workflow then builds the site for `https://docs.busypeople.app`, puts it in a Caddy image ([`docker/`](docker/)), checks what the image serves and publishes it as `ghcr.io/busypeopleapp/docs`, tagged `v1.2.3` and `latest`. Before a release, take the latest READMEs with `pnpm sync:update`.
+A maintainer runs the `Release` workflow (`gh workflow run release.yml -f version=v1.2.3`): it writes the version's section of the changelog, moves `main` to that commit of `next` and tags it. The `Publish` workflow then builds the site for `https://docs.busypeople.app`, puts it in a Caddy image ([`docker/`](docker/)), checks what the image serves and publishes it as `ghcr.io/busypeopleapp/docs`, tagged `v1.2.3` and `latest`. Before a release, take the latest READMEs with `pnpm sync:update`.
 
 The container listens on port 8080 (plain HTTP, non-root, works read-only with a `/tmp`) and answers `/healthz`. TLS and HSTS are the front proxy's job. The address is built in, so build your own image for another one:
 

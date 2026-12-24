@@ -1,13 +1,18 @@
 # Releases FROM (next by default, main for a hotfix) as VERSION (v1.2.3), run
 # by hand by a maintainer (Actions → Release → Run workflow, or
 # gh workflow run release.yml -f version=v1.2.3 [-f from=main]):
-#   - from next: fast-forwards main to it (main only ever holds released
-#     code), and fails if main has commits next lacks (a hotfix not merged
-#     back yet: merge main into next first);
+# writes the changelog with that version's section first, commits it on FROM,
+# then
+#   - from next: fast-forwards main to that commit (main only ever holds
+#     released code), and fails if main has commits next lacks (a hotfix not
+#     merged back yet: merge main into next first);
 # then tags that commit VERSION. The tag, made with the release bot's token,
-# starts the publish workflow.
-# Last, from main (a hotfix), merges main back into next and pushes it. If
-# that fails (conflicts), the release is out all the same: merge by hand.
+# starts the publish workflow, and the changelog at the tag already lists its
+# version instead of "Unreleased".
+# Last, from main (a hotfix), merges main back into next and pushes it.
+# If the run stops halfway, run it again with the same inputs: it goes on from
+# where it stopped. After a conflict in that merge, merge by hand instead (the
+# release is out all the same).
 name: Release
 
 on:
@@ -28,7 +33,8 @@ permissions:
     contents: read
 
 concurrency:
-    group: release
+    # Shared with the changelog workflow: both commit CHANGELOG.md on next.
+    group: changelog
     cancel-in-progress: false
 
 jobs:
@@ -51,6 +57,7 @@ jobs:
               with:
                   ref: ${{ inputs.from }}
                   fetch-depth: 0
+            - uses: ./.github/actions/pnpm
             - env:
                   VERSION: ${{ inputs.version }}
                   FROM: ${{ inputs.from }}

@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository: the documentation and 
 
 ## Always-on rules
 
-- **Workflow:** never commit or push on `next` or `main`. Work on a branch from `next`, the default branch, and open a pull request to `next` (see the `next-branch` skill). Never create a tag or start a release on your own. Commit messages are `type(scope): subject`, with the scopes `content`, `site`, `sync` and `tooling`.
+- **Workflow:** never commit or push on `next` or `main`. Work on a branch from `next`, the default branch, and open a pull request to `next` (see the `next-branch` skill). Never edit `CHANGELOG.md`: a workflow regenerates it after each merge. Never create a tag or start a release on your own. Commit messages are `type(scope): subject`, with the scopes `content`, `site`, `sync` and `tooling`.
 - **Synchronized pages:** never edit a `*.synced.md` file: `pnpm sync` overwrites it. Fix the README in its own repository, following that repository's rules, on a branch from its `next`.
 - **Commands of `bp`:** never edit `cli/reference/`: `pnpm commands` overwrites it, from the help of `bp`.
 - **Other repositories:** exploring them is read-only. Change one only when asked to.
