@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Docs
 
+#### content
+- explain how to install and use the desktop app, now in beta (#12) ([e842da0](https://github.com/busypeopleapp/docs/commit/e842da0e13828433cc46c1c0e17149dac0aa56c5))
+
 #### tooling
 - check the server's links before moving a page (#11) ([3b1dcd7](https://github.com/busypeopleapp/docs/commit/3b1dcd764cdab839280a747745a966bf489b7154))
 
