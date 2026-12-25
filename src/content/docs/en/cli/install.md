@@ -122,7 +122,7 @@ sudo rm /etc/yum.repos.d/busypeople.repo
 
     ```sh
     cd ~/Downloads
-    tar -xzf bp_0.1.2_darwin_arm64.tar.gz bp
+    tar -xzf bp_0.2.0_darwin_arm64.tar.gz bp
     ```
 
 4. Allow it:
@@ -157,7 +157,7 @@ For Windows and macOS. On Debian, Ubuntu and Fedora, the system checks the packa
 Each file of a release has an **attestation**: a proof that it was built from the code of `bp`, by our repository on GitHub. The [GitHub CLI](https://cli.github.com), another program to install, checks it. Sign in to GitHub once with `gh auth login`, then, in the folder of the download, with the name of your file:
 
 ```sh
-gh attestation verify bp_0.1.2_darwin_arm64.tar.gz --repo busypeopleapp/cli
+gh attestation verify bp_0.2.0_darwin_arm64.tar.gz --repo busypeopleapp/cli
 ```
 
 An error means that you must not use the file: delete it, and download it again from the page of the releases.
