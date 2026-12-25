@@ -13,6 +13,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - run the release bot's workflows in their own environment (#6) ([7d9c6ce](https://github.com/busypeopleapp/docs/commit/7d9c6ce5e9815d994187b711d5e755803729c6fa))
 
+### Docs
+
+#### content
+- install bp from its packages, now that it is released (#7) ([bf1f005](https://github.com/busypeopleapp/docs/commit/bf1f005cef5aeaeb7b02820f8ad3df64e7d4b4f8))
+
 
 <a name="v0.2.1"></a>
 
