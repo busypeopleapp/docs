@@ -15,4 +15,5 @@
 
 - [ ] The title is a conventional commit (`docs(content): …`): it becomes the commit on `next` and the changelog entry.
 - [ ] `pnpm lint`, `pnpm test`, `pnpm type-check` and `pnpm build` pass locally.
+- [ ] I checked that the server links to none of the pages this change removes, renames or moves (see the `write-a-page` skill), or it does none of that.
 - [ ] I read and understand every line of this change, AI-written or not, and can contribute it under the MIT license.
