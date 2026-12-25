@@ -1,70 +1,81 @@
 ---
 # Written by `pnpm commands` from the help of bp: don’t edit it.
 title: 'bp admin'
-description: 'Administer an instance: its workspaces, its users, its plans, its storages and its settings.'
+description: 'Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls.'
 editUrl: false
 sidebar: { order: 32 }
 ---
 
-Administer an instance: its workspaces, its users, its plans, its storages and its settings.
+Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls.
 
 Shorter: `bp adm`.
 
 For the administrators of the instance, signed in with `bp auth instance`. It acts on the instance of the current workspace, or on the one of `--workspace`, given as its admin host: bp `-w` admin.example.com admin. The admins of a workspace manage it with `bp workspace` and bp members.
 
-| Command                                                                     | Does                                                                                      |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [`bp admin workspaces`](#bp-admin-workspaces)                               | The workspaces of the instance: create, change and delete them, and manage who is in them |
-| [`bp admin workspaces list`](#bp-admin-workspaces-list)                     | List the workspaces in use, by slug                                                       |
-| [`bp admin workspaces show`](#bp-admin-workspaces-show)                     | Show a workspace, in use or deleted                                                       |
-| [`bp admin workspaces create`](#bp-admin-workspaces-create)                 | Create a workspace                                                                        |
-| [`bp admin workspaces update`](#bp-admin-workspaces-update)                 | Change a workspace: its name, its address, its plan, what its members may do              |
-| [`bp admin workspaces delete`](#bp-admin-workspaces-delete)                 | Delete workspaces, which can be restored for a while                                      |
-| [`bp admin workspaces restore`](#bp-admin-workspaces-restore)               | Bring back deleted workspaces                                                             |
-| [`bp admin workspaces members`](#bp-admin-workspaces-members)               | List who is in a workspace, add, invite again and remove them                             |
-| [`bp admin workspaces members list`](#bp-admin-workspaces-members-list)     | List the members of a workspace, by email                                                 |
-| [`bp admin workspaces members add`](#bp-admin-workspaces-members-add)       | Add a user of the instance to a workspace                                                 |
-| [`bp admin workspaces members resend`](#bp-admin-workspaces-members-resend) | Send again the invitation of members who never chose a password                           |
-| [`bp admin workspaces members remove`](#bp-admin-workspaces-members-remove) | Remove members from a workspace                                                           |
-| [`bp admin workspaces admins`](#bp-admin-workspaces-admins)                 | Make members admins of a workspace, or take it back                                       |
-| [`bp admin workspaces admins grant`](#bp-admin-workspaces-admins-grant)     | Make members admins of a workspace                                                        |
-| [`bp admin workspaces admins revoke`](#bp-admin-workspaces-admins-revoke)   | Take back the admin role of members                                                       |
-| [`bp admin workspaces erase-member`](#bp-admin-workspaces-erase-member)     | Remove a member from a workspace for good, and erase their data from it                   |
-| [`bp admin workspaces export-member`](#bp-admin-workspaces-export-member)   | Export the data of a member from a workspace                                              |
-| [`bp admin users`](#bp-admin-users)                                         | The users of the instance: their accounts, names, sessions and workspaces                 |
-| [`bp admin users list`](#bp-admin-users-list)                               | List the users of the instance, by email                                                  |
-| [`bp admin users show`](#bp-admin-users-show)                               | Show a user: their account, and their name in each workspace                              |
-| [`bp admin users create`](#bp-admin-users-create)                           | Create a user, in one or more workspaces, and invite them                                 |
-| [`bp admin users update`](#bp-admin-users-update)                           | Change the account of a user: disabled or not, instance admin or not, language, time zone |
-| [`bp admin users names`](#bp-admin-users-names)                             | Change the name of a user in a workspace, or in the instance                              |
-| [`bp admin users sign-out`](#bp-admin-users-sign-out)                       | End the sessions of users, in every workspace                                             |
-| [`bp admin users reset-mfa`](#bp-admin-users-reset-mfa)                     | Remove the second factors of users who lost them                                          |
-| [`bp admin users workspaces`](#bp-admin-users-workspaces)                   | List the workspaces a user is in                                                          |
-| [`bp admin plans`](#bp-admin-plans)                                         | The plans of the instance: what the workspaces that have one may use                      |
-| [`bp admin plans list`](#bp-admin-plans-list)                               | List the plans, by name                                                                   |
-| [`bp admin plans show`](#bp-admin-plans-show)                               | Show a plan: its limits and its features                                                  |
-| [`bp admin plans create`](#bp-admin-plans-create)                           | Create a plan                                                                             |
-| [`bp admin plans update`](#bp-admin-plans-update)                           | Change a plan, for the workspaces that have it too                                        |
-| [`bp admin plans delete`](#bp-admin-plans-delete)                           | Delete plans                                                                              |
-| [`bp admin plans features`](#bp-admin-plans-features)                       | List the features a plan can include                                                      |
-| [`bp admin plans limits`](#bp-admin-plans-limits)                           | List the settings of the workspaces a plan can limit                                      |
-| [`bp admin settings`](#bp-admin-settings)                                   | The settings of the instance: read and change them                                        |
-| [`bp admin settings list`](#bp-admin-settings-list)                         | List the settings by key, with their values                                               |
-| [`bp admin settings get`](#bp-admin-settings-get)                           | Show a setting: its value, what it does and what it takes                                 |
-| [`bp admin settings set`](#bp-admin-settings-set)                           | Change a setting, or give it back its default                                             |
-| [`bp admin storages`](#bp-admin-storages)                                   | The storages of the instance: where the files of the workspaces are kept                  |
-| [`bp admin storages list`](#bp-admin-storages-list)                         | List the storages, by name                                                                |
-| [`bp admin storages show`](#bp-admin-storages-show)                         | Show a storage and its settings                                                           |
-| [`bp admin storages create`](#bp-admin-storages-create)                     | Create a storage                                                                          |
-| [`bp admin storages validate`](#bp-admin-storages-validate)                 | Check that the server can write in a storage, or in one to create                         |
-| [`bp admin storages update`](#bp-admin-storages-update)                     | Rename a storage, or change its settings                                                  |
-| [`bp admin storages default`](#bp-admin-storages-default)                   | Make a storage the default one, for the new workspaces                                    |
-| [`bp admin storages delete`](#bp-admin-storages-delete)                     | Delete storages no workspace uses                                                         |
-| [`bp admin providers`](#bp-admin-providers)                                 | The social sign-in of the instance: Google, Apple, Microsoft, LinkedIn, GitHub            |
-| [`bp admin providers list`](#bp-admin-providers-list)                       | List the providers: whether they are on, their credentials, the redirect URL to register  |
-| [`bp admin providers set`](#bp-admin-providers-set)                         | Give the credentials of a provider                                                        |
-| [`bp admin providers on`](#bp-admin-providers-on)                           | Offer a provider, once it has its credentials                                             |
-| [`bp admin providers off`](#bp-admin-providers-off)                         | Stop offering a provider                                                                  |
+| Command                                                                     | Does                                                                                         |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [`bp admin workspaces`](#bp-admin-workspaces)                               | The workspaces of the instance: create, change and delete them, and manage who is in them    |
+| [`bp admin workspaces list`](#bp-admin-workspaces-list)                     | List the workspaces in use, by slug                                                          |
+| [`bp admin workspaces show`](#bp-admin-workspaces-show)                     | Show a workspace, in use or deleted                                                          |
+| [`bp admin workspaces create`](#bp-admin-workspaces-create)                 | Create a workspace                                                                           |
+| [`bp admin workspaces update`](#bp-admin-workspaces-update)                 | Change a workspace: its name, its address, its language, its plan, what its members may do   |
+| [`bp admin workspaces delete`](#bp-admin-workspaces-delete)                 | Delete workspaces, which can be restored for a while                                         |
+| [`bp admin workspaces restore`](#bp-admin-workspaces-restore)               | Bring back deleted workspaces                                                                |
+| [`bp admin workspaces members`](#bp-admin-workspaces-members)               | List who is in a workspace, add, invite again and remove them                                |
+| [`bp admin workspaces members list`](#bp-admin-workspaces-members-list)     | List the members of a workspace, by email                                                    |
+| [`bp admin workspaces members add`](#bp-admin-workspaces-members-add)       | Add a user of the instance to a workspace                                                    |
+| [`bp admin workspaces members resend`](#bp-admin-workspaces-members-resend) | Send again the invitation of members who never chose a password                              |
+| [`bp admin workspaces members remove`](#bp-admin-workspaces-members-remove) | Remove members from a workspace                                                              |
+| [`bp admin workspaces admins`](#bp-admin-workspaces-admins)                 | Make members admins of a workspace, or take it back                                          |
+| [`bp admin workspaces admins grant`](#bp-admin-workspaces-admins-grant)     | Make members admins of a workspace                                                           |
+| [`bp admin workspaces admins revoke`](#bp-admin-workspaces-admins-revoke)   | Take back the admin role of members                                                          |
+| [`bp admin workspaces erase-member`](#bp-admin-workspaces-erase-member)     | Remove a member from a workspace for good, and erase their data from it                      |
+| [`bp admin workspaces export-member`](#bp-admin-workspaces-export-member)   | Export the data of a member from a workspace                                                 |
+| [`bp admin users`](#bp-admin-users)                                         | The users of the instance: their accounts, names, sessions and workspaces                    |
+| [`bp admin users list`](#bp-admin-users-list)                               | List the users of the instance, by email                                                     |
+| [`bp admin users show`](#bp-admin-users-show)                               | Show a user: their account, and their name in each workspace                                 |
+| [`bp admin users create`](#bp-admin-users-create)                           | Create a user, in one or more workspaces, and invite them                                    |
+| [`bp admin users update`](#bp-admin-users-update)                           | Change the account of a user: disabled or not, instance admin or not, language, time zone    |
+| [`bp admin users names`](#bp-admin-users-names)                             | Change the name of a user in a workspace, or in the instance                                 |
+| [`bp admin users sign-out`](#bp-admin-users-sign-out)                       | End the sessions of users, in every workspace                                                |
+| [`bp admin users reset-mfa`](#bp-admin-users-reset-mfa)                     | Remove the second factors of users who lost them                                             |
+| [`bp admin users workspaces`](#bp-admin-users-workspaces)                   | List the workspaces a user is in                                                             |
+| [`bp admin plans`](#bp-admin-plans)                                         | The plans of the instance: what the workspaces that have one may use                         |
+| [`bp admin plans list`](#bp-admin-plans-list)                               | List the plans, by name                                                                      |
+| [`bp admin plans show`](#bp-admin-plans-show)                               | Show a plan: its limits and its features                                                     |
+| [`bp admin plans create`](#bp-admin-plans-create)                           | Create a plan                                                                                |
+| [`bp admin plans update`](#bp-admin-plans-update)                           | Change a plan, for the workspaces that have it too                                           |
+| [`bp admin plans delete`](#bp-admin-plans-delete)                           | Delete plans                                                                                 |
+| [`bp admin plans features`](#bp-admin-plans-features)                       | List the features a plan can include                                                         |
+| [`bp admin plans limits`](#bp-admin-plans-limits)                           | List the settings of the workspaces a plan can limit                                         |
+| [`bp admin settings`](#bp-admin-settings)                                   | The settings of the instance: read and change them                                           |
+| [`bp admin settings list`](#bp-admin-settings-list)                         | List the settings by key, with their values                                                  |
+| [`bp admin settings get`](#bp-admin-settings-get)                           | Show a setting: its value, what it does and what it takes                                    |
+| [`bp admin settings set`](#bp-admin-settings-set)                           | Change a setting, or give it back its default                                                |
+| [`bp admin storages`](#bp-admin-storages)                                   | The storages of the instance: where the files of the workspaces are kept                     |
+| [`bp admin storages list`](#bp-admin-storages-list)                         | List the storages, by name                                                                   |
+| [`bp admin storages show`](#bp-admin-storages-show)                         | Show a storage and its settings                                                              |
+| [`bp admin storages create`](#bp-admin-storages-create)                     | Create a storage                                                                             |
+| [`bp admin storages validate`](#bp-admin-storages-validate)                 | Check that the server can write in a storage, or in one to create                            |
+| [`bp admin storages update`](#bp-admin-storages-update)                     | Rename a storage, or change its settings                                                     |
+| [`bp admin storages default`](#bp-admin-storages-default)                   | Make a storage the default one, for the new workspaces                                       |
+| [`bp admin storages delete`](#bp-admin-storages-delete)                     | Delete storages no workspace uses                                                            |
+| [`bp admin providers`](#bp-admin-providers)                                 | The social sign-in of the instance: Google, Apple, Microsoft, LinkedIn, GitHub               |
+| [`bp admin providers list`](#bp-admin-providers-list)                       | List the providers: whether they are on, their credentials, the redirect URL to register     |
+| [`bp admin providers set`](#bp-admin-providers-set)                         | Give the credentials of a provider                                                           |
+| [`bp admin providers on`](#bp-admin-providers-on)                           | Offer a provider, once it has its credentials                                                |
+| [`bp admin providers off`](#bp-admin-providers-off)                         | Stop offering a provider                                                                     |
+| [`bp admin nodes`](#bp-admin-nodes)                                         | The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them |
+| [`bp admin nodes list`](#bp-admin-nodes-list)                               | List the nodes, by name, with their load                                                     |
+| [`bp admin nodes show`](#bp-admin-nodes-show)                               | Show a node and its load                                                                     |
+| [`bp admin nodes create`](#bp-admin-nodes-create)                           | Register an SFU or a TURN server, and get its key                                            |
+| [`bp admin nodes update`](#bp-admin-nodes-update)                           | Change the name, addresses, capacity or region of a node                                     |
+| [`bp admin nodes drain`](#bp-admin-nodes-drain)                             | Stop giving a node new calls, or new relays; those it has go on                              |
+| [`bp admin nodes activate`](#bp-admin-nodes-activate)                       | Put a node that was drained back in service                                                  |
+| [`bp admin nodes replace-key`](#bp-admin-nodes-replace-key)                 | Give a node a new key                                                                        |
+| [`bp admin nodes delete`](#bp-admin-nodes-delete)                           | Delete a node nothing uses                                                                   |
+| [`bp admin nodes keys`](#bp-admin-nodes-keys)                               | Show the state of the keys of the calls, never the keys                                      |
+| [`bp admin nodes rotate-key`](#bp-admin-nodes-rotate-key)                   | Replace a key of the calls                                                                   |
 
 ## bp admin workspaces
 
@@ -114,20 +125,21 @@ bp admin workspaces create [options] <name>
 
 Nobody is in it at first, not even who creates it: `--owner` adds a user of the instance as its admin. Without `--storage`, it gets the default storage of the instance, or the first one made later; a storage can’t be changed afterwards. With `--no-storage`, it has none: it takes no file, emoji nor profile picture until `bp adm ws update` `--storage` gives it one, once.
 
-| Flag                          | Does                                                    |
-| ----------------------------- | ------------------------------------------------------- |
-| `--slug <slug>`               | its slug, in its address; made from the name by default |
-| `--description <description>` | its description                                         |
-| `--plan <plan>`               | its plan; none by default, so no limit                  |
-| `--storage <storage>`         | the storage of its files                                |
-| `--no-storage`                | no storage, even when the instance has a default one    |
-| `--owner <user>`              | the user who becomes its admin                          |
-| `--first-name <name>`         | the first name of `--owner` there                       |
-| `--last-name <name>`          | the last name of `--owner` there                        |
+| Flag                          | Does                                                                                                |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| `--slug <slug>`               | its slug, in its address; made from the name by default                                             |
+| `--description <description>` | its description                                                                                     |
+| `--plan <plan>`               | its plan; none by default, so no limit                                                              |
+| `--storage <storage>`         | the storage of its files                                                                            |
+| `--no-storage`                | no storage, even when the instance has a default one                                                |
+| `--locale <language>`         | its language, such as fr_FR: that of the accounts made when inviting people to it; en_US by default |
+| `--owner <user>`              | the user who becomes its admin                                                                      |
+| `--first-name <name>`         | the first name of `--owner` there                                                                   |
+| `--last-name <name>`          | the last name of `--owner` there                                                                    |
 
 ## bp admin workspaces update
 
-Change a workspace: its name, its address, its plan, what its members may do.
+Change a workspace: its name, its address, its language, its plan, what its members may do.
 
 Shorter: `bp admin workspaces edit`.
 
@@ -137,14 +149,15 @@ bp admin workspaces update [options] <workspace>
 
 Only what is given changes; an empty description clears it. A new slug changes the address: the links to the old one break. A storage is only given to a workspace that has none, for good. Read-only, the members read and export but change nothing; locked, they can only leave with their data; both ask first (`--yes` in scripts). Without a flag in the interactive mode, a form has them all.
 
-| Flag                          | Does                                                          |
-| ----------------------------- | ------------------------------------------------------------- |
-| `--name <name>`               | its new name                                                  |
-| `--slug <slug>`               | its new slug, in its address                                  |
-| `--description <description>` | its description                                               |
-| `--plan <plan>`               | its plan, or none                                             |
-| `--storage <storage>`         | the storage of its files, when it has none                    |
-| `--state <state>`             | what its members may do: a state, active, read-only or locked |
+| Flag                          | Does                                                                              |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `--name <name>`               | its new name                                                                      |
+| `--slug <slug>`               | its new slug, in its address                                                      |
+| `--description <description>` | its description                                                                   |
+| `--plan <plan>`               | its plan, or none                                                                 |
+| `--storage <storage>`         | the storage of its files, when it has none                                        |
+| `--locale <language>`         | its language, such as fr_FR: that of the accounts made when inviting people to it |
+| `--state <state>`             | what its members may do: a state, active, read-only or locked                     |
 
 ## bp admin workspaces delete
 
@@ -758,3 +771,152 @@ bp admin providers off [options] <provider>
 ```
 
 Its credentials are kept.
+
+## bp admin nodes
+
+The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them.
+
+A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: `bp adm nodes drain` \<node> `--wait`, stop its server, then `bp adm nodes delete` \<node>.
+
+## bp admin nodes list
+
+List the nodes, by name, with their load.
+
+Shorter: `bp admin nodes ls`.
+
+```sh
+bp admin nodes list [options] [search]
+```
+
+The search is looked for in the names. The load is the devices of an SFU, or the relays of a TURN server, out of its capacity. In the interactive mode, a view: Enter shows a node, n registers one, e changes one, x drains one, a puts one back in service, r replaces a key, d deletes one.
+
+| Flag                   | Does                                             |
+| ---------------------- | ------------------------------------------------ |
+| `--limit, -L <number>` | shows at most this number of items (default: 30) |
+| `--all`                | shows every item, fetching all the pages         |
+| `--type <type>`        | only those of this type: sfu or turn             |
+
+## bp admin nodes show
+
+Show a node and its load.
+
+```sh
+bp admin nodes show [options] <node>
+```
+
+## bp admin nodes create
+
+Register an SFU or a TURN server, and get its key.
+
+Shorter: `bp admin nodes add`.
+
+```sh
+bp admin nodes create [options] <sfu|turn> <name>
+```
+
+An SFU needs `--url` and `--capacity`, a TURN server `--turn-url` and `--capacity`. It starts no server: start it with the variables shown, which go to the standard output, so that > node.env keeps them. The key is shown only once. Without an argument in the interactive mode, a form.
+
+| Flag                   | Does                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `--url <address>`      | the address of an SFU, in wss:// or ws://                                             |
+| `--turn-url <address>` | an address of a TURN server, in turn: or turns: (repeat it, 8 at most)                |
+| `--capacity <number>`  | the most devices of an SFU, or relays of a TURN server, that its host takes: a number |
+| `--region <text>`      | where it is, as a text for the administrators                                         |
+| `--draining`           | gives it nothing until `bp adm nodes activate`, to check it first                     |
+
+## bp admin nodes update
+
+Change the name, addresses, capacity or region of a node.
+
+Shorter: `bp admin nodes edit`.
+
+```sh
+bp admin nodes update [options] <node>
+```
+
+Only what is given changes; the `--turn-url` given replace all those it has, and an empty `--region` clears it. Its type can’t change. Without a flag in the interactive mode, a form.
+
+| Flag                   | Does                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------- |
+| `--name <name>`        | its new name                                                                          |
+| `--url <address>`      | the address of an SFU, in wss:// or ws://                                             |
+| `--turn-url <address>` | an address of a TURN server, in turn: or turns: (repeat it, 8 at most)                |
+| `--capacity <number>`  | the most devices of an SFU, or relays of a TURN server, that its host takes: a number |
+| `--region <text>`      | where it is, as a text for the administrators                                         |
+
+## bp admin nodes drain
+
+Stop giving a node new calls, or new relays; those it has go on.
+
+```sh
+bp admin nodes drain [options] <node>
+```
+
+People can still join the calls it has. With `--wait`, it ends well once nothing uses the node: its server can then be stopped. A TURN server stays in use for a minute at least.
+
+| Flag                    | Does                                                                                            |
+| ----------------------- | ----------------------------------------------------------------------------------------------- |
+| `--wait`                | waits until nothing uses it                                                                     |
+| `--max-wait <duration>` | with `--wait`, fails after this duration (30m, 2h) when it is still in use; no limit by default |
+
+## bp admin nodes activate
+
+Put a node that was drained back in service.
+
+```sh
+bp admin nodes activate [options] <node>
+```
+
+## bp admin nodes replace-key
+
+Give a node a new key.
+
+```sh
+bp admin nodes replace-key [options] <node>
+```
+
+The key it has works until the new one is first used: restart its server with the variables shown, which go to the standard output. Restarting an SFU cuts its calls: drain it first. The key is shown only once.
+
+| Flag         | Does                                                  |
+| ------------ | ----------------------------------------------------- |
+| `--drop-old` | for a key that leaked: refuses the one it has at once |
+
+## bp admin nodes delete
+
+Delete a node nothing uses.
+
+Shorter: `bp admin nodes rm`.
+
+```sh
+bp admin nodes delete [options] <node>
+```
+
+Drain it first. Its server isn’t stopped, but can no longer connect. `--yes` answers the question; it never ends calls: only `--force` does.
+
+| Flag      | Does                                                             |
+| --------- | ---------------------------------------------------------------- |
+| `--force` | deletes it even in use, which ends its calls, or cuts its relays |
+
+## bp admin nodes keys
+
+Show the state of the keys of the calls, never the keys.
+
+```sh
+bp admin nodes keys [options]
+```
+
+room signs the tokens that let devices in the calls, turn the credentials of the TURN servers. Each is replaced by itself from time to time.
+
+## bp admin nodes rotate-key
+
+Replace a key of the calls.
+
+```sh
+bp admin nodes rotate-key [options] <room|turn>
+```
+
+No call is cut: the previous key works for an hour more once every node has the new one. With `--drop-old`, for a key that leaked, the previous ones are refused at once, after a confirmation.
+
+| Flag         | Does                                                                                                                    |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `--drop-old` | refuses the previous keys at once: the devices in a call reconnect (room), or lose their relay within 10 minutes (turn) |

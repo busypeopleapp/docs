@@ -1,71 +1,82 @@
 ---
 # Written by `pnpm commands` from the help of bp: don’t edit it.
 title: 'bp admin'
-description: 'Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages et ses paramètres.'
+description: 'Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages, ses réglages et les serveurs de ses appels.'
 editUrl: false
 sidebar: { order: 32 }
-translationOf: 'b0e657d76917'
+translationOf: 'c86af42f9d83'
 ---
 
-Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages et ses paramètres.
+Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages, ses réglages et les serveurs de ses appels.
 
 En plus court : `bp adm`.
 
 Pour les administrateurs de l’instance, connectés avec `bp auth instance`. Agit sur l’instance de l’espace de travail courant, ou sur celle de `--workspace`, donnée par son hôte d’administration : bp `-w` admin.example.com admin. Les admins d’un espace de travail le gèrent avec `bp workspace` et bp members.
 
-| Commande                                                                    | Rôle                                                                                                       |
-| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [`bp admin workspaces`](#bp-admin-workspaces)                               | Les espaces de travail de l’instance : les créer, les modifier, les supprimer, et gérer leurs membres      |
-| [`bp admin workspaces list`](#bp-admin-workspaces-list)                     | Lister les espaces de travail en service, par slug                                                         |
-| [`bp admin workspaces show`](#bp-admin-workspaces-show)                     | Afficher un espace de travail, en service ou supprimé                                                      |
-| [`bp admin workspaces create`](#bp-admin-workspaces-create)                 | Créer un espace de travail                                                                                 |
-| [`bp admin workspaces update`](#bp-admin-workspaces-update)                 | Modifier un espace de travail : son nom, son adresse, son forfait, ce que ses membres peuvent faire        |
-| [`bp admin workspaces delete`](#bp-admin-workspaces-delete)                 | Supprimer des espaces de travail, qui restent un temps restaurables                                        |
-| [`bp admin workspaces restore`](#bp-admin-workspaces-restore)               | Restaurer des espaces de travail supprimés                                                                 |
-| [`bp admin workspaces members`](#bp-admin-workspaces-members)               | Lister les membres d’un espace de travail, en ajouter, les réinviter et en retirer                         |
-| [`bp admin workspaces members list`](#bp-admin-workspaces-members-list)     | Lister les membres d’un espace de travail, par e-mail                                                      |
-| [`bp admin workspaces members add`](#bp-admin-workspaces-members-add)       | Ajouter un utilisateur de l’instance à un espace de travail                                                |
-| [`bp admin workspaces members resend`](#bp-admin-workspaces-members-resend) | Renvoyer l’invitation de membres qui n’ont jamais choisi de mot de passe                                   |
-| [`bp admin workspaces members remove`](#bp-admin-workspaces-members-remove) | Retirer des membres d’un espace de travail                                                                 |
-| [`bp admin workspaces admins`](#bp-admin-workspaces-admins)                 | Nommer des membres admins d’un espace de travail, ou leur retirer ce rôle                                  |
-| [`bp admin workspaces admins grant`](#bp-admin-workspaces-admins-grant)     | Nommer des membres admins d’un espace de travail                                                           |
-| [`bp admin workspaces admins revoke`](#bp-admin-workspaces-admins-revoke)   | Retirer le rôle d’admin à des membres                                                                      |
-| [`bp admin workspaces erase-member`](#bp-admin-workspaces-erase-member)     | Retirer un membre d’un espace de travail pour de bon, et en effacer ses données                            |
-| [`bp admin workspaces export-member`](#bp-admin-workspaces-export-member)   | Exporter les données d’un membre d’un espace de travail                                                    |
-| [`bp admin users`](#bp-admin-users)                                         | Les utilisateurs de l’instance : leurs comptes, noms, sessions et espaces de travail                       |
-| [`bp admin users list`](#bp-admin-users-list)                               | Lister les utilisateurs de l’instance, par e-mail                                                          |
-| [`bp admin users show`](#bp-admin-users-show)                               | Afficher un utilisateur : son compte, et son nom dans chaque espace de travail                             |
-| [`bp admin users create`](#bp-admin-users-create)                           | Créer un utilisateur, dans un ou plusieurs espaces de travail, et l’inviter                                |
-| [`bp admin users update`](#bp-admin-users-update)                           | Modifier le compte d’un utilisateur : désactivé ou non, admin de l’instance ou non, langue, fuseau horaire |
-| [`bp admin users names`](#bp-admin-users-names)                             | Changer le nom d’un utilisateur dans un espace de travail, ou dans l’instance                              |
-| [`bp admin users sign-out`](#bp-admin-users-sign-out)                       | Terminer les sessions d’utilisateurs, dans tous les espaces de travail                                     |
-| [`bp admin users reset-mfa`](#bp-admin-users-reset-mfa)                     | Retirer les seconds facteurs d’utilisateurs qui les ont perdus                                             |
-| [`bp admin users workspaces`](#bp-admin-users-workspaces)                   | Lister les espaces de travail d’un utilisateur                                                             |
-| [`bp admin plans`](#bp-admin-plans)                                         | Les forfaits de l’instance : ce que peuvent utiliser les espaces de travail qui en ont un                  |
-| [`bp admin plans list`](#bp-admin-plans-list)                               | Lister les forfaits, par nom                                                                               |
-| [`bp admin plans show`](#bp-admin-plans-show)                               | Afficher un forfait : ses limites et ses fonctionnalités                                                   |
-| [`bp admin plans create`](#bp-admin-plans-create)                           | Créer un forfait                                                                                           |
-| [`bp admin plans update`](#bp-admin-plans-update)                           | Modifier un forfait, y compris pour les espaces de travail qui l’ont                                       |
-| [`bp admin plans delete`](#bp-admin-plans-delete)                           | Supprimer des forfaits                                                                                     |
-| [`bp admin plans features`](#bp-admin-plans-features)                       | Lister les fonctionnalités qu’un forfait peut inclure                                                      |
-| [`bp admin plans limits`](#bp-admin-plans-limits)                           | Lister les paramètres des espaces de travail qu’un forfait peut limiter                                    |
-| [`bp admin settings`](#bp-admin-settings)                                   | Les paramètres de l’instance : les lire et les modifier                                                    |
-| [`bp admin settings list`](#bp-admin-settings-list)                         | Lister les paramètres par clé, avec leurs valeurs                                                          |
-| [`bp admin settings get`](#bp-admin-settings-get)                           | Afficher un réglage : sa valeur, ce qu’il fait et ce qu’il prend                                           |
-| [`bp admin settings set`](#bp-admin-settings-set)                           | Modifier un réglage, ou lui rendre sa valeur par défaut                                                    |
-| [`bp admin storages`](#bp-admin-storages)                                   | Les stockages de l’instance : là où sont gardés les fichiers des espaces de travail                        |
-| [`bp admin storages list`](#bp-admin-storages-list)                         | Lister les stockages, par nom                                                                              |
-| [`bp admin storages show`](#bp-admin-storages-show)                         | Afficher un stockage et ses paramètres                                                                     |
-| [`bp admin storages create`](#bp-admin-storages-create)                     | Créer un stockage                                                                                          |
-| [`bp admin storages validate`](#bp-admin-storages-validate)                 | Vérifier que le serveur peut écrire dans un stockage, ou dans un stockage à créer                          |
-| [`bp admin storages update`](#bp-admin-storages-update)                     | Renommer un stockage, ou modifier ses paramètres                                                           |
-| [`bp admin storages default`](#bp-admin-storages-default)                   | Faire d’un stockage celui par défaut, pour les nouveaux espaces de travail                                 |
-| [`bp admin storages delete`](#bp-admin-storages-delete)                     | Supprimer des stockages qu’aucun espace de travail n’utilise                                               |
-| [`bp admin providers`](#bp-admin-providers)                                 | La connexion sociale de l’instance : Google, Apple, Microsoft, LinkedIn, GitHub                            |
-| [`bp admin providers list`](#bp-admin-providers-list)                       | Lister les fournisseurs : s’ils sont activés, leurs identifiants, l’URL de redirection à enregistrer       |
-| [`bp admin providers set`](#bp-admin-providers-set)                         | Donner les identifiants d’un fournisseur                                                                   |
-| [`bp admin providers on`](#bp-admin-providers-on)                           | Proposer un fournisseur, une fois ses identifiants donnés                                                  |
-| [`bp admin providers off`](#bp-admin-providers-off)                         | Ne plus proposer un fournisseur                                                                            |
+| Commande                                                                    | Rôle                                                                                                           |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [`bp admin workspaces`](#bp-admin-workspaces)                               | Les espaces de travail de l’instance : les créer, les modifier, les supprimer, et gérer leurs membres          |
+| [`bp admin workspaces list`](#bp-admin-workspaces-list)                     | Lister les espaces de travail en service, par slug                                                             |
+| [`bp admin workspaces show`](#bp-admin-workspaces-show)                     | Afficher un espace de travail, en service ou supprimé                                                          |
+| [`bp admin workspaces create`](#bp-admin-workspaces-create)                 | Créer un espace de travail                                                                                     |
+| [`bp admin workspaces update`](#bp-admin-workspaces-update)                 | Modifier un espace de travail : son nom, son adresse, sa langue, son forfait, ce que ses membres peuvent faire |
+| [`bp admin workspaces delete`](#bp-admin-workspaces-delete)                 | Supprimer des espaces de travail, qui restent un temps restaurables                                            |
+| [`bp admin workspaces restore`](#bp-admin-workspaces-restore)               | Restaurer des espaces de travail supprimés                                                                     |
+| [`bp admin workspaces members`](#bp-admin-workspaces-members)               | Lister les membres d’un espace de travail, en ajouter, les réinviter et en retirer                             |
+| [`bp admin workspaces members list`](#bp-admin-workspaces-members-list)     | Lister les membres d’un espace de travail, par e-mail                                                          |
+| [`bp admin workspaces members add`](#bp-admin-workspaces-members-add)       | Ajouter un utilisateur de l’instance à un espace de travail                                                    |
+| [`bp admin workspaces members resend`](#bp-admin-workspaces-members-resend) | Renvoyer l’invitation de membres qui n’ont jamais choisi de mot de passe                                       |
+| [`bp admin workspaces members remove`](#bp-admin-workspaces-members-remove) | Retirer des membres d’un espace de travail                                                                     |
+| [`bp admin workspaces admins`](#bp-admin-workspaces-admins)                 | Nommer des membres admins d’un espace de travail, ou leur retirer ce rôle                                      |
+| [`bp admin workspaces admins grant`](#bp-admin-workspaces-admins-grant)     | Nommer des membres admins d’un espace de travail                                                               |
+| [`bp admin workspaces admins revoke`](#bp-admin-workspaces-admins-revoke)   | Retirer le rôle d’admin à des membres                                                                          |
+| [`bp admin workspaces erase-member`](#bp-admin-workspaces-erase-member)     | Retirer un membre d’un espace de travail pour de bon, et en effacer ses données                                |
+| [`bp admin workspaces export-member`](#bp-admin-workspaces-export-member)   | Exporter les données d’un membre d’un espace de travail                                                        |
+| [`bp admin users`](#bp-admin-users)                                         | Les utilisateurs de l’instance : leurs comptes, noms, sessions et espaces de travail                           |
+| [`bp admin users list`](#bp-admin-users-list)                               | Lister les utilisateurs de l’instance, par e-mail                                                              |
+| [`bp admin users show`](#bp-admin-users-show)                               | Afficher un utilisateur : son compte, et son nom dans chaque espace de travail                                 |
+| [`bp admin users create`](#bp-admin-users-create)                           | Créer un utilisateur, dans un ou plusieurs espaces de travail, et l’inviter                                    |
+| [`bp admin users update`](#bp-admin-users-update)                           | Modifier le compte d’un utilisateur : désactivé ou non, admin de l’instance ou non, langue, fuseau horaire     |
+| [`bp admin users names`](#bp-admin-users-names)                             | Changer le nom d’un utilisateur dans un espace de travail, ou dans l’instance                                  |
+| [`bp admin users sign-out`](#bp-admin-users-sign-out)                       | Terminer les sessions d’utilisateurs, dans tous les espaces de travail                                         |
+| [`bp admin users reset-mfa`](#bp-admin-users-reset-mfa)                     | Retirer les seconds facteurs d’utilisateurs qui les ont perdus                                                 |
+| [`bp admin users workspaces`](#bp-admin-users-workspaces)                   | Lister les espaces de travail d’un utilisateur                                                                 |
+| [`bp admin plans`](#bp-admin-plans)                                         | Les forfaits de l’instance : ce que peuvent utiliser les espaces de travail qui en ont un                      |
+| [`bp admin plans list`](#bp-admin-plans-list)                               | Lister les forfaits, par nom                                                                                   |
+| [`bp admin plans show`](#bp-admin-plans-show)                               | Afficher un forfait : ses limites et ses fonctionnalités                                                       |
+| [`bp admin plans create`](#bp-admin-plans-create)                           | Créer un forfait                                                                                               |
+| [`bp admin plans update`](#bp-admin-plans-update)                           | Modifier un forfait, y compris pour les espaces de travail qui l’ont                                           |
+| [`bp admin plans delete`](#bp-admin-plans-delete)                           | Supprimer des forfaits                                                                                         |
+| [`bp admin plans features`](#bp-admin-plans-features)                       | Lister les fonctionnalités qu’un forfait peut inclure                                                          |
+| [`bp admin plans limits`](#bp-admin-plans-limits)                           | Lister les paramètres des espaces de travail qu’un forfait peut limiter                                        |
+| [`bp admin settings`](#bp-admin-settings)                                   | Les paramètres de l’instance : les lire et les modifier                                                        |
+| [`bp admin settings list`](#bp-admin-settings-list)                         | Lister les paramètres par clé, avec leurs valeurs                                                              |
+| [`bp admin settings get`](#bp-admin-settings-get)                           | Afficher un réglage : sa valeur, ce qu’il fait et ce qu’il prend                                               |
+| [`bp admin settings set`](#bp-admin-settings-set)                           | Modifier un réglage, ou lui rendre sa valeur par défaut                                                        |
+| [`bp admin storages`](#bp-admin-storages)                                   | Les stockages de l’instance : là où sont gardés les fichiers des espaces de travail                            |
+| [`bp admin storages list`](#bp-admin-storages-list)                         | Lister les stockages, par nom                                                                                  |
+| [`bp admin storages show`](#bp-admin-storages-show)                         | Afficher un stockage et ses paramètres                                                                         |
+| [`bp admin storages create`](#bp-admin-storages-create)                     | Créer un stockage                                                                                              |
+| [`bp admin storages validate`](#bp-admin-storages-validate)                 | Vérifier que le serveur peut écrire dans un stockage, ou dans un stockage à créer                              |
+| [`bp admin storages update`](#bp-admin-storages-update)                     | Renommer un stockage, ou modifier ses paramètres                                                               |
+| [`bp admin storages default`](#bp-admin-storages-default)                   | Faire d’un stockage celui par défaut, pour les nouveaux espaces de travail                                     |
+| [`bp admin storages delete`](#bp-admin-storages-delete)                     | Supprimer des stockages qu’aucun espace de travail n’utilise                                                   |
+| [`bp admin providers`](#bp-admin-providers)                                 | La connexion sociale de l’instance : Google, Apple, Microsoft, LinkedIn, GitHub                                |
+| [`bp admin providers list`](#bp-admin-providers-list)                       | Lister les fournisseurs : s’ils sont activés, leurs identifiants, l’URL de redirection à enregistrer           |
+| [`bp admin providers set`](#bp-admin-providers-set)                         | Donner les identifiants d’un fournisseur                                                                       |
+| [`bp admin providers on`](#bp-admin-providers-on)                           | Proposer un fournisseur, une fois ses identifiants donnés                                                      |
+| [`bp admin providers off`](#bp-admin-providers-off)                         | Ne plus proposer un fournisseur                                                                                |
+| [`bp admin nodes`](#bp-admin-nodes)                                         | Les serveurs des appels : les SFU, qui les transportent, et les serveurs TURN, qui les relaient                |
+| [`bp admin nodes list`](#bp-admin-nodes-list)                               | Lister les nœuds, par nom, avec leur charge                                                                    |
+| [`bp admin nodes show`](#bp-admin-nodes-show)                               | Afficher un nœud et sa charge                                                                                  |
+| [`bp admin nodes create`](#bp-admin-nodes-create)                           | Enregistrer un SFU ou un serveur TURN, et obtenir sa clé                                                       |
+| [`bp admin nodes update`](#bp-admin-nodes-update)                           | Changer le nom, les adresses, la capacité ou la région d’un nœud                                               |
+| [`bp admin nodes drain`](#bp-admin-nodes-drain)                             | Ne plus donner à un nœud de nouveaux appels, ou relais ; ceux qu’il a continuent                               |
+| [`bp admin nodes activate`](#bp-admin-nodes-activate)                       | Remettre en service un nœud retiré                                                                             |
+| [`bp admin nodes replace-key`](#bp-admin-nodes-replace-key)                 | Donner une nouvelle clé à un nœud                                                                              |
+| [`bp admin nodes delete`](#bp-admin-nodes-delete)                           | Supprimer un nœud que rien n’utilise                                                                           |
+| [`bp admin nodes keys`](#bp-admin-nodes-keys)                               | Afficher l’état des clés des appels, jamais les clés                                                           |
+| [`bp admin nodes rotate-key`](#bp-admin-nodes-rotate-key)                   | Remplacer une clé des appels                                                                                   |
 
 ## bp admin workspaces
 
@@ -115,20 +126,21 @@ bp admin workspaces create [options] <nom>
 
 Il est d’abord vide, sans même la personne qui le crée : `--owner` y ajoute un utilisateur de l’instance comme admin. Sans `--storage`, il reçoit le stockage par défaut de l’instance, ou le premier créé plus tard ; un stockage ne peut plus être changé ensuite. Avec `--no-storage`, il n’en a pas : il n’accepte ni fichier, ni emoji, ni photo de profil tant que `bp adm ws update` `--storage` ne lui en donne pas un, une seule fois.
 
-| Option                        | Rôle                                                  |
-| ----------------------------- | ----------------------------------------------------- |
-| `--slug <slug>`               | son slug, dans son adresse ; tiré du nom par défaut   |
-| `--description <description>` | sa description                                        |
-| `--plan <forfait>`            | son forfait ; aucun par défaut, donc sans limite      |
-| `--storage <stockage>`        | le stockage de ses fichiers                           |
-| `--no-storage`                | aucun stockage, même si l’instance en a un par défaut |
-| `--owner <utilisateur>`       | l’utilisateur qui devient son admin                   |
-| `--first-name <prénom>`       | le prénom de `--owner` dans cet espace                |
-| `--last-name <nom>`           | le nom de famille de `--owner` dans cet espace        |
+| Option                        | Rôle                                                                                            |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| `--slug <slug>`               | son slug, dans son adresse ; tiré du nom par défaut                                             |
+| `--description <description>` | sa description                                                                                  |
+| `--plan <forfait>`            | son forfait ; aucun par défaut, donc sans limite                                                |
+| `--storage <stockage>`        | le stockage de ses fichiers                                                                     |
+| `--no-storage`                | aucun stockage, même si l’instance en a un par défaut                                           |
+| `--locale <langue>`           | sa langue, comme fr_FR : celle des comptes créés en y invitant des personnes ; en_US par défaut |
+| `--owner <utilisateur>`       | l’utilisateur qui devient son admin                                                             |
+| `--first-name <prénom>`       | le prénom de `--owner` dans cet espace                                                          |
+| `--last-name <nom>`           | le nom de famille de `--owner` dans cet espace                                                  |
 
 ## bp admin workspaces update
 
-Modifier un espace de travail : son nom, son adresse, son forfait, ce que ses membres peuvent faire.
+Modifier un espace de travail : son nom, son adresse, sa langue, son forfait, ce que ses membres peuvent faire.
 
 En plus court : `bp admin workspaces edit`.
 
@@ -138,14 +150,15 @@ bp admin workspaces update [options] <espace>
 
 Seul ce qui est donné change ; une description vide l’efface. Un nouveau slug change l’adresse : les liens vers l’ancienne ne marchent plus. Un stockage n’est donné qu’à un espace de travail qui n’en a pas, pour de bon. En lecture seule, les membres lisent et exportent mais ne modifient rien ; verrouillé, ils peuvent seulement partir avec leurs données ; les deux demandent d’abord confirmation (`--yes` dans les scripts). Sans option en mode interactif, un formulaire les a toutes.
 
-| Option                        | Rôle                                                                    |
-| ----------------------------- | ----------------------------------------------------------------------- |
-| `--name <nom>`                | son nouveau nom                                                         |
-| `--slug <slug>`               | son nouveau slug, dans son adresse                                      |
-| `--description <description>` | sa description                                                          |
-| `--plan <forfait>`            | son forfait, ou none                                                    |
-| `--storage <stockage>`        | le stockage de ses fichiers, quand il n’en a pas                        |
-| `--state <état>`              | ce que ses membres peuvent faire : un état, active, read-only ou locked |
+| Option                        | Rôle                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------- |
+| `--name <nom>`                | son nouveau nom                                                              |
+| `--slug <slug>`               | son nouveau slug, dans son adresse                                           |
+| `--description <description>` | sa description                                                               |
+| `--plan <forfait>`            | son forfait, ou none                                                         |
+| `--storage <stockage>`        | le stockage de ses fichiers, quand il n’en a pas                             |
+| `--locale <langue>`           | sa langue, comme fr_FR : celle des comptes créés en y invitant des personnes |
+| `--state <état>`              | ce que ses membres peuvent faire : un état, active, read-only ou locked      |
 
 ## bp admin workspaces delete
 
@@ -759,3 +772,152 @@ bp admin providers off [options] <fournisseur>
 ```
 
 Ses identifiants sont gardés.
+
+## bp admin nodes
+
+Les serveurs des appels : les SFU, qui les transportent, et les serveurs TURN, qui les relaient.
+
+Un nœud est désigné par son nom ou son id. En enregistrer un donne sa clé et ne démarre aucun serveur ; en supprimer un n’en arrête aucun. Pour enlever un nœud sans couper d’appel : `bp adm nodes drain` \<nœud> `--wait`, arrêtez son serveur, puis `bp adm nodes delete` \<nœud>.
+
+## bp admin nodes list
+
+Lister les nœuds, par nom, avec leur charge.
+
+En plus court : `bp admin nodes ls`.
+
+```sh
+bp admin nodes list [options] [recherche]
+```
+
+La recherche se fait dans les noms. La charge, ce sont les appareils d’un SFU, ou les relais d’un serveur TURN, sur sa capacité. En mode interactif, une vue : Entrée affiche un nœud, n en enregistre un, e en modifie un, x en retire un du service, a en remet un en service, r remplace une clé, d en supprime un.
+
+| Option                 | Rôle                                                      |
+| ---------------------- | --------------------------------------------------------- |
+| `--limit, -L <nombre>` | affiche au plus ce nombre d’éléments (par défaut : 30)    |
+| `--all`                | affiche tous les éléments, en récupérant toutes les pages |
+| `--type <type>`        | seulement ceux de ce type : sfu ou turn                   |
+
+## bp admin nodes show
+
+Afficher un nœud et sa charge.
+
+```sh
+bp admin nodes show [options] <nœud>
+```
+
+## bp admin nodes create
+
+Enregistrer un SFU ou un serveur TURN, et obtenir sa clé.
+
+En plus court : `bp admin nodes add`.
+
+```sh
+bp admin nodes create [options] <sfu|turn> <nom>
+```
+
+Un SFU a besoin de `--url` et `--capacity`, un serveur TURN de `--turn-url` et `--capacity`. Aucun serveur n’est démarré : démarrez-le avec les variables affichées, qui vont sur la sortie standard, pour que > node.env les garde. La clé n’est affichée qu’une fois. Sans argument en mode interactif, un formulaire.
+
+| Option                 | Rôle                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `--url <adresse>`      | l’adresse d’un SFU, en wss:// ou ws://                                                            |
+| `--turn-url <adresse>` | une adresse d’un serveur TURN, en turn: ou turns: (répétez-la, 8 au plus)                         |
+| `--capacity <nombre>`  | le plus d’appareils d’un SFU, ou de relais d’un serveur TURN, que sa machine supporte : un nombre |
+| `--region <texte>`     | où il est, un texte pour les administrateurs                                                      |
+| `--draining`           | ne lui donne rien avant `bp adm nodes activate`, pour le vérifier d’abord                         |
+
+## bp admin nodes update
+
+Changer le nom, les adresses, la capacité ou la région d’un nœud.
+
+En plus court : `bp admin nodes edit`.
+
+```sh
+bp admin nodes update [options] <nœud>
+```
+
+Seul ce qui est donné change ; les `--turn-url` donnés remplacent tous ceux qu’il a, et un `--region` vide l’efface. Son type ne peut pas changer. Sans option en mode interactif, un formulaire.
+
+| Option                 | Rôle                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `--name <nom>`         | son nouveau nom                                                                                   |
+| `--url <adresse>`      | l’adresse d’un SFU, en wss:// ou ws://                                                            |
+| `--turn-url <adresse>` | une adresse d’un serveur TURN, en turn: ou turns: (répétez-la, 8 au plus)                         |
+| `--capacity <nombre>`  | le plus d’appareils d’un SFU, ou de relais d’un serveur TURN, que sa machine supporte : un nombre |
+| `--region <texte>`     | où il est, un texte pour les administrateurs                                                      |
+
+## bp admin nodes drain
+
+Ne plus donner à un nœud de nouveaux appels, ou relais ; ceux qu’il a continuent.
+
+```sh
+bp admin nodes drain [options] <nœud>
+```
+
+On peut encore rejoindre les appels qu’il a. Avec `--wait`, la commande réussit une fois que rien n’utilise le nœud : son serveur peut alors être arrêté. Un serveur TURN reste utilisé une minute au moins.
+
+| Option               | Rôle                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| `--wait`             | attend que rien ne l’utilise                                                                       |
+| `--max-wait <durée>` | avec `--wait`, échoue après cette durée (30m, 2h) s’il est encore utilisé ; sans limite par défaut |
+
+## bp admin nodes activate
+
+Remettre en service un nœud retiré.
+
+```sh
+bp admin nodes activate [options] <nœud>
+```
+
+## bp admin nodes replace-key
+
+Donner une nouvelle clé à un nœud.
+
+```sh
+bp admin nodes replace-key [options] <nœud>
+```
+
+La clé qu’il a marche jusqu’à ce que la nouvelle serve pour la première fois : redémarrez son serveur avec les variables affichées, qui vont sur la sortie standard. Redémarrer un SFU coupe ses appels : retirez-le d’abord du service avec drain. La clé n’est affichée qu’une fois.
+
+| Option       | Rôle                                                          |
+| ------------ | ------------------------------------------------------------- |
+| `--drop-old` | pour une clé qui a fuité : refuse tout de suite celle qu’il a |
+
+## bp admin nodes delete
+
+Supprimer un nœud que rien n’utilise.
+
+En plus court : `bp admin nodes rm`.
+
+```sh
+bp admin nodes delete [options] <nœud>
+```
+
+Retirez-le d’abord du service avec drain. Son serveur n’est pas arrêté, mais ne peut plus se connecter. `--yes` répond à la question, mais ne termine jamais d’appel : seul `--force` le fait.
+
+| Option    | Rôle                                                                     |
+| --------- | ------------------------------------------------------------------------ |
+| `--force` | le supprime même utilisé, ce qui termine ses appels, ou coupe ses relais |
+
+## bp admin nodes keys
+
+Afficher l’état des clés des appels, jamais les clés.
+
+```sh
+bp admin nodes keys [options]
+```
+
+room signe les jetons qui laissent entrer les appareils dans les appels, turn les identifiants des serveurs TURN. Chacune est remplacée d’elle-même de temps en temps.
+
+## bp admin nodes rotate-key
+
+Remplacer une clé des appels.
+
+```sh
+bp admin nodes rotate-key [options] <room|turn>
+```
+
+Aucun appel n’est coupé : la clé précédente marche encore une heure une fois que chaque nœud a la nouvelle. Avec `--drop-old`, pour une clé qui a fuité, les précédentes sont refusées tout de suite, après une confirmation.
+
+| Option       | Rôle                                                                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--drop-old` | refuse tout de suite les clés précédentes : les appareils en appel se reconnectent (room), ou perdent leur relais dans les 10 minutes (turn) |
