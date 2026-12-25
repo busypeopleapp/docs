@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Docs
 
 #### content
+- explain how to run, scale and watch the calls servers (#9) ([dd0dd88](https://github.com/busypeopleapp/docs/commit/dd0dd883a4b116955facbef08a6a316e533092ac))
 - install bp from its packages, now that it is released (#7) ([bf1f005](https://github.com/busypeopleapp/docs/commit/bf1f005cef5aeaeb7b02820f8ad3df64e7d4b4f8))
 
 
