@@ -61,7 +61,9 @@ BusyPeople is available in English and in French: each person chooses their lang
 
 ### Is there an app for my phone or my computer?
 
-Not yet: they are in preparation. Until then, BusyPeople works in the browser of your phone, tablet or computer. Only [`bp`](../../cli/what-is-bp/), the command line app for people who work in a terminal, is already available. See [the apps](../../apps/overview/).
+For your computer, yes: the [desktop app](../../apps/desktop/) for macOS, Windows and Linux is in beta. People who work in a terminal also have [`bp`](../../cli/what-is-bp/), the command line app.
+
+For your phone or tablet, not yet: those apps are in preparation. Until then, BusyPeople works in their browser. See [the apps](../../apps/overview/).
 
 ### Who can see what I write?
 
