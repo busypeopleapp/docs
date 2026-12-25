@@ -2,7 +2,7 @@
 title: Un problème pendant un appel
 description: Personne ne vous entend, vous n’entendez personne, pas d’image, ou un appel qui ne se connecte pas. Que vérifier, dans le bon ordre.
 sidebar: { order: 6 }
-translationOf: 'f96c7004f42a'
+translationOf: '15fc098459b2'
 ---
 
 import MicOff from '@lucide/astro/icons/mic-off';
@@ -36,16 +36,17 @@ Les autres attendent, alors faites vite. Suivez la première ligne de votre cas,
 
 ## L’appel ne se connecte pas, ou coupe
 
-| Vous voyez                                         | Que faire                                                                                                                                             |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Reconnexion…**                                   | Votre connexion est faible. Attendez quelques secondes : l’appel revient tout seul                                                                    |
-| **L’audio et la vidéo n’ont pas pu se connecter…** | Quittez l’appel, et rejoignez-le. Si cela continue, essayez un autre réseau, comme celui de votre téléphone : un pare-feu bloque peut-être les appels |
-| **Cet appel n’a ni audio ni vidéo…**               | Les appels ne sont pas configurés sur votre instance. Prévenez un administrateur                                                                      |
-| L’image se fige, le son est haché                  | Éteignez votre caméra et votre arrière-plan, rapprochez-vous du Wi-Fi, et fermez ce qui télécharge                                                    |
-| **L’appel est complet**                            | Attendez que quelqu’un parte                                                                                                                          |
-| **L’appel continue ailleurs**                      | Vous l’avez rejoint dans un autre onglet. Continuez là-bas                                                                                            |
+| Vous voyez                                         | Que faire                                                                                                                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Reconnexion…**                                   | Votre connexion est faible. Attendez quelques secondes : l’appel revient tout seul                                                                                       |
+| **L’audio et la vidéo n’ont pas pu se connecter…** | Quittez l’appel, et rejoignez-le. Si cela continue, essayez un autre réseau, comme celui de votre téléphone : un pare-feu bloque peut-être les appels                    |
+| **Cet appel n’a ni audio ni vidéo…**               | Les appels ne sont pas configurés sur votre instance. Prévenez un administrateur                                                                                         |
+| **Les appels sont indisponibles pour le moment**   | Aucun serveur ne peut prendre l’appel. Réessayez dans quelques minutes. Si cela dure, prévenez un administrateur, avec [cette page](../../instance/watch-calls-servers/) |
+| L’image se fige, le son est haché                  | Éteignez votre caméra et votre arrière-plan, rapprochez-vous du Wi-Fi, et fermez ce qui télécharge                                                                       |
+| **L’appel est complet**                            | Attendez que quelqu’un parte                                                                                                                                             |
+| **L’appel continue ailleurs**                      | Vous l’avez rejoint dans un autre onglet. Continuez là-bas                                                                                                               |
 
-Un **pare-feu** est un gardien à la porte d’un réseau : il laisse passer certaines choses et en arrête d’autres. Dans une entreprise ou une école, seules les personnes qui s’occupent du réseau peuvent l’ouvrir aux appels. Montrez-leur [la page sur le serveur média](../../server/deploy/calls/).
+Un **pare-feu** est un gardien à la porte d’un réseau : il laisse passer certaines choses et en arrête d’autres. Dans une entreprise ou une école, seules les personnes qui s’occupent du réseau peuvent l’ouvrir aux appels. Montrez-leur [la page sur le serveur média](../../server/deploy/calls/). L’administrateur de votre instance peut aussi [ajouter un serveur TURN](../../instance/add-a-turn-server/), qui fait passer les appels à travers la plupart des pare-feu.
 
 ## Tout le monde entend un écho
 

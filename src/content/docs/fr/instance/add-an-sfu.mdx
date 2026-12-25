@@ -1,0 +1,208 @@
+---
+title: Ajouter un serveur d’appels (SFU)
+description: Préparer une machine, autoriser son adresse dans l’application web, ajouter le nœud, le démarrer avec sa clé, et faire un appel d’essai.
+sidebar: { order: 9 }
+translationOf: '4fcf6ad06dc1'
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import Plus from '@lucide/astro/icons/plus';
+
+À la fin de cette page, les appels de votre instance passent par un serveur à eux.
+
+## Qu’est-ce qu’un serveur d’appels ?
+
+Un **SFU** reçoit le son et l’image de chaque personne d’un appel, et les transmet aux autres. Sur les petites instances, BusyPeople en fait tourner un dans son propre serveur. Ici, vous en ajoutez un autonome : voyez [Choisir comment fonctionnent les appels](../how-calls-run/).
+
+L’ajout se fait en deux temps. Vous le **déclarez** dans BusyPeople, qui lui donne une clé. Puis vous le **démarrez** sur sa machine, avec cette clé. BusyPeople ne démarre aucun serveur à votre place.
+
+## Avant de commencer
+
+Il vous faut :
+
+- être administrateur de l’instance, et avoir accès à la machine de l’application web ;
+- une machine Linux avec une adresse IP publique et Docker. Dans cette page, c’est `192.0.2.1` ;
+- un nom pour elle dans votre DNS. Dans cette page, c’est `sfu-1.calls.example.com` ;
+- le serveur BusyPeople et le SFU dans la même version, 1.12.0 ou plus récente.
+
+> [!TIP]
+> Donnez à tous vos SFU un nom sous le même domaine, comme `calls.example.com`. Vous les autoriserez alors tous d’un coup dans l’application web, ceux d’aujourd’hui et ceux de demain.
+
+## 1. Préparer la machine
+
+Ouvrez ces ports à Internet, sur la machine et dans le pare-feu placé devant elle :
+
+| Port                  | Pour quoi faire                                                        |
+| --------------------- | ---------------------------------------------------------------------- |
+| `443` TCP             | La connexion des navigateurs au SFU, à travers un proxy qui fait HTTPS |
+| `50000` à `50999` UDP | Le son et l’image                                                      |
+
+Placez ensuite un proxy devant le SFU, pour le certificat. Il doit laisser passer les WebSockets. Avec Caddy, qui fait les deux de lui-même :
+
+```caddyfile
+sfu-1.calls.example.com {
+	reverse_proxy 127.0.0.1:8090
+}
+```
+
+La machine n’a pas besoin d’accéder à la base de données, au cache ni au broker de BusyPeople. Elle doit seulement joindre l’adresse de son API, en HTTPS. Son horloge doit être juste : activez NTP.
+
+## 2. Autoriser son adresse dans l’application web
+
+> [!WARNING]
+> C’est l’étape qu’on oublie. Sans elle, le nœud est **En ligne**, tout semble aller bien, et les appels échouent quand même : le navigateur refuse de se connecter à une adresse que l’application web n’a pas annoncée.
+
+Sur la machine de l’application web, réglez `BUSYPEOPLE_SFU_URL`, et redémarrez l’application web :
+
+```yaml
+services:
+    web:
+        environment:
+            BUSYPEOPLE_SFU_URL: wss://*.calls.example.com
+```
+
+| Vous avez                            | Écrivez                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| Un SFU                               | `wss://sfu-1.calls.example.com`                                             |
+| Plusieurs, sous le même domaine      | `wss://*.calls.example.com` : tous les noms placés devant ce domaine        |
+| Plusieurs, aux adresses sans rapport | Toutes, séparées par une espace : `wss://a.example.com wss://b.example.net` |
+
+N’écrivez ni chemin, ni `/` à la fin : l’application web refuserait de démarrer, et dirait pourquoi dans ses journaux. `wss://*.calls.example.com` ne comprend pas `calls.example.com` lui-même.
+
+Les personnes qui ont l’application ouverte doivent la recharger.
+
+## 3. Ajouter le nœud
+
+1. Cliquez sur **Instance** <Server />, puis sur **Nœuds d’appel** <PhoneCall />.
+2. Cliquez sur **Ajouter un nœud** <Plus />. Dans **Type**, gardez **SFU (média)**.
+3. Donnez-lui un **Nom** : `sfu-1`.
+4. Dans **Adresse**, écrivez `wss://sfu-1.calls.example.com`.
+5. Dans **Capacité, en appareils**, écrivez combien d’appareils il peut accueillir. Vous hésitez ? Écrivez `50`, et voyez [Calculer une capacité](../scale-calls-servers/#calculer-une-capacité).
+6. Cliquez sur **Ajouter le nœud**.
+
+![Le formulaire pour ajouter un nœud : son type, son nom, son adresse et sa capacité.](../../../../assets/screenshots/fr/instance/add-a-call-node-light.webp)
+![Le formulaire pour ajouter un nœud : son type, son nom, son adresse et sa capacité.](../../../../assets/screenshots/fr/instance/add-a-call-node-dark.webp)
+
+Une fenêtre montre la **clé** du nœud, et les deux variables à lui donner. Copiez-les maintenant : **la clé n’est montrée qu’une fois**. Gardez cette fenêtre ouverte pour l’étape suivante.
+
+![La fenêtre avec la clé du nœud, masquée ici, et les variables à régler sur la machine.](../../../../assets/screenshots/fr/instance/call-node-key-light.webp)
+![La fenêtre avec la clé du nœud, masquée ici, et les variables à régler sur la machine.](../../../../assets/screenshots/fr/instance/call-node-key-dark.webp)
+
+La clé est un mot de passe : qui la possède peut se faire passer pour ce serveur.
+
+## 4. Le démarrer
+
+Sur la machine, écrivez les deux variables dans un fichier `.env` que vous seul pouvez lire :
+
+```sh
+SFU_CONTROL_URL=https://api.example.com
+SFU_CONTROL_KEY=<la clé du nœud>
+```
+
+Puis un `compose.yaml` à côté, avec la version de votre serveur BusyPeople :
+
+```yaml
+services:
+    sfu:
+        image: ghcr.io/busypeopleapp/server/sfu:v1.12.0
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        environment:
+            # L’adresse publique de cette machine.
+            SFU_PUBLIC_IPS: 192.0.2.1
+            # Seul le proxy de cette machine lui parle.
+            SFU_LISTEN: 127.0.0.1:8090
+            SFU_TRUSTED_PROXIES: 127.0.0.1
+```
+
+```sh
+chmod 600 .env
+docker compose up -d
+docker compose logs -f sfu
+```
+
+Le journal doit dire `connected to the API`. Dans BusyPeople, la fenêtre de la clé dit **Le nœud est en ligne**. Cliquez sur **J’ai conservé la clé**.
+
+## 5. Faire un appel d’essai
+
+1. Ouvrez un espace de travail, sur un ordinateur. Sur un autre appareil, ouvrez-le avec un autre compte.
+2. Lancez un appel vidéo, et rejoignez-le depuis l’autre appareil.
+3. Chacun doit voir et entendre l’autre.
+4. Revenez à **Nœuds d’appel** <PhoneCall /> : `sfu-1` doit montrer **1 appel** et deux appareils.
+
+Il n’en montre aucun ? Le SFU intégré a pris l’appel : voyez [Passer de l’intégré à l’autonome](../how-calls-run/#passer-de-lintégré-à-lautonome).
+
+## Un exemple
+
+Les trois groupes de l’association d’Alice se réunissent le lundi soir. Alice loue une petite machine, la nomme `sfu-1.calls.example.com`, et autorise `wss://*.calls.example.com` dans l’application web. Elle active **L’ajouter hors service**, pour le vérifier d’abord sans lui envoyer d’appel. Il est **En ligne** : elle clique sur **Mettre en service**, et appelle Karim pour l’essayer.
+
+À l’automne, elle ajoute `sfu-2.calls.example.com`. Elle n’a rien à changer dans l’application web.
+
+## Essayez vous-même
+
+Vous pouvez voir tout le formulaire sans rien ajouter :
+
+1. Dans **Nœuds d’appel** <PhoneCall />, cliquez sur **Ajouter un nœud** <Plus />.
+2. Changez le **Type** en **TURN (relais)** : l’adresse devient une liste, et la capacité compte des relais.
+3. Cliquez sur un autre nœud, ou une autre page. Rien n’a été créé.
+
+## Aller plus loin
+
+### Dans le terminal
+
+[`bp`](../../cli/what-is-bp/), à partir de la version 0.2.0, fait la même chose que l’écran. Les variables vont dans le fichier, avec la clé :
+
+```sh
+bp admin nodes create sfu sfu-1 --url wss://sfu-1.calls.example.com --capacity 50 > sfu-1.env
+bp admin nodes show sfu-1
+```
+
+### Sans personne devant l’écran
+
+Une nouvelle instance peut déclarer ses nœuds toute seule. Vous fabriquez les clés, et donnez chacune à BusyPeople et à son nœud :
+
+```sh
+# Fabriquer une clé.
+echo "bpn_$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')"
+```
+
+```sh
+INIT_CALLS_NODES='[
+  {"kind": "sfu", "name": "sfu-1", "url": "wss://sfu-1.calls.example.com", "capacity": 50, "key": "<la clé fabriquée>"}
+]'
+```
+
+La commande `server init` lit cette variable, et ajoute les nœuds qui manquent. Un nœud dont le nom **ou** la clé existe déjà reste comme il est : la relancer ne change rien.
+
+> [!WARNING]
+> Pour enlever un tel nœud pour de bon, retirez-le aussi d’`INIT_CALLS_NODES`. Sinon, le prochain `server init` le recrée.
+
+### Les détails qui comptent
+
+- **Une clé, un programme.** Deux SFU avec la même clé se déconnectent l’un l’autre sans fin. Chacun a besoin de son propre nœud.
+- **`SFU_PUBLIC_IPS`** est l’adresse donnée aux navigateurs. Une adresse fausse est la cause habituelle d’un appel sans son sur un nœud en ligne.
+- **Une machine qui a plusieurs adresses**, comme celles que Docker ajoute, utilise plus de ports par appareil. Réglez `SFU_LISTEN_IPS` sur celle où mène l’adresse publique.
+- **Le certificat** doit être valable pour le nom du SFU. Ce nom peut être sur n’importe quel domaine.
+- **Changer l’adresse pendant des appels :** ceux qui arrivent reçoivent la nouvelle, les autres restent sur l’ancienne. Gardez les deux vers le même SFU jusqu’à la fin de ses appels.
+
+Toutes les variables sont dans [la référence du SFU](../../server/deploy/calls/#configuration), en anglais.
+
+## Ça ne marche pas
+
+| Vous voyez                                                                 | Pourquoi, et que faire                                                                                                                                                 |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Le nœud reste **Jamais connecté**                                          | Il n’est pas démarré, ne peut pas joindre `SFU_CONTROL_URL`, ou a une mauvaise clé. Lisez son journal.                                                                 |
+| Le nœud est **En ligne**, et dans un appel vous ne voyez que votre image   | L’application web n’autorise pas son adresse : revenez à [l’étape 2](#2-autoriser-son-adresse-dans-lapplication-web). La console du navigateur parle de `connect-src`. |
+| **L’audio et la vidéo n’ont pas pu se connecter**, pour tout le monde      | Les ports UDP sont fermés, ou `SFU_PUBLIC_IPS` est faux.                                                                                                               |
+| **L’audio et la vidéo n’ont pas pu se connecter**, pour quelques personnes | Leur réseau bloque les appels : [ajoutez un serveur TURN](../add-a-turn-server/).                                                                                      |
+| L’application web ne démarre plus                                          | `BUSYPEOPLE_SFU_URL` a un chemin, ou un `/` à la fin.                                                                                                                  |
+| `server init` s’arrête sur `INIT_CALLS_NODES`                              | Un champ est faux, ou un nom ou une clé y est deux fois. Rien n’a été ajouté.                                                                                          |
+
+La suite dans [Surveiller les serveurs d’appels et régler un problème](../watch-calls-servers/).
+
+## Et ensuite ?
+
+- [Ajouter un serveur TURN](../add-a-turn-server/)
+- [Adapter les serveurs d’appels à la charge](../scale-calls-servers/)

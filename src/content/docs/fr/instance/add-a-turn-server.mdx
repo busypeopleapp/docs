@@ -1,0 +1,184 @@
+---
+title: Ajouter un serveur TURN
+description: Permettre aux personnes derrière un pare-feu strict de rejoindre les appels. Préparer la machine, ajouter le nœud, le démarrer et l’essayer.
+sidebar: { order: 10 }
+translationOf: '326edee37a84'
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import Plus from '@lucide/astro/icons/plus';
+
+À la fin de cette page, les personnes dont le réseau bloque les appels peuvent les rejoindre.
+
+## Qu’est-ce qu’un serveur TURN ?
+
+C’est un détour pour les appareils qui ne peuvent pas joindre le [SFU](../how-calls-run/#quest-ce-quun-sfu-) directement. Ils envoient le son et l’image au serveur TURN, qui les remet au SFU, et inversement. Pensez à un voisin qui prend vos colis quand le facteur ne peut pas arriver jusqu’à votre porte. Le voisin ne peut pas les ouvrir : un serveur TURN ne peut pas lire ce qu’il relaie.
+
+La plupart des appareils ne s’en servent jamais. Il coûte peu, et fonctionne avec le SFU intégré comme avec des SFU autonomes.
+
+## Avant de commencer
+
+Il vous faut :
+
+- être administrateur de l’instance ;
+- une machine Linux avec une adresse IP publique et Docker. Dans cette page, c’est `192.0.2.3` ;
+- un nom pour elle dans votre DNS. Dans cette page, c’est `turn-1.example.com`.
+
+Il peut partager sa machine avec un SFU : voyez [Sur la même machine qu’un SFU](#sur-la-même-machine-quun-sfu).
+
+## 1. Préparer la machine
+
+Ouvrez ces ports à Internet, sur la machine et dans le pare-feu placé devant elle :
+
+| Port                  | Pour quoi faire                                                    |
+| --------------------- | ------------------------------------------------------------------ |
+| `3478` UDP et TCP     | La connexion des appareils                                         |
+| `51000` à `51999` UDP | Les relais, un port chacun                                         |
+| `5349` TCP            | Seulement pour [TURN sur TLS](#pour-les-pare-feu-les-plus-stricts) |
+
+Il n’a pas besoin de proxy, et il n’y a rien à changer dans l’application web. Comme un SFU, il doit joindre l’adresse de l’API en HTTPS.
+
+## 2. Ajouter le nœud
+
+1. Cliquez sur **Instance** <Server />, puis sur **Nœuds d’appel** <PhoneCall />.
+2. Cliquez sur **Ajouter un nœud** <Plus />. Dans **Type**, choisissez **TURN (relais)**.
+3. Donnez-lui un **Nom** : `turn-1`.
+4. Dans **Adresses**, écrivez une adresse par ligne, pour ce serveur uniquement :
+
+    ```text
+    turn:turn-1.example.com:3478?transport=udp
+    turn:turn-1.example.com:3478?transport=tcp
+    ```
+
+5. Dans **Capacité, en relais**, écrivez combien de relais il peut porter à la fois. Vous hésitez ? Écrivez `50`, et voyez [Calculer une capacité](../scale-calls-servers/#calculer-une-capacité).
+6. Cliquez sur **Ajouter le nœud**, et copiez les deux variables : **la clé n’est montrée qu’une fois**.
+
+## 3. Le démarrer
+
+Sur la machine, écrivez les deux variables dans un fichier `.env` que vous seul pouvez lire :
+
+```sh
+TURN_CONTROL_URL=https://api.example.com
+TURN_CONTROL_KEY=<la clé du nœud>
+```
+
+Puis un `compose.yaml` à côté, avec la version de votre serveur BusyPeople :
+
+```yaml
+services:
+    turn:
+        image: ghcr.io/busypeopleapp/server/turn:v1.12.0
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        environment:
+            # L’adresse publique de cette machine.
+            TURN_PUBLIC_IP: 192.0.2.3
+```
+
+```sh
+chmod 600 .env
+docker compose up -d
+docker compose logs -f turn
+```
+
+Le journal doit dire `connected to the API`, et le nœud passe **En ligne** dans BusyPeople.
+
+## 4. Donner son adresse STUN
+
+Le même serveur répond aussi en **STUN** : il dit à un appareil sa propre adresse publique, ce qui lui permet souvent de se connecter sans relais.
+
+Dans **Instance** <Server />, puis **Paramètres**, cherchez `ice_urls`. Cliquez sur **Serveurs STUN et TURN des appels**, et écrivez son adresse avec `stun:` :
+
+```text
+stun:turn-1.example.com:3478
+```
+
+> [!IMPORTANT]
+> Seule l’adresse `stun:` va là. Les adresses `turn:` et `turns:` appartiennent au nœud. Dans ce réglage, elles servent aux serveurs TURN qui ne sont pas des nœuds, et les appareils ne les reçoivent que si aucun de vos nœuds n’est en service et en ligne.
+
+## 5. L’essayer
+
+Depuis un réseau qui bloque les appels, rejoignez un appel : vous devez voir et entendre les autres. Dans **Nœuds d’appel** <PhoneCall />, le nœud montre un ou deux relais pour votre appareil.
+
+Pas de tel réseau sous la main ? Bloquez l’UDP sur un ordinateur d’essai, tous ports confondus, avec son pare-feu. L’appel doit alors passer par `transport=tcp`.
+
+## Pour les pare-feu les plus stricts
+
+Certains réseaux ne laissent sortir que HTTPS. Pour eux, le serveur TURN parle TLS, sur le port de HTTPS.
+
+1. Obtenez un certificat pour le nom du serveur, avec sa chaîne, au format PEM.
+2. Ajoutez à l’environnement du serveur, avec les chemins tels que le conteneur les voit :
+
+    ```yaml
+    TURN_TLS_CERT_FILE: /certs/turn.pem
+    TURN_TLS_KEY_FILE: /certs/turn.key
+    TURN_TLS_LISTEN: ':443'
+    ```
+
+3. Le programme ne tourne pas en root, et Linux réserve à root les ports inférieurs à 1024. Sur la machine, laissez-le utiliser le `443` :
+
+    ```sh
+    echo 'net.ipv4.ip_unprivileged_port_start=443' | sudo tee /etc/sysctl.d/50-turn.conf
+    sudo sysctl --system
+    ```
+
+4. Montez le dossier du certificat dans le conteneur, lisible par son utilisateur, ouvrez le port `443` TCP, et redémarrez le serveur.
+5. Dans les **Adresses** du nœud, ajoutez la ligne `turns:turn-1.example.com:443?transport=tcp`, et enregistrez.
+
+Le port `443` doit être libre : un serveur web ou un proxy sur la même adresse l’occupe déjà. Donnez au serveur TURN une adresse IP à lui, ou gardez le port par défaut, `5349`, que moins de pare-feu laissent passer.
+
+Le certificat est relu quand ses fichiers changent. Un renouvellement ne demande aucun redémarrage.
+
+## Sur la même machine qu’un SFU
+
+Cela va bien pour commencer. Surveillez trois choses :
+
+- **Les plages de ports ne doivent pas se chevaucher.** Par défaut, elles ne le font pas : `50000` à `50999` pour le SFU, `51000` à `51999` pour les relais. Si vous agrandissez l’une, déplacez l’autre.
+- **Ils partagent la bande passante.** Baissez la capacité du SFU en conséquence.
+- **Le proxy du SFU occupe le port `443`.** Pour TURN sur TLS, utilisez une deuxième adresse IP, ou le port `5349`.
+
+## Un exemple
+
+Zoé n’arrive pas à rejoindre les appels depuis la bibliothèque. Alice ajoute `turn-1` sur la machine de son SFU, et donne son adresse `stun:` dans les réglages. Zoé rejoint l’appel suivant : elle voit tout le monde, et le nœud montre un relais. Les autres vont toujours droit au SFU.
+
+## Essayez vous-même
+
+1. Ouvrez **Nœuds d’appel** <PhoneCall />, et cliquez sur **TURN** au-dessus de la liste.
+2. Regardez les relais de chaque nœud pendant un appel. Zéro est une bonne nouvelle : tout le monde se connecte directement.
+
+## Aller plus loin
+
+- **Dans le terminal**, avec [`bp`](../../cli/what-is-bp/) 0.2.0 ou plus récent :
+
+    ```sh
+    bp admin nodes create turn turn-1 --capacity 50 \
+        --turn-url 'turn:turn-1.example.com:3478?transport=udp' \
+        --turn-url 'turn:turn-1.example.com:3478?transport=tcp' > turn-1.env
+    ```
+
+- **Sans personne devant l’écran**, inscrivez-le dans `INIT_CALLS_NODES`, avec `"kind": "turn"` et `"turn_urls"` au lieu de `"url"` : voyez [Sans personne devant l’écran](../add-an-sfu/#sans-personne-devant-lécran).
+- **Plusieurs serveurs TURN.** Chaque appareil reçoit les deux moins occupés. Le second est là si le premier tombe.
+- **Les mots de passe** sont fabriqués pour chaque appareil, et durent une heure, ou 10 minutes pour les invités. Un relais déjà ouvert continue jusqu’à la fin de l’appel.
+- **Vous avez un coturn ?** Gardez-le : mettez ses adresses dans le même réglage que celles en `stun:`, et le secret qu’il partage avec BusyPeople dans **Secret TURN des appels** (`calls.turn_secret`). Dès qu’un nœud TURN est en service et en ligne, les appareils reçoivent le nœud à la place. Tant que `calls.turn_secret` est rempli, vos nœuds utilisent aussi ce secret, et il ne change jamais de lui-même.
+- **Un relais ne joint que des adresses publiques.** Si le SFU est sur un réseau privé à côté du serveur TURN, autorisez ce réseau avec `TURN_ALLOWED_PEERS`.
+
+Tous les détails sont dans [la référence du serveur TURN](../../server/deploy/turn/), en anglais.
+
+## Ça ne marche pas
+
+| Vous voyez                                              | Pourquoi, et que faire                                                                                                              |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Le nœud reste **Jamais connecté**                       | Il n’est pas démarré, ne peut pas joindre `TURN_CONTROL_URL`, ou a une mauvaise clé. Lisez son journal.                             |
+| Le nœud est **En ligne**, toujours avec 0 relais        | Personne n’en a besoin, ce qui est courant. Sinon, vérifiez les ports, et les adresses du nœud.                                     |
+| Un relais s’ouvre, et il n’y a toujours ni son ni image | Les ports des relais sont fermés, `TURN_PUBLIC_IP` est faux, ou le SFU a une adresse privée : voyez `TURN_ALLOWED_PEERS` plus haut. |
+| `permission denied` dans le journal, sur le port 443    | La machine réserve ce port à root : voyez [Pour les pare-feu les plus stricts](#pour-les-pare-feu-les-plus-stricts).                |
+| Tous les relais se sont arrêtés d’un coup               | Quelqu’un a changé **Secret TURN des appels**, ou supprimé les anciennes clés TURN. Rejoignez l’appel.                              |
+
+La suite dans [Surveiller les serveurs d’appels et régler un problème](../watch-calls-servers/).
+
+## Et ensuite ?
+
+- [Adapter les serveurs d’appels à la charge](../scale-calls-servers/)
+- [Un problème pendant un appel](../../fix/trouble-in-a-call/), pour les personnes dans les appels
