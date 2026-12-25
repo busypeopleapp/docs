@@ -1,1 +1,7 @@
 packages: []
+
+# svgo 4.1.0, which Astro installs, asks for versions with known
+# vulnerabilities. Remove these once a new svgo asks for the fixed ones.
+overrides:
+    'svgo>css-select': ^7.0.0
+    'svgo>css-what': ^8.1.0
