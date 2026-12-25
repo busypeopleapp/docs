@@ -121,18 +121,33 @@ An error means that you must not use the file: delete it, and download it again 
 - **To quit the app,** choose **Quit BusyPeople** in the menu of its icon. Closing the window only hides it.
 - **To open it with your computer,** tick **Open at login** in the same menu.
 - **To sign out of a workspace,** click **Manage workspaces** at the bottom of the column on the left, then **Sign out** next to it. **Remove** then takes it out of the app. The workspace itself doesn't change.
+- **To go from one workspace to another with the keyboard,** press `⌘` and its number on macOS, `Ctrl` and its number on Windows and Linux: `1` for the first in the column, up to `9`.
+- **To arrange your workspaces,** click **Manage workspaces**. You can change their order, their initials and their color there and, with several workspaces, choose next to **At startup** the one that opens first.
 - **Links to your workspace** can open in the app rather than in the browser: see [Choose the look, the language and the time zone](../../account/look-and-language/#go-further).
+
+## Remove it
+
+First sign out of each workspace, in **Manage workspaces**, then quit the app.
+
+- **macOS:** drag BusyPeople from the Applications folder to the Trash.
+- **Windows:** uninstall BusyPeople in the settings of Windows, with your other apps.
+- **Linux, with the `.deb`:** run `sudo apt remove busypeople`.
+- **Linux, with the `.rpm`:** run `sudo dnf remove BusyPeople`.
+- **Linux, with the AppImage:** delete the file.
 
 ## It doesn't work
 
-| You see                                       | Why, and what to do                                                                                        |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| macOS says that it can't open BusyPeople      | The app isn't notarized yet: [allow it once](#macos).                                                      |
-| **No workspace at this address.**             | Check the address. It is the one of your workspace, not `admin.` or the domain alone.                      |
-| Nothing happens after the browser             | In the browser, click **Open BusyPeople again**. Or, in the app, click **Open the browser again**.         |
-| **The sign-in was refused or took too long.** | Start again from the app.                                                                                  |
-| **Couldn't check for updates**                | Tick **Receive beta updates** if it isn't: there are only betas for now. Otherwise, check your connection. |
-| The menu has no **Receive beta updates**      | You installed the `.deb` or the `.rpm`: [install the new version yourself](#get-the-next-versions).        |
+| You see                                                            | Why, and what to do                                                                                        |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| macOS says that it can't open BusyPeople                           | The app isn't notarized yet: [allow it once](#macos).                                                      |
+| **No workspace at this address.**                                  | Check the address. It is the one of your workspace, not `admin.` or the domain alone.                      |
+| Nothing happens after the browser                                  | In the browser, click **Open BusyPeople again**. Or, in the app, click **Open the browser again**.         |
+| **The sign-in was refused or took too long.**                      | Start again from the app.                                                                                  |
+| **Couldn't check for updates**                                     | Tick **Receive beta updates** if it isn't: there are only betas for now. Otherwise, check your connection. |
+| The menu has no **Receive beta updates**                           | You installed the `.deb` or the `.rpm`: [install the new version yourself](#get-the-next-versions).        |
+| **This workspace needs a newer version of BusyPeople.**            | [Get the new version](#get-the-next-versions).                                                             |
+| **BusyPeople can't use your camera**, or your microphone, on macOS | Click **Open System Settings**, turn on BusyPeople, then try again.                                        |
+| **BusyPeople can't share your screen**, on macOS                   | Click **Open System Settings**, turn on BusyPeople, then quit the app and open it again.                   |
 
 Another problem? [Report it on GitHub](https://github.com/busypeopleapp/desktop/issues/new), with a GitHub account. On macOS, **Report a problem…** in the **Help** menu opens the same page. It is public: write nothing private there.
 

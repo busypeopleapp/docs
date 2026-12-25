@@ -2,7 +2,7 @@
 title: Installer bp
 description: Installer bp sur Linux, Windows ou macOS, le garder à jour, et laisser la touche Tab finir vos commandes.
 sidebar: { order: 2 }
-translationOf: 'fb5a6566ce8e'
+translationOf: '8a7bcb2c3adc'
 ---
 
 Un **terminal** est la fenêtre où l’on tape des commandes : voyez [ce qu’est une ligne de commande](../what-is-bp/#quest-ce-quune-ligne-de-commande-). La façon d’installer `bp` dépend de votre ordinateur :
@@ -123,7 +123,7 @@ sudo rm /etc/yum.repos.d/busypeople.repo
 
     ```sh
     cd ~/Downloads
-    tar -xzf bp_0.1.2_darwin_arm64.tar.gz bp
+    tar -xzf bp_0.2.0_darwin_arm64.tar.gz bp
     ```
 
 4. Autorisez-le :
@@ -158,7 +158,7 @@ Pour Windows et macOS. Sur Debian, Ubuntu et Fedora, le système vérifie lui-m�
 Chaque fichier d’une version a une **attestation** : la preuve qu’il a été fabriqué à partir du code de `bp`, par notre dépôt de code sur GitHub. La [ligne de commande de GitHub](https://cli.github.com), un autre programme à installer, la vérifie. Connectez-vous une fois à GitHub avec `gh auth login`, puis, dans le dossier du téléchargement, avec le nom de votre fichier :
 
 ```sh
-gh attestation verify bp_0.1.2_darwin_arm64.tar.gz --repo busypeopleapp/cli
+gh attestation verify bp_0.2.0_darwin_arm64.tar.gz --repo busypeopleapp/cli
 ```
 
 Une erreur veut dire qu’il ne faut pas utiliser le fichier : supprimez-le, et téléchargez-le de nouveau depuis la page des versions.

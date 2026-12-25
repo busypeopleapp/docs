@@ -1,7 +1,7 @@
 ---
 title: Application pour ordinateur
 description: Installer la bêta de BusyPeople sur macOS, Windows ou Linux, ajouter vos espaces de travail, et recevoir les versions suivantes.
-translationOf: '57ceb7e52b91'
+translationOf: 'ce7d3025633c'
 ---
 
 L’application pour ordinateur montre BusyPeople dans sa propre fenêtre, hors de votre navigateur, avec tous vos espaces de travail côte à côte. Elle reste dans la barre des menus (macOS) ou la zone de notification (Windows et Linux) quand vous fermez sa fenêtre.
@@ -122,18 +122,33 @@ Une erreur veut dire qu’il ne faut pas utiliser le fichier : supprimez-le, et 
 - **Pour quitter l’application,** choisissez **Quitter BusyPeople** dans le menu de son icône. Fermer la fenêtre ne fait que la cacher.
 - **Pour l’ouvrir avec votre ordinateur,** cochez **Ouvrir à l’ouverture de session** dans le même menu.
 - **Pour vous déconnecter d’un espace de travail,** cliquez sur **Gérer les espaces de travail** en bas de la colonne de gauche, puis sur **Se déconnecter** à côté de lui. **Retirer** l’enlève ensuite de l’application. L’espace de travail lui-même ne change pas.
+- **Pour passer d’un espace de travail à l’autre au clavier,** appuyez sur `⌘` et son numéro sur macOS, sur `Ctrl` et son numéro sur Windows et Linux : `1` pour le premier de la colonne, jusqu’à `9`.
+- **Pour organiser vos espaces de travail,** cliquez sur **Gérer les espaces de travail**. Vous pouvez y changer leur ordre, leurs initiales et leur couleur et, si vous en avez plusieurs, choisir à côté de **À l’ouverture** celui qui s’ouvre en premier.
 - **Les liens vers votre espace de travail** peuvent s’ouvrir dans l’application plutôt que dans le navigateur : voyez [Choisir l’apparence, la langue et le fuseau horaire](../../account/look-and-language/#aller-plus-loin).
+
+## L’enlever
+
+Déconnectez-vous d’abord de chaque espace de travail, dans **Gérer les espaces de travail**, puis quittez l’application.
+
+- **macOS :** faites glisser BusyPeople du dossier Applications vers la corbeille.
+- **Windows :** désinstallez BusyPeople dans les paramètres de Windows, avec vos autres applications.
+- **Linux, avec le `.deb` :** lancez `sudo apt remove busypeople`.
+- **Linux, avec le `.rpm` :** lancez `sudo dnf remove BusyPeople`.
+- **Linux, avec l’AppImage :** supprimez le fichier.
 
 ## Ça ne marche pas
 
-| Vous voyez                                              | Pourquoi, et que faire                                                                                                                   |
-| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| macOS dit qu’il ne peut pas ouvrir BusyPeople           | L’application n’est pas encore notariée : [autorisez-la une fois](#macos).                                                               |
-| **Aucun espace de travail à cette adresse.**            | Vérifiez l’adresse. C’est celle de votre espace de travail, pas `admin.` ni le domaine seul.                                             |
-| Rien ne se passe après le navigateur                    | Dans le navigateur, cliquez sur **Ouvrir BusyPeople à nouveau**. Ou, dans l’application, sur **Rouvrir le navigateur**.                  |
-| **La connexion a été refusée ou a pris trop de temps.** | Recommencez depuis l’application.                                                                                                        |
-| **Impossible de rechercher des mises à jour**           | Cochez **Recevoir les mises à jour bêta** si ce n’est pas fait : il n’y a que des bêtas pour l’instant. Sinon, vérifiez votre connexion. |
-| Le menu n’a pas **Recevoir les mises à jour bêta**      | Vous avez installé le `.deb` ou le `.rpm` : [installez vous-même la nouvelle version](#recevoir-les-versions-suivantes).                 |
+| Vous voyez                                                                  | Pourquoi, et que faire                                                                                                                   |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| macOS dit qu’il ne peut pas ouvrir BusyPeople                               | L’application n’est pas encore notariée : [autorisez-la une fois](#macos).                                                               |
+| **Aucun espace de travail à cette adresse.**                                | Vérifiez l’adresse. C’est celle de votre espace de travail, pas `admin.` ni le domaine seul.                                             |
+| Rien ne se passe après le navigateur                                        | Dans le navigateur, cliquez sur **Ouvrir BusyPeople à nouveau**. Ou, dans l’application, sur **Rouvrir le navigateur**.                  |
+| **La connexion a été refusée ou a pris trop de temps.**                     | Recommencez depuis l’application.                                                                                                        |
+| **Impossible de rechercher des mises à jour**                               | Cochez **Recevoir les mises à jour bêta** si ce n’est pas fait : il n’y a que des bêtas pour l’instant. Sinon, vérifiez votre connexion. |
+| Le menu n’a pas **Recevoir les mises à jour bêta**                          | Vous avez installé le `.deb` ou le `.rpm` : [installez vous-même la nouvelle version](#recevoir-les-versions-suivantes).                 |
+| **Cet espace de travail demande une version plus récente de BusyPeople.**   | [Installez la nouvelle version](#recevoir-les-versions-suivantes).                                                                       |
+| **BusyPeople ne peut pas utiliser votre caméra**, ou votre micro, sur macOS | Cliquez sur **Ouvrir Réglages Système**, activez BusyPeople, puis réessayez.                                                             |
+| **BusyPeople ne peut pas partager votre écran**, sur macOS                  | Cliquez sur **Ouvrir Réglages Système**, activez BusyPeople, puis quittez l’application et rouvrez-la.                                   |
 
 Un autre problème ? [Signalez-le sur GitHub](https://github.com/busypeopleapp/desktop/issues/new), avec un compte GitHub. Sur macOS, **Signaler un problème…** dans le menu **Aide** ouvre la même page. Elle est publique : n’y écrivez rien de privé.
 
