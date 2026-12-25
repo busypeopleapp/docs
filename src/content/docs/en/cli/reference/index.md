@@ -8,45 +8,45 @@ sidebar: { order: 1 }
 
 Every command of `bp`, with a page for each: how to type it, and its flags. `bp <command> --help` says the same in your terminal, for the version you have.
 
-| Command                                              | Does                                                                                        |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [`bp version`](./version/)                           | Print the version of bp                                                                     |
-| [`bp auth`](./auth/), `a`                            | Sign in to workspaces and manage their sessions                                             |
-| [`bp home`](./home/), `h`                            | What needs me, my tasks and my next events                                                  |
-| [`bp notifications`](./notifications/), `n`, `inbox` | My inbox: what happened that concerns me                                                    |
-| [`bp reminders`](./reminders/), `rem`                | My reminders, and those I set for others                                                    |
-| [`bp search`](./search/), `s`                        | Search tasks, pages and messages together                                                   |
-| [`bp open`](./open/), `o`                            | Open a task, page, project, chat or event in the browser                                    |
-| [`bp docs`](./docs/), `d`                            | Read and write the pages                                                                    |
-| [`bp folders`](./folders/), `fd`                     | Create and arrange the folders of the pages                                                 |
-| [`bp files`](./files/), `f`                          | List, upload and download the files of the workspace                                        |
-| [`bp project-groups`](./project-groups/), `pg`       | Manage the project groups                                                                   |
-| [`bp projects`](./projects/), `p`                    | Manage the projects                                                                         |
-| [`bp milestones`](./milestones/), `ms`               | Manage the milestones of a project                                                          |
-| [`bp sprints`](./sprints/), `sp`                     | Show and close the sprints of a project                                                     |
-| [`bp tasks`](./tasks/), `t`                          | Manage the tasks of the projects                                                            |
-| [`bp chat`](./chat/), `c`                            | Chat full screen: my chats, their messages and threads, live                                |
-| [`bp chats`](./chats/), `ch`                         | List and manage the chats: channels, groups, topics and direct chats                        |
-| [`bp messages`](./messages/), `msg`                  | Read, follow, send and search the messages of the chats                                     |
-| [`bp poll`](./poll/)                                 | Create polls in the chats, vote on them and close them                                      |
-| [`bp calls`](./calls/)                               | See the calls of the chats, end them, invite guests                                         |
-| [`bp presence`](./presence/)                         | See who is there, and set my status                                                         |
-| [`bp calendar`](./calendar/), `cal`                  | My agenda, and the calendars                                                                |
-| [`bp events`](./events/), `ev`                       | The events of the calendars, and my invitations                                             |
-| [`bp me`](./me/)                                     | Show my profile, and manage my account: password, second factors, sessions, apps, data      |
-| [`bp e2ee`](./e2ee/), `enc`                          | End-to-end encryption: this machine, my other devices, the key backup, verified people      |
-| [`bp workspace`](./workspace/), `wsp`                | Manage the workspace                                                                        |
-| [`bp members`](./members/), `mb`                     | List the members of the workspace, invite, change and remove them                           |
-| [`bp groups`](./groups/), `g`                        | List the groups of members, and manage them                                                 |
-| [`bp guests`](./guests/)                             | List the guests of the workspace, and revoke them                                           |
-| [`bp integrations`](./integrations/), `int`          | List the integrations of the workspace, add and manage them                                 |
-| [`bp admin`](./admin/), `adm`                        | Administer an instance: its workspaces, its users, its plans, its storages and its settings |
-| [`bp config`](./config/), `cfg`                      | Read and change the preferences of config.toml                                              |
-| [`bp alias`](./alias/)                               | Manage your shortcuts of bp commands                                                        |
-| [`bp api`](./api/)                                   | Call any route of the API                                                                   |
-| [`bp doctor`](./doctor/)                             | Check the setup of bp: config, sessions, servers, completion, terminal, editor              |
-| [`bp skill`](./skill/), `sk`                         | Install the `bp skill` for coding agents (Claude Code, Codex, Cursor...)                    |
-| [`bp completion`](./completion/)                     | Print the completion script of a shell (bash, zsh, fish, pwsh)                              |
+| Command                                              | Does                                                                                                                  |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [`bp version`](./version/)                           | Print the version of bp                                                                                               |
+| [`bp auth`](./auth/), `a`                            | Sign in to workspaces and manage their sessions                                                                       |
+| [`bp home`](./home/), `h`                            | What needs me, my tasks and my next events                                                                            |
+| [`bp notifications`](./notifications/), `n`, `inbox` | My inbox: what happened that concerns me                                                                              |
+| [`bp reminders`](./reminders/), `rem`                | My reminders, and those I set for others                                                                              |
+| [`bp search`](./search/), `s`                        | Search tasks, pages and messages together                                                                             |
+| [`bp open`](./open/), `o`                            | Open a task, page, project, chat or event in the browser                                                              |
+| [`bp docs`](./docs/), `d`                            | Read and write the pages                                                                                              |
+| [`bp folders`](./folders/), `fd`                     | Create and arrange the folders of the pages                                                                           |
+| [`bp files`](./files/), `f`                          | List, upload and download the files of the workspace                                                                  |
+| [`bp project-groups`](./project-groups/), `pg`       | Manage the project groups                                                                                             |
+| [`bp projects`](./projects/), `p`                    | Manage the projects                                                                                                   |
+| [`bp milestones`](./milestones/), `ms`               | Manage the milestones of a project                                                                                    |
+| [`bp sprints`](./sprints/), `sp`                     | Show and close the sprints of a project                                                                               |
+| [`bp tasks`](./tasks/), `t`                          | Manage the tasks of the projects                                                                                      |
+| [`bp chat`](./chat/), `c`                            | Chat full screen: my chats, their messages and threads, live                                                          |
+| [`bp chats`](./chats/), `ch`                         | List and manage the chats: channels, groups, topics and direct chats                                                  |
+| [`bp messages`](./messages/), `msg`                  | Read, follow, send and search the messages of the chats                                                               |
+| [`bp poll`](./poll/)                                 | Create polls in the chats, vote on them and close them                                                                |
+| [`bp calls`](./calls/)                               | See the calls of the chats, end them, invite guests                                                                   |
+| [`bp presence`](./presence/)                         | See who is there, and set my status                                                                                   |
+| [`bp calendar`](./calendar/), `cal`                  | My agenda, and the calendars                                                                                          |
+| [`bp events`](./events/), `ev`                       | The events of the calendars, and my invitations                                                                       |
+| [`bp me`](./me/)                                     | Show my profile, and manage my account: password, second factors, sessions, apps, data                                |
+| [`bp e2ee`](./e2ee/), `enc`                          | End-to-end encryption: this machine, my other devices, the key backup, verified people                                |
+| [`bp workspace`](./workspace/), `wsp`                | Manage the workspace                                                                                                  |
+| [`bp members`](./members/), `mb`                     | List the members of the workspace, invite, change and remove them                                                     |
+| [`bp groups`](./groups/), `g`                        | List the groups of members, and manage them                                                                           |
+| [`bp guests`](./guests/)                             | List the guests of the workspace, and revoke them                                                                     |
+| [`bp integrations`](./integrations/), `int`          | List the integrations of the workspace, add and manage them                                                           |
+| [`bp admin`](./admin/), `adm`                        | Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls |
+| [`bp config`](./config/), `cfg`                      | Read and change the preferences of config.toml                                                                        |
+| [`bp alias`](./alias/)                               | Manage your shortcuts of bp commands                                                                                  |
+| [`bp api`](./api/)                                   | Call any route of the API                                                                                             |
+| [`bp doctor`](./doctor/)                             | Check the setup of bp: config, sessions, servers, completion, terminal, editor                                        |
+| [`bp skill`](./skill/), `sk`                         | Install the `bp skill` for coding agents (Claude Code, Codex, Cursor...)                                              |
+| [`bp completion`](./completion/)                     | Print the completion script of a shell (bash, zsh, fish, pwsh)                                                        |
 
 ## Flags of every command
 
