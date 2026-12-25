@@ -2,13 +2,13 @@
 title: Qu’est-ce que bp ?
 description: BusyPeople depuis un terminal, ce que vous pouvez y faire, et si c’est fait pour vous.
 sidebar: { order: 1 }
-translationOf: '6ebe7fe02530'
+translationOf: 'f1c870389a60'
 ---
 
 `bp`, c’est BusyPeople sans fenêtre ni bouton : vous tapez ce que vous voulez, et la réponse s’affiche en dessous.
 
 > [!NOTE]
-> `bp` n’est pas encore sorti : il n’y a pas de paquet à installer. Pour l’essayer dès maintenant, [compilez-le depuis ses sources](../install/).
+> `bp` est disponible pour macOS, Windows et Linux : [installez-le](../install/). Jusqu’à la version 1.0.0, ses commandes et leurs options peuvent encore changer d’une version à l’autre.
 
 ## Qu’est-ce qu’une ligne de commande ?
 

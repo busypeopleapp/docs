@@ -1,51 +1,212 @@
 ---
 title: Installer bp
-description: Mettre bp sur votre ordinateur, vérifier qu’il fonctionne, et laisser la touche Tab finir vos commandes.
+description: Installer bp sur Linux, Windows ou macOS, le garder à jour, et laisser la touche Tab finir vos commandes.
 sidebar: { order: 2 }
-translationOf: '403e889cf459'
+translationOf: 'fb5a6566ce8e'
 ---
 
-> [!NOTE]
-> `bp` n’est pas encore sorti. Des paquets pour macOS, Windows et Linux viendront avec la première version. D’ici là, le seul moyen est de le compiler depuis ses sources, qui changent tous les jours.
+Un **terminal** est la fenêtre où l’on tape des commandes : voyez [ce qu’est une ligne de commande](../what-is-bp/#quest-ce-quune-ligne-de-commande-). La façon d’installer `bp` dépend de votre ordinateur :
 
-## Avant de commencer
+| Votre ordinateur | Que faire                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------- |
+| Debian ou Ubuntu | [Ajouter notre dépôt, puis installer avec `apt`](#debian-et-ubuntu)                   |
+| Fedora           | [Ajouter notre dépôt, puis installer avec `dnf`](#fedora)                             |
+| Windows          | [Télécharger un zip, et ranger `bp.exe` dans un dossier où Windows regarde](#windows) |
+| macOS            | [Télécharger une archive, et autoriser `bp`, que macOS peut bloquer](#macos)          |
+| Un autre Linux   | [Le compiler depuis ses sources](#le-compiler-depuis-ses-sources)                     |
 
-Il vous faut [Git](https://git-scm.com) et [Go](https://go.dev/doc/install), le langage dans lequel `bp` est écrit.
+Sur Linux et macOS, `sudo` lance une commande en tant qu’administrateur de l’ordinateur : il demande votre mot de passe, et vous devez avoir le droit de l’utiliser.
+
+## Debian et Ubuntu
+
+Un **dépôt** est une adresse où votre système trouve des programmes et leurs nouvelles versions. Une fois le nôtre ajouté, `bp` est mis à jour avec tout le reste. Il est testé sur Debian stable, et sur Ubuntu 22.04 et 24.04.
+
+1. Ajoutez le dépôt, et la clé qui permet à votre système de vérifier que les paquets viennent de nous :
+
+    ```sh
+    sudo install -d /etc/apt/keyrings
+    sudo curl -fsSL -o /etc/apt/keyrings/busypeople.asc https://packages.busypeople.app/busypeople.asc
+    sudo curl -fsSL -o /etc/apt/sources.list.d/busypeople.sources https://packages.busypeople.app/deb/busypeople.sources
+    ```
+
+    `curl` est introuvable ? Installez-le avec `sudo apt install curl`, puis recommencez.
+
+2. Installez `bp` :
+
+    ```sh
+    sudo apt update
+    sudo apt install bp
+    ```
+
+3. Vérifiez qu’il répond en donnant sa version :
+
+    ```sh
+    bp version
+    ```
+
+**Pour le mettre à jour,** mettez à jour votre système comme d’habitude. Pour `bp` seul : `sudo apt update`, puis `sudo apt install --only-upgrade bp`.
+
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis :
+
+```sh
+sudo apt remove bp
+sudo rm /etc/apt/sources.list.d/busypeople.sources /etc/apt/keyrings/busypeople.asc
+```
+
+## Fedora
+
+Comme sur Debian et Ubuntu, vous ajoutez notre dépôt une fois, et `bp` est ensuite mis à jour avec tout le reste.
+
+1. Ajoutez le dépôt :
+
+    ```sh
+    sudo curl -fsSL -o /etc/yum.repos.d/busypeople.repo https://packages.busypeople.app/rpm/busypeople.repo
+    ```
+
+2. Installez `bp` :
+
+    ```sh
+    sudo dnf install bp
+    ```
+
+    La première fois, `dnf` demande s’il faut importer notre clé. Son empreinte doit être `704F 9F52 8724 A6DC EF9E 1635 D7BD 9652 A5F8 29CE`.
+
+3. Vérifiez qu’il répond en donnant sa version :
+
+    ```sh
+    bp version
+    ```
+
+**Pour le mettre à jour,** mettez à jour votre système comme d’habitude. Pour `bp` seul : `sudo dnf upgrade bp`.
+
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis :
+
+```sh
+sudo dnf remove bp
+sudo rm /etc/yum.repos.d/busypeople.repo
+```
+
+## Windows
+
+1. Sur la page de la [dernière version](https://github.com/busypeopleapp/cli/releases/latest), sous **Assets**, téléchargez le zip de votre processeur : le nom qui finit par `windows_amd64.zip` pour Intel et AMD, ou par `windows_arm64.zip` pour ARM.
+2. Extrayez le zip, et rangez `bp.exe` dans un dossier que vous garderez. Celui-ci convient bien, et cette commande le crée dans PowerShell :
+
+    ```powershell
+    mkdir "$env:LOCALAPPDATA\Programs\bp"
+    ```
+
+3. Ajoutez ce dossier à votre **PATH**, la liste des dossiers où Windows cherche les programmes que vous tapez. Ouvrez le menu Démarrer, tapez `variables d’environnement`, et ouvrez **Modifier les variables d’environnement pour votre compte**. Choisissez **Path**, puis **Modifier**, puis **Nouveau**, et tapez :
+
+    ```text
+    %LOCALAPPDATA%\Programs\bp
+    ```
+
+4. Validez avec **OK** dans chaque fenêtre, ouvrez un nouveau terminal, et vérifiez que `bp` répond en donnant sa version :
+
+    ```powershell
+    bp version
+    ```
+
+`bp.exe` est signé par BusyPeople. SmartScreen, la protection de Windows, peut quand même vous avertir, car il connaît mal un programme récent. [Vérifiez votre téléchargement](#vérifier-un-téléchargement) avant de continuer.
+
+**Pour le mettre à jour,** téléchargez le zip de la nouvelle version, et remplacez `bp.exe` par le nouveau.
+
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis supprimez le dossier, et sa ligne dans **Path**.
+
+## macOS
+
+`bp` n’est pas signé par Apple : macOS le bloque donc quand un navigateur l’a téléchargé. Vous vérifiez vous-même que le fichier vient de nous, puis vous l’autorisez.
+
+1. Sur la page de la [dernière version](https://github.com/busypeopleapp/cli/releases/latest), sous **Assets**, téléchargez l’archive de votre Mac : le nom qui finit par `darwin_arm64.tar.gz` pour une puce Apple (M1 et suivantes), ou par `darwin_amd64.tar.gz` pour Intel.
+2. [Vérifiez votre téléchargement](#vérifier-un-téléchargement). N’allez pas plus loin si la vérification échoue.
+3. Dans le terminal, entrez dans le dossier du téléchargement, et sortez `bp` de l’archive. Mettez ici le nom de votre fichier :
+
+    ```sh
+    cd ~/Downloads
+    tar -xzf bp_0.1.2_darwin_arm64.tar.gz bp
+    ```
+
+4. Autorisez-le :
+
+    ```sh
+    xattr -d com.apple.quarantine ./bp
+    ```
+
+    « No such xattr » ? macOS ne le bloquait pas : continuez.
+
+5. Rangez-le dans un dossier où le terminal cherche les programmes :
+
+    ```sh
+    sudo mkdir -p /usr/local/bin
+    sudo mv bp /usr/local/bin/
+    ```
+
+6. Vérifiez qu’il répond en donnant sa version :
+
+    ```sh
+    bp version
+    ```
+
+**Pour le mettre à jour,** faites de même avec l’archive de la nouvelle version : elle remplace l’ancienne.
+
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis lancez `sudo rm /usr/local/bin/bp`.
+
+## Vérifier un téléchargement
+
+Pour Windows et macOS. Sur Debian, Ubuntu et Fedora, le système vérifie lui-même les paquets.
+
+Chaque fichier d’une version a une **attestation** : la preuve qu’il a été fabriqué à partir du code de `bp`, par notre dépôt de code sur GitHub. La [ligne de commande de GitHub](https://cli.github.com), un autre programme à installer, la vérifie. Connectez-vous une fois à GitHub avec `gh auth login`, puis, dans le dossier du téléchargement, avec le nom de votre fichier :
+
+```sh
+gh attestation verify bp_0.1.2_darwin_arm64.tar.gz --repo busypeopleapp/cli
+```
+
+Une erreur veut dire qu’il ne faut pas utiliser le fichier : supprimez-le, et téléchargez-le de nouveau depuis la page des versions.
+
+Sans la ligne de commande de GitHub, vous pouvez vérifier la signature de `checksums.txt` avec `gpg` : le [README de `bp`](https://github.com/busypeopleapp/cli#install), en anglais, donne les commandes.
 
 ## Le compiler depuis ses sources
 
-1. Récupérez le code, et entrez dans son dossier :
+Pour un autre système, ou pour lire le code avant de le lancer. Il vous faut [Git](https://git-scm.com), make, et [Go](https://go.dev/doc/install), le langage dans lequel `bp` est écrit.
+
+1. Récupérez le code de la dernière version, et entrez dans son dossier :
 
     ```sh
-    git clone --branch next https://github.com/busypeopleapp/cli.git
+    git clone --branch main https://github.com/busypeopleapp/cli.git
     cd cli
     ```
 
 2. Compilez `bp` et installez-le :
 
     ```sh
-    go install ./cmd/bp
+    make install
     ```
 
-3. Vérifiez qu’il répond :
+3. Vérifiez qu’il répond en donnant sa version :
 
     ```sh
     bp version
     ```
 
-« Command not found » ? Go range les programmes dans le dossier `go/bin` de votre dossier personnel, et votre terminal doit y regarder. Sur macOS et Linux, ajoutez cette ligne à `~/.zshrc` ou `~/.bashrc`, puis ouvrez un nouveau terminal :
+**Pour le mettre à jour,** lancez `git pull` dans le dossier, puis de nouveau `make install`.
 
-```sh
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
-
-**Pour le mettre à jour,** lancez `git pull` dans le dossier, puis de nouveau `go install ./cmd/bp`.
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis lancez `rm "$(which bp)"`, et supprimez le dossier du code.
 
 ## Laisser Tab finir vos commandes
 
 La **complétion**, c’est quand vous tapez le début d’un mot, appuyez sur Tab, et que le terminal écrit la suite. Avec `bp`, elle connaît les commandes, leurs options, et ce que contient votre espace de travail : projets, tâches, personnes. C’est le meilleur moyen de découvrir ce que vous pouvez taper.
 
 Votre **shell** est le programme qui lit ce que vous tapez dans le terminal : en général zsh sur macOS, bash sur Linux, PowerShell sur Windows.
+
+Les paquets pour Debian, Ubuntu et Fedora installent la complétion de bash, zsh et fish. Il ne vous reste peut-être rien à faire :
+
+| Shell      | Avec un paquet                                                                      |
+| ---------- | ----------------------------------------------------------------------------------- |
+| bash, fish | Rien à faire. Pour bash, il faut aussi le paquet `bash-completion` de votre système |
+| zsh        | Rien à faire sur Fedora. Sur Debian et Ubuntu, suivez le tableau ci-dessous         |
+| PowerShell | Suivez le tableau ci-dessous                                                        |
+
+Si vous avez installé `bp` autrement, mettez-la en place vous-même :
 
 | Shell          | Que faire                                                                                                                                       |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -69,7 +230,38 @@ bp doctor
 
 - **Ce que Tab sait de votre espace de travail** est gardé une minute : ce qui vient d’être créé peut mettre ce temps à être proposé.
 - **Un bout de nom suffit :** dans zsh, bash et PowerShell, `bp docs show menu`, puis Tab, propose la page « Menu du midi », où qu’elle soit.
-- **Pour enlever bp,** déconnectez-vous avec `bp auth logout --all`, supprimez le programme (`rm "$(which bp)"` sur macOS et Linux) et le dossier que donnait `bp config path`.
+- **Le manuel dans le terminal :** les paquets Linux installent aussi des pages de manuel. Tapez `man bp`, ou `man bp-tasks` pour une seule commande.
+- **Une nouvelle version** arrive dans les dépôts Linux quelques heures au plus après sa sortie.
+- **Processeurs :** chaque version existe pour Intel ou AMD (amd64) et pour ARM (arm64).
+
+## Enlever bp
+
+Avant d’enlever le programme :
+
+1. Déconnectez-vous partout, pour qu’aucune session ne reste ouverte :
+
+    ```sh
+    bp auth logout --all
+    ```
+
+2. Demandez où `bp` garde ses réglages, puis supprimez ce dossier :
+
+    ```sh
+    bp config path
+    ```
+
+Enlevez ensuite le programme, selon la façon dont vous l’avez installé : [Debian et Ubuntu](#debian-et-ubuntu), [Fedora](#fedora), [Windows](#windows), [macOS](#macos), ou [depuis ses sources](#le-compiler-depuis-ses-sources).
+
+## Ça ne marche pas
+
+| Vous voyez                                            | Pourquoi, et que faire                                                                                                                                      |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **command not found: bp**, juste après l’installation | Ouvrez un nouveau terminal                                                                                                                                  |
+| La même chose, sur Windows                            | Le dossier de `bp.exe` n’est pas dans votre **Path** : voyez l’étape 3 de [Windows](#windows)                                                               |
+| La même chose, sur macOS                              | `bp` n’est pas dans `/usr/local/bin` : voyez l’étape 5 de [macOS](#macos)                                                                                   |
+| La même chose, compilé depuis ses sources             | Go range les programmes dans le dossier `go/bin` de votre dossier personnel. Ajoutez `export PATH="$PATH:$(go env GOPATH)/bin"` à `~/.zshrc` ou `~/.bashrc` |
+| macOS refuse d’ouvrir `bp`                            | Il est encore bloqué : voyez les étapes 2 et 4 de [macOS](#macos)                                                                                           |
+| Tab ne propose rien dans zsh, sur Debian ou Ubuntu    | zsh ne regarde pas dans le dossier où le paquet range la complétion : [mettez-la en place vous-même](#laisser-tab-finir-vos-commandes)                      |
 
 ## Et ensuite ?
 

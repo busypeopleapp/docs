@@ -7,7 +7,7 @@ sidebar: { order: 1 }
 `bp` is BusyPeople without windows or buttons: you type what you want, and the answer appears below.
 
 > [!NOTE]
-> `bp` isn't released yet: there is no package to install. To try it now, [build it from its source](../install/).
+> `bp` is available for macOS, Windows and Linux: [install it](../install/). Until version 1.0.0, its commands and their options can still change from one version to the next.
 
 ## What is a command line?
 

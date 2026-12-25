@@ -1,50 +1,211 @@
 ---
 title: Install bp
-description: Get bp on your computer, check that it works, and let Tab finish your commands.
+description: Get bp on Linux, Windows or macOS, keep it up to date, and let Tab finish your commands.
 sidebar: { order: 2 }
 ---
 
-> [!NOTE]
-> `bp` isn't released yet. Packages for macOS, Windows and Linux will come with the first release. Until then, the only way is to build it from its source, which changes every day.
+A **terminal** is the window where you type commands: see [what a command line is](../what-is-bp/#what-is-a-command-line). The way to install `bp` depends on your computer:
 
-## Before you start
+| Your computer        | What to do                                                                     |
+| -------------------- | ------------------------------------------------------------------------------ |
+| Debian or Ubuntu     | [Add our repository, then install with `apt`](#debian-and-ubuntu)              |
+| Fedora               | [Add our repository, then install with `dnf`](#fedora)                         |
+| Windows              | [Download a zip, and put `bp.exe` in a folder that Windows looks in](#windows) |
+| macOS                | [Download an archive, and allow `bp`, which macOS can block](#macos)           |
+| Another Linux system | [Build it from its source](#build-it-from-its-source)                          |
 
-You need [Git](https://git-scm.com) and [Go](https://go.dev/doc/install), the language `bp` is written in.
+On Linux and macOS, `sudo` runs a command as the administrator of the computer: it asks for your password, and you need the right to use it.
+
+## Debian and Ubuntu
+
+A **repository** is an address where your system finds programs and their new versions. Once you have added ours, `bp` is updated with everything else. It is tested on Debian stable, and on Ubuntu 22.04 and 24.04.
+
+1. Add the repository, and the key that lets your system check that the packages come from us:
+
+    ```sh
+    sudo install -d /etc/apt/keyrings
+    sudo curl -fsSL -o /etc/apt/keyrings/busypeople.asc https://packages.busypeople.app/busypeople.asc
+    sudo curl -fsSL -o /etc/apt/sources.list.d/busypeople.sources https://packages.busypeople.app/deb/busypeople.sources
+    ```
+
+    `curl` isn't found? Install it with `sudo apt install curl`, then start again.
+
+2. Install `bp`:
+
+    ```sh
+    sudo apt update
+    sudo apt install bp
+    ```
+
+3. Check that it answers with its version:
+
+    ```sh
+    bp version
+    ```
+
+**To update it,** update your system as usual. For `bp` alone: `sudo apt update`, then `sudo apt install --only-upgrade bp`.
+
+**To remove it,** [sign out first](#remove-bp), then:
+
+```sh
+sudo apt remove bp
+sudo rm /etc/apt/sources.list.d/busypeople.sources /etc/apt/keyrings/busypeople.asc
+```
+
+## Fedora
+
+As on Debian and Ubuntu, you add our repository once, and `bp` is then updated with everything else.
+
+1. Add the repository:
+
+    ```sh
+    sudo curl -fsSL -o /etc/yum.repos.d/busypeople.repo https://packages.busypeople.app/rpm/busypeople.repo
+    ```
+
+2. Install `bp`:
+
+    ```sh
+    sudo dnf install bp
+    ```
+
+    The first time, `dnf` asks whether to import our key. Its fingerprint must be `704F 9F52 8724 A6DC EF9E 1635 D7BD 9652 A5F8 29CE`.
+
+3. Check that it answers with its version:
+
+    ```sh
+    bp version
+    ```
+
+**To update it,** update your system as usual. For `bp` alone: `sudo dnf upgrade bp`.
+
+**To remove it,** [sign out first](#remove-bp), then:
+
+```sh
+sudo dnf remove bp
+sudo rm /etc/yum.repos.d/busypeople.repo
+```
+
+## Windows
+
+1. On the page of the [latest release](https://github.com/busypeopleapp/cli/releases/latest), under **Assets**, download the zip for your processor: the name ending in `windows_amd64.zip` for Intel and AMD, or in `windows_arm64.zip` for ARM.
+2. Extract the zip, and put `bp.exe` in a folder that you will keep. This one is a good place, and this command in PowerShell creates it:
+
+    ```powershell
+    mkdir "$env:LOCALAPPDATA\Programs\bp"
+    ```
+
+3. Add this folder to your **PATH**, the list of folders where Windows looks for the programs you type. Open the Start menu, type `environment variables`, and open **Edit environment variables for your account**. Choose **Path**, then **Edit**, then **New**, and type:
+
+    ```text
+    %LOCALAPPDATA%\Programs\bp
+    ```
+
+4. Confirm with **OK** in each window, open a new terminal, and check that `bp` answers with its version:
+
+    ```powershell
+    bp version
+    ```
+
+`bp.exe` is signed by BusyPeople. SmartScreen, the protection of Windows, can still warn you, because it doesn't know a new program well. [Check your download](#check-a-download) before you go ahead.
+
+**To update it,** download the zip of the new version, and replace `bp.exe` with the new one.
+
+**To remove it,** [sign out first](#remove-bp), then delete the folder, and its line in **Path**.
+
+## macOS
+
+`bp` isn't signed by Apple, so macOS blocks it when a browser downloaded it. You check yourself that the file comes from us, then you allow it.
+
+1. On the page of the [latest release](https://github.com/busypeopleapp/cli/releases/latest), under **Assets**, download the archive for your Mac: the name ending in `darwin_arm64.tar.gz` for Apple silicon (M1 and later), or in `darwin_amd64.tar.gz` for Intel.
+2. [Check your download](#check-a-download). Don't go further if the check fails.
+3. In the terminal, go into the folder of the download, and take `bp` out of the archive. Put the name of your file here:
+
+    ```sh
+    cd ~/Downloads
+    tar -xzf bp_0.1.2_darwin_arm64.tar.gz bp
+    ```
+
+4. Allow it:
+
+    ```sh
+    xattr -d com.apple.quarantine ./bp
+    ```
+
+    "No such xattr"? macOS wasn't blocking it: go on.
+
+5. Put it in a folder where the terminal looks for programs:
+
+    ```sh
+    sudo mkdir -p /usr/local/bin
+    sudo mv bp /usr/local/bin/
+    ```
+
+6. Check that it answers with its version:
+
+    ```sh
+    bp version
+    ```
+
+**To update it,** do the same with the archive of the new version: it replaces the old one.
+
+**To remove it,** [sign out first](#remove-bp), then run `sudo rm /usr/local/bin/bp`.
+
+## Check a download
+
+For Windows and macOS. On Debian, Ubuntu and Fedora, the system checks the packages itself.
+
+Each file of a release has an **attestation**: a proof that it was built from the code of `bp`, by our repository on GitHub. The [GitHub CLI](https://cli.github.com), another program to install, checks it. Sign in to GitHub once with `gh auth login`, then, in the folder of the download, with the name of your file:
+
+```sh
+gh attestation verify bp_0.1.2_darwin_arm64.tar.gz --repo busypeopleapp/cli
+```
+
+An error means that you must not use the file: delete it, and download it again from the page of the releases.
+
+Without the GitHub CLI, you can check the signature of `checksums.txt` with `gpg`: the [README of `bp`](https://github.com/busypeopleapp/cli#install) gives the commands.
 
 ## Build it from its source
 
-1. Get the code, and go into its folder:
+For another system, or to read the code before you run it. You need [Git](https://git-scm.com), make, and [Go](https://go.dev/doc/install), the language `bp` is written in.
+
+1. Get the code of the latest release, and go into its folder:
 
     ```sh
-    git clone --branch next https://github.com/busypeopleapp/cli.git
+    git clone --branch main https://github.com/busypeopleapp/cli.git
     cd cli
     ```
 
 2. Build `bp` and install it:
 
     ```sh
-    go install ./cmd/bp
+    make install
     ```
 
-3. Check that it answers:
+3. Check that it answers with its version:
 
     ```sh
     bp version
     ```
 
-"Command not found"? Go puts programs in the folder `go/bin` of your home folder, and your terminal must look there. On macOS and Linux, add this line to `~/.zshrc` or `~/.bashrc`, then open a new terminal:
+**To update it,** run `git pull` in the folder, then `make install` again.
 
-```sh
-export PATH="$PATH:$(go env GOPATH)/bin"
-```
-
-**To update it,** run `git pull` in the folder, then `go install ./cmd/bp` again.
+**To remove it,** [sign out first](#remove-bp), then run `rm "$(which bp)"`, and delete the folder of the code.
 
 ## Let Tab finish your commands
 
 **Completion** means that you type the start of a word, press Tab, and the terminal writes the rest. With `bp` it knows the commands, their options, and what is in your workspace: projects, tasks, people. It is the best way to discover what you can type.
 
 Your **shell** is the program that reads what you type in the terminal: usually zsh on macOS, bash on Linux, PowerShell on Windows.
+
+The packages for Debian, Ubuntu and Fedora install the completion of bash, zsh and fish. You may have nothing left to do:
+
+| Shell      | With a package                                                              |
+| ---------- | --------------------------------------------------------------------------- |
+| bash, fish | Nothing to do. In bash, your system needs its own package `bash-completion` |
+| zsh        | Nothing to do on Fedora. On Debian and Ubuntu, follow the table below       |
+| PowerShell | Follow the table below                                                      |
+
+If you installed `bp` another way, set it up yourself:
 
 | Shell          | What to do                                                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,7 +229,38 @@ bp doctor
 
 - **What it knows of your workspace** when you press Tab is kept for a minute: something created just now may take that long to be offered.
 - **Part of a name is enough:** in zsh, bash and PowerShell, `bp docs show road`, then Tab, offers the page "Roadmap", wherever it is.
-- **To remove bp,** sign out with `bp auth logout --all`, delete the program (`rm "$(which bp)"` on macOS and Linux) and the folder that `bp config path` gave you.
+- **The manual in the terminal:** the Linux packages also install man pages. Type `man bp`, or `man bp-tasks` for one command.
+- **A new version** reaches the Linux repositories within a few hours of its release.
+- **Processors:** each version exists for Intel or AMD (amd64) and for ARM (arm64).
+
+## Remove bp
+
+Before you remove the program:
+
+1. Sign out everywhere, so that no session stays open:
+
+    ```sh
+    bp auth logout --all
+    ```
+
+2. Ask where `bp` keeps its settings, then delete that folder:
+
+    ```sh
+    bp config path
+    ```
+
+Then remove the program, the way you installed it: [Debian and Ubuntu](#debian-and-ubuntu), [Fedora](#fedora), [Windows](#windows), [macOS](#macos), or [from its source](#build-it-from-its-source).
+
+## It doesn't work
+
+| You see                                           | Why, and what to do                                                                                                                      |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **command not found: bp**, right after installing | Open a new terminal                                                                                                                      |
+| The same, on Windows                              | The folder of `bp.exe` isn't in your **Path**: see step 3 of [Windows](#windows)                                                         |
+| The same, on macOS                                | `bp` isn't in `/usr/local/bin`: see step 5 of [macOS](#macos)                                                                            |
+| The same, built from its source                   | Go puts programs in the folder `go/bin` of your home folder. Add `export PATH="$PATH:$(go env GOPATH)/bin"` to `~/.zshrc` or `~/.bashrc` |
+| macOS refuses to open `bp`                        | It is still blocked: see steps 2 and 4 of [macOS](#macos)                                                                                |
+| Tab offers nothing in zsh, on Debian or Ubuntu    | zsh doesn't look in the folder where the package puts completion: [set it up yourself](#let-tab-finish-your-commands)                    |
 
 ## Where to go next
 
