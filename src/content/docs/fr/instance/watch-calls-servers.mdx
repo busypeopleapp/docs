@@ -1,0 +1,126 @@
+---
+title: Surveiller les serveurs d’appels et régler un problème
+description: Lire l’état d’un nœud, suivre ses métriques, remplacer sa clé, et trouver ce qui ne va pas à partir de ce que vous voyez.
+sidebar: { order: 12 }
+translationOf: '0f3158a26bfa'
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import KeyRound from '@lucide/astro/icons/key-round';
+
+Un appel échoue, ou un serveur ne répond plus. Si c’est urgent, commencez par le tableau de la fin : [Trouver le problème](#trouver-le-problème).
+
+## Deux marques pour chaque nœud
+
+Un **nœud** est un serveur qui transporte les appels : un SFU, ou un serveur TURN. Dans **Instance** <Server />, puis **Nœuds d’appel** <PhoneCall />, chacun a une ou deux marques. Elles répondent à deux questions différentes.
+
+**Ce que vous avez décidé.** Un nœud prend de nouveaux appels, sauf si vous êtes en train de le vider : il a alors la marque **Se vide**. Seul un administrateur change cela. Un nœud vidé qui redémarre reste hors service.
+
+**Ce que voit BusyPeople.** Cette marque change d’elle-même :
+
+| Marque              | Ce qu’elle veut dire                              | Ses appels                                                                    |
+| ------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------- |
+| **Jamais connecté** | Vous l’avez ajouté, et il n’est pas encore venu   | Il n’en a aucun                                                               |
+| **En ligne**        | Il a donné signe de vie ces 30 dernières secondes | Tout va bien                                                                  |
+| **Muet**            | Il se tait depuis 30 secondes                     | Ils continuent si le serveur tourne : seul son lien avec BusyPeople est coupé |
+| **Perdu**           | Il est muet depuis 5 minutes                      | BusyPeople y a mis fin                                                        |
+
+En tout, un appel prend fin environ six minutes après le dernier signe de vie de son SFU. Quand c’est BusyPeople qui était arrêté, ce temps ne compte pas : les 5 minutes recommencent.
+
+Un nœud perdu qui revient est de nouveau **En ligne**, et prend des appels. Vous n’avez rien à faire.
+
+> [!NOTE]
+> Pendant qu’un nœud est muet, les appels en cours continuent, et on peut encore les rejoindre. Il ne reçoit de nouveaux appels que si aucun autre SFU n’est en ligne.
+
+## Les métriques à surveiller
+
+La page montre le présent. Pour des courbes et des alertes, chaque nœud donne ses métriques à Prometheus. Dans **Paramètres**, cherchez `metrics`. Remplissez les trois adresses d’écoute (serveurs d’API, serveurs SFU, serveurs TURN), par exemple avec `:9100`, puis activez **Métriques activées**. Protégez-les avec **IP autorisées à lire les métriques**, ou avec **Jeton Bearer des métriques**, de 16 caractères ou plus.
+
+Deux serveurs sur la même machine ne peuvent pas écouter sur le même port : `SFU_METRICS_LISTEN` et `TURN_METRICS_LISTEN` donnent à l’un d’eux une adresse à lui.
+
+| Métrique                                | Donnée par          | Inquiétez-vous quand                                                 |
+| --------------------------------------- | ------------------- | -------------------------------------------------------------------- |
+| `bp_callcontrol_channel_connected`      | Chaque nœud         | Elle reste à 0 : le nœud ne peut pas joindre BusyPeople              |
+| `bp_callcontrol_channel_events_waiting` | Chaque nœud         | Elle augmente : BusyPeople ne répond pas au nœud                     |
+| `bp_sfu_rooms_participants`             | Chaque SFU          | Elle approche de la capacité                                         |
+| `bp_turn_allocations_active`            | Chaque serveur TURN | Elle approche de la capacité                                         |
+| `bp_turn_allocations_refused_total`     | Chaque serveur TURN | Elle grimpe avec la raison `auth` : horloge fausse, ou ancien secret |
+| `bp_callnodes_control_nodes`            | BusyPeople          | Leur somme sur vos serveurs est inférieure à votre nombre de nœuds   |
+| `bp_callnodes_nodes_lost_total`         | BusyPeople          | Elle augmente : un nœud a été perdu                                  |
+| `bp_callnodes_nodes_calls_ended_total`  | BusyPeople          | Elle augmente : des appels ont été coupés à cause de cela            |
+
+## Remplacer la clé d’un nœud
+
+La **clé d’un nœud** est son mot de passe pour se connecter à BusyPeople. Remplacez-la quand elle est perdue, ou quand quelqu’un a pu la voir.
+
+1. Pour un SFU, [videz-le](../scale-calls-servers/#en-enlever-un) d’abord, et attendez : utiliser une nouvelle clé demande un redémarrage, qui met fin à ses appels.
+2. Cliquez sur le nœud, puis sur **Remplacer la clé**, et confirmez.
+3. Copiez les nouvelles variables, et redémarrez le serveur sur sa machine avec elles. L’ancienne clé marche jusque-là.
+4. Remettez le nœud en service.
+
+**La clé a été volée ?** Cliquez sur **Remplacer et révoquer maintenant**. L’ancienne cesse de marcher sur-le-champ, et le nœud est déconnecté jusqu’à ce qu’il redémarre avec la nouvelle. Pour un SFU, faites vite : ses appels prennent fin environ six minutes plus tard. Pour un serveur TURN, supprimez aussi les anciennes clés TURN, plus bas : le voleur a pu les lire.
+
+## Renouveler les clés des appels
+
+Ce sont d’autres clés, pour toute l’instance. BusyPeople les fabrique, et personne n’a à les copier. Cliquez sur **Clés** <KeyRound /> en haut de **Nœuds d’appel**.
+
+| Clé                | Ce qu’elle fait                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| **Clé des appels** | Signe le laissez-passer qui fait entrer un appareil dans un appel. Un SFU peut le vérifier, jamais en fabriquer un |
+| **Clé TURN**       | Fabrique les mots de passe des serveurs TURN. Chacun d’eux la connaît                                              |
+
+![Les deux clés des appels : quand chacune a été créée, quand elle se renouvelle d’elle-même, et les boutons pour la renouveler tout de suite.](../../../../assets/screenshots/fr/instance/call-keys-light.webp)
+![Les deux clés des appels : quand chacune a été créée, quand elle se renouvelle d’elle-même, et les boutons pour la renouveler tout de suite.](../../../../assets/screenshots/fr/instance/call-keys-dark.webp)
+
+Chacune est remplacée tous les 90 jours, d’elle-même. **Renouveler** le fait tout de suite, et ne coupe personne : l’ancienne clé marche jusqu’à ce que chaque nœud ait la nouvelle, puis une heure de plus.
+
+**Une clé a fuité ?** **Renouveler et supprimer les anciennes clés** refuse les anciennes sur-le-champ. Cette fois, cela se remarque :
+
+| Clé                | Ce que cela coupe                                                                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clé des appels** | Toutes les personnes en appel, un instant. L’application revient d’elle-même, avec un nouveau laissez-passer. Les appels ne prennent pas fin |
+| **Clé TURN**       | Les relais, en moins de 10 minutes. Ces personnes doivent trouver un autre chemin, ou rejoindre leur appel. Les autres ne remarquent rien    |
+
+Si un SFU est **Muet** à ce moment-là, personne ne peut rejoindre ses appels jusqu’à son retour, et ceux qui y sont les perdent dans l’heure. La page le nomme avant que vous confirmiez.
+
+## Trouver le problème
+
+| Vous voyez                                                                  | Pourquoi, et que faire                                                                                                                                                                   |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Un nœud reste **Jamais connecté**                                           | Son serveur n’est pas démarré, ne peut pas joindre l’adresse de l’API, ou a une mauvaise clé. Son journal le dit : `connected to the API` quand tout va bien. Clé perdue ? Remplacez-la. |
+| Un nœud est **En ligne**, et les appels échouent dans tous les navigateurs  | L’application web n’autorise pas son adresse. Voyez [Autoriser son adresse dans l’application web](../add-an-sfu/#2-autoriser-son-adresse-dans-lapplication-web).                        |
+| Un nœud est **En ligne**, l’appel s’ouvre, sans son ni image                | Les ports UDP sont fermés, ou son adresse publique est fausse. Comparez **IP publiques** sur le nœud avec la vraie.                                                                      |
+| **Les appels sont indisponibles pour le moment**                            | Des SFU sont déclarés, et aucun ne peut prendre d’appel : ils se vident, sont perdus ou ne se sont jamais connectés. Remettez-en un en service, ou démarrez-en un.                       |
+| **Cet appel n’a ni audio ni vidéo : le serveur média n’est pas configuré.** | Aucun SFU n’est déclaré. [Ajoutez-en un](../add-an-sfu/), ou activez celui qui est intégré.                                                                                              |
+| Un SFU est **En ligne**, et ne reçoit jamais d’appel                        | Le SFU intégré les prend tous, ou le nœud se vide. Voyez [Le SFU intégré prend tous les appels](../how-calls-run/#le-sfu-intégré-prend-tous-les-appels).                                 |
+| **Deux processus utilisent la clé de ce nœud**                              | Deux serveurs démarrés avec la même clé se déconnectent à tour de rôle. Arrêtez-en un, ou donnez-lui un nœud à lui. Le message disparaît 10 minutes après le dernier conflit.            |
+| Des personnes sont refusées, ou mises dehors trop tôt, sur un seul SFU      | Son horloge est fausse : c’est elle qui décide quand un laissez-passer expire. Son journal dit « this node's clock differs from the API's ». Activez NTP sur sa machine.                 |
+| Un nœud passe sans cesse de **Muet** à **En ligne**                         | Son lien avec l’API est instable, ou un proxy coupe les longues connexions. Les appels n’en souffrent pas.                                                                               |
+| Un nœud supprimé est revenu                                                 | Il est inscrit dans `INIT_CALLS_NODES`, et `server init` a été relancé. Retirez-le de cette variable.                                                                                    |
+| **Renouvellement en cours** ne finit pas                                    | Un nœud en ligne ou muet n’a pas encore la nouvelle clé : la page le nomme. Cela finit quand le nœud revient, ou une fois qu’il est perdu.                                               |
+
+## Un exemple
+
+Lundi à 20 h, Karim écrit à Alice : « Les appels sont indisponibles pour le moment ». Elle ouvre **Nœuds d’appel** <PhoneCall /> : `sfu-1` **Se vide**. Elle l’avait vidé à midi pour une mise à jour, et oublié. Elle clique sur **Mettre en service**, et l’essai suivant de Karim marche.
+
+## Essayez vous-même
+
+1. Ouvrez **Nœuds d’appel** <PhoneCall />, et cliquez sur un nœud.
+2. Regardez **Vu** : un nœud en ligne a été vu il y a quelques secondes.
+3. Cliquez sur **Clés** <KeyRound /> : quand chaque clé se renouvelle-t-elle d’elle-même ?
+
+Regarder ne change rien.
+
+## Aller plus loin
+
+- **Dans le terminal**, avec [`bp`](../../cli/what-is-bp/) 0.2.0 ou plus récent : `bp admin nodes list`, `replace-key`, `keys` et `rotate-key`. Pour une clé qui a fuité, ajoutez `--drop-old`.
+- **Votre propre secret TURN.** Tant que le réglage **Secret TURN des appels** (`calls.turn_secret`) est rempli, la clé TURN ne se renouvelle pas, et supprimer un serveur TURN ne la change pas. Le remplir, le changer ou le vider met fin aux relais ouverts en moins de 10 minutes : faites-le à une heure calme.
+- **Supprimer un serveur TURN** renouvelle la clé TURN tout seul, puisque ce serveur la connaissait. Personne n’est coupé.
+- **Le journal d’administration** garde qui a ajouté, changé ou supprimé un nœud, et qui a renouvelé une clé. Jamais les clés.
+- **Pourquoi une coupure n’arrête pas les appels :** voyez [Le protocole de contrôle](../../developers/control-protocol/).
+
+## Et ensuite ?
+
+- [Adapter les serveurs d’appels à la charge](../scale-calls-servers/)
+- [Un problème pendant un appel](../../fix/trouble-in-a-call/), pour les personnes dans les appels

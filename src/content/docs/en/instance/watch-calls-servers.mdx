@@ -1,0 +1,125 @@
+---
+title: Watch the calls servers and fix a problem
+description: Read the state of a node, watch its metrics, replace its key, and find what is wrong from what you see.
+sidebar: { order: 12 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import KeyRound from '@lucide/astro/icons/key-round';
+
+A call fails, or a server is silent. Start with the table at the end if it's urgent: [Find the problem](#find-the-problem).
+
+## Two marks for each node
+
+A **node** is a server that carries calls: an SFU, or a TURN server. In **Instance** <Server />, then **Call nodes** <PhoneCall />, each one has one or two marks. They answer two different questions.
+
+**What you decided.** A node takes new calls, unless you are emptying it: it then has the mark **Draining**. Only an administrator changes this. A drained node that restarts is still drained.
+
+**What BusyPeople sees.** This one changes by itself:
+
+| Mark                | What it means                                 | Its calls                                                               |
+| ------------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
+| **Never connected** | You added it, and it hasn't come yet          | It has none                                                             |
+| **Up**              | It gave a sign of life in the last 30 seconds | All is well                                                             |
+| **Down**            | It has been silent for 30 seconds             | They go on if the server still runs: only its link to BusyPeople is cut |
+| **Lost**            | It has been down for 5 minutes                | BusyPeople ended them                                                   |
+
+Counting everything, a call ends about six minutes after the last sign of life of its SFU. When BusyPeople itself was stopped, that time doesn't count: the 5 minutes start again.
+
+A lost node that comes back is **Up** again, and takes calls. You have nothing to do.
+
+> [!NOTE]
+> While a node is down, calls in progress continue, and people can still join them. It gets new calls only if no other SFU is up.
+
+## Metrics to watch
+
+The page shows the present. For graphs and alerts, each node serves its metrics to Prometheus. In **Settings**, search `metrics`. Fill in the three listen addresses (API servers, SFU servers, TURN servers), such as `:9100`, then turn on **Metrics enabled**. Protect them with **IPs allowed to read metrics**, or with **Metrics bearer token**, of 16 characters or more.
+
+Two servers on the same host can't listen on the same port: `SFU_METRICS_LISTEN` and `TURN_METRICS_LISTEN` give one of them an address of its own.
+
+| Metric                                  | Served by        | Worry when                                                      |
+| --------------------------------------- | ---------------- | --------------------------------------------------------------- |
+| `bp_callcontrol_channel_connected`      | Each node        | It stays at 0: the node can't reach BusyPeople                  |
+| `bp_callcontrol_channel_events_waiting` | Each node        | It grows: BusyPeople doesn't answer the node                    |
+| `bp_sfu_rooms_participants`             | Each SFU         | It comes close to the capacity                                  |
+| `bp_turn_allocations_active`            | Each TURN server | It comes close to the capacity                                  |
+| `bp_turn_allocations_refused_total`     | Each TURN server | It climbs with the reason `auth`: wrong clock, or an old secret |
+| `bp_callnodes_control_nodes`            | BusyPeople       | Their sum over your servers is below your number of nodes       |
+| `bp_callnodes_nodes_lost_total`         | BusyPeople       | It goes up: a node was lost                                     |
+| `bp_callnodes_nodes_calls_ended_total`  | BusyPeople       | It goes up: calls were cut because of that                      |
+
+## Replace the key of a node
+
+The **key of a node** is its password to connect to BusyPeople. Replace it when it is lost, or when someone may have seen it.
+
+1. For an SFU, [drain it](../scale-calls-servers/#remove-one) first, and wait: using a new key takes a restart, which ends its calls.
+2. Click the node, then **Replace the key**, and confirm.
+3. Copy the new variables, and restart the server on its host with them. The old key works until then.
+4. Put the node back in service.
+
+**The key was stolen?** Click **Replace and revoke now**. The old one stops at once, and the node is disconnected until it restarts with the new one. For an SFU, hurry: its calls end about six minutes later. For a TURN server, also drop the old TURN keys, below: the thief could read them.
+
+## Rotate the keys of the calls
+
+These are other keys, for the whole instance. BusyPeople makes them, and nobody has to copy them. Click **Keys** <KeyRound /> at the top of **Call nodes**.
+
+| Key          | What it does                                                                         |
+| ------------ | ------------------------------------------------------------------------------------ |
+| **Room key** | Signs the pass that lets a device into a call. SFUs can check a pass, never make one |
+| **TURN key** | Makes the passwords of the TURN servers. Every TURN server knows it                  |
+
+![The two keys of the calls: when each one was created, when it rotates by itself, and the buttons to rotate it now.](../../../../assets/screenshots/en/instance/call-keys-light.webp)
+![The two keys of the calls: when each one was created, when it rotates by itself, and the buttons to rotate it now.](../../../../assets/screenshots/en/instance/call-keys-dark.webp)
+
+Each one is replaced every 90 days, by itself. **Rotate** does it now, and cuts nobody: the old key works until every node has the new one, then an hour more.
+
+**A key leaked?** **Rotate and drop the old keys** refuses the old ones at once. This one is felt:
+
+| Key          | What it cuts                                                                                                           |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| **Room key** | Everyone in a call, for a moment. The app comes back by itself, with a new pass. The calls don't end                   |
+| **TURN key** | The relays, within 10 minutes. Those people must find another way, or join their call again. The others notice nothing |
+
+If an SFU is **Down** at that moment, nobody can join its calls until it is back, and those in them lose them within the hour. The page names it before you confirm.
+
+## Find the problem
+
+| You see                                                              | Why, and what to do                                                                                                                                                         |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A node stays **Never connected**                                     | Its server isn't started, can't reach the address of the API, or has a wrong key. Its log says which: `connected to the API` when all is well. Lost key? Replace it.        |
+| A node is **Up**, and calls fail in every browser                    | The web app doesn't allow its address. See [Allow its address in the web app](../add-an-sfu/#2-allow-its-address-in-the-web-app).                                           |
+| A node is **Up**, the call opens, without sound or picture           | The UDP ports are closed, or its public address is wrong. Compare **Public IPs** on the node with the real one.                                                             |
+| **Calls are unavailable for now**                                    | SFUs are declared, and none can take a call: all are draining, lost or never connected. Put one back in service, or start one.                                              |
+| **This call has no audio or video: the media server is not set up.** | No SFU is declared at all. [Add one](../add-an-sfu/), or turn on the embedded one.                                                                                          |
+| An SFU is **Up**, and never gets a call                              | The embedded SFU takes them all, or the node is draining. See [The embedded SFU takes every call](../how-calls-run/#the-embedded-sfu-takes-every-call).                     |
+| **Two processes use the key of this node**                           | Two servers started with the same key, and disconnect each other in turn. Stop one, or give it a node of its own. The message goes away 10 minutes after the last conflict. |
+| People are refused, or thrown out early, on one SFU only             | Its clock is wrong: passes expire by it. Its log says "this node's clock differs from the API's". Turn on NTP on its host.                                                  |
+| A node goes **Down** and **Up** all the time                         | Its link to the API is unstable, or a proxy cuts long connections. Calls don't suffer from it.                                                                              |
+| A deleted node came back                                             | It is listed in `INIT_CALLS_NODES`, and `server init` ran again. Take it out of that variable.                                                                              |
+| **Rotating** doesn't end                                             | A node that is up or down doesn't have the new key yet: the page names it. It ends when the node comes back, or once it is lost.                                            |
+
+## An example
+
+On Monday at 8 p.m., Karim writes to Alice: "Calls are unavailable for now". She opens **Call nodes** <PhoneCall />: `sfu-1` is **Draining**. She had drained it at noon for an update, and forgotten it. She clicks **Put back in service**, and Karim's next try works.
+
+## Try it yourself
+
+1. Open **Call nodes** <PhoneCall />, and click a node.
+2. Look at **Last seen**: a node that is up was seen a few seconds ago.
+3. Click **Keys** <KeyRound />: when does each key rotate by itself?
+
+Looking changes nothing.
+
+## Go further
+
+- **In the terminal**, with [`bp`](../../cli/what-is-bp/) 0.2.0 or later: `bp admin nodes list`, `replace-key`, `keys` and `rotate-key`. For a key that leaked, add `--drop-old`.
+- **Your own TURN secret.** While the setting **Calls TURN secret** (`calls.turn_secret`) is filled in, the TURN key doesn't rotate, and deleting a TURN server doesn't change it. Setting, changing or emptying it ends the open relays within 10 minutes: do it at a quiet hour.
+- **Deleting a TURN server** rotates the TURN key by itself, since that server knew it. Nobody is cut.
+- **The admin log** keeps who added, changed or deleted a node, and who rotated a key. Never the keys.
+- **Why a cut doesn't stop the calls:** see [The control protocol](../../developers/control-protocol/).
+
+## Where to go next
+
+- [Scale the calls servers](../scale-calls-servers/)
+- [Trouble in a call](../../fix/trouble-in-a-call/), for the people in the calls

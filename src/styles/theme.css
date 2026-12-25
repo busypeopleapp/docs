@@ -63,6 +63,21 @@ h4,
     opacity: 1;
 }
 
+/* A diagram stays where Mermaid draws it: its button covers it, once drawn. */
+.diagram-zoom {
+    position: relative;
+}
+
+.diagram-zoom .image-zoom {
+    inset: 0;
+    position: absolute;
+    width: 100%;
+}
+
+.diagram-zoom:not(:has(> pre svg[id])) .image-zoom {
+    display: none;
+}
+
 /* No hover on a touch screen: the icon stays. */
 @media (hover: none) {
     .image-zoom-icon {
@@ -125,8 +140,28 @@ h4,
     width: auto;
 }
 
+/*
+ * A diagram fills the screen, up to twice its size. A tall one isn't shrunk to fit:
+ * its text would be smaller than in the page.
+ */
+.image-zoom-content svg {
+    box-sizing: content-box;
+    display: block;
+    height: auto;
+    padding: 0 1rem 1rem;
+    width: min(
+        96vw - 4rem,
+        2 * var(--diagram-width),
+        max(var(--diagram-width), (96dvh - 5rem) * var(--diagram-ratio))
+    );
+}
+
 /* On a phone, fitted to the screen it would be no larger: slide it instead. */
 @media (max-width: 50rem) {
+    .image-zoom-content svg {
+        width: max(var(--diagram-width), 96vw - 4rem);
+    }
+
     .image-zoom-content img {
         max-height: none;
         max-width: 60rem;

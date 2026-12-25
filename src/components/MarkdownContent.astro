@@ -1,5 +1,5 @@
 ---
-// The content of a page, as Starlight shows it, whose images open larger.
+// The content of a page, as Starlight shows it, whose images and diagrams open larger.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import { Icon } from '@astrojs/starlight/components';
 
@@ -7,8 +7,22 @@ const { id, lang } = Astro.locals.starlightRoute;
 // The guides come before the reference of the commands in the search results.
 const weight = id.includes('/cli/reference') || id.startsWith('cli/reference') ? '0.3' : undefined;
 const texts = lang.startsWith('fr')
-    ? { close: 'Fermer', colon: ' : ', enlarge: 'Agrandir l’image', image: 'Image agrandie' }
-    : { close: 'Close', colon: ': ', enlarge: 'Enlarge the image', image: 'Enlarged image' };
+    ? {
+          close: 'Fermer',
+          colon: ' : ',
+          diagram: 'Diagramme agrandi',
+          enlarge: 'Agrandir l’image',
+          enlargeDiagram: 'Agrandir le diagramme',
+          image: 'Image agrandie',
+      }
+    : {
+          close: 'Close',
+          colon: ': ',
+          diagram: 'Enlarged diagram',
+          enlarge: 'Enlarge the image',
+          enlargeDiagram: 'Enlarge the diagram',
+          image: 'Enlarged image',
+      };
 ---
 
 <div data-pagefind-weight={weight}><Default><slot /></Default></div>
@@ -19,12 +33,20 @@ const texts = lang.startsWith('fr')
         type="button"
         title={texts.enlarge}
         data-label={`${texts.enlarge}${texts.colon}`}
+        data-diagram-title={texts.enlargeDiagram}
     >
         <span class="image-zoom-icon"><Icon name="magnifier" size="1.25rem" /></span>
     </button>
 </template>
 
-<dialog id="image-zoom" class="image-zoom-dialog" closedby="any" aria-label={texts.image}>
+<dialog
+    id="image-zoom"
+    class="image-zoom-dialog"
+    closedby="any"
+    aria-label={texts.image}
+    data-image-label={texts.image}
+    data-diagram-label={texts.diagram}
+>
     <form method="dialog">
         <button type="submit" aria-label={texts.close} title={texts.close}>
             <Icon name="close" size="1.5rem" />
@@ -41,6 +63,12 @@ const texts = lang.startsWith('fr')
         ?.content.querySelector('button');
 
     if (dialog && content && button) {
+        const open = (large: Element, label = '') => {
+            dialog.setAttribute('aria-label', label);
+            content.replaceChildren(large);
+            dialog.showModal();
+        };
+
         // An image in a link keeps its link; without JavaScript, all stay images.
         const images = document.querySelectorAll<HTMLImageElement>(
             '.sl-markdown-content img:not(a img)',
@@ -56,8 +84,35 @@ const texts = lang.startsWith('fr')
             zoom.addEventListener('click', () => {
                 const large = image.cloneNode() as HTMLImageElement;
                 large.loading = 'eager';
-                content.replaceChildren(large);
-                dialog.showModal();
+                open(large, dialog.dataset['imageLabel']);
+            });
+        }
+
+        // Mermaid draws a diagram once the page is there, and again when the theme
+        // changes: the button goes over it, and takes the drawing of the moment.
+        for (const diagram of document.querySelectorAll('.sl-markdown-content pre.mermaid')) {
+            const frame = document.createElement('div');
+            frame.className = 'diagram-zoom';
+            const zoom = button.cloneNode(true) as HTMLButtonElement;
+            zoom.title = zoom.dataset['diagramTitle'] ?? '';
+            zoom.setAttribute('aria-label', zoom.title);
+            diagram.replaceWith(frame);
+            frame.append(diagram, zoom);
+            zoom.addEventListener('click', () => {
+                const drawing = diagram.querySelector<SVGSVGElement>('svg[id]');
+                if (!drawing) return;
+                // Its styles and arrows go by its id: the copy needs its own.
+                const copy = document.createElement('template');
+                copy.innerHTML = drawing.outerHTML.replaceAll(drawing.id, 'diagram-zoomed');
+                const large = copy.content.querySelector('svg');
+                if (!large) return;
+                const { height, width } = drawing.viewBox.baseVal;
+                large.removeAttribute('style');
+                large.removeAttribute('width');
+                large.removeAttribute('height');
+                large.style.setProperty('--diagram-width', `${width}px`);
+                large.style.setProperty('--diagram-ratio', `${width / height}`);
+                open(large, dialog.dataset['diagramLabel']);
             });
         }
 

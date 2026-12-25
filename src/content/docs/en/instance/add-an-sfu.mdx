@@ -1,0 +1,207 @@
+---
+title: Add a calls server (SFU)
+description: Prepare a host, allow its address in the web app, add the node, start it with its key, and make a test call.
+sidebar: { order: 9 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import Plus from '@lucide/astro/icons/plus';
+
+At the end of this page, the calls of your instance go through a server of their own.
+
+## What is a calls server?
+
+An **SFU** receives the sound and picture of each person in a call, and passes them on to the others. BusyPeople runs one inside its own server on small instances. Here you add a standalone one: see [Choose how calls run](../how-calls-run/).
+
+Adding it takes two moves. You **declare** it in BusyPeople, which gives it a key. Then you **start** it on its host, with that key. BusyPeople starts no server for you.
+
+## Before you start
+
+You need:
+
+- to be an instance administrator, and to have access to the host of the web app;
+- a Linux host with a public IP address and Docker. In this page, it's `192.0.2.1`;
+- a name for it in your DNS. In this page, it's `sfu-1.calls.example.com`;
+- the BusyPeople server and the SFU in the same version, 1.12.0 or later.
+
+> [!TIP]
+> Give all your SFUs a name under the same domain, such as `calls.example.com`. You will then allow them all at once in the web app, today's and tomorrow's.
+
+## 1. Prepare the host
+
+Open these ports to the internet, on the host and in the firewall in front of it:
+
+| Port                   | What for                                                             |
+| ---------------------- | -------------------------------------------------------------------- |
+| `443` TCP              | The browsers' connection to the SFU, through a proxy that does HTTPS |
+| `50000` to `50999` UDP | The sound and the picture                                            |
+
+Then put a proxy in front of the SFU, for the certificate. It must let WebSockets through. With Caddy, which does both by itself:
+
+```caddyfile
+sfu-1.calls.example.com {
+	reverse_proxy 127.0.0.1:8090
+}
+```
+
+The host needs no access to the database, the cache or the broker of BusyPeople. It only has to reach the address of its API, over HTTPS. Its clock must be right: turn on NTP.
+
+## 2. Allow its address in the web app
+
+> [!WARNING]
+> This is the step people forget. Without it, the node is **Up**, everything looks fine, and calls still fail: the browser refuses to connect to an address the web app didn't announce.
+
+On the host of the web app, set `BUSYPEOPLE_SFU_URL`, and restart the web app:
+
+```yaml
+services:
+    web:
+        environment:
+            BUSYPEOPLE_SFU_URL: wss://*.calls.example.com
+```
+
+| You have                          | Write                                                                        |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| One SFU                           | `wss://sfu-1.calls.example.com`                                              |
+| Several, under the same domain    | `wss://*.calls.example.com`: every name before that domain                   |
+| Several, with unrelated addresses | All of them, with a space between: `wss://a.example.com wss://b.example.net` |
+
+Write no path, and no `/` at the end: the web app would refuse to start, and say why in its logs. `wss://*.calls.example.com` doesn't include `calls.example.com` itself.
+
+People who have the app open must reload it.
+
+## 3. Add the node
+
+1. Click **Instance** <Server />, then **Call nodes** <PhoneCall />.
+2. Click **Add a node** <Plus />. In **Type**, keep **SFU (media)**.
+3. Give it a **Name**: `sfu-1`.
+4. In **Address**, write `wss://sfu-1.calls.example.com`.
+5. In **Capacity, in devices**, write how many devices it can take. Not sure? Write `50`, and see [Work out a capacity](../scale-calls-servers/#work-out-a-capacity).
+6. Click **Add the node**.
+
+![The form to add a node: its type, its name, its address and its capacity.](../../../../assets/screenshots/en/instance/add-a-call-node-light.webp)
+![The form to add a node: its type, its name, its address and its capacity.](../../../../assets/screenshots/en/instance/add-a-call-node-dark.webp)
+
+A window shows the **key** of the node, and the two variables to give it. Copy them now: **the key is shown only once**. Keep this window open for the next step.
+
+![The window with the key of the node, hidden here, and the variables to set on the host.](../../../../assets/screenshots/en/instance/call-node-key-light.webp)
+![The window with the key of the node, hidden here, and the variables to set on the host.](../../../../assets/screenshots/en/instance/call-node-key-dark.webp)
+
+The key is a password: whoever has it can pass for this server.
+
+## 4. Start it
+
+On the host, write the two variables in a file `.env` that only you can read:
+
+```sh
+SFU_CONTROL_URL=https://api.example.com
+SFU_CONTROL_KEY=<the key of the node>
+```
+
+Then a `compose.yaml` next to it, with the version of your BusyPeople server:
+
+```yaml
+services:
+    sfu:
+        image: ghcr.io/busypeopleapp/server/sfu:v1.12.0
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        environment:
+            # The public address of this host.
+            SFU_PUBLIC_IPS: 192.0.2.1
+            # Only the proxy of this host talks to it.
+            SFU_LISTEN: 127.0.0.1:8090
+            SFU_TRUSTED_PROXIES: 127.0.0.1
+```
+
+```sh
+chmod 600 .env
+docker compose up -d
+docker compose logs -f sfu
+```
+
+The log must say `connected to the API`. In BusyPeople, the window with the key says **The node is up**. Click **I saved the key**.
+
+## 5. Make a test call
+
+1. Open a workspace, on a computer. On another device, open it with another account.
+2. Start a video call, and join it from the other device.
+3. Each one must see and hear the other.
+4. Go back to **Call nodes** <PhoneCall />: `sfu-1` must show **1 call** and two devices.
+
+It shows none? The embedded SFU took the call: see [Go from embedded to standalone](../how-calls-run/#go-from-embedded-to-standalone).
+
+## An example
+
+The three groups of Alice's association meet on Monday evenings. Alice rents a small host, names it `sfu-1.calls.example.com`, and allows `wss://*.calls.example.com` in the web app. She turns on **Add it drained**, to check it first without sending it any call. It's **Up**: she clicks **Put back in service**, and calls Karim to test it.
+
+In the autumn, she adds `sfu-2.calls.example.com`. She has nothing to change in the web app.
+
+## Try it yourself
+
+You can see the whole form without adding anything:
+
+1. In **Call nodes** <PhoneCall />, click **Add a node** <Plus />.
+2. Change **Type** to **TURN (relays)**: the address becomes a list, and the capacity counts relays.
+3. Click another node, or another page. Nothing was created.
+
+## Go further
+
+### In the terminal
+
+[`bp`](../../cli/what-is-bp/), from version 0.2.0, does the same as the screen. The variables go to the file, with the key:
+
+```sh
+bp admin nodes create sfu sfu-1 --url wss://sfu-1.calls.example.com --capacity 50 > sfu-1.env
+bp admin nodes show sfu-1
+```
+
+### Without anyone at the screen
+
+A new instance can declare its nodes by itself. You make the keys, and give each one to BusyPeople and to its node:
+
+```sh
+# Make a key.
+echo "bpn_$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')"
+```
+
+```sh
+INIT_CALLS_NODES='[
+  {"kind": "sfu", "name": "sfu-1", "url": "wss://sfu-1.calls.example.com", "capacity": 50, "key": "<the key you made>"}
+]'
+```
+
+The command `server init` reads this variable, and adds the nodes that are missing. A node whose name **or** key is already there is left as it is, so running it again changes nothing.
+
+> [!WARNING]
+> To remove such a node for good, take it out of `INIT_CALLS_NODES` too. Otherwise, the next `server init` creates it again.
+
+### Details that matter
+
+- **One key, one program.** Two SFUs with the same key keep disconnecting each other. Each one needs its own node.
+- **`SFU_PUBLIC_IPS`** is the address given to browsers. A wrong one is the usual reason for a call without sound on a node that is up.
+- **A host with several addresses**, such as those Docker adds, uses more ports for each device. Set `SFU_LISTEN_IPS` to the one the public address leads to.
+- **The certificate** must be valid for the name of the SFU. The name may be on any domain.
+- **Changing the address during calls:** those who join get the new one, the others stay on the old one. Keep both leading to the same SFU until its calls end.
+
+All the variables are in [the reference of the SFU](../../server/deploy/calls/#configuration).
+
+## It doesn't work
+
+| You see                                                         | Why, and what to do                                                                                                                         |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| The node stays **Never connected**                              | It isn't started, can't reach `SFU_CONTROL_URL`, or has a wrong key. Read its log.                                                          |
+| The node is **Up**, and in a call you only see your own picture | The web app doesn't allow its address: go back to [step 2](#2-allow-its-address-in-the-web-app). The browser's console names `connect-src`. |
+| **Audio and video could not connect**, for everyone             | The UDP ports are closed, or `SFU_PUBLIC_IPS` is wrong.                                                                                     |
+| **Audio and video could not connect**, for a few people         | Their network blocks calls: [add a TURN server](../add-a-turn-server/).                                                                     |
+| The web app doesn't start any more                              | `BUSYPEOPLE_SFU_URL` has a path, or a `/` at the end.                                                                                       |
+| `server init` stops on `INIT_CALLS_NODES`                       | A field is wrong, or a name or a key is there twice. Nothing was added.                                                                     |
+
+More in [Watch the calls servers and fix a problem](../watch-calls-servers/).
+
+## Where to go next
+
+- [Add a TURN server](../add-a-turn-server/)
+- [Scale the calls servers](../scale-calls-servers/)

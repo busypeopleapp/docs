@@ -1,0 +1,89 @@
+---
+title: Choisir comment fonctionnent les appels
+description: Ce que font un SFU et un serveur TURN, quelle installation convient à votre instance, et comment passer de l’une à l’autre.
+sidebar: { order: 8 }
+translationOf: '2c4b8bb492bb'
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+
+Une petite instance n’a rien à ajouter pour ses appels : le serveur les transporte lui-même. Une plus grande leur donne des serveurs à eux. Cette page vous aide à choisir.
+
+## Qu’est-ce qu’un SFU ?
+
+Dans un appel, chaque personne envoie son image et le son de sa voix une seule fois, à un seul serveur. Ce serveur les transmet à tous les autres. On l’appelle un **SFU**, pour « selective forwarding unit ». Pensez à un bureau de poste : vous déposez une lettre, et il en distribue une copie à chaque adresse.
+
+Sans lui, chaque ordinateur devrait envoyer son image à tous les autres. À dix personnes, cela fait neuf fois.
+
+BusyPeople peut faire tourner le SFU de deux façons :
+
+| Installation | Où tourne le SFU                                 | Choisissez-la quand                                                                             |
+| ------------ | ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| **Intégrée** | Dans le serveur BusyPeople                       | L’instance est petite, n’a qu’un serveur, et un redémarrage peut mettre fin aux appels          |
+| **Autonome** | Comme un programme à part, sur sa propre machine | Vous avez beaucoup d’appels, plusieurs serveurs, ou voulez mettre à jour sans couper les appels |
+
+L’[exemple avec Docker Compose](../../server/deploy/docker-compose/) utilise le SFU intégré.
+
+## Qu’est-ce qu’un serveur TURN ?
+
+La plupart des appareils joignent le SFU directement. Certains ne peuvent pas : le [pare-feu](../../start/glossary/#pare-feu) d’une entreprise ou d’une école barre le chemin. Un **serveur TURN** est un détour. L’appareil lui envoie le son et l’image, il les remet au SFU, et inversement.
+
+Ajoutez-en un quand :
+
+- des personnes voient **L’audio et la vidéo n’ont pas pu se connecter**, toujours depuis le même réseau ;
+- vos membres travaillent dans des entreprises, des écoles ou des hôpitaux aux réseaux stricts.
+
+Il convient aux deux installations, intégrée ou autonome. Vous pouvez l’ajouter plus tard.
+
+## Qu’est-ce qu’un nœud ?
+
+BusyPeople appelle **nœud** chacun de ces serveurs. Vous les voyez dans **Instance** <Server />, puis **Nœuds d’appel** <PhoneCall /> : leur état, leur charge et leurs clés.
+
+![La page Nœuds d’appel : trois SFU et un serveur TURN dans la liste, et le détail du premier à droite.](../../../../assets/screenshots/fr/instance/call-nodes-light.webp)
+![La page Nœuds d’appel : trois SFU et un serveur TURN dans la liste, et le détail du premier à droite.](../../../../assets/screenshots/fr/instance/call-nodes-dark.webp)
+
+## Le SFU intégré prend tous les appels
+
+Tant que le SFU intégré est en ligne, **chaque nouvel appel va chez lui**. Les autonomes n’en reçoivent aucun, même s’ils sont en ligne. La page **Nœuds d’appel** le dit en haut.
+
+Les deux ne se partagent pas le travail. Pour utiliser des SFU autonomes, désactivez celui qui est intégré.
+
+## Passer de l’intégré à l’autonome
+
+1. [Ajoutez un serveur d’appels](../add-an-sfu/), démarrez-le, et vérifiez qu’il est **En ligne**. Rien ne change encore pour les appels.
+2. Choisissez un moment calme : l’étape suivante met fin aux appels en cours.
+3. Sur le serveur BusyPeople, enlevez `SFU_EMBEDDED`, ou mettez-le à `false`, et redémarrez-le.
+4. Attendez une minute, puis faites un appel d’essai. Dans **Nœuds d’appel** <PhoneCall />, le nouveau SFU doit montrer un appel.
+
+Pourquoi attendre ? Pendant les 30 secondes qui suivent le redémarrage, l’ancien SFU compte encore comme en ligne, et un nouvel appel pourrait aller chez lui. Le nœud **embedded** disparaît ensuite de lui-même, quelques minutes plus tard.
+
+## Un exemple
+
+L’association d’Alice a 30 membres, et un appel par semaine. Le SFU intégré suffit.
+
+Un an plus tard, trois groupes se réunissent le lundi soir, et chaque mise à jour du serveur coupe quelqu’un. Alice ajoute un SFU autonome sur une deuxième machine. Depuis, elle met à jour le serveur BusyPeople quand elle veut : les appels continuent.
+
+Zoé se connecte depuis la bibliothèque, dont le réseau bloque les appels. Alice ajoute un serveur TURN sur la même machine que le SFU.
+
+## Essayez vous-même
+
+1. Cliquez sur **Instance** <Server />, puis sur **Nœuds d’appel** <PhoneCall />.
+2. Y a-t-il un nœud marqué **Intégré** ? Votre instance utilise le SFU intégré. Aucun nœud ? Les appels n’ont pas encore de son ni d’image.
+3. Pendant un appel, regardez les appareils du nœud : le nombre augmente avec chaque personne.
+
+Regarder ne change rien.
+
+## Aller plus loin
+
+- **Un seul serveur avec le SFU intégré.** Toutes les personnes d’un appel doivent joindre le même SFU. Avec plusieurs serveurs BusyPeople derrière un répartiteur de charge, utilisez des SFU autonomes.
+- **Le SFU intégré partage** le processeur et la bande passante du serveur BusyPeople. Sa capacité est la moitié de ses ports UDP : 50 appareils avec les 100 ports de l’exemple Compose.
+- **Personne ne voit la différence** entre les deux installations : l’application reçoit la bonne adresse à chaque appel.
+- **Ce que voit le SFU.** Le son et l’image sont chiffrés jusqu’au SFU, et à partir de lui. Le SFU, lui, les voit en clair, y compris ceux des discussions privées. Un serveur TURN ne peut pas les lire. Voyez [Comment fonctionnent les appels](../../developers/how-calls-work/).
+- Toutes les variables, en anglais : [le SFU](../../server/deploy/calls/#configuration), et [le serveur TURN](../../server/deploy/turn/).
+
+## Et ensuite ?
+
+- [Ajouter un serveur d’appels (SFU)](../add-an-sfu/)
+- [Ajouter un serveur TURN](../add-a-turn-server/)
+- [Adapter les serveurs d’appels à la charge](../scale-calls-servers/)

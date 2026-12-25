@@ -1,0 +1,147 @@
+---
+title: Adapter les serveurs d’appels à la charge
+description: Calculer une capacité, savoir quand ajouter ou enlever un serveur, et mettre à jour sans couper un appel.
+sidebar: { order: 11 }
+translationOf: '2fe4284dee8d'
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+
+Vous avez des serveurs d’appels, et de plus en plus d’appels. Voici combien il vous en faut, et comment en ajouter, en enlever et les mettre à jour sans couper personne.
+
+## Ce qu’il faut savoir d’abord
+
+**Un appel ne déménage jamais.** BusyPeople choisit un SFU au début de l’appel, et l’appel y reste jusqu’à la fin. Trois conséquences :
+
+- **Un appel ne peut pas être plus grand que son SFU.** Deux SFU de 50 appareils ne font pas un appel de 100. Pour de plus grands appels, il faut un plus grand serveur.
+- **Un nouveau serveur ne prend que les nouveaux appels.** Ceux en cours restent où ils sont.
+- **Pour enlever un serveur, on le vide d’abord.** Vous cessez de lui envoyer des appels, et vous attendez. Cela s’appelle le **vider**.
+
+Un nouvel appel va au SFU le moins occupé, en appareils rapportés à la capacité. Les serveurs TURN se partagent le travail par appareil, pas par appel.
+
+## Calculer une capacité
+
+La **capacité** est le nombre d’appareils qu’accueille un SFU, ou de relais pour un serveur TURN. BusyPeople ne peut pas la deviner : elle dépend de la machine. Prenez la plus basse de ces deux limites.
+
+| Limite                       | SFU                                    | Serveur TURN                                                      |
+| ---------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| **Bande passante en sortie** | Environ 4 Mbit/s par appareil          | Plus qu’un SFU par appareil : ce qu’il relaie entre, puis ressort |
+| **Ports UDP**                | 2 par appareil, avec une seule adresse | 1 par relais                                                      |
+
+Comptez ce que la machine envoie vraiment, pas ce que dit l’offre, et gardez un quart de libre.
+
+**Un exemple.** Alice mesure 400 Mbit/s en sortie de sa machine.
+
+1. Un quart reste libre : il reste 300 Mbit/s.
+2. 300 ÷ 4 = **75 appareils** pour la bande passante.
+3. Le SFU a 1 000 ports : 1 000 ÷ 2 = **500 appareils** pour les ports.
+4. Le plus bas l’emporte : elle écrit `75`. Cela fait cinq appels de 15 personnes.
+
+Si un serveur TURN partage la machine, écrivez moins : ils partagent la bande passante.
+
+> [!NOTE]
+> La capacité est un repère, pas un mur. Quand tous les SFU sont pleins, un nouvel appel va quand même au moins occupé, et le journal du serveur a un avertissement. La qualité peut alors baisser.
+
+## Quand en ajouter ou en enlever un
+
+Regardez **Nœuds d’appel** <PhoneCall /> à l’heure la plus chargée. Ce sont des points de départ : adaptez-les à vos appels.
+
+| Vous voyez                                                                                | Faites                                  |
+| ----------------------------------------------------------------------------------------- | --------------------------------------- |
+| Plus de 70 % des appareils de tous vos SFU occupés                                        | Ajoutez un SFU                          |
+| Aucun SFU avec assez de place pour votre plus grand appel                                 | Ajoutez un SFU, ou un plus grand        |
+| Le **Débit sortant** d’un nœud à plus de 80 % de ce que sa machine envoie                 | Baissez sa capacité, ou ajoutez un nœud |
+| Plus de 70 % des relais de tous vos serveurs TURN occupés                                 | Ajoutez un serveur TURN                 |
+| Depuis deux semaines, les autres pourraient porter l’heure la plus chargée à moitié vides | Enlevez-en un                           |
+
+La deuxième ligne surprend. Un appel est placé quand sa première personne arrive, avant que quiconque sache combien viendront.
+
+**Plus grand, ou plus nombreux ?** De plus grands appels demandent un plus grand serveur. Plus d’appels demandent plus de serveurs. Avec deux SFU, une panne met aussi fin à environ la moitié des appels, pas à tous.
+
+## En ajouter un
+
+Suivez [Ajouter un serveur d’appels](../add-an-sfu/) ou [Ajouter un serveur TURN](../add-a-turn-server/), avec un nom, une adresse et une clé à lui. Pour le vérifier avant qu’il prenne des appels, activez **L’ajouter hors service**, puis cliquez sur **Mettre en service** une fois qu’il est **En ligne**.
+
+## En enlever un
+
+1. Vérifiez que les autres peuvent porter ses appels.
+2. Cliquez sur **Instance** <Server />, puis sur **Nœuds d’appel** <PhoneCall />, puis sur le nœud.
+3. En bas, sous **Le mettre hors service**, cliquez sur **Vider**. Il ne reçoit plus de nouvel appel. On peut encore rejoindre ceux qu’il a.
+4. Attendez que ses appels finissent, ou que ses relais se ferment. La page dit combien il en reste. Un appel dure 12 heures au plus.
+5. **Arrêtez-le sur sa machine.** BusyPeople ne le fait pas à votre place.
+6. Cliquez sur **Supprimer ce nœud**.
+
+![Un nœud qui se vide : la première étape est faite, et il reste un appel avant de pouvoir l’arrêter.](../../../../assets/screenshots/fr/instance/drain-a-call-node-light.webp)
+![Un nœud qui se vide : la première étape est faite, et il reste un appel avant de pouvoir l’arrêter.](../../../../assets/screenshots/fr/instance/drain-a-call-node-dark.webp)
+
+Vous avez changé d’avis ? **Mettre en service** annule tout, tant que vous n’avez pas supprimé le nœud.
+
+Un serveur TURN reste utilisé pendant au moins une minute après que vous l’avez vidé : des appareils qui viennent de recevoir son adresse sont peut-être en train d’ouvrir leur relais.
+
+> [!CAUTION]
+> N’arrêtez jamais d’un coup un SFU qui a des appels. Les personnes perdent le son et l’image, et les appels restent ouverts environ six minutes avant que BusyPeople y mette fin.
+
+**Vous êtes pressé ?** **Supprimer maintenant, sans attendre** met fin à ses appels sur-le-champ, après vous avoir dit combien. On peut lancer un nouvel appel, sur un autre SFU.
+
+## Mettre à jour sans couper les appels
+
+Il vous faut au moins deux SFU. Un à la fois :
+
+1. Videz le premier, et attendez qu’il soit vide.
+2. Mettez-le à jour : changez la version dans son `compose.yaml`, puis `docker compose pull && docker compose up -d`. Il reste hors service pendant le redémarrage.
+3. Une fois qu’il est **En ligne**, cliquez sur **Mettre en service**.
+4. Faites de même avec le suivant.
+
+Avec un seul SFU, un redémarrage met fin à ses appels : choisissez un moment calme.
+
+Mettre à jour le serveur BusyPeople lui-même ne coupe pas les appels des SFU autonomes. Ils continuent, et les nœuds se reconnectent d’eux-mêmes.
+
+## Un exemple
+
+En décembre, l’association d’Alice prépare ses portes ouvertes : chaque soir, 60 des 75 places de `sfu-1` sont prises. Cela fait 80 %. Elle ajoute `sfu-2`. Les appels suivants vont chez lui, le moins occupé.
+
+En février, les deux sont presque vides. Alice vide `sfu-2` le matin, l’arrête après le déjeuner, et le supprime.
+
+## Essayez vous-même
+
+Sur une instance avec deux SFU, à une heure calme :
+
+1. Videz-en un : la marque **Se vide** apparaît.
+2. Lancez un appel : il va chez l’autre.
+3. Cliquez sur **Mettre en service**.
+
+Avec un seul SFU, n’essayez pas : personne ne pourrait lancer d’appel pendant ce temps. La page vous prévient avant.
+
+## Aller plus loin
+
+### Dans un script
+
+[`bp`](../../cli/what-is-bp/), à partir de la version 0.2.0, attend à votre place :
+
+```sh
+bp admin nodes drain sfu-2 --wait
+# Arrêtez le serveur sur sa machine, puis :
+bp admin nodes delete sfu-2
+```
+
+`--max-wait 2h` abandonne au bout de deux heures. `bp admin nodes activate sfu-2` le remet en service. Aucune étape ne demande de s’être connecté récemment : un script peut donc ajouter et enlever des nœuds tout seul, avec la session d’un administrateur de l’instance.
+
+### Sur Kubernetes
+
+- **Une clé pour un programme.** Augmenter les `replicas` d’un Deployment ne marche pas : les copies partagent la clé, et se déconnectent sans fin. Utilisez un Deployment par nœud.
+- **Un SFU par machine**, quand ils utilisent directement son réseau.
+- **Un autoscaler doit d’abord vider.** Arrêter un pod en quelques secondes met fin à ses appels.
+
+BusyPeople donne les chiffres pour décider. Il ne démarre ni n’arrête jamais de machine.
+
+### D’où viennent les chiffres
+
+- **Les appareils** sont comptés par BusyPeople lui-même, à chaque lecture. **Relais**, **Débit sortant** et **Processeur** viennent du nœud, toutes les 10 secondes.
+- **Processeur** est l’utilisation de toute la machine. Il n’est mesuré que sous Linux, et montre 0 ailleurs.
+- **Région** n’est là que pour vous. Elle ne change pas où vont les appels.
+
+## Et ensuite ?
+
+- [Surveiller les serveurs d’appels et régler un problème](../watch-calls-servers/)
+- [Le groupe de nœuds](../../developers/calls-nodes/), pour savoir comment un serveur est choisi

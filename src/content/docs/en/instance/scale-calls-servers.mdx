@@ -1,0 +1,146 @@
+---
+title: Scale the calls servers
+description: Work out a capacity, know when to add or remove a server, and update without cutting a call.
+sidebar: { order: 11 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+
+You have calls servers, and more and more calls. Here is how many you need, and how to add, remove and update them without cutting anyone off.
+
+## What you must know first
+
+**A call never moves.** BusyPeople chooses an SFU when the call starts, and the call stays there until its end. Three things follow:
+
+- **A call can't be larger than its SFU.** Two SFUs for 50 devices don't make a call of 100. For larger calls, you need a larger server.
+- **A new server only takes new calls.** Those in progress stay where they are.
+- **To remove a server, you empty it first.** You stop sending it calls, and you wait. This is called **draining** it.
+
+A new call goes to the least busy SFU, by devices over capacity. The TURN servers share the work by device, not by call.
+
+## Work out a capacity
+
+The **capacity** is the number of devices an SFU takes, or of relays for a TURN server. BusyPeople can't guess it: it depends on the host. Take the lowest of these two limits.
+
+| Limit             | SFU                                 | TURN server                                                       |
+| ----------------- | ----------------------------------- | ----------------------------------------------------------------- |
+| **Bandwidth out** | About 4 Mbit/s for each device      | More than an SFU for each device: its media goes in and out again |
+| **UDP ports**     | 2 for each device, with one address | 1 for each relay                                                  |
+
+Count what the host really sends, not what the offer says, and keep a quarter free.
+
+**An example.** Alice measures 400 Mbit/s out of her host.
+
+1. A quarter stays free: 300 Mbit/s are left.
+2. 300 ÷ 4 = **75 devices** for the bandwidth.
+3. The SFU has 1,000 ports: 1,000 ÷ 2 = **500 devices** for the ports.
+4. The lowest wins: she writes `75`. That's five calls of 15 people.
+
+If a TURN server shares the host, write less: they share the bandwidth.
+
+> [!NOTE]
+> The capacity is a guide, not a wall. When every SFU is full, a new call still goes to the least busy one, and the server's log has a warning. The quality may then drop.
+
+## When to add or remove one
+
+Look at **Call nodes** <PhoneCall /> at the busiest hour. These are starting points: adjust them to your calls.
+
+| You see                                                           | Do                                |
+| ----------------------------------------------------------------- | --------------------------------- |
+| Over 70% of the devices of all your SFUs in use                   | Add an SFU                        |
+| No SFU with room left for your largest call                       | Add an SFU, or a larger one       |
+| **Bandwidth out** of a node over 80% of what its host sends       | Lower its capacity, or add a node |
+| Over 70% of the relays of all your TURN servers in use            | Add a TURN server                 |
+| For two weeks, the others could carry the busiest hour half empty | Remove one                        |
+
+The second line surprises people. A call is placed when its first person arrives, before anyone knows how many will come.
+
+**Larger, or more?** Larger calls need a larger server. More calls need more servers. With two SFUs, a breakdown also ends about half of the calls, not all of them.
+
+## Add one
+
+Follow [Add a calls server](../add-an-sfu/) or [Add a TURN server](../add-a-turn-server/), with a name, an address and a key of its own. To check it before it takes calls, turn on **Add it drained**, then click **Put back in service** once it is **Up**.
+
+## Remove one
+
+1. Check that the others can carry its calls.
+2. Click **Instance** <Server />, then **Call nodes** <PhoneCall />, then the node.
+3. At the bottom, under **Take it out of service**, click **Drain**. It gets no new call. People can still join those it has.
+4. Wait until its calls end, or its relays close. The page says how many are left. A call lasts 12 hours at most.
+5. **Stop it on its host.** BusyPeople doesn't do it for you.
+6. Click **Delete this node**.
+
+![A node being drained: the first step is done, and one call is left before it can be stopped.](../../../../assets/screenshots/en/instance/drain-a-call-node-light.webp)
+![A node being drained: the first step is done, and one call is left before it can be stopped.](../../../../assets/screenshots/en/instance/drain-a-call-node-dark.webp)
+
+You changed your mind? **Put back in service** cancels it, until you delete the node.
+
+A TURN server stays in use for at least a minute after you drain it: devices that just got its address may be opening their relay.
+
+> [!CAUTION]
+> Never just stop an SFU that has calls. People lose the sound and picture, and the calls stay open for about six minutes before BusyPeople ends them.
+
+**In a hurry?** **Delete now, without waiting** ends its calls at once, after telling you how many. People can start a new call, on another SFU.
+
+## Update without ending calls
+
+You need two SFUs at least. One at a time:
+
+1. Drain the first one, and wait until it is empty.
+2. Update it: change the version in its `compose.yaml`, then `docker compose pull && docker compose up -d`. It stays drained through the restart.
+3. Once it is **Up**, click **Put back in service**.
+4. Do the same with the next one.
+
+With a single SFU, a restart ends its calls: choose a quiet moment.
+
+Updating the BusyPeople server itself doesn't cut the calls on standalone SFUs. They go on, and the nodes connect again by themselves.
+
+## An example
+
+It's December, and Alice's association prepares its open day: every evening, 60 of the 75 places of `sfu-1` are taken. That's 80%. She adds `sfu-2`. The next calls go to it, as the least busy.
+
+In February, the two are nearly empty. Alice drains `sfu-2` in the morning, stops it after lunch, and deletes it.
+
+## Try it yourself
+
+On an instance with two SFUs, at a quiet hour:
+
+1. Drain one: its mark **Draining** appears.
+2. Start a call: it goes to the other one.
+3. Click **Put back in service**.
+
+With a single SFU, don't try: nobody could start a call meanwhile. The page warns you before.
+
+## Go further
+
+### In a script
+
+[`bp`](../../cli/what-is-bp/), from version 0.2.0, waits for you:
+
+```sh
+bp admin nodes drain sfu-2 --wait
+# Stop the server on its host, then:
+bp admin nodes delete sfu-2
+```
+
+`--max-wait 2h` gives up after two hours. `bp admin nodes activate sfu-2` puts it back in service. No step asks for a recent sign-in, so a script can add and remove nodes on its own, with the session of an instance administrator.
+
+### On Kubernetes
+
+- **One key for one program.** Raising the `replicas` of a Deployment doesn't work: the copies share the key, and keep disconnecting each other. Use one Deployment for each node.
+- **One SFU for each machine**, when they use its network directly.
+- **An autoscaler must drain first.** Stopping a pod within seconds ends its calls.
+
+BusyPeople gives the numbers to decide with. It never starts or stops a machine.
+
+### Where the numbers come from
+
+- **Devices** are counted by BusyPeople itself, at each reading. **Relays**, **Bandwidth out** and **CPU** come from the node, every 10 seconds.
+- **CPU** is the use of the whole machine. It's measured on Linux only, and shows 0 elsewhere.
+- **Region** is for you to read. It doesn't change where calls go.
+
+## Where to go next
+
+- [Watch the calls servers and fix a problem](../watch-calls-servers/)
+- [The pool of nodes](../../developers/calls-nodes/), for how a server is chosen

@@ -1,0 +1,88 @@
+---
+title: Choose how calls run
+description: What an SFU and a TURN server do, which setup suits your instance, and how to go from one to the other.
+sidebar: { order: 8 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+
+A small instance has nothing to add for its calls: the server carries them itself. A larger one gives them servers of their own. This page helps you choose.
+
+## What is an SFU?
+
+In a call, each person sends their sound and picture once, to one server. That server passes them on to everyone else. It's called an **SFU**, for "selective forwarding unit". Think of a post office: you drop off one letter, and it delivers a copy to each address.
+
+Without it, each computer would have to send its picture to every other one. With ten people, that's nine times.
+
+BusyPeople can run the SFU in two ways:
+
+| Setup          | Where the SFU runs                       | Choose it when                                                                    |
+| -------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
+| **Embedded**   | Inside the BusyPeople server             | The instance is small, runs one server, and a restart may end the calls           |
+| **Standalone** | As a program of its own, on its own host | You have many calls, several servers, or want to update without cutting the calls |
+
+The [Docker Compose example](../../server/deploy/docker-compose/) uses the embedded SFU.
+
+## What is a TURN server?
+
+Most devices reach the SFU directly. Some can't: the [firewall](../../start/glossary/#firewall) of a company or a school blocks the way. A **TURN server** is a detour. The device sends its sound and picture to the TURN server, which hands them to the SFU, and back.
+
+Add one when:
+
+- some people see **Audio and video could not connect**, always from the same network;
+- your members work from companies, schools or hospitals with strict networks.
+
+It works with both setups, embedded or standalone. You can add it later.
+
+## What is a node?
+
+BusyPeople calls each of these servers a **node**. You see them in **Instance** <Server />, then **Call nodes** <PhoneCall />: their state, how busy they are, and their keys.
+
+![The page Call nodes: three SFUs and a TURN server in the list, and the details of the first one on the right.](../../../../assets/screenshots/en/instance/call-nodes-light.webp)
+![The page Call nodes: three SFUs and a TURN server in the list, and the details of the first one on the right.](../../../../assets/screenshots/en/instance/call-nodes-dark.webp)
+
+## The embedded SFU takes every call
+
+While the embedded SFU is up, **every new call goes to it**. The standalone ones get none, even if they are up. The page **Call nodes** says so at the top.
+
+The two don't share the work. To use standalone SFUs, turn the embedded one off.
+
+## Go from embedded to standalone
+
+1. [Add a calls server](../add-an-sfu/), start it, and check that it is **Up**. Nothing changes for the calls yet.
+2. Choose a quiet moment: the next step ends the calls in progress.
+3. On the BusyPeople server, remove `SFU_EMBEDDED`, or set it to `false`, and restart it.
+4. Wait a minute, then make a test call. In **Call nodes** <PhoneCall />, the new SFU must show one call.
+
+Why wait? For 30 seconds after the restart, the old SFU still counts as up, and a new call could go to it. The node **embedded** then disappears by itself, a few minutes later.
+
+## An example
+
+Alice's association has 30 members, and one call a week. The embedded SFU is enough.
+
+A year later, three groups meet on Monday evenings, and each update of the server cuts someone off. Alice adds a standalone SFU on a second host. From then on, she can update the BusyPeople server at any time: the calls go on.
+
+Zoé joins from the library, whose network blocks calls. Alice adds a TURN server on the same host as the SFU.
+
+## Try it yourself
+
+1. Click **Instance** <Server />, then **Call nodes** <PhoneCall />.
+2. Is there a node marked **Embedded**? Your instance uses the embedded SFU. No node at all? Calls have no sound or picture yet.
+3. During a call, look at the devices of the node: the number goes up with each person.
+
+Looking changes nothing.
+
+## Go further
+
+- **One server only with the embedded SFU.** Everyone in a call must reach the same SFU. With several BusyPeople servers behind a load balancer, use standalone SFUs.
+- **The embedded SFU shares** the processor and the bandwidth of the BusyPeople server. Its capacity is half its UDP ports: 50 devices with the 100 ports of the Compose example.
+- **Nobody sees the difference** between the two setups: the app gets the right address at each call.
+- **What the SFU sees.** Sound and picture are encrypted on their way to the SFU, and from it. The SFU itself sees them in clear, private chats included. A TURN server can't read them. See [How calls work](../../developers/how-calls-work/).
+- All the variables: [the SFU](../../server/deploy/calls/#configuration), and [the TURN server](../../server/deploy/turn/).
+
+## Where to go next
+
+- [Add a calls server (SFU)](../add-an-sfu/)
+- [Add a TURN server](../add-a-turn-server/)
+- [Scale the calls servers](../scale-calls-servers/)

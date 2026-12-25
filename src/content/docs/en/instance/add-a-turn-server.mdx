@@ -1,0 +1,183 @@
+---
+title: Add a TURN server
+description: Let people behind strict firewalls join calls. Prepare the host, add the node, start it, and test it.
+sidebar: { order: 10 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import PhoneCall from '@lucide/astro/icons/phone-call';
+import Plus from '@lucide/astro/icons/plus';
+
+At the end of this page, people whose network blocks calls can join them.
+
+## What is a TURN server?
+
+It's a detour for the devices that can't reach the [SFU](../how-calls-run/#what-is-an-sfu) directly. They send their sound and picture to the TURN server, which hands them to the SFU, and back. Think of a neighbour who takes your parcels when the postman can't reach your door. The neighbour can't open them: a TURN server can't read what it relays.
+
+Most devices never use it. It costs little, and it works with the embedded SFU as with standalone ones.
+
+## Before you start
+
+You need:
+
+- to be an instance administrator;
+- a Linux host with a public IP address and Docker. In this page, it's `192.0.2.3`;
+- a name for it in your DNS. In this page, it's `turn-1.example.com`.
+
+It can share its host with an SFU: see [On the same host as an SFU](#on-the-same-host-as-an-sfu).
+
+## 1. Prepare the host
+
+Open these ports to the internet, on the host and in the firewall in front of it:
+
+| Port                   | What for                                               |
+| ---------------------- | ------------------------------------------------------ |
+| `3478` UDP and TCP     | The devices' connection                                |
+| `51000` to `51999` UDP | The relays, one port each                              |
+| `5349` TCP             | Only for [TURN over TLS](#for-the-strictest-firewalls) |
+
+It needs no proxy, and nothing to change in the web app. Like an SFU, it must reach the address of the API over HTTPS.
+
+## 2. Add the node
+
+1. Click **Instance** <Server />, then **Call nodes** <PhoneCall />.
+2. Click **Add a node** <Plus />. In **Type**, choose **TURN (relays)**.
+3. Give it a **Name**: `turn-1`.
+4. In **Addresses**, write one address a line, for this server only:
+
+    ```text
+    turn:turn-1.example.com:3478?transport=udp
+    turn:turn-1.example.com:3478?transport=tcp
+    ```
+
+5. In **Capacity, in relays**, write how many relays it can carry at once. Not sure? Write `50`, and see [Work out a capacity](../scale-calls-servers/#work-out-a-capacity).
+6. Click **Add the node**, and copy the two variables: **the key is shown only once**.
+
+## 3. Start it
+
+On the host, write the two variables in a file `.env` that only you can read:
+
+```sh
+TURN_CONTROL_URL=https://api.example.com
+TURN_CONTROL_KEY=<the key of the node>
+```
+
+Then a `compose.yaml` next to it, with the version of your BusyPeople server:
+
+```yaml
+services:
+    turn:
+        image: ghcr.io/busypeopleapp/server/turn:v1.12.0
+        restart: unless-stopped
+        network_mode: host
+        env_file: .env
+        environment:
+            # The public address of this host.
+            TURN_PUBLIC_IP: 192.0.2.3
+```
+
+```sh
+chmod 600 .env
+docker compose up -d
+docker compose logs -f turn
+```
+
+The log must say `connected to the API`, and the node becomes **Up** in BusyPeople.
+
+## 4. Give its STUN address
+
+The same server also answers **STUN**: it tells a device its own public address, which often lets it connect without a relay.
+
+In **Instance** <Server />, then **Settings**, search `ice_urls`. Click **Calls STUN and TURN servers**, and write its address with `stun:`:
+
+```text
+stun:turn-1.example.com:3478
+```
+
+> [!IMPORTANT]
+> Only the `stun:` address goes there. The `turn:` and `turns:` ones belong to the node. In this setting, they are for TURN servers that aren't nodes, and devices get them only while none of your nodes is active and up.
+
+## 5. Test it
+
+From a network that blocks calls, join a call: you must see and hear the others. In **Call nodes** <PhoneCall />, the node shows one or two relays for your device.
+
+No such network at hand? Block UDP on a test computer, all ports, with its firewall. The call then has to go through `transport=tcp`.
+
+## For the strictest firewalls
+
+Some networks let only HTTPS out. For them, the TURN server speaks TLS, on the port of HTTPS.
+
+1. Get a certificate for the name of the server, with its chain, in the PEM format.
+2. Add to the environment of the server, with the paths as the container sees them:
+
+    ```yaml
+    TURN_TLS_CERT_FILE: /certs/turn.pem
+    TURN_TLS_KEY_FILE: /certs/turn.key
+    TURN_TLS_LISTEN: ':443'
+    ```
+
+3. The program doesn't run as root, and Linux keeps the ports below 1024 for root. On the host, let it use `443`:
+
+    ```sh
+    echo 'net.ipv4.ip_unprivileged_port_start=443' | sudo tee /etc/sysctl.d/50-turn.conf
+    sudo sysctl --system
+    ```
+
+4. Mount the folder of the certificate in the container, readable by its user, open the port `443` TCP, and start the server again.
+5. In the **Addresses** of the node, add the line `turns:turn-1.example.com:443?transport=tcp`, and save.
+
+Port `443` must be free: a web server or a proxy on the same address already holds it. Give the TURN server an IP address of its own, or keep the default port, `5349`, which fewer firewalls let through.
+
+The certificate is read again when its files change. A renewal needs no restart.
+
+## On the same host as an SFU
+
+It works well for a start. Watch three things:
+
+- **The port ranges must not overlap.** By default they don't: `50000` to `50999` for the SFU, `51000` to `51999` for the relays. If you enlarge one, move the other.
+- **They share the bandwidth.** Lower the capacity of the SFU to match.
+- **The proxy of the SFU holds port `443`.** For TURN over TLS, use a second IP address, or port `5349`.
+
+## An example
+
+Zoé can't join the calls from the library. Alice adds `turn-1` on the host of her SFU, and gives its `stun:` address in the settings. Zoé joins the next call: she sees everyone, and the node shows one relay. The others still go straight to the SFU.
+
+## Try it yourself
+
+1. Open **Call nodes** <PhoneCall />, and click **TURN** above the list.
+2. Look at the relays of each node during a call. Zero is good news: everyone connects directly.
+
+## Go further
+
+- **In the terminal**, with [`bp`](../../cli/what-is-bp/) 0.2.0 or later:
+
+    ```sh
+    bp admin nodes create turn turn-1 --capacity 50 \
+        --turn-url 'turn:turn-1.example.com:3478?transport=udp' \
+        --turn-url 'turn:turn-1.example.com:3478?transport=tcp' > turn-1.env
+    ```
+
+- **Without anyone at the screen**, list it in `INIT_CALLS_NODES`, with `"kind": "turn"` and `"turn_urls"` instead of `"url"`: see [Without anyone at the screen](../add-an-sfu/#without-anyone-at-the-screen).
+- **Several TURN servers.** Each device gets the two least busy ones. The second is there if the first fails.
+- **Passwords** are made for each device, and last an hour, or 10 minutes for guests. A relay already open goes on until the end of the call.
+- **You have a coturn?** Keep it: put its addresses in the same setting as the `stun:` ones, and the secret it shares with BusyPeople in **Calls TURN secret** (`calls.turn_secret`). Once a TURN node is active and up, devices get the node instead. While `calls.turn_secret` is set, your nodes use that secret too, and it never changes by itself.
+- **A relay only reaches public addresses.** If the SFU is on a private network next to the TURN server, allow that network with `TURN_ALLOWED_PEERS`.
+
+All the details are in [the reference of the TURN server](../../server/deploy/turn/).
+
+## It doesn't work
+
+| You see                                               | Why, and what to do                                                                                                      |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| The node stays **Never connected**                    | It isn't started, can't reach `TURN_CONTROL_URL`, or has a wrong key. Read its log.                                      |
+| The node is **Up**, always with 0 relays              | Nobody needs it, which is common. Otherwise, check the ports, and the addresses of the node.                             |
+| A relay opens, and there is still no sound or picture | The relay ports are closed, `TURN_PUBLIC_IP` is wrong, or the SFU has a private address: see `TURN_ALLOWED_PEERS` above. |
+| `permission denied` in the log, on port 443           | The host keeps that port for root: see [For the strictest firewalls](#for-the-strictest-firewalls).                      |
+| Everyone's relays stopped at once                     | Someone changed **Calls TURN secret**, or dropped the old TURN keys. Join the call again.                                |
+
+More in [Watch the calls servers and fix a problem](../watch-calls-servers/).
+
+## Where to go next
+
+- [Scale the calls servers](../scale-calls-servers/)
+- [Trouble in a call](../../fix/trouble-in-a-call/), for the people in the calls
