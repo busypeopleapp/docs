@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Build
+
+#### tooling
+- force the fixed versions of css-select and css-what (#8) ([12e2239](https://github.com/busypeopleapp/docs/commit/12e22399e5cd159e0a6b3d2c9f02139873800766))
+
 ### Ci
 
 #### tooling
