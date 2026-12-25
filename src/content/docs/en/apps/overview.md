@@ -8,7 +8,7 @@ Every app connects to any BusyPeople instance, with the address of your workspac
 | App                                          | Runs on                       | Status         |
 | -------------------------------------------- | ----------------------------- | -------------- |
 | [Web](../web/)                               | A browser, nothing to install | Available      |
-| [Desktop](../desktop/)                       | macOS, Windows and Linux      | In preparation |
+| [Desktop](../desktop/)                       | macOS, Windows and Linux      | In beta        |
 | [iPhone and iPad](../mobile/iphone/)         | iOS and iPadOS                | In preparation |
 | [Android](../mobile/android/)                | Android phones and tablets    | In preparation |
 | [Command line (`bp`)](../../cli/what-is-bp/) | macOS, Windows and Linux      | Available      |
