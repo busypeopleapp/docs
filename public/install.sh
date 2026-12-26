@@ -482,10 +482,12 @@ http://127.0.0.1:9180 {
 }
 
 api.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy server:8000
 }
 
 {$DOMAIN}, admin.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy web:8080
 }
 

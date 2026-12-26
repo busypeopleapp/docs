@@ -217,10 +217,12 @@ http://127.0.0.1:9180 {
 }
 
 api.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy server:8000
 }
 
 {$DOMAIN}, admin.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy web:8080
 }
 
@@ -232,7 +234,7 @@ api.{$DOMAIN} {
 }
 ```
 
-Caddy gets a certificate for each address, the first time someone opens it. It asks the server first whether the workspace exists, so nobody can make it request certificates for made-up names.
+Caddy gets the certificates of your domain, `admin` and `api` when it starts, and the one of each workspace the first time someone opens it. It asks the server first whether the workspace exists, so nobody can make it request certificates for made-up names.
 
 `.env` holds what is yours: your domain, your email address (for the certificate authority), the address of your server, the versions and the secrets.
 
@@ -302,7 +304,7 @@ The last command answers with a status. `yellow` is normal for now: there is no 
 
 ## 5. Add a place for the files
 
-1. Open `https://admin.example.com`, and sign in. The first visit takes a few seconds, while Caddy gets the certificate.
+1. Open `https://admin.example.com`, and sign in. The first visit to a workspace takes a few seconds, while Caddy gets its certificate.
 2. Click **Instance** <Server />, then **Storages** <Database />.
 3. Click **Create** <Plus />. In **Storage type**, choose **Local filesystem**.
 4. Give it a **Name**, and write `/files` in **Root path**.
