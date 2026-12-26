@@ -4,10 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
-<a name="unreleased"></a>
+<a name="v0.5.0"></a>
 
-## [Unreleased]
-
+## [v0.5.0] - 2026-12-26
 ### Docs
 
 #### content
@@ -127,7 +126,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - links of the home page after a click on the logo ([f5ebe3c](https://github.com/busypeopleapp/docs/commit/f5ebe3c8d91456ef96ee1699e710fd1e558085fa))
 
 
-[Unreleased]: https://github.com/busypeopleapp/docs/compare/v0.4.0...HEAD
+[v0.5.0]: https://github.com/busypeopleapp/docs/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/busypeopleapp/docs/compare/v0.3.0...v0.4.0
 [v0.3.0]: https://github.com/busypeopleapp/docs/compare/v0.2.1...v0.3.0
 [v0.2.1]: https://github.com/busypeopleapp/docs/compare/v0.2.0...v0.2.1
