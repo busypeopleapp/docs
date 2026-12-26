@@ -517,8 +517,6 @@ EOF_ENV
 
 download_images() { compose pull; }
 
-# The server must start within a minute after init, and not before, or the
-# workspace has no #General channel: one step does both.
 create_and_start() {
 	note "The server asks for your account and your first workspace, unless they exist. Answer:"
 	note "  Insecure mode: N"

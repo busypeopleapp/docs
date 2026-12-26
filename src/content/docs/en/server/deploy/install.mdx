@@ -238,8 +238,8 @@ DOMAIN=example.com
 ACME_EMAIL=you@example.com
 # The host's public IPv4, for calls.
 PUBLIC_IP=203.0.113.10
-SERVER_VERSION=v1.13.0
-WEB_VERSION=v1.16.0
+SERVER_VERSION=v1.14.0
+WEB_VERSION=v1.17.0
 # openssl rand -base64 32. Never change it, and back it up.
 SETTINGS_KEY=
 # openssl rand -hex 24, twice
@@ -266,16 +266,14 @@ chmod 600 .env
 
 ## 3. Create your account and start BusyPeople
 
-{/* TODO(#General): #General is missing when the server starts over a minute after init, and its first member when init runs beside a running server. Once a release fixes both, remove the warning below and the row about #General at the end. The commands can stay. */}
-
-In the folder, download the programs, then run the second line as one command:
+In the folder, download the programs, then prepare and start BusyPeople:
 
 ```sh
 docker compose pull
 docker compose run --rm server init && docker compose up -d
 ```
 
-It prepares the database, asks these questions, then starts everything:
+The second line prepares the database, asks these questions, then starts everything:
 
 | Question                                | Answer                                                           |
 | --------------------------------------- | ---------------------------------------------------------------- |
@@ -284,9 +282,6 @@ It prepares the database, asks these questions, then starts everything:
 | `Administrator first name`, `last name` | Yours                                                            |
 | `Insecure mode (HTTP, no TLS)?`         | `N`                                                              |
 | `Application domain`                    | Your domain, without `https://`: `example.com`                   |
-
-> [!WARNING]
-> Keep `&& docker compose up -d` on the same line. The server must start within a minute after your last answer, and not before: otherwise the workspace has no **#General** channel, or you aren't in it.
 
 ## 4. Check that it runs
 
@@ -501,7 +496,7 @@ The `compose.yaml` of this page is then your reference: the variables of `server
 There is no ready-made chart: write your own manifests, from `compose.yaml`.
 
 1. Run the migrations in a `Job`, before the server and at each upgrade: the server's image, with the command of `migrate`.
-2. Run `server init` once, with a terminal, then start the server within a minute, as in [step 3](#3-create-your-account-and-start-busypeople).
+2. Run `server init` once, with a terminal, then start the server, as in [step 3](#3-create-your-account-and-start-busypeople).
 3. Run the server and the web app as two `Deployments`. The server listens on port 8000, and the web app on port 8080.
 4. For the probes of the server, use `/monitoring/liveness` and `/monitoring/readiness`. For the web app, use `/healthz`.
 5. Keep the files in an [S3 or Azure storage](../../../instance/storages/) rather than on a disk, which several servers can't share.
@@ -518,7 +513,7 @@ Each release has the server for Linux, macOS and Windows, on `amd64` and `arm64`
     goose -dir db/migrations postgres "postgres://busypeople:<password>@localhost:5432/busypeople" up
     ```
 
-3. Give the server the variables of `compose.yaml`, with your own addresses. Then run it with `init`, and without it within a minute:
+3. Give the server the variables of `compose.yaml`, with your own addresses. Run it once with `init`, then without:
 
     ```sh
     ./server-linux-amd64 init && ./server-linux-amd64
@@ -541,18 +536,17 @@ Each release has the server for Linux, macOS and Windows, on `amd64` and `arm64`
 
 Start with the log of the program: `docker compose logs server`, or `web`, or `caddy`.
 
-| You see                                                 | Why, and what to do                                                                                                                                                                                                                 |
-| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No **#General** channel, or you aren't in it            | The server started too late after `init`, or before it. If the instance is still empty, erase it with `docker compose down -v`, **which deletes all its data**, then do [step 3](#3-create-your-account-and-start-busypeople) again |
-| The server restarts: `failed to create broker driver`   | RabbitMQ isn't ready, or its password is wrong. At the first start, wait a few seconds                                                                                                                                              |
-| The server restarts: `rate limiting requires cache`     | `REDIS_ENABLED` isn't `true`                                                                                                                                                                                                        |
-| The server restarts: `failed to decrypt setting value`  | `SETTINGS_KEY` isn't the one this database was created with                                                                                                                                                                         |
-| The web app restarts                                    | `DOMAIN` has a port, or no dot. The log names the wrong value                                                                                                                                                                       |
-| A certificate error on the address of a workspace       | The workspace doesn't exist, or its DNS record isn't ready                                                                                                                                                                          |
-| "An internal server occurred" when you create a storage | Click **Test settings** to see the reason: a folder the server can't write in (it runs as user `10001`), or a bucket that doesn't exist                                                                                             |
-| Files over 1 MB are refused, with nginx                 | `client_max_body_size 0` is missing                                                                                                                                                                                                 |
-| Emails don't leave                                      | The email server doesn't offer TLS                                                                                                                                                                                                  |
-| A call connects, without sound or picture               | The UDP ports are closed, or `PUBLIC_IP` is wrong                                                                                                                                                                                   |
+| You see                                                 | Why, and what to do                                                                                                                     |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| The server restarts: `failed to create broker driver`   | RabbitMQ isn't ready, or its password is wrong. At the first start, wait a few seconds                                                  |
+| The server restarts: `rate limiting requires cache`     | `REDIS_ENABLED` isn't `true`                                                                                                            |
+| The server restarts: `failed to decrypt setting value`  | `SETTINGS_KEY` isn't the one this database was created with                                                                             |
+| The web app restarts                                    | `DOMAIN` has a port, or no dot. The log names the wrong value                                                                           |
+| A certificate error on the address of a workspace       | The workspace doesn't exist, or its DNS record isn't ready                                                                              |
+| "An internal server occurred" when you create a storage | Click **Test settings** to see the reason: a folder the server can't write in (it runs as user `10001`), or a bucket that doesn't exist |
+| Files over 1 MB are refused, with nginx                 | `client_max_body_size 0` is missing                                                                                                     |
+| Emails don't leave                                      | The email server doesn't offer TLS                                                                                                      |
+| A call connects, without sound or picture               | The UDP ports are closed, or `PUBLIC_IP` is wrong                                                                                       |
 
 ## Where to go next
 

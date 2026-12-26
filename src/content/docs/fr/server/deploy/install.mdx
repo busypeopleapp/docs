@@ -2,7 +2,7 @@
 title: Installer BusyPeople sur votre serveur
 description: Toute l’installation avec un domaine et Docker, étape par étape, puis les sauvegardes, les mises à jour et les autres configurations.
 sidebar: { order: 1 }
-translationOf: 'cf6236ed3c19'
+translationOf: 'f1bad2e39448'
 ---
 
 import Server from '@lucide/astro/icons/server';
@@ -239,8 +239,8 @@ DOMAIN=example.com
 ACME_EMAIL=vous@example.com
 # L’adresse IPv4 publique de la machine, pour les appels.
 PUBLIC_IP=203.0.113.10
-SERVER_VERSION=v1.13.0
-WEB_VERSION=v1.16.0
+SERVER_VERSION=v1.14.0
+WEB_VERSION=v1.17.0
 # openssl rand -base64 32. Ne la changez jamais, et sauvegardez-la.
 SETTINGS_KEY=
 # openssl rand -hex 24, deux fois
@@ -267,16 +267,14 @@ chmod 600 .env
 
 ## 3. Créer votre compte et démarrer BusyPeople
 
-{/* TODO(#General): #General is missing when the server starts over a minute after init, and its first member when init runs beside a running server. Once a release fixes both, remove the warning below and the row about #General at the end. The commands can stay. */}
-
-Dans le dossier, téléchargez les programmes, puis lancez la deuxième ligne d’un seul tenant :
+Dans le dossier, téléchargez les programmes, puis préparez et démarrez BusyPeople :
 
 ```sh
 docker compose pull
 docker compose run --rm server init && docker compose up -d
 ```
 
-Elle prépare la base de données, pose ces questions en anglais, puis démarre tout :
+La deuxième ligne prépare la base de données, pose ces questions en anglais, puis démarre tout :
 
 | Question                                | Réponse                                                                |
 | --------------------------------------- | ---------------------------------------------------------------------- |
@@ -285,9 +283,6 @@ Elle prépare la base de données, pose ces questions en anglais, puis démarre 
 | `Administrator first name`, `last name` | Votre prénom, puis votre nom                                           |
 | `Insecure mode (HTTP, no TLS)?`         | `N`                                                                    |
 | `Application domain`                    | Votre domaine, sans `https://` : `example.com`                         |
-
-> [!WARNING]
-> Gardez `&& docker compose up -d` sur la même ligne. Le serveur doit démarrer dans la minute qui suit votre dernière réponse, et pas avant : sinon, l’espace n’a pas de canal **#General**, ou vous n’y êtes pas.
 
 ## 4. Vérifier que tout tourne
 
@@ -502,7 +497,7 @@ Le `compose.yaml` de cette page est alors votre référence : les variables de `
 Il n’y a pas de chart tout prêt : écrivez vos propres manifestes, à partir de `compose.yaml`.
 
 1. Lancez les migrations dans un `Job`, avant le serveur et à chaque mise à jour : l’image du serveur, avec la commande de `migrate`.
-2. Lancez `server init` une fois, avec un terminal, puis démarrez le serveur dans la minute, comme à [l’étape 3](#3-créer-votre-compte-et-démarrer-busypeople).
+2. Lancez `server init` une fois, avec un terminal, puis démarrez le serveur, comme à [l’étape 3](#3-créer-votre-compte-et-démarrer-busypeople).
 3. Faites tourner le serveur et l’application web dans deux `Deployments`. Le serveur écoute sur le port 8000, et l’application web sur le port 8080.
 4. Pour les sondes du serveur, utilisez `/monitoring/liveness` et `/monitoring/readiness`. Pour l’application web, utilisez `/healthz`.
 5. Gardez les fichiers dans un [stockage S3 ou Azure](../../../instance/storages/) plutôt que sur un disque, que plusieurs serveurs ne peuvent pas partager.
@@ -519,7 +514,7 @@ Chaque version comprend le serveur pour Linux, macOS et Windows, en `amd64` et e
     goose -dir db/migrations postgres "postgres://busypeople:<mot de passe>@localhost:5432/busypeople" up
     ```
 
-3. Donnez au serveur les variables de `compose.yaml`, avec vos propres adresses. Lancez-le avec `init`, puis sans, dans la minute :
+3. Donnez au serveur les variables de `compose.yaml`, avec vos propres adresses. Lancez-le une fois avec `init`, puis sans :
 
     ```sh
     ./server-linux-amd64 init && ./server-linux-amd64
@@ -542,18 +537,17 @@ Chaque version comprend le serveur pour Linux, macOS et Windows, en `amd64` et e
 
 Commencez par le journal du programme : `docker compose logs server`, ou `web`, ou `caddy`.
 
-| Vous voyez                                               | Pourquoi, et que faire                                                                                                                                                                                                                            |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pas de canal **#General**, ou vous n’y êtes pas          | Le serveur a démarré trop longtemps après `init`, ou avant. Si l’instance est encore vide, effacez-la avec `docker compose down -v`, **qui supprime toutes ses données**, puis refaites [l’étape 3](#3-créer-votre-compte-et-démarrer-busypeople) |
-| Le serveur redémarre : `failed to create broker driver`  | RabbitMQ n’est pas prêt, ou son mot de passe est faux. Au premier démarrage, attendez quelques secondes                                                                                                                                           |
-| Le serveur redémarre : `rate limiting requires cache`    | `REDIS_ENABLED` n’est pas à `true`                                                                                                                                                                                                                |
-| Le serveur redémarre : `failed to decrypt setting value` | `SETTINGS_KEY` n’est pas celle avec laquelle cette base a été créée                                                                                                                                                                               |
-| L’application web redémarre                              | `DOMAIN` a un port, ou pas de point. Le journal nomme la valeur fautive                                                                                                                                                                           |
-| Une erreur de certificat sur l’adresse d’un espace       | L’espace n’existe pas, ou son enregistrement DNS n’est pas prêt                                                                                                                                                                                   |
-| Une erreur interne quand vous créez un stockage          | Cliquez sur **Vérifier les réglages** pour voir la raison : un dossier où le serveur ne peut pas écrire (il tourne avec l’utilisateur `10001`), ou un bucket qui n’existe pas                                                                     |
-| Les fichiers de plus de 1 Mo sont refusés, avec nginx    | Il manque `client_max_body_size 0`                                                                                                                                                                                                                |
-| Les e-mails ne partent pas                               | Le serveur de messagerie ne propose pas TLS                                                                                                                                                                                                       |
-| Un appel se connecte, sans son ni image                  | Les ports UDP sont fermés, ou `PUBLIC_IP` est faux                                                                                                                                                                                                |
+| Vous voyez                                               | Pourquoi, et que faire                                                                                                                                                        |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Le serveur redémarre : `failed to create broker driver`  | RabbitMQ n’est pas prêt, ou son mot de passe est faux. Au premier démarrage, attendez quelques secondes                                                                       |
+| Le serveur redémarre : `rate limiting requires cache`    | `REDIS_ENABLED` n’est pas à `true`                                                                                                                                            |
+| Le serveur redémarre : `failed to decrypt setting value` | `SETTINGS_KEY` n’est pas celle avec laquelle cette base a été créée                                                                                                           |
+| L’application web redémarre                              | `DOMAIN` a un port, ou pas de point. Le journal nomme la valeur fautive                                                                                                       |
+| Une erreur de certificat sur l’adresse d’un espace       | L’espace n’existe pas, ou son enregistrement DNS n’est pas prêt                                                                                                               |
+| Une erreur interne quand vous créez un stockage          | Cliquez sur **Vérifier les réglages** pour voir la raison : un dossier où le serveur ne peut pas écrire (il tourne avec l’utilisateur `10001`), ou un bucket qui n’existe pas |
+| Les fichiers de plus de 1 Mo sont refusés, avec nginx    | Il manque `client_max_body_size 0`                                                                                                                                            |
+| Les e-mails ne partent pas                               | Le serveur de messagerie ne propose pas TLS                                                                                                                                   |
+| Un appel se connecte, sans son ni image                  | Les ports UDP sont fermés, ou `PUBLIC_IP` est faux                                                                                                                            |
 
 ## Et ensuite ?
 
