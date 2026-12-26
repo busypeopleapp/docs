@@ -84,6 +84,7 @@ Maybe not. Administrators can turn some features off, such as calendars or priva
 ## Go further
 
 - **License.** The code is under the MIT License: you can use it, host it, change it and contribute to it, on [GitHub](https://github.com/busypeopleapp).
+- **Third-party licenses.** BusyPeople is made with open source packages: pieces of software written by others, each under its own license. To see them, click **Settings**, then **Licenses**, in the web app or the desktop app. The page lists the packages of the app you use and of your server, with their version and their license. Search for a package or a license, filter by license, or click a package to read the full text. In a terminal, [`bp licences`](../../cli/reference/licences/) lists those of `bp` and of your server.
 - **Calls.** They are encrypted between your device and the server, not end to end as private messages are.
 - **Bots and AI apps.** Services can work in a workspace through a bot, and an AI app can act for you if you allow it. See [Extend BusyPeople](../../developers/overview/).
 

@@ -2,7 +2,7 @@
 title: Qu’est-ce que bp ?
 description: BusyPeople depuis un terminal, ce que vous pouvez y faire, et si c’est fait pour vous.
 sidebar: { order: 1 }
-translationOf: 'f1c870389a60'
+translationOf: '4937a81b0a98'
 ---
 
 `bp`, c’est BusyPeople sans fenêtre ni bouton : vous tapez ce que vous voulez, et la réponse s’affiche en dessous.
@@ -57,6 +57,7 @@ Vous n’avez pas plus de droits que dans l’application web : ce que vous ne p
 - **Langues :** français et anglais. `bp` prend la langue de votre système.
 - **Plusieurs espaces de travail**, de plusieurs instances, en même temps : voyez [Se connecter](../sign-in/#plusieurs-espaces-de-travail).
 - **Open source :** son code est [sur GitHub](https://github.com/busypeopleapp/cli), sous licence MIT.
+- **Licences tierces :** `bp licences` montre les paquets open source dont sont faits `bp` et le serveur de votre espace de travail. Tapez pour chercher, et appuyez sur Entrée pour lire la licence d’un paquet. `bp licences --cli` liste seulement ceux de `bp`, sans aucune connexion. Voyez [`bp licences`](../reference/licences/).
 
 ## Et ensuite ?
 

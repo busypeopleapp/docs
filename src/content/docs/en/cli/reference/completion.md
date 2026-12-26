@@ -3,7 +3,7 @@
 title: 'bp completion'
 description: 'Print the completion script of a shell (bash, zsh, fish, pwsh).'
 editUrl: false
-sidebar: { order: 38 }
+sidebar: { order: 39 }
 ---
 
 Print the completion script of a shell (bash, zsh, fish, pwsh).
