@@ -2,7 +2,7 @@
 title: Installer bp
 description: Installer bp sur Linux, Windows ou macOS, le garder à jour, et laisser la touche Tab finir vos commandes.
 sidebar: { order: 2 }
-translationOf: '8a7bcb2c3adc'
+translationOf: '79c12b970c16'
 ---
 
 Un **terminal** est la fenêtre où l’on tape des commandes : voyez [ce qu’est une ligne de commande](../what-is-bp/#quest-ce-quune-ligne-de-commande-). La façon d’installer `bp` dépend de votre ordinateur :
@@ -12,7 +12,7 @@ Un **terminal** est la fenêtre où l’on tape des commandes : voyez [ce qu’e
 | Debian ou Ubuntu | [Ajouter notre dépôt, puis installer avec `apt`](#debian-et-ubuntu)                   |
 | Fedora           | [Ajouter notre dépôt, puis installer avec `dnf`](#fedora)                             |
 | Windows          | [Télécharger un zip, et ranger `bp.exe` dans un dossier où Windows regarde](#windows) |
-| macOS            | [Télécharger une archive, et autoriser `bp`, que macOS peut bloquer](#macos)          |
+| macOS            | [Installer avec Homebrew](#macos), ou télécharger une archive                         |
 | Un autre Linux   | [Le compiler depuis ses sources](#le-compiler-depuis-ses-sources)                     |
 
 Sur Linux et macOS, `sudo` lance une commande en tant qu’administrateur de l’ordinateur : il demande votre mot de passe, et vous devez avoir le droit de l’utiliser.
@@ -88,7 +88,7 @@ sudo rm /etc/yum.repos.d/busypeople.repo
 
 ## Windows
 
-1. Sur la page de la [dernière version](https://github.com/busypeopleapp/cli/releases/latest), sous **Assets**, téléchargez le zip de votre processeur : le nom qui finit par `windows_amd64.zip` pour Intel et AMD, ou par `windows_arm64.zip` pour ARM.
+1. Téléchargez le zip de votre processeur : [Intel ou AMD](https://github.com/busypeopleapp/cli/releases/latest/download/bp_windows_amd64.zip), ou [ARM](https://github.com/busypeopleapp/cli/releases/latest/download/bp_windows_arm64.zip). Ces liens donnent toujours la dernière version.
 2. Extrayez le zip, et rangez `bp.exe` dans un dossier que vous garderez. Celui-ci convient bien, et cette commande le crée dans PowerShell :
 
     ```powershell
@@ -109,21 +109,39 @@ sudo rm /etc/yum.repos.d/busypeople.repo
 
 `bp.exe` est signé par BusyPeople. SmartScreen, la protection de Windows, peut quand même vous avertir, car il connaît mal un programme récent. [Vérifiez votre téléchargement](#vérifier-un-téléchargement) avant de continuer.
 
-**Pour le mettre à jour,** téléchargez le zip de la nouvelle version, et remplacez `bp.exe` par le nouveau.
+**Pour le mettre à jour,** téléchargez de nouveau le zip avec le même lien, et remplacez `bp.exe` par le nouveau.
 
 **Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis supprimez le dossier, et sa ligne dans **Path**.
 
 ## macOS
 
+Avec [Homebrew](https://brew.sh), une seule commande installe `bp`, son manuel et sa complétion :
+
+```sh
+brew install busypeopleapp/tap/bp
+```
+
+Vérifiez qu’il répond en donnant sa version :
+
+```sh
+bp version
+```
+
+**Pour le mettre à jour,** lancez `brew upgrade busypeopleapp/tap/bp`.
+
+**Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis lancez `brew uninstall busypeopleapp/tap/bp`.
+
+### Sans Homebrew
+
 `bp` n’est pas signé par Apple : macOS le bloque donc quand un navigateur l’a téléchargé. Vous vérifiez vous-même que le fichier vient de nous, puis vous l’autorisez.
 
-1. Sur la page de la [dernière version](https://github.com/busypeopleapp/cli/releases/latest), sous **Assets**, téléchargez l’archive de votre Mac : le nom qui finit par `darwin_arm64.tar.gz` pour une puce Apple (M1 et suivantes), ou par `darwin_amd64.tar.gz` pour Intel.
+1. Téléchargez l’archive de votre Mac : [puce Apple](https://github.com/busypeopleapp/cli/releases/latest/download/bp_darwin_arm64.tar.gz) (M1 et suivantes), ou [Intel](https://github.com/busypeopleapp/cli/releases/latest/download/bp_darwin_amd64.tar.gz). Ces liens donnent toujours la dernière version.
 2. [Vérifiez votre téléchargement](#vérifier-un-téléchargement). N’allez pas plus loin si la vérification échoue.
-3. Dans le terminal, entrez dans le dossier du téléchargement, et sortez `bp` de l’archive. Mettez ici le nom de votre fichier :
+3. Dans le terminal, entrez dans le dossier du téléchargement, et sortez `bp` de l’archive. Sur Intel, son nom a `amd64` à la place de `arm64` :
 
     ```sh
     cd ~/Downloads
-    tar -xzf bp_0.2.0_darwin_arm64.tar.gz bp
+    tar -xzf bp_darwin_arm64.tar.gz bp
     ```
 
 4. Autorisez-le :
@@ -147,21 +165,21 @@ sudo rm /etc/yum.repos.d/busypeople.repo
     bp version
     ```
 
-**Pour le mettre à jour,** faites de même avec l’archive de la nouvelle version : elle remplace l’ancienne.
+**Pour le mettre à jour,** recommencez : les liens donnent la nouvelle version, qui remplace l’ancienne.
 
 **Pour l’enlever,** [déconnectez-vous d’abord](#enlever-bp), puis lancez `sudo rm /usr/local/bin/bp`.
 
 ## Vérifier un téléchargement
 
-Pour Windows et macOS. Sur Debian, Ubuntu et Fedora, le système vérifie lui-même les paquets.
+Pour Windows, et pour macOS sans Homebrew. Homebrew, Debian, Ubuntu et Fedora vérifient eux-mêmes ce qu’ils installent.
 
 Chaque fichier d’une version a une **attestation** : la preuve qu’il a été fabriqué à partir du code de `bp`, par notre dépôt de code sur GitHub. La [ligne de commande de GitHub](https://cli.github.com), un autre programme à installer, la vérifie. Connectez-vous une fois à GitHub avec `gh auth login`, puis, dans le dossier du téléchargement, avec le nom de votre fichier :
 
 ```sh
-gh attestation verify bp_0.2.0_darwin_arm64.tar.gz --repo busypeopleapp/cli
+gh attestation verify bp_darwin_arm64.tar.gz --repo busypeopleapp/cli
 ```
 
-Une erreur veut dire qu’il ne faut pas utiliser le fichier : supprimez-le, et téléchargez-le de nouveau depuis la page des versions.
+Une erreur veut dire qu’il ne faut pas utiliser le fichier : supprimez-le, et téléchargez-le de nouveau.
 
 Sans la ligne de commande de GitHub, vous pouvez vérifier la signature de `checksums.txt` avec `gpg` : le [README de `bp`](https://github.com/busypeopleapp/cli#install), en anglais, donne les commandes.
 
@@ -198,13 +216,15 @@ La **complétion**, c’est quand vous tapez le début d’un mot, appuyez sur T
 
 Votre **shell** est le programme qui lit ce que vous tapez dans le terminal : en général zsh sur macOS, bash sur Linux, PowerShell sur Windows.
 
-Les paquets pour Debian, Ubuntu et Fedora installent la complétion de bash, zsh et fish. Il ne vous reste peut-être rien à faire :
+Homebrew et les paquets pour Debian, Ubuntu et Fedora installent la complétion de bash, zsh et fish. Il ne vous reste peut-être rien à faire :
 
 | Shell      | Avec un paquet                                                                      |
 | ---------- | ----------------------------------------------------------------------------------- |
 | bash, fish | Rien à faire. Pour bash, il faut aussi le paquet `bash-completion` de votre système |
 | zsh        | Rien à faire sur Fedora. Sur Debian et Ubuntu, suivez le tableau ci-dessous         |
 | PowerShell | Suivez le tableau ci-dessous                                                        |
+
+Avec Homebrew, elle marche une fois que [votre shell charge la complétion de Homebrew](https://docs.brew.sh/Shell-Completion), en anglais.
 
 Si vous avez installé `bp` autrement, mettez-la en place vous-même :
 
@@ -230,8 +250,8 @@ bp doctor
 
 - **Ce que Tab sait de votre espace de travail** est gardé une minute : ce qui vient d’être créé peut mettre ce temps à être proposé.
 - **Un bout de nom suffit :** dans zsh, bash et PowerShell, `bp docs show menu`, puis Tab, propose la page « Menu du midi », où qu’elle soit.
-- **Le manuel dans le terminal :** les paquets Linux installent aussi des pages de manuel. Tapez `man bp`, ou `man bp-tasks` pour une seule commande.
-- **Une nouvelle version** arrive dans les dépôts Linux quelques heures au plus après sa sortie.
+- **Le manuel dans le terminal :** Homebrew et les paquets Linux installent aussi des pages de manuel. Tapez `man bp`, ou `man bp-tasks` pour une seule commande.
+- **Une nouvelle version** arrive dans Homebrew et les dépôts Linux quelques heures au plus après sa sortie.
 - **Processeurs :** chaque version existe pour Intel ou AMD (amd64) et pour ARM (arm64).
 
 ## Enlever bp
@@ -258,9 +278,9 @@ Enlevez ensuite le programme, selon la façon dont vous l’avez installé : [De
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **command not found: bp**, juste après l’installation | Ouvrez un nouveau terminal                                                                                                                                  |
 | La même chose, sur Windows                            | Le dossier de `bp.exe` n’est pas dans votre **Path** : voyez l’étape 3 de [Windows](#windows)                                                               |
-| La même chose, sur macOS                              | `bp` n’est pas dans `/usr/local/bin` : voyez l’étape 5 de [macOS](#macos)                                                                                   |
+| La même chose, sur macOS                              | `bp` n’est pas dans `/usr/local/bin` : voyez l’étape 5 de [macOS sans Homebrew](#sans-homebrew)                                                             |
 | La même chose, compilé depuis ses sources             | Go range les programmes dans le dossier `go/bin` de votre dossier personnel. Ajoutez `export PATH="$PATH:$(go env GOPATH)/bin"` à `~/.zshrc` ou `~/.bashrc` |
-| macOS refuse d’ouvrir `bp`                            | Il est encore bloqué : voyez les étapes 2 et 4 de [macOS](#macos)                                                                                           |
+| macOS refuse d’ouvrir `bp`                            | Il est encore bloqué : voyez les étapes 2 et 4 de [macOS sans Homebrew](#sans-homebrew)                                                                     |
 | Tab ne propose rien dans zsh, sur Debian ou Ubuntu    | zsh ne regarde pas dans le dossier où le paquet range la complétion : [mettez-la en place vous-même](#laisser-tab-finir-vos-commandes)                      |
 
 ## Et ensuite ?

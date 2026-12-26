@@ -46,6 +46,7 @@ Every command of `bp`, with a page for each: how to type it, and its flags. `bp 
 | [`bp api`](./api/)                                   | Call any route of the API                                                                                             |
 | [`bp doctor`](./doctor/)                             | Check the setup of bp: config, sessions, servers, completion, terminal, editor                                        |
 | [`bp skill`](./skill/), `sk`                         | Install the `bp skill` for coding agents (Claude Code, Codex, Cursor...)                                              |
+| [`bp licences`](./licences/), `licenses`             | The packages BusyPeople is made with, and their licenses                                                              |
 | [`bp completion`](./completion/)                     | Print the completion script of a shell (bash, zsh, fish, pwsh)                                                        |
 
 ## Flags of every command

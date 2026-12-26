@@ -13,70 +13,116 @@ The desktop app shows BusyPeople in its own window, outside your browser, with a
 - **The address of your workspace**, such as `acme.example.com`: see [how to find it](../../start/workspaces/#find-your-address).
 - **A computer that can run it:**
 
-| Your computer | What it needs                                                                  | The file to download                                  |
-| ------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| Mac           | macOS 13 or later, Intel or Apple silicon                                      | The one ending in `.dmg`                              |
-| Windows       | Windows 10 or later, on an Intel or AMD processor (64-bit); not on ARM for now | The one ending in `-setup.exe`                        |
-| Linux         | An Intel, AMD or ARM processor (64-bit)                                        | An `.AppImage`, `.deb` or `.rpm`: see [Linux](#linux) |
-
-Every file is on the [releases page](https://github.com/busypeopleapp/desktop/releases). Take the newest release whose name starts with "BusyPeople", and open **Assets** under it. The release named "Updates" is for the app itself: there is nothing to install in it.
+| Your computer | What it needs                                                                  |
+| ------------- | ------------------------------------------------------------------------------ |
+| Mac           | macOS 13 or later, Intel or Apple silicon                                      |
+| Windows       | Windows 10 or later, on an Intel or AMD processor (64-bit); not on ARM for now |
+| Linux         | An Intel, AMD or ARM processor (64-bit)                                        |
 
 ## Install it
 
+| Your computer        | How to install the app                                                   |
+| -------------------- | ------------------------------------------------------------------------ |
+| Mac                  | [With Homebrew](#with-homebrew), or [with a download](#without-homebrew) |
+| Windows              | [With the installer](#windows)                                           |
+| Ubuntu, Debian       | [With `apt`](#ubuntu-and-debian)                                         |
+| Fedora               | [With `dnf`](#fedora)                                                    |
+| Another Linux system | [With the AppImage](#another-system)                                     |
+
+The download links of this page always give the latest version. Older ones are on the [releases page](https://github.com/busypeopleapp/desktop/releases), under **Assets**.
+
 ### macOS
 
-The app isn't notarized by Apple yet, so macOS blocks it the first time. You allow it once.
+The app isn't notarized by Apple yet, so macOS blocks it until you allow it.
 
-1. Open the `.dmg` file, and drag BusyPeople to **Applications**.
-2. Open BusyPeople from your applications. macOS says that it can't open it: close the message.
-3. Open **System Settings**, then **Privacy & Security**, and click **Open Anyway** next to BusyPeople.
+#### With Homebrew
 
-You prefer the terminal? In place of steps 2 and 3, this command removes the mark that macOS puts on downloaded files:
+1. With [Homebrew](https://brew.sh), install the app from the terminal:
 
-```sh
-xattr -dr com.apple.quarantine /Applications/BusyPeople.app
-```
+    ```sh
+    brew install --cask busypeopleapp/tap/desktop
+    ```
+
+    You installed the app from the `.dmg` before? Quit it, then add `--force` to this command. Your workspaces stay.
+
+2. Allow it, by removing the mark that macOS puts on downloaded files:
+
+    ```sh
+    xattr -dr com.apple.quarantine /Applications/BusyPeople.app
+    ```
+
+3. Open BusyPeople from your applications.
+
+#### Without Homebrew
+
+1. Download [BusyPeople for macOS](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople.dmg).
+2. Open `BusyPeople.dmg`, and drag BusyPeople to **Applications**.
+3. Open BusyPeople from your applications. macOS says that it can't open it: close the message.
+4. Open **System Settings**, then **Privacy & Security**, and click **Open Anyway** next to BusyPeople.
 
 > [!WARNING]
-> Both ways skip a check of macOS. Do it only with a file from the [releases page](https://github.com/busypeopleapp/desktop/releases). To be sure of it, [check your download](#check-a-download) first.
+> Both ways skip a check of macOS. Do it only with the app installed by Homebrew, which compares the file with its checksum, or with a file from the links of this page. To be sure of that file, [check your download](#check-a-download) first.
 
 ### Windows
 
-1. Open the file ending in `-setup.exe`.
-2. Follow the installer. It installs the app for you only, so it doesn't need an administrator.
+1. Download [BusyPeople for Windows](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-setup.exe).
+2. Open `BusyPeople-setup.exe`, and follow the installer. It installs the app for you only, so it doesn't need an administrator.
 3. Open BusyPeople from the Start menu or the desktop.
 
 The installer is signed by BusyPeople. SmartScreen, the protection of Windows, can still warn you, because it doesn't know a new program well. [Check your download](#check-a-download) before you go ahead.
 
 ### Linux
 
-Choose the file for your system. Its name also says the processor: `amd64` or `x86_64` for Intel and AMD, `arm64` or `aarch64` for ARM.
+On Ubuntu, Debian and Fedora, you add our **repository** once: the address where your system finds the app and its new versions. The app is then updated with everything else. It is the same repository as the one of [`bp`](../../cli/install/): if you have it already, go to step 2.
 
-| File        | For                               | New versions                      |
-| ----------- | --------------------------------- | --------------------------------- |
-| `.AppImage` | One file to run, not installed    | The app updates itself            |
-| `.deb`      | Ubuntu 24.04, Debian 13, or later | You download and install each one |
-| `.rpm`      | Fedora                            | You download and install each one |
+#### Ubuntu and Debian
 
-In a terminal, go into the folder of the download, then run the commands for your file, with its own name in place of the one here.
+For Ubuntu 24.04, Debian 13, or later.
 
-For the AppImage, allow the file to run, then start it:
+1. Add the repository, and the key that lets your system check that the packages come from us:
+
+    ```sh
+    sudo install -d /etc/apt/keyrings
+    sudo curl -fsSL -o /etc/apt/keyrings/busypeople.asc https://packages.busypeople.app/busypeople.asc
+    sudo curl -fsSL -o /etc/apt/sources.list.d/busypeople.sources https://packages.busypeople.app/deb/busypeople.sources
+    ```
+
+    `curl` isn't found? Install it with `sudo apt install curl`, then start again.
+
+2. Install the app:
+
+    ```sh
+    sudo apt update
+    sudo apt install busypeople
+    ```
+
+3. Open BusyPeople from your applications.
+
+#### Fedora
+
+1. Add the repository:
+
+    ```sh
+    sudo curl -fsSL -o /etc/yum.repos.d/busypeople.repo https://packages.busypeople.app/rpm/busypeople.repo
+    ```
+
+2. Install the app:
+
+    ```sh
+    sudo dnf install BusyPeople
+    ```
+
+    The first time, `dnf` asks whether to import our key. Its fingerprint must be `704F 9F52 8724 A6DC EF9E 1635 D7BD 9652 A5F8 29CE`.
+
+3. Open BusyPeople from your applications.
+
+#### Another system
+
+Take the AppImage, one file to run without installing it, which updates itself: [for Intel and AMD](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-amd64.AppImage), or [for ARM](https://github.com/busypeopleapp/desktop/releases/download/updates/BusyPeople-linux-arm64.AppImage). In a terminal, go into the folder of the download, allow the file to run, then start it. On ARM, its name has `arm64` in place of `amd64`:
 
 ```sh
 chmod +x BusyPeople-linux-amd64.AppImage
 ./BusyPeople-linux-amd64.AppImage
-```
-
-For the `.deb`:
-
-```sh
-sudo apt install ./BusyPeople-1.2.3-linux-amd64.deb
-```
-
-For the `.rpm`:
-
-```sh
-sudo dnf install ./BusyPeople-1.2.3-linux-x86_64.rpm
 ```
 
 ## Add your workspace
@@ -103,18 +149,26 @@ The app looks for a new version when it starts, then every six hours, and downlo
 
 To look for a new version yourself, click **Check for updates…** in this menu.
 
+**With Homebrew,** the app updates itself in the same way. This command updates it too, when Homebrew has a newer version than yours:
+
+```sh
+brew upgrade --cask busypeopleapp/tap/desktop
+```
+
+After it, [allow the app again](#with-homebrew) with the `xattr` command.
+
 > [!NOTE]
-> On Linux, only the AppImage updates itself. With the `.deb` or the `.rpm`, the menu has none of this: download the new file from the [releases page](https://github.com/busypeopleapp/desktop/releases), and install it over the old one.
+> On Linux, only the AppImage updates itself. Installed with `apt` or `dnf`, the menu has none of this: the app is updated with your system. For the app alone, run `sudo apt update`, then `sudo apt install --only-upgrade busypeople`, or, on Fedora, `sudo dnf upgrade BusyPeople`. You installed a `.deb` or a `.rpm` that you downloaded? [Add the repository](#linux) to get the next versions.
 
 ## Check a download
 
 Each file of a release has an **attestation**: a proof that it was built from the code of the app, by our repository on GitHub. The [GitHub CLI](https://cli.github.com), another program to install, checks it. Sign in to GitHub once with `gh auth login`, then, in the folder of the download, with the name of your file:
 
 ```sh
-gh attestation verify BusyPeople-1.2.3.dmg --repo busypeopleapp/desktop
+gh attestation verify BusyPeople.dmg --repo busypeopleapp/desktop
 ```
 
-An error means that you must not use the file: delete it, and download it again from the releases page.
+An error means that you must not use the file: delete it, and [download it again](#install-it).
 
 ## Go further
 
@@ -124,15 +178,17 @@ An error means that you must not use the file: delete it, and download it again 
 - **To go from one workspace to another with the keyboard,** press `⌘` and its number on macOS, `Ctrl` and its number on Windows and Linux: `1` for the first in the column, up to `9`.
 - **To arrange your workspaces,** click **Manage workspaces**. You can change their order, their initials and their color there and, with several workspaces, choose next to **At startup** the one that opens first.
 - **Links to your workspace** can open in the app rather than in the browser: see [Choose the look, the language and the time zone](../../account/look-and-language/#go-further).
+- **To see the open source packages that the app and your server are made with,** and their licenses, click **Settings**, then **Licenses**. On macOS, **Third-party licenses** in the **Help** menu opens the same page, or a text file with the licenses of the app when you aren't signed in.
 
 ## Remove it
 
 First sign out of each workspace, in **Manage workspaces**, then quit the app.
 
 - **macOS:** drag BusyPeople from the Applications folder to the Trash.
+- **macOS, with Homebrew:** run `brew uninstall --cask busypeopleapp/tap/desktop`.
 - **Windows:** uninstall BusyPeople in the settings of Windows, with your other apps.
-- **Linux, with the `.deb`:** run `sudo apt remove busypeople`.
-- **Linux, with the `.rpm`:** run `sudo dnf remove BusyPeople`.
+- **Ubuntu and Debian:** run `sudo apt remove busypeople`.
+- **Fedora:** run `sudo dnf remove BusyPeople`.
 - **Linux, with the AppImage:** delete the file.
 
 ## It doesn't work
@@ -144,7 +200,7 @@ First sign out of each workspace, in **Manage workspaces**, then quit the app.
 | Nothing happens after the browser                                  | In the browser, click **Open BusyPeople again**. Or, in the app, click **Open the browser again**.         |
 | **The sign-in was refused or took too long.**                      | Start again from the app.                                                                                  |
 | **Couldn't check for updates**                                     | Tick **Receive beta updates** if it isn't: there are only betas for now. Otherwise, check your connection. |
-| The menu has no **Receive beta updates**                           | You installed the `.deb` or the `.rpm`: [install the new version yourself](#get-the-next-versions).        |
+| The menu has no **Receive beta updates**                           | You installed the app with `apt` or `dnf`: [it is updated with your system](#get-the-next-versions).       |
 | **This workspace needs a newer version of BusyPeople.**            | [Get the new version](#get-the-next-versions).                                                             |
 | **BusyPeople can't use your camera**, or your microphone, on macOS | Click **Open System Settings**, turn on BusyPeople, then try again.                                        |
 | **BusyPeople can't share your screen**, on macOS                   | Click **Open System Settings**, turn on BusyPeople, then quit the app and open it again.                   |

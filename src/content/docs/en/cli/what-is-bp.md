@@ -54,6 +54,7 @@ You can do no more than in the web app: what you can't see or change there stays
 - **Languages:** English and French. `bp` takes the language of your system.
 - **Several workspaces**, of several instances, at the same time: see [Sign in](../sign-in/#several-workspaces).
 - **Open source:** its code is [on GitHub](https://github.com/busypeopleapp/cli), under the MIT license.
+- **Third-party licenses:** `bp licences` shows the open source packages that `bp` and the server of your workspace are made with. Type to search, and press Enter to read the license of a package. `bp licences --cli` lists only those of `bp`, without any connection. See [`bp licences`](../reference/licences/).
 
 ## Where to go next
 

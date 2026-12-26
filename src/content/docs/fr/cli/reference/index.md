@@ -4,7 +4,7 @@ title: 'Toutes les commandes'
 description: 'Toutes les commandes de bp, l’application de BusyPeople en ligne de commande, et les options qu’elles acceptent toutes.'
 editUrl: false
 sidebar: { order: 1 }
-translationOf: '517fb140d997'
+translationOf: 'f79b35a3b74a'
 ---
 
 Toutes les commandes de `bp`, avec une page pour chacune : comment la taper, et ses options. `bp <commande> --help` dit la même chose dans votre terminal, pour la version que vous avez.
@@ -47,6 +47,7 @@ Toutes les commandes de `bp`, avec une page pour chacune : comment la taper, et 
 | [`bp api`](./api/)                                   | Appeler n’importe quelle route de l’API                                                                                                      |
 | [`bp doctor`](./doctor/)                             | Vérifier l’installation de bp : configuration, sessions, serveurs, complétion, terminal, éditeur                                             |
 | [`bp skill`](./skill/), `sk`                         | Installer la skill bp pour les agents de code (Claude Code, Codex, Cursor...)                                                                |
+| [`bp licences`](./licences/), `licenses`             | Les paquets dont BusyPeople est fait, et leurs licences                                                                                      |
 | [`bp completion`](./completion/)                     | Afficher le script de complétion d’un shell (bash, zsh, fish, pwsh)                                                                          |
 
 ## Options de toutes les commandes

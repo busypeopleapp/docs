@@ -3,7 +3,7 @@
 title: 'bp completion'
 description: 'Afficher le script de complétion d’un shell (bash, zsh, fish, pwsh).'
 editUrl: false
-sidebar: { order: 38 }
+sidebar: { order: 39 }
 translationOf: '41657c25ec46'
 ---
 

@@ -2,7 +2,7 @@
 title: Qu’est-ce que BusyPeople ?
 description: Ce qu’est BusyPeople, ce que vous pouvez en faire et ce qu’il vous faut pour commencer, expliqué depuis le début.
 sidebar: { order: 1 }
-translationOf: '01eb7db678f9'
+translationOf: 'e3454ba79665'
 ---
 
 BusyPeople est un lieu sur le web où une équipe travaille ensemble. Ses projets, ses documents, ses conversations, ses appels et son agenda sont dans la même application, au lieu d’un outil pour chacun.
@@ -85,6 +85,7 @@ Peut-être pas. Les administrateurs peuvent désactiver certaines fonctions, com
 ## Aller plus loin
 
 - **Licence.** Le code est sous licence MIT : vous pouvez l’utiliser, l’héberger, le modifier et y contribuer, sur [GitHub](https://github.com/busypeopleapp).
+- **Licences tierces.** BusyPeople est fait avec des paquets open source : des morceaux de logiciel écrits par d’autres, chacun sous sa propre licence. Pour les voir, cliquez sur **Paramètres**, puis sur **Licences**, dans l’application web ou l’application pour ordinateur. La page liste les paquets de l’application que vous utilisez et de votre serveur, avec leur version et leur licence. Cherchez un paquet ou une licence, filtrez par licence, ou cliquez sur un paquet pour lire le texte complet. Dans un terminal, [`bp licences`](../../cli/reference/licences/) liste ceux de `bp` et de votre serveur.
 - **Appels.** Ils sont chiffrés entre votre appareil et le serveur, et non de bout en bout comme les messages privés.
 - **Bots et applications d’IA.** Des services peuvent travailler dans un espace de travail par l’intermédiaire d’un bot, et une application d’IA peut agir pour vous si vous l’autorisez. Voyez [Étendre BusyPeople](../../developers/overview/).
 
