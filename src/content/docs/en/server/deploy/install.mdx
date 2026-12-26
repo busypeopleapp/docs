@@ -23,11 +23,6 @@ You need:
 - [Docker Engine](https://docs.docker.com/engine/install/) with its Compose plugin;
 - a domain whose DNS records you can change. On this page, it's `example.com`, and the server's address is `203.0.113.10`.
 
-{/* TODO(arm64): remove this note once a release publishes linux/arm64 images. */}
-
-> [!IMPORTANT]
-> The images are for `amd64` processors (Intel and AMD). They don't run on an ARM server or a Raspberry Pi.
-
 BusyPeople uses several addresses of your domain:
 
 | Address             | What for                                                  |
@@ -304,7 +299,7 @@ The last command answers with a status. `yellow` is normal for now: there is no 
 
 ## 5. Add a place for the files
 
-1. Open `https://admin.example.com`, and sign in. The first visit to a workspace takes a few seconds, while Caddy gets its certificate.
+1. Open `https://admin.example.com`, and sign in.
 2. Click **Instance** <Server />, then **Storages** <Database />.
 3. Click **Create** <Plus />. In **Storage type**, choose **Local filesystem**.
 4. Give it a **Name**, and write `/files` in **Root path**.
@@ -317,7 +312,7 @@ You would rather keep the files in an S3 storage? Decide now, because a workspac
 
 ## 6. Open your workspace
 
-Open its address, such as `https://acme.example.com`. You're home: send a message in **#General**, add a file, start a call.
+Open its address, such as `https://acme.example.com`. The first visit takes a few seconds, while Caddy gets its certificate. You're home: send a message in **#General**, add a file, start a call.
 
 Then:
 

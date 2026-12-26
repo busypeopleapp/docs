@@ -205,10 +205,9 @@ env_value() { read_as_root sed -n "s/^$1=//p" "$DIR/.env"; }
 
 check_server() {
 	[ "$(uname -s)" = Linux ] || problem "this script only works on Linux. BusyPeople also runs on other systems: see ${DOCS}#go-further"
-	# TODO(arm64): accept aarch64 once a release publishes linux/arm64 images.
 	case $(uname -m) in
-	x86_64 | amd64) ;;
-	*) problem "the images are for amd64 processors, and this one is $(uname -m)" ;;
+	x86_64 | amd64 | aarch64 | arm64) ;;
+	*) problem "the images are for 64-bit Intel, AMD and ARM processors (amd64 and arm64), and this one is $(uname -m)" ;;
 	esac
 
 	if [ "$(id -u)" != 0 ]; then
