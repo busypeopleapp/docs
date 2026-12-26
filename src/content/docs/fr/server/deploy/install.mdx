@@ -2,7 +2,7 @@
 title: Installer BusyPeople sur votre serveur
 description: Toute l’installation avec un domaine et Docker, étape par étape, puis les sauvegardes, les mises à jour et les autres configurations.
 sidebar: { order: 1 }
-translationOf: '743415306b6f'
+translationOf: 'cf6236ed3c19'
 ---
 
 import Server from '@lucide/astro/icons/server';
@@ -23,11 +23,6 @@ Il vous faut :
 - un serveur Linux avec une adresse IPv4 publique, dont les ports 80 et 443 sont libres ;
 - [Docker Engine](https://docs.docker.com/engine/install/) avec son module Compose ;
 - un domaine dont vous pouvez modifier les enregistrements DNS. Dans cette page, c’est `example.com`, et l’adresse du serveur est `203.0.113.10`.
-
-{/* TODO(arm64): remove this note once a release publishes linux/arm64 images. */}
-
-> [!IMPORTANT]
-> Les images sont faites pour les processeurs `amd64` (Intel et AMD). Elles ne fonctionnent pas sur un serveur ARM ni sur un Raspberry Pi.
 
 BusyPeople utilise plusieurs adresses de votre domaine :
 
@@ -305,7 +300,7 @@ La dernière commande répond par un état. `yellow` est normal pour l’instant
 
 ## 5. Ajouter une place pour les fichiers
 
-1. Ouvrez `https://admin.example.com`, et connectez-vous. La première visite d’un espace de travail prend quelques secondes, le temps que Caddy obtienne son certificat.
+1. Ouvrez `https://admin.example.com`, et connectez-vous.
 2. Cliquez sur **Instance** <Server />, puis sur **Stockages** <Database />.
 3. Cliquez sur **Créer** <Plus />. Dans **Type de stockage**, choisissez **Système de fichiers local**.
 4. Donnez-lui un **Nom**, et écrivez `/files` dans **Chemin racine**.
@@ -318,7 +313,7 @@ Vous préférez garder les fichiers dans un stockage S3 ? Décidez-le maintenant
 
 ## 6. Ouvrir votre espace de travail
 
-Ouvrez son adresse, comme `https://acme.example.com`. Vous êtes chez vous : envoyez un message dans **#General**, ajoutez un fichier, lancez un appel.
+Ouvrez son adresse, comme `https://acme.example.com`. La première visite prend quelques secondes, le temps que Caddy obtienne son certificat. Vous êtes chez vous : envoyez un message dans **#General**, ajoutez un fichier, lancez un appel.
 
 Ensuite :
 
