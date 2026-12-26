@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Docs
 
 #### content
+- get the certificates of api and admin at install (#16) ([b138870](https://github.com/busypeopleapp/docs/commit/b138870bab900d2ba33421b9974fb892178181e9))
 - explain how to install BusyPeople on one server (#15) ([50a41f1](https://github.com/busypeopleapp/docs/commit/50a41f14e0afc512335b6914af386a64e00e8cf2))
 
 
