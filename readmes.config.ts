@@ -91,6 +91,7 @@ export default {
                 'db/**',
                 // The site has its own guide, server/deploy/install, which links to it.
                 'deployments/compose/README.md',
+                'deployments/licenses/**',
                 'internal/**',
                 'locales/**',
                 'pkg/config/**',
@@ -117,7 +118,7 @@ export default {
                     description:
                         'Run the web app next to the server, with its domains and certificates.',
                     order: 3,
-                    omit: ['Building the image locally', 'The CI runner'],
+                    omit: ['Building the image locally'],
                 },
             ],
             ignore: ['README.md', 'packages/**'],
