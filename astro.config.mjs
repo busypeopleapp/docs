@@ -8,6 +8,13 @@ const organization = 'https://github.com/busypeopleapp';
 export default defineConfig({
     site: process.env.SITE_URL ?? 'https://docs.busypeople.app',
     trailingSlash: 'always',
+    // Pages that moved: other sites and bookmarks still have the old address.
+    redirects: Object.fromEntries(
+        ['en', 'fr'].map((language) => [
+            `/${language}/server/deploy/docker-compose/`,
+            `/${language}/server/deploy/install/`,
+        ]),
+    ),
     integrations: [
         // Before Starlight, which would take the diagrams for code blocks.
         mermaid({ autoTheme: true, enableLog: false }),

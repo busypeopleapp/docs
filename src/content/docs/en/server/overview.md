@@ -32,9 +32,8 @@ flowchart LR
 
 ## Deploy, step by step
 
-1. [Deploy the server](../deploy/docker-compose/) with Docker Compose, on a Linux host.
-2. [Deploy the web app](../deploy/web-app/), with its domains and certificates.
-3. For more calls, [run the SFU on its own](../../instance/add-an-sfu/). Not sure you need it? See [Choose how calls run](../../instance/how-calls-run/).
-4. If some members can't join calls, [add a TURN server](../../instance/add-a-turn-server/).
+1. [Install BusyPeople on your server](../deploy/install/): everything on one server, with a domain and Docker.
+2. For more calls, [run the SFU on its own](../../instance/add-an-sfu/). Not sure you need it? See [Choose how calls run](../../instance/how-calls-run/).
+3. If some members can't join calls, [add a TURN server](../../instance/add-a-turn-server/).
 
 The server runs? The rest is done in the browser: see [Look after an instance](../../instance/look-after-an-instance/).

@@ -1,7 +1,7 @@
 ---
 title: Le fonctionnement du serveur
 description: Les éléments d’une instance de BusyPeople, et dans quel ordre les déployer.
-translationOf: '0f3d983348f6'
+translationOf: 'f61f82af6658'
 ---
 
 Une instance se compose de quelques éléments, que vous pouvez faire tourner sur une seule machine Linux :
@@ -33,9 +33,8 @@ flowchart LR
 
 ## Déployer, étape par étape
 
-1. [Déployez le serveur](../deploy/docker-compose/) avec Docker Compose, sur une machine Linux.
-2. [Déployez l’application web](../deploy/web-app/), avec ses domaines et ses certificats.
-3. Pour davantage d’appels, [faites tourner le SFU à part](../../instance/add-an-sfu/). Vous n’êtes pas sûr d’en avoir besoin ? Voyez [Choisir comment fonctionnent les appels](../../instance/how-calls-run/).
-4. Si des membres n’arrivent pas à rejoindre les appels, [ajoutez un serveur TURN](../../instance/add-a-turn-server/).
+1. [Installez BusyPeople sur votre serveur](../deploy/install/) : tout sur un seul serveur, avec un domaine et Docker.
+2. Pour davantage d’appels, [faites tourner le SFU à part](../../instance/add-an-sfu/). Vous n’êtes pas sûr d’en avoir besoin ? Voyez [Choisir comment fonctionnent les appels](../../instance/how-calls-run/).
+3. Si des membres n’arrivent pas à rejoindre les appels, [ajoutez un serveur TURN](../../instance/add-a-turn-server/).
 
 Le serveur tourne ? Le reste se fait dans le navigateur : voyez [S’occuper d’une instance](../../instance/look-after-an-instance/).
