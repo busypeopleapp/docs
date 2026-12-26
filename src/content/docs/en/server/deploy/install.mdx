@@ -1,0 +1,563 @@
+---
+title: Install BusyPeople on your server
+description: The whole installation with one domain and Docker, step by step, then backups, upgrades and other setups.
+sidebar: { order: 1 }
+---
+
+import Server from '@lucide/astro/icons/server';
+import Database from '@lucide/astro/icons/database';
+import Plus from '@lucide/astro/icons/plus';
+import Flask from '@lucide/astro/icons/flask-conical';
+
+At the end of this page, BusyPeople runs on your own server, with HTTPS, files, live updates and video calls. You need a domain and Docker, nothing else: emails and S3 storage can come later.
+
+BusyPeople doesn't need Docker: this page uses it because it's the shortest way. It also runs on Kubernetes, or as plain programs: see [Without Docker](#without-docker).
+
+Your setup is different? Read the steps first, then [behind an existing nginx](#behind-an-existing-nginx), [with a wildcard certificate](#with-a-wildcard-certificate) or [on your computer, to try it](#on-your-computer-to-try-it).
+
+## Before you start
+
+You need:
+
+- a Linux server with a public IPv4 address, whose ports 80 and 443 are free;
+- [Docker Engine](https://docs.docker.com/engine/install/) with its Compose plugin;
+- a domain whose DNS records you can change. On this page, it's `example.com`, and the server's address is `203.0.113.10`.
+
+{/* TODO(arm64): remove this note once a release publishes linux/arm64 images. */}
+
+> [!IMPORTANT]
+> The images are for `amd64` processors (Intel and AMD). They don't run on an ARM server or a Raspberry Pi.
+
+BusyPeople uses several addresses of your domain:
+
+| Address             | What for                                                  |
+| ------------------- | --------------------------------------------------------- |
+| `admin.example.com` | The administration of the instance                        |
+| `acme.example.com`  | A workspace. Each one has its own address                 |
+| `api.example.com`   | The server, for the apps                                  |
+| `example.com`       | The keys of [encrypted](../../../chats/encryption/) chats |
+
+## Let a script do it
+
+If you prefer, a script does steps 2 to 4 for you. It installs Docker, `curl` and `openssl` if they are missing, writes the three files, makes the secrets and starts everything. Do [step 1](#1-prepare-the-domain-and-the-ports) first, then download it:
+
+```sh
+curl -fsSL https://get.busypeople.app -o install.sh
+```
+
+| Command                   | What it does                                                     |
+| ------------------------- | ---------------------------------------------------------------- |
+| `sh install.sh --dry-run` | Shows all it would do, files included, and changes nothing       |
+| `sh install.sh --confirm` | Shows each step, and asks you before doing it                    |
+| `sh install.sh`           | Asks for your domain, your email and your address, then installs |
+| `sh install.sh --help`    | Lists the options, such as `--domain` or `--dir`                 |
+
+It only works on Linux. It asks for the `sudo` password if you aren't `root`. It installs Docker with [the script Docker publishes](https://docs.docker.com/engine/install/ubuntu/#install-using-the-convenience-script), and never replaces a file that exists. If it stops on the way, run it again: it resumes.
+
+Then continue with [step 5](#5-add-a-place-for-the-files). The setups at the end of this page, such as an existing nginx, are done by hand.
+
+## 1. Prepare the domain and the ports
+
+1. At your DNS provider, create two `A` records to the address of your server: `example.com` and `*.example.com`.
+2. Open these ports to the internet, on the server and in the firewall in front of it:
+
+    | Port                   | What for                                            |
+    | ---------------------- | --------------------------------------------------- |
+    | `80` TCP               | Getting the certificates, sending visitors to HTTPS |
+    | `443` TCP and UDP      | The pages and the API, in HTTPS                     |
+    | `50000` to `50099` UDP | The sound and the picture of calls                  |
+
+> [!NOTE]
+> The ports that Docker publishes go around `ufw`. The file below only publishes the ports of this table.
+
+## 2. Write the three files
+
+Create a folder, such as `/opt/busypeople`, and put these three files in it.
+
+{/* TODO(compose example): once a release of the server ships a Compose example with the web app, download its files here instead of pasting them. */}
+
+`compose.yaml` describes the programs to run. Copy it as it is:
+
+```yaml title="compose.yaml"
+# BusyPeople on one host, with only a domain and Docker.
+name: busypeople
+x-server: &server
+    image: ghcr.io/busypeopleapp/server:${SERVER_VERSION}
+    environment:
+        REST_PUBLIC_URL: https://api.${DOMAIN}
+        CORS_ORIGINS: https://${DOMAIN},https://*.${DOMAIN}
+        REST_TRUSTED_PROXIES: 172.30.0.0/24
+        REST_RATELIMIT_ENABLED: 'true'
+        LOG_PRODUCTION: 'true'
+        SETTINGS_KEY: ${SETTINGS_KEY}
+        DB_READ_DSN: host=postgres user=busypeople password=${POSTGRES_PASSWORD} dbname=busypeople sslmode=disable TimeZone=UTC
+        DB_WRITE_DSN: host=postgres user=busypeople password=${POSTGRES_PASSWORD} dbname=busypeople sslmode=disable TimeZone=UTC
+        RABBIT_SERVERS: amqp://busypeople:${RABBITMQ_PASSWORD}@rabbitmq:5672
+        REDIS_ENABLED: 'true'
+        REDIS_ADDRESS: valkey:6379
+        SFU_EMBEDDED: 'true'
+        SFU_UDP_PORT_MIN: 50000
+        SFU_UDP_PORT_MAX: 50099
+        SFU_PUBLIC_IPS: ${PUBLIC_IP}
+services:
+    migrate:
+        <<: *server
+        entrypoint: ['/app/goose', '-dir', '/app/migrations', 'up']
+        environment:
+            GOOSE_DRIVER: postgres
+            GOOSE_DBSTRING: postgres://busypeople:${POSTGRES_PASSWORD}@postgres:5432/busypeople?sslmode=disable
+        depends_on:
+            postgres: { condition: service_healthy }
+    server:
+        <<: *server
+        restart: unless-stopped
+        depends_on:
+            migrate: { condition: service_completed_successfully }
+            files-owner: { condition: service_completed_successfully }
+            rabbitmq: { condition: service_healthy }
+            valkey: { condition: service_started }
+        ports: ['50000-50099:50000-50099/udp']
+        volumes: ['files:/files']
+    # The server runs as user 10001: give it the volume of the files.
+    files-owner:
+        image: valkey/valkey:9-alpine
+        user: root
+        entrypoint: ['chown', '10001:10001', '/files']
+        volumes: ['files:/files']
+    valkey:
+        image: valkey/valkey:9-alpine
+        restart: unless-stopped
+        volumes: ['valkey:/data']
+    web:
+        image: ghcr.io/busypeopleapp/web:${WEB_VERSION}
+        restart: unless-stopped
+        environment:
+            BUSYPEOPLE_API_URL: https://api.${DOMAIN}
+            BUSYPEOPLE_APP_DOMAIN: ${DOMAIN}
+    caddy:
+        image: caddy:2
+        restart: unless-stopped
+        ports: ['80:80', '443:443', '443:443/udp']
+        environment:
+            DOMAIN: ${DOMAIN}
+            ACME_EMAIL: ${ACME_EMAIL}
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy:/data
+    postgres:
+        image: postgres:18-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: busypeople
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+        volumes: ['postgres:/var/lib/postgresql']
+        healthcheck:
+            {
+                test:
+                    [
+                        'CMD',
+                        'pg_isready',
+                        '-U',
+                        'busypeople',
+                        '-h',
+                        '127.0.0.1',
+                    ],
+                interval: 2s,
+                retries: 30,
+            }
+    rabbitmq:
+        image: rabbitmq:4-alpine
+        restart: unless-stopped
+        environment:
+            RABBITMQ_DEFAULT_USER: busypeople
+            RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+        volumes: ['rabbitmq:/var/lib/rabbitmq']
+        healthcheck:
+            {
+                test:
+                    [
+                        'CMD',
+                        'rabbitmq-diagnostics',
+                        '-q',
+                        'check_port_connectivity',
+                    ],
+                interval: 5s,
+                retries: 20,
+            }
+networks:
+    default:
+        ipam: { config: [{ subnet: 172.30.0.0/24 }] }
+volumes: { files: {}, valkey: {}, caddy: {}, postgres: {}, rabbitmq: {} }
+```
+
+`Caddyfile` configures [Caddy](https://caddyserver.com), which receives the visitors and gets the certificates. Copy it as it is too:
+
+```caddyfile title="Caddyfile"
+{
+	email {$ACME_EMAIL}
+	on_demand_tls {
+		ask http://127.0.0.1:9180/
+	}
+}
+
+# Allows a certificate for admin, api, and a workspace that exists, nothing else.
+http://127.0.0.1:9180 {
+	@fixed vars {query.domain} admin.{$DOMAIN} api.{$DOMAIN}
+	handle @fixed {
+		respond 200
+	}
+	@workspace vars_regexp slug {query.domain} ^([a-z0-9-]+)\.{$DOMAIN}$
+	handle @workspace {
+		rewrite * /workspaces/by_slug/{re.slug.1}
+		reverse_proxy server:8000
+	}
+	handle {
+		respond 403
+	}
+}
+
+api.{$DOMAIN} {
+	reverse_proxy server:8000
+}
+
+{$DOMAIN}, admin.{$DOMAIN} {
+	reverse_proxy web:8080
+}
+
+*.{$DOMAIN} {
+	tls {
+		on_demand
+	}
+	reverse_proxy web:8080
+}
+```
+
+Caddy gets a certificate for each address, the first time someone opens it. It asks the server first whether the workspace exists, so nobody can make it request certificates for made-up names.
+
+`.env` holds what is yours: your domain, your email address (for the certificate authority), the address of your server, the versions and the secrets.
+
+```sh title=".env"
+DOMAIN=example.com
+ACME_EMAIL=you@example.com
+# The host's public IPv4, for calls.
+PUBLIC_IP=203.0.113.10
+SERVER_VERSION=v1.13.0
+WEB_VERSION=v1.16.0
+# openssl rand -base64 32. Never change it, and back it up.
+SETTINGS_KEY=
+# openssl rand -hex 24, twice
+POSTGRES_PASSWORD=
+RABBITMQ_PASSWORD=
+```
+
+Take the latest versions from the releases of [the server](https://github.com/busypeopleapp/server/releases) and of [the web app](https://github.com/busypeopleapp/web/releases). Then make the secrets, and write each one after its `=`:
+
+```sh
+openssl rand -base64 32   # SETTINGS_KEY
+openssl rand -hex 24      # POSTGRES_PASSWORD
+openssl rand -hex 24      # RABBITMQ_PASSWORD
+```
+
+Only you should read this file:
+
+```sh
+chmod 600 .env
+```
+
+> [!WARNING]
+> `SETTINGS_KEY` encrypts the sensitive settings in the database. If you lose it, the server doesn't start any more. Keep a copy away from the server.
+
+## 3. Create your account and start BusyPeople
+
+{/* TODO(#General): #General is missing when the server starts over a minute after init, and its first member when init runs beside a running server. Once a release fixes both, remove the warning below and the row about #General at the end. The commands can stay. */}
+
+In the folder, download the programs, then run the second line as one command:
+
+```sh
+docker compose pull
+docker compose run --rm server init && docker compose up -d
+```
+
+It prepares the database, asks these questions, then starts everything:
+
+| Question                                | Answer                                                           |
+| --------------------------------------- | ---------------------------------------------------------------- |
+| Email and password                      | Yours: this is the first administrator of the instance           |
+| `Workspace name`                        | The name of your team, such as `Acme`. Its address comes from it |
+| `Administrator first name`, `last name` | Yours                                                            |
+| `Insecure mode (HTTP, no TLS)?`         | `N`                                                              |
+| `Application domain`                    | Your domain, without `https://`: `example.com`                   |
+
+> [!WARNING]
+> Keep `&& docker compose up -d` on the same line. The server must start within a minute after your last answer, and not before: otherwise the workspace has no **#General** channel, or you aren't in it.
+
+## 4. Check that it runs
+
+```sh
+docker compose ps
+curl https://api.example.com/monitoring/readiness
+```
+
+The last command answers with a status. `yellow` is normal for now: there is no place for the files yet.
+
+## 5. Add a place for the files
+
+1. Open `https://admin.example.com`, and sign in. The first visit takes a few seconds, while Caddy gets the certificate.
+2. Click **Instance** <Server />, then **Storages** <Database />.
+3. Click **Create** <Plus />. In **Storage type**, choose **Local filesystem**.
+4. Give it a **Name**, and write `/files` in **Root path**.
+5. Click **Test settings** <Flask />. BusyPeople must say **Settings are valid**.
+6. Click **Create**.
+
+Run the `curl` command again: the status is now `green`.
+
+You would rather keep the files in an S3 storage? Decide now, because a workspace keeps its first storage: see [Choose where files are kept](../../../instance/storages/).
+
+## 6. Open your workspace
+
+Open its address, such as `https://acme.example.com`. You're home: send a message in **#General**, add a file, start a call.
+
+Then:
+
+1. [Turn on emails](../../../instance/settings/#turn-on-emails). Your email server must offer TLS.
+2. [Invite people](../../../instance/users/#let-someone-new-in). Without emails, BusyPeople gives you a link to send them.
+3. [Back up](#back-up), from the first day.
+4. Follow [A new instance: what to do first](../../../instance/look-after-an-instance/#a-new-instance-what-to-do-first).
+
+## Back up
+
+Three things to keep, away from the server: the database, the files, and the three files of the folder.
+
+```sh
+docker compose exec -T postgres pg_dump -U busypeople -Fc busypeople > db.dump
+docker run --rm -v busypeople_files:/files:ro -v "$PWD":/b debian:trixie-slim tar czf /b/files.tgz -C /files .
+```
+
+Copy `db.dump`, `files.tgz`, `.env`, `compose.yaml` and `Caddyfile` to another place. If you use an S3 storage, its files aren't in `files.tgz`: back them up at the provider.
+
+## Restore
+
+On a new server, put the five files in a folder, then run, **without** `init`:
+
+```sh
+docker compose up -d --wait postgres
+docker compose exec -T postgres pg_restore -U busypeople -d busypeople --exit-on-error < db.dump
+docker compose up --no-start
+docker run --rm -v busypeople_files:/files -v "$PWD":/b debian:trixie-slim tar xzf /b/files.tgz -C /files
+docker compose up -d
+```
+
+Open a page and a file to check. Try it once before you need it.
+
+## Upgrade
+
+1. Read the release notes, and [back up](#back-up).
+2. In `.env`, change `SERVER_VERSION` and `WEB_VERSION`.
+3. Run:
+
+    ```sh
+    docker compose pull
+    docker compose up -d
+    ```
+
+The database is updated first, then the server restarts in a few seconds. Calls in progress end. If something goes wrong, restore the backup with the previous versions.
+
+## Export pages as PDF
+
+It takes one more program, [Gotenberg](https://gotenberg.dev). Add it under `services` in `compose.yaml`, without publishing its port:
+
+```yaml
+gotenberg:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+```
+
+Run `docker compose up -d`. Then, in **Instance** <Server />, **Settings**, write `http://gotenberg:3000` in **Gotenberg URL**.
+
+## With a wildcard certificate
+
+One certificate, `*.example.com`, then covers all the workspaces. Choose it if you have many workspaces, because certificate authorities limit how many certificates a domain gets each week. Caddy needs access to your DNS provider, through a module: find yours in [the list](https://github.com/caddy-dns).
+
+1. Next to `compose.yaml`, create a folder `caddy` with this `Dockerfile`:
+
+    ```dockerfile title="caddy/Dockerfile"
+    FROM caddy:2-builder AS builder
+    RUN xcaddy build --with github.com/caddy-dns/<provider>
+
+    FROM caddy:2
+    COPY --from=builder /usr/bin/caddy /usr/bin/caddy
+    ```
+
+2. In `compose.yaml`, in the `caddy` service, replace `image: caddy:2` with `build: ./caddy`, and add `DNS_API_TOKEN: ${DNS_API_TOKEN}` to its `environment`.
+3. At your DNS provider, create an API token limited to this domain. Add it to `.env`, as `DNS_API_TOKEN=`.
+4. Replace the `Caddyfile`. Some providers need more than a token: see the page of the module.
+
+    ```caddyfile title="Caddyfile"
+    {
+    	email {$ACME_EMAIL}
+    }
+    {$DOMAIN}, *.{$DOMAIN} {
+    	tls {
+    		dns <provider> {$DNS_API_TOKEN}
+    	}
+    	@api host api.{$DOMAIN}
+    	reverse_proxy @api server:8000
+    	reverse_proxy web:8080
+    }
+    ```
+
+5. Run `docker compose build`, then continue with [step 3](#3-create-your-account-and-start-busypeople).
+
+An address without a workspace now opens the app, instead of being refused.
+
+## Behind an existing nginx
+
+nginx keeps the ports 80 and 443, and Caddy isn't needed.
+
+1. In `compose.yaml`, remove the `caddy` service. Add `ports: ["127.0.0.1:8080:8080"]` to `web`, and `"127.0.0.1:8000:8000"` to the `ports` of `server`.
+2. Get a certificate that covers `example.com` and `*.example.com`.
+3. Add this to nginx, in its `http` block, with your domain and the paths of your certificate:
+
+    ```nginx
+    map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+
+    ssl_certificate     /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
+
+    server {
+        listen 80;
+        server_name example.com *.example.com;
+        return 301 https://$host$request_uri;
+    }
+
+    server {
+        listen 443 ssl;
+        server_name api.example.com;
+        client_max_body_size 0;
+        proxy_request_buffering off;
+
+        location / {
+            proxy_pass http://127.0.0.1:8000;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+        }
+    }
+
+    server {
+        listen 443 ssl;
+        server_name example.com *.example.com;
+
+        location / {
+            proxy_pass http://127.0.0.1:8080;
+            proxy_set_header Host $host;
+        }
+    }
+    ```
+
+4. Reload nginx, and continue with [step 3](#3-create-your-account-and-start-busypeople).
+
+Three lines matter in the block of the API. `Upgrade` and `Connection` carry the live updates and the calls. `client_max_body_size 0` lets files over 1 MB through: BusyPeople has its own limit. `X-Forwarded-For` gives the server the address of each visitor: without it, they all share one request limit.
+
+## On your computer, to try it
+
+No domain and no certificate, only for you. [Encrypted](../../../chats/encryption/) chats don't work this way: they need HTTPS.
+
+1. In `.env`, write `DOMAIN=bp.localhost` and `PUBLIC_IP=127.0.0.1`. `localhost` alone doesn't work, nor does a domain with a port.
+2. In `compose.yaml`, write `http://` instead of `https://` in `REST_PUBLIC_URL`, `CORS_ORIGINS` and `BUSYPEOPLE_API_URL`. In the `caddy` service, publish only `127.0.0.1:80:80`.
+3. Replace the `Caddyfile`:
+
+    ```caddyfile title="Caddyfile"
+    {
+    	auto_https off
+    }
+    http://api.bp.localhost {
+    	reverse_proxy server:8000
+    }
+    http://bp.localhost, http://*.bp.localhost {
+    	reverse_proxy web:8080
+    }
+    ```
+
+4. Follow [step 3](#3-create-your-account-and-start-busypeople), with `y` for the insecure mode and `bp.localhost` for the domain.
+5. In Chrome, add the storage at `http://admin.bp.localhost`, then open your workspace, such as `http://acme.bp.localhost`.
+
+## Without Docker
+
+Whatever runs them, the pieces are the same:
+
+| Piece              | What to use                                                                    |
+| ------------------ | ------------------------------------------------------------------------------ |
+| The server         | The image, or the program for your system                                      |
+| The web app        | The image, or its files behind any web server                                  |
+| The database       | PostgreSQL 18 or later                                                         |
+| The message broker | RabbitMQ                                                                       |
+| The cache          | Valkey or Redis                                                                |
+| The front proxy    | What you already have, with HTTPS for the [addresses](#before-you-start) above |
+
+The `compose.yaml` of this page is then your reference: the variables of `server` and `web` are the same everywhere.
+
+### On Kubernetes
+
+There is no ready-made chart: write your own manifests, from `compose.yaml`.
+
+1. Run the migrations in a `Job`, before the server and at each upgrade: the server's image, with the command of `migrate`.
+2. Run `server init` once, with a terminal, then start the server within a minute, as in [step 3](#3-create-your-account-and-start-busypeople).
+3. Run the server and the web app as two `Deployments`. The server listens on port 8000, and the web app on port 8080.
+4. For the probes of the server, use `/monitoring/liveness` and `/monitoring/readiness`. For the web app, use `/healthz`.
+5. Keep the files in an [S3 or Azure storage](../../../instance/storages/) rather than on a disk, which several servers can't share.
+6. [Run the SFU on its own](../../../instance/add-an-sfu/): its UDP ports must be reachable from the internet.
+
+### With the programs
+
+Each release has the server for Linux, macOS and Windows, on `amd64` and `arm64`.
+
+1. Download the server from [its releases](https://github.com/busypeopleapp/server/releases), such as `server-linux-amd64`.
+2. Get the migrations, the folder `db/migrations` of the [source code](https://github.com/busypeopleapp/server) at the same version. Apply them with [goose](https://github.com/pressly/goose), and again at each upgrade:
+
+    ```sh
+    goose -dir db/migrations postgres "postgres://busypeople:<password>@localhost:5432/busypeople" up
+    ```
+
+3. Give the server the variables of `compose.yaml`, with your own addresses. Then run it with `init`, and without it within a minute:
+
+    ```sh
+    ./server-linux-amd64 init && ./server-linux-amd64
+    ```
+
+4. Have your system start it again when it stops, with systemd for example.
+5. Download the web app from [its releases](https://github.com/busypeopleapp/web/releases): `web-<version>.tar.gz` holds static files. Your web server must do what its image does: answer unknown paths with `index.html`, write `/.well-known/busypeople.json` and send the security headers. Start from [the image's own files](https://github.com/busypeopleapp/web/tree/main/apps/web/docker).
+
+## Go further
+
+- **More calls at once?** By default, the server carries them itself. See [Choose how calls run](../../../instance/how-calls-run/).
+- **Some people can't join calls?** Their network may block them: [add a TURN server](../../../instance/add-a-turn-server/).
+- **Another system than Linux?** This page and its script are for Linux, but BusyPeople isn't tied to it. With Docker Desktop, macOS and Windows run the same images: see [On your computer, to try it](#on-your-computer-to-try-it). The server is also released as a program for both: see [Without Docker](#without-docker).
+- **What each program does:** see [How the server works](../../overview/).
+- **PostgreSQL on the host, S3 storage next to the server, or an installation without questions?** See [the server's own Compose example](https://github.com/busypeopleapp/server/blob/main/deployments/compose/README.md), on GitHub. It doesn't include the web app.
+- **The options of the web app** are in [its reference](../web-app/).
+- **You change the subnet** `172.30.0.0/24` in `compose.yaml`? Change `REST_TRUSTED_PROXIES` too.
+
+## It doesn't work
+
+Start with the log of the program: `docker compose logs server`, or `web`, or `caddy`.
+
+| You see                                                 | Why, and what to do                                                                                                                                                                                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No **#General** channel, or you aren't in it            | The server started too late after `init`, or before it. If the instance is still empty, erase it with `docker compose down -v`, **which deletes all its data**, then do [step 3](#3-create-your-account-and-start-busypeople) again |
+| The server restarts: `failed to create broker driver`   | RabbitMQ isn't ready, or its password is wrong. At the first start, wait a few seconds                                                                                                                                              |
+| The server restarts: `rate limiting requires cache`     | `REDIS_ENABLED` isn't `true`                                                                                                                                                                                                        |
+| The server restarts: `failed to decrypt setting value`  | `SETTINGS_KEY` isn't the one this database was created with                                                                                                                                                                         |
+| The web app restarts                                    | `DOMAIN` has a port, or no dot. The log names the wrong value                                                                                                                                                                       |
+| A certificate error on the address of a workspace       | The workspace doesn't exist, or its DNS record isn't ready                                                                                                                                                                          |
+| "An internal server occurred" when you create a storage | Click **Test settings** to see the reason: a folder the server can't write in (it runs as user `10001`), or a bucket that doesn't exist                                                                                             |
+| Files over 1 MB are refused, with nginx                 | `client_max_body_size 0` is missing                                                                                                                                                                                                 |
+| Emails don't leave                                      | The email server doesn't offer TLS                                                                                                                                                                                                  |
+| A call connects, without sound or picture               | The UDP ports are closed, or `PUBLIC_IP` is wrong                                                                                                                                                                                   |
+
+## Where to go next
+
+- [Look after an instance](../../../instance/look-after-an-instance/)
+- [Change the settings of the instance](../../../instance/settings/)

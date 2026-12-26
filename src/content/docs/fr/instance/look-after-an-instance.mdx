@@ -2,7 +2,7 @@
 title: S’occuper d’une instance
 description: Ce que fait un administrateur de l’instance, où sont ses outils, et par quoi commencer sur une nouvelle instance.
 sidebar: { order: 1 }
-translationOf: '539503d36db4'
+translationOf: 'cdfb393846ba'
 ---
 
 import Server from '@lucide/astro/icons/server';
@@ -32,7 +32,7 @@ Un **administrateur de l’instance** s’occupe de l’immeuble. Il crée les �
 | Activer les e-mails, les invités, les intégrations, les boutons de connexion | Travailler dans un espace dont vous n’êtes pas membre : être administrateur n’est pas un badge |
 | Choisir où sont gardés les fichiers, et fixer des limites                    | Installer, mettre à jour ou sauvegarder BusyPeople d’ici : cela se fait sur le serveur         |
 
-Cette partie parle des écrans. Pour installer BusyPeople, commencez par [Comment fonctionne le serveur](../../server/overview/).
+Cette partie parle des écrans. Pour installer BusyPeople, voyez [Installer BusyPeople sur votre serveur](../../server/deploy/install/).
 
 ## Avant de commencer
 
@@ -73,7 +73,7 @@ En bas, **Paramètres** <Settings /> parle de vous : vos préférences et la sé
 4. **Dites comment vous joindre.** Remplissez **Contact des administrateurs de l’instance** dans les réglages : les administrateurs des espaces le voient sur leur page de réglages.
 5. **Créez les espaces de travail**, chacun avec son administrateur. Voyez [Créer et gérer les espaces de travail](../workspaces/).
 6. **Nommez un deuxième administrateur.** Si vous perdez votre accès, quelqu’un pourra vous le rendre.
-7. **Prévoyez les sauvegardes**, sur le serveur. Rien dans ces écrans ne les fait pour vous : voyez [Déployer le serveur](../../server/deploy/docker-compose/).
+7. **Prévoyez les sauvegardes**, sur le serveur. Rien dans ces écrans ne les fait pour vous : voyez [Sauvegarder](../../server/deploy/install/#sauvegarder).
 
 ## Un exemple
 
@@ -91,7 +91,7 @@ Regarder ne change rien. Chaque changement attend un bouton comme **Enregistrer*
 
 - **Le journal d’administration.** Ce que font les administrateurs est noté, pendant 90 jours sauf si votre installation dit autre chose. Aucun écran ne le montre.
 - **Vous travaillez aussi dans un espace ?** Ouvrez pour cela son adresse à lui, comme `https://acme.example.com`. L’administration n’a ni tâches, ni pages, ni discussions.
-- **Le serveur va-t-il bien ?** L’adresse `https://<votre domaine d’API>/monitoring/readiness` répond aux outils de surveillance : voyez [Déployer le serveur](../../server/deploy/docker-compose/).
+- **Le serveur va-t-il bien ?** L’adresse `https://<votre domaine d’API>/monitoring/readiness` répond aux outils de surveillance : voyez [Vérifier que tout tourne](../../server/deploy/install/#4-vérifier-que-tout-tourne).
 
 ## Ça ne marche pas
 

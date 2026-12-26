@@ -13,16 +13,6 @@ export default {
             editBranch: 'next',
             pages: [
                 {
-                    file: 'deployments/compose/README.md',
-                    page: 'server/deploy/docker-compose',
-                    title: 'Server with Docker Compose',
-                    description:
-                        'Run the BusyPeople server on one Linux host with Docker Compose.',
-                    order: 2,
-                    // How the project builds its images: for maintainers.
-                    omit: ['The images'],
-                },
-                {
                     file: 'cmd/sfu/README.md',
                     page: 'server/deploy/calls',
                     title: 'Calls (SFU)',
@@ -99,6 +89,8 @@ export default {
                 'README.md',
                 'cmd/**',
                 'db/**',
+                // The site has its own guide, server/deploy/install, which links to it.
+                'deployments/compose/README.md',
                 'internal/**',
                 'locales/**',
                 'pkg/config/**',

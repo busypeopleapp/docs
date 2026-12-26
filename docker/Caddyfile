@@ -45,6 +45,14 @@
 		file_server
 	}
 
+	# The install script, which https://get.busypeople.app serves too. As text,
+	# for browsers to show it rather than download it.
+	handle /install.sh {
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control no-cache
+		file_server
+	}
+
 	# Pages, and the search with its index, are never cached without checking:
 	# a release shows at once, and the search never asks for an index that is
 	# gone. Images and the rest for an hour. A directory without its trailing

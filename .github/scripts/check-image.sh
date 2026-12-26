@@ -44,7 +44,9 @@ header Cache-Control no-cache /
 body 'data-languages="en fr"' /
 body 'href="/fr/"' /
 get /en 308
-get /en/server/deploy/docker-compose/ 200 # a synchronized README
+get /en/server/deploy/web-app/ 200 # a synchronized README
+get /install.sh 200
+header Content-Type 'text/plain; charset=utf-8' /install.sh
 get /pagefind/pagefind.js 200
 header Cache-Control no-cache /pagefind/pagefind.js
 get /sitemap-index.xml 200

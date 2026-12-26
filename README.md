@@ -59,6 +59,10 @@ Each build also writes `/en/help-pages.json` and `/fr/help-pages.json`, for the 
 
 They hold every page but those of `server/`, `developers/` and `cli/reference/`, only when it is written in that language. Headings that many pages have, such as "An example", are left out. `version` changes when an app that reads the file would have to change too.
 
+## The install script
+
+[`public/install.sh`](public/install.sh) installs BusyPeople on a server, as the page `server/deploy/install` explains. The site serves it at `/install.sh`, and `https://get.busypeople.app` is its short address. It holds the same `compose.yaml` and `Caddyfile` as the page: change them together, a test compares them.
+
 ## Commands
 
 | Command                                | Does                                                                                      |
