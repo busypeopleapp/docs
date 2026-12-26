@@ -2,7 +2,7 @@
 title: Installer BusyPeople sur votre serveur
 description: Toute l’installation avec un domaine et Docker, étape par étape, puis les sauvegardes, les mises à jour et les autres configurations.
 sidebar: { order: 1 }
-translationOf: '9bbe584c773f'
+translationOf: '743415306b6f'
 ---
 
 import Server from '@lucide/astro/icons/server';
@@ -218,10 +218,12 @@ http://127.0.0.1:9180 {
 }
 
 api.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy server:8000
 }
 
 {$DOMAIN}, admin.{$DOMAIN} {
+	tls force_automate
 	reverse_proxy web:8080
 }
 
@@ -233,7 +235,7 @@ api.{$DOMAIN} {
 }
 ```
 
-Caddy obtient un certificat pour chaque adresse, la première fois que quelqu’un l’ouvre. Il demande d’abord au serveur si l’espace de travail existe : personne ne peut donc lui faire demander des certificats pour des noms inventés.
+Caddy obtient les certificats de votre domaine, d’`admin` et d’`api` à son démarrage, et celui de chaque espace de travail la première fois que quelqu’un l’ouvre. Il demande d’abord au serveur si l’espace de travail existe : personne ne peut donc lui faire demander des certificats pour des noms inventés.
 
 `.env` contient ce qui vous est propre : votre domaine, votre adresse e-mail (pour l’autorité de certification), l’adresse de votre serveur, les versions et les secrets.
 
@@ -303,7 +305,7 @@ La dernière commande répond par un état. `yellow` est normal pour l’instant
 
 ## 5. Ajouter une place pour les fichiers
 
-1. Ouvrez `https://admin.example.com`, et connectez-vous. La première visite prend quelques secondes, le temps que Caddy obtienne le certificat.
+1. Ouvrez `https://admin.example.com`, et connectez-vous. La première visite d’un espace de travail prend quelques secondes, le temps que Caddy obtienne son certificat.
 2. Cliquez sur **Instance** <Server />, puis sur **Stockages** <Database />.
 3. Cliquez sur **Créer** <Plus />. Dans **Type de stockage**, choisissez **Système de fichiers local**.
 4. Donnez-lui un **Nom**, et écrivez `/files` dans **Chemin racine**.
