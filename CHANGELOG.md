@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Docs
 
 #### content
+- update the install page for server v1.14.0 and web v1.17.0 (#18) ([340437d](https://github.com/busypeopleapp/docs/commit/340437d5c4a40477254da922899e5aec7e52c24b))
 - install BusyPeople on ARM servers (#17) ([b7cf89e](https://github.com/busypeopleapp/docs/commit/b7cf89ef47469b68d77a0936e10f2bd4b3cd0e7f))
 - get the certificates of api and admin at install (#16) ([b138870](https://github.com/busypeopleapp/docs/commit/b138870bab900d2ba33421b9974fb892178181e9))
 - explain how to install BusyPeople on one server (#15) ([50a41f1](https://github.com/busypeopleapp/docs/commit/50a41f14e0afc512335b6914af386a64e00e8cf2))
