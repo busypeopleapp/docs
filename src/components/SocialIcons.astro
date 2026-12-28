@@ -1,0 +1,28 @@
+---
+// Starlight's icons of the header, after one for the blog in the reader's
+// language: the `social` links of the configuration are the same in each.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { Icon } from '@astrojs/starlight/components';
+
+const blog = `https://blog.busypeople.app/${Astro.currentLocale ?? 'en'}/`;
+---
+
+<a href={blog} rel="me" class="sl-flex">
+    <span class="sr-only">Blog</span>
+    <Icon name="rss" />
+</a>
+<Default />
+
+<style>
+    /* As Starlight's own icons. */
+    @layer starlight.core {
+        a {
+            color: var(--sl-color-text-accent);
+            padding: 0.5em;
+            margin: -0.5em;
+        }
+        a:hover {
+            color: var(--sl-color-white);
+        }
+    }
+</style>
