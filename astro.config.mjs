@@ -22,6 +22,7 @@ export default defineConfig({
             title: 'BusyPeople Docs',
             logo: { src: './src/assets/logo-docs.svg' },
             favicon: '/favicon-docs.svg',
+            routeMiddleware: './src/route-data.ts',
             customCss: [
                 '@fontsource-variable/inter',
                 '@fontsource-variable/rubik',

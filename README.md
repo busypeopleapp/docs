@@ -37,6 +37,10 @@ The sections of the menu are in [`astro.config.mjs`](astro.config.mjs). A new pa
 
 `/` opens the site in the language chosen before, else in the first one of the browser that the site has, else in English. A page keeps the language of its address, so that a link shows the same page to everyone. The theme follows the system until the reader chooses one. Both choices stay in the browser's `localStorage` (`docs-language`, `starlight-theme`).
 
+## Search engines
+
+The home pages (`/`, `/en/`, `/fr/`) give the site's name, "BusyPeople Docs", as a schema.org `WebSite` ([`src/lib/site-name.ts`](src/lib/site-name.ts)): without it, Google can show the name of the parent domain. `/robots.txt` names the sitemap, `/sitemap-index.xml`, which Starlight writes at each build.
+
 ## The list of help pages
 
 Each build also writes `/en/help-pages.json` and `/fr/help-pages.json`, for the apps to search the help and open a page:
