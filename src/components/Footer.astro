@@ -1,0 +1,17 @@
+---
+// Starlight's footer, then the link to the main site on the screens too narrow
+// to have it in the header.
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+import MainSite from './MainSite.astro';
+---
+
+<Default />
+<p class="lg:sl-hidden"><MainSite /></p>
+
+<style>
+    p {
+        margin-top: 2rem;
+        text-align: center;
+    }
+</style>

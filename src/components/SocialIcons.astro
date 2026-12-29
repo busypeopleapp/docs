@@ -1,12 +1,16 @@
 ---
-// Starlight's icons of the header, after one for the blog in the reader's
-// language: the `social` links of the configuration are the same in each.
+// Starlight's icons of the header, after the main site and the blog in the
+// reader's language: the `social` links of the configuration are the same in
+// each. A narrow screen has the main site in the footer instead.
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
 import { Icon } from '@astrojs/starlight/components';
+
+import MainSite from './MainSite.astro';
 
 const blog = `https://blog.busypeople.app/${Astro.currentLocale ?? 'en'}/`;
 ---
 
+<span class="sl-hidden lg:sl-flex"><MainSite /></span>
 <a href={blog} rel="me" class="sl-flex">
     <span class="sr-only">Blog</span>
     <Icon name="rss" />

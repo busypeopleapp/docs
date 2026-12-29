@@ -1,0 +1,19 @@
+---
+// A link to the main site, in the reader's language.
+---
+
+<a href={`https://busypeople.app/${Astro.currentLocale ?? 'en'}/`}>BusyPeople</a>
+
+<style>
+    @layer starlight.core {
+        a {
+            color: var(--sl-color-text-accent);
+            font-size: var(--sl-text-sm);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        a:hover {
+            color: var(--sl-color-white);
+        }
+    }
+</style>

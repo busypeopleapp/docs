@@ -29,6 +29,7 @@ export default defineConfig({
                 './src/styles/theme.css',
             ],
             components: {
+                Footer: './src/components/Footer.astro',
                 LanguageSelect: './src/components/LanguageSelect.astro',
                 MarkdownContent: './src/components/MarkdownContent.astro',
                 Search: './src/components/Search.astro',
