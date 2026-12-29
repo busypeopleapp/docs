@@ -36,6 +36,7 @@ for lang in en fr; do
 	body "<html lang=\"$lang\"" "/$lang/"
 	body "rel=\"canonical\" href=\"$site/$lang/\"" "/$lang/"
 	body '"@type":"WebSite"' "/$lang/" # the site's name for search engines
+	body "href=\"https://busypeople.app/$lang/\"" "/$lang/" # the main site
 	get "/$lang/help-pages.json" 200
 	header Access-Control-Allow-Origin '\*' "/$lang/help-pages.json"
 	body "\"$site/$lang/" "/$lang/help-pages.json"
