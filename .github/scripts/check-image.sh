@@ -35,6 +35,7 @@ for lang in en fr; do
 	header X-Content-Type-Options nosniff "/$lang/"
 	body "<html lang=\"$lang\"" "/$lang/"
 	body "rel=\"canonical\" href=\"$site/$lang/\"" "/$lang/"
+	body '"@type":"WebSite"' "/$lang/" # the site's name for search engines
 	get "/$lang/help-pages.json" 200
 	header Access-Control-Allow-Origin '\*' "/$lang/help-pages.json"
 	body "\"$site/$lang/" "/$lang/help-pages.json"
@@ -43,12 +44,15 @@ get / 200 # sends to the reader's language
 header Cache-Control no-cache /
 body 'data-languages="en fr"' /
 body 'href="/fr/"' /
+body '"@type":"WebSite"' /
 get /en 308
 get /en/server/deploy/web-app/ 200 # a synchronized README
 get /install.sh 200
 header Content-Type 'text/plain; charset=utf-8' /install.sh
 get /pagefind/pagefind.js 200
 header Cache-Control no-cache /pagefind/pagefind.js
+get /robots.txt 200
+body "Sitemap: $site/sitemap-index.xml" /robots.txt
 get /sitemap-index.xml 200
 body "$site/sitemap-0.xml" /sitemap-index.xml
 get /en/ 200
