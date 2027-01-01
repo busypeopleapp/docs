@@ -4,6 +4,8 @@
 
 <h1 align="center">BusyPeople Docs</h1>
 
+<h3 align="center"><a href="https://docs.busypeople.app">Read the documentation at docs.busypeople.app →</a></h3>
+
 The documentation and help site of BusyPeople, an open source workspace for teams that you can host yourself. It gathers the READMEs of the other repositories that are useful outside of them, and pages written here, in English and French, with a search engine.
 
 Built with [Starlight](https://starlight.astro.build) (Astro): a static site, with no server and no outside search service.
